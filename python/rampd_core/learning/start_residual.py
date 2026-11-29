@@ -44,6 +44,7 @@ class StartTimeResidualAdapter(nn.Module):
         with torch.no_grad():self.step[-1].weight[1:].zero_();self.step[-1].bias[1:].zero_();self.step[-1].bias[0].fill_(-4.)
     def forward(self,encoded,raw,speed,cv,pred,heading,dt,candidate,vehicle):
         from .public_temporal import hazard_log_probs
+        if dt.ndim!=2 or not torch.isfinite(dt).all() or (dt[:,0]<=0).any() or (dt[:,1:]<=dt[:,:-1]).any():raise ValueError('positive increasing candidate clock required')
         z=self.context(torch.cat((encoded,raw),-1));r=pred['xy']-cv[:,None];B,K,A,H,_=r.shape
         along=(r*heading[:,None,:,None]).sum(-1);mag=r.norm(dim=-1);avg=mag.cumsum(-1)/torch.arange(1,H+1,device=r.device,dtype=r.dtype)
         # Only candidate knot h and earlier residuals enter h. Candidate is a

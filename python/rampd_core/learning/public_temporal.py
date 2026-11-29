@@ -47,7 +47,8 @@ def hazard_log_probs(logits):
 
 def truncate_time(logp,h):
     """Marginalize later events into no-event-within-h, not permanent absence."""
-    if type(h) is not int or not 1<=h<logp.shape[-1]: raise ValueError('horizon')
+    if logp.ndim<1 or type(h) is not int or not 1<=h<logp.shape[-1]: raise ValueError('horizon')
+    if torch.isnan(logp).any() or torch.isposinf(logp).any() or not torch.allclose(logp.logsumexp(-1),torch.zeros_like(logp[...,0]),atol=2e-5):raise ValueError('normalized log probabilities required')
     return torch.cat((torch.cat((logp[...,:1],logp[...,h+1:]),-1).logsumexp(-1,keepdim=True),logp[...,1:h+1]),-1)
 
 class FrozenTimeMark(nn.Module):

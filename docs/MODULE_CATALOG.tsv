@@ -372,3 +372,9 @@ scripts/audit_late_detection.py	PHASE7BC_TASK	0	Scoped task or uncertainty pilot
 scripts/audit_marked_weights.py	PHASE7BC_TASK	0	Scoped task or uncertainty pilot.	No Native or real-world authorization.
 scripts/run_partial_margin_teacher.py	PHASE7BC_TASK	0	Scoped task or uncertainty pilot.	No Native or real-world authorization.
 tests/test_temporal_task.py	PHASE7BC_TASK	0	Scoped task or uncertainty pilot.	No Native or real-world authorization.
+python/rampd_core/task_policy_search.py	PHASE7BC_POLICY	0	Finite policy, belief or masked-loss pilot.	No Native or real-world authorization.
+python/rampd_core/datasets/protocol_belief.py	PHASE7BC_POLICY	0	Finite policy, belief or masked-loss pilot.	No Native or real-world authorization.
+python/rampd_core/learning/partial_supervision.py	PHASE7BC_POLICY	0	Finite policy, belief or masked-loss pilot.	No Native or real-world authorization.
+scripts/run_task_policy_pilot.py	PHASE7BC_POLICY	0	Finite policy, belief or masked-loss pilot.	No Native or real-world authorization.
+scripts/run_protocol_belief.py	PHASE7BC_POLICY	0	Finite policy, belief or masked-loss pilot.	No Native or real-world authorization.
+tests/test_task_policy_search.py	PHASE7BC_POLICY	0	Finite policy, belief or masked-loss pilot.	No Native or real-world authorization.

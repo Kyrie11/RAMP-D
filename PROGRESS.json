@@ -739,6 +739,15 @@
     "report_root": "reports/phase7bc_marked",
     "status": "LOCAL_DECLARED_AND_FACTUAL_DIAGNOSTIC_NATIVE_PENDING"
   },
+  "phase7bc_policy": {
+    "critical_head_default": false,
+    "native_sc": false,
+    "real_world_authorized": false,
+    "reference_runs": 96,
+    "reference_windows": 14592,
+    "scope": "DECLARED_FINITE_POLICY_AND_PROTOCOL_REFERENCE",
+    "task_validation_families": 40
+  },
   "phase7bc_relation": {
     "delivery_pair_replays": 60,
     "formal_teacher_authorized": false,

@@ -103,3 +103,6 @@ Use `reports/phase7bc_marked/` for all new outputs. See `docs/PHASE7BC_MARKED_RU
 
 ### Task and protocol uncertainty pilots
 New reports use `reports/phase7bc_task/`. See `docs/PHASE7BC_TASK_RUNBOOK.md` and `docs/PHASE7BC_TASK_ACCEPTANCE.md`. Frozen factual model retained. Optional mode-conditioned start-time correction, public temporal awareness, independent time/mark heads, declared ACK uncertainty, ID-bound relation inputs, exact restricted temporal task game and partial affine collision margin. No complete Native SC or real-world training authorization.
+
+### Task policy and protocol belief
+New experiments use `reports/phase7bc_policy/` (see `docs/PHASE7BC_POLICY_RUNBOOK.md`). Finite policy search checks full declared support, with a task criticality probe and structural baseline; exact protocol belief fixes the candidate ego action and preserves ambiguous hypotheses. History-conditioned lane ranking and typed signal evidence are optional. No Native or real-world certification claim.
