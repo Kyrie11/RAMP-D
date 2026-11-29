@@ -137,12 +137,13 @@ def finite_teacher(openings=(5,7),horizon=14):
     return dict(scope='EXACT_FINITE_WAIT_GO_REFERENCE_ONLY',openings=list(openings),rows=rows,analytic_edges_checked=len(checked),formal_sc=False,training_allowed=False,deadline_is_not_ICG=True)
 
 
-def finite_criticality(openings=(5,7),horizon=14):
+def finite_criticality(openings=(5,7),horizon=14,*,coalitions=False):
     """Exact leave-one-world action/continuation impact on reachable beliefs.
     Only for this enumerated WAIT/GO game; not a probability estimator, geometric
     ranker, native SC teacher, or formal ICG deadline. No learning authorization.
     """
     if len(openings)<2 or len(set(openings))!=len(openings) or any(type(o) is not int or not 1<=o<=19 for o in openings) or type(horizon) is not int or not 1<=horizon<=20:raise ValueError('finite criticality context')
+    if coalitions and len(openings)>4:raise ValueError("bounded coalition oracle: at most four worlds")
     checked=set();root=frozenset((o,0,0,(),Q(0)) for o in openings)
     def children(B,u):
         out={};safe=True
@@ -179,8 +180,19 @@ def finite_criticality(openings=(5,7),horizon=14):
                 if not reduced:continue
                 alt=actions(reduced,h);rr=rank(reduced,h)
                 impacts.append(dict(removed_opening=opening,added_viable_actions=sorted(set(alt)-set(full)),removed_viable_actions=sorted(set(full)-set(alt)),viability_changes=(rr is None)!=(fr is None),rank_before=fr,rank_after=rr,critical=alt!=full or rr!=fr))
-            rows.append(dict(t=horizon-h,x=next(iter(B))[2],remaining=h,prefix=list(prefix),hidden_openings=sorted({s[0] for s in B}),viable_actions=full,rank=fr,impacts=impacts))
+            row=dict(t=horizon-h,x=next(iter(B))[2],remaining=h,prefix=list(prefix),hidden_openings=sorted({s[0] for s in B}),viable_actions=full,rank=fr,impacts=impacts)
+            if coalitions:
+                from itertools import combinations
+                worlds=row['hidden_openings'];changes=[];minimal={u:[] for u in ACTIONS if u not in full}
+                for size in range(1,len(worlds)):
+                    for group in combinations(worlds,size):
+                        removed=set(group);reduced=frozenset(s for s in B if s[0] not in removed);alt=actions(reduced,h);rr=rank(reduced,h)
+                        added=sorted(set(alt)-set(full));changes.append(dict(removed=list(group),added_viable_actions=added,rank_after=rr,viability_changes=(rr is None)!=(fr is None)))
+                        for u in added:
+                            if not any(set(prior)<=removed for prior in minimal[u]):minimal[u].append(list(group))
+                row.update(coalition_impacts=changes,minimal_action_enabling_removals={k:v for k,v in minimal.items() if v})
+            rows.append(row)
         if h>0 and not all(terminal(s) for s in B):
             for u in ACTIONS:
                 for o,c in children(B,u).items():pending.append((c,h-1,prefix+((u,o),)))
-    return dict(scope='EXACT_FINITE_WAIT_GO_LEAVE_ONE_WORLD_ONLY',openings=list(openings),horizon=horizon,rows=rows,beliefs_checked=len(visited),analytic_edges_checked=len(checked),critical_beliefs=sum(any(i['critical'] for i in r['impacts']) for r in rows),formal_sc=False,training_allowed=False,deadline_is_not_ICG=True)
+    return dict(scope='EXACT_FINITE_WAIT_GO_COALITION_REFERENCE_ONLY' if coalitions else 'EXACT_FINITE_WAIT_GO_LEAVE_ONE_WORLD_ONLY',openings=list(openings),horizon=horizon,rows=rows,beliefs_checked=len(visited),analytic_edges_checked=len(checked),critical_beliefs=sum(any(i['critical'] for i in r['impacts']) for r in rows),formal_sc=False,training_allowed=False,deadline_is_not_ICG=True)

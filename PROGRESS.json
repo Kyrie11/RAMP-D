@@ -730,6 +730,15 @@
     "physical_resource_verified": false,
     "status": "LOCAL_DIAGNOSTIC_PASS_NOT_NATIVE_OR_FULL_WORLD"
   },
+  "phase7bc_marked": {
+    "external_validation_records": 295,
+    "factual_frozen": true,
+    "formal_heads_ready": false,
+    "native_sc": false,
+    "physical_simulation": false,
+    "report_root": "reports/phase7bc_marked",
+    "status": "LOCAL_DECLARED_AND_FACTUAL_DIAGNOSTIC_NATIVE_PENDING"
+  },
   "phase7bc_relation": {
     "delivery_pair_replays": 60,
     "formal_teacher_authorized": false,

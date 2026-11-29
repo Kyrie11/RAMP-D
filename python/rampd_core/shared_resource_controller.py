@@ -57,8 +57,8 @@ def sampled_polygon_occupancy(resource_vertices, footprints, expected_roster, *,
     import math
     from shapely.geometry import Polygon
     if not math.isfinite(tolerance_m) or tolerance_m<0:raise ValueError('geometry tolerance')
-    ids=set(expected_roster)
-    if not ids or not set(footprints)<=ids:raise ValueError('roster')
+    roster=tuple(expected_roster);ids=set(roster)
+    if not ids or len(ids)!=len(roster) or any(not isinstance(i,str) or not i for i in roster) or not set(footprints)<=ids:raise ValueError('roster')
     def poly(v):
         if v is None:return None
         try:

@@ -110,7 +110,7 @@ def relation_rows(run, *, split, horizon=8, public_protocol=True):
 def marked_transition_evidence(run, *, split, horizon=8):
     """Conditional next-state mark and permission time evidence, independent of
     the time-only pilot. No positive permission is a safety certificate.
-    H+1 or no event is not permanent nonexistence; mark masked on no change.
+    Class zero (no change within H) is not permanent nonexistence; mark masked on no change.
     Actual permit is controller readback; observed permit is ego view.
     """
     base=transition_rows(run,split=split,horizon=horizon);frames=run['frames'];rows=[]
@@ -119,3 +119,18 @@ def marked_transition_evidence(run, *, split, horizon=8):
         row=dict(schema='rampd.shared_marked_evidence.v1',family_id=r['family_id'],run_digest=r['run_digest'],split=split,tick=k,horizon=horizon,domain=r['domain'],event_time=e,event_next_direction=None if not e else frames[k+e]['controller']['command']['direction'],observation_time=o,observation_next_permit=None if not o else frames[k+o]['public']['e']['signal'],mark_valid={'event':bool(e),'observation':bool(o)},future_confirmed_entry_permit={d:[g['controller']['permit']==d for g in future] for d in ('A','B')},future_ego_observed_permit=[g['public']['e']['signal']=='A' for g in future],scope='PERMISSION_NOT_COLLISION_FREE_OR_VIABILITY',training_allowed=False,formal_sc=False)
         row['digest']=canonical_digest(row);rows.append(row)
     return rows
+
+
+def declared_marked_model_rows(run, *, split, horizon=8, public_protocol=True):
+    """New explicitly model-domain-only authorization from replayed source.
+    Does NOT promote the existing evaluation-only marked evidence file.
+    Progress and observed-release proxy are labels, not public input features.
+    """
+    relations=relation_rows(run,split=split,horizon=horizon,public_protocol=public_protocol)
+    marks=marked_transition_evidence(run,split=split,horizon=horizon)
+    for r,q in zip(relations,marks):
+        k=r['tick'];frames=run['frames']
+        if k!=q['tick'] or r['run_digest']!=q['run_digest']:raise ValueError('marked source key')
+        p=[[g['state'][i] for i in ROSTER] for g in frames[k+1:k+horizon+1]]
+        mark=dict(q);mark.pop('digest');mark.update(schema='rampd.declared_marked_model.v1',source_evidence_digest=q['digest'],relation_digest=r['digest'],model_training_allowed=split=='training',real_world_training_allowed=False,formal_heads=dict(r['formal_heads']),observed_release_proxy=[int(frames[k]['public'][i]['signal']==ROSTER[i]) for i in ROSTER],progress_target=p)
+        mark['digest']=canonical_digest(mark);yield r,mark,p

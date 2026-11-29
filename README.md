@@ -97,3 +97,6 @@ See `docs/PHASE7BC_TRANSITION_ACCEPTANCE.md` and `docs/PHASE7BC_TRANSITION_RUNBO
 
 ## Phase7BC relation
 All new outputs under `reports/phase7bc_relation/`. See `docs/PHASE7BC_RELATION_RUNBOOK.md` and `docs/PHASE7BC_RELATION_ACCEPTANCE.md`. Frozen factual model preserved; typed public source query pilot, corrected protocol-age baselines, marked transition evidence, source-bound delivery recheck, finite world-criticality and sampled polygon bridge. No real-world or Native SC authorization.
+
+### Phase7BC marked / prefix-causal continuation
+Use `reports/phase7bc_marked/` for all new outputs. See `docs/PHASE7BC_MARKED_RUNBOOK.md` and `docs/PHASE7BC_MARKED_ACCEPTANCE.md`. Frozen factual encoder/decoder retained; optional prefix-only residual adapter, static map query, marked transition, geometric progress and declared public-prefix protocol reference. Finite commitment/coalition teacher is offline diagnostic only. No real-world or Native training authorization.

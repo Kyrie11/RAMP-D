@@ -354,3 +354,7 @@ scripts/audit_delivery_collection.py	EXISTING_SUPPORT_KEEP	0	Typed relation or i
 scripts/check_route_hypotheses.py	EXISTING_SUPPORT_KEEP	0	Typed relation or independent source/evaluation gate.	Phase7BC model-domain pilot; no formal or real-world authorization.
 scripts/evaluate_frozen_factual.py	EXISTING_SUPPORT_KEEP	0	Typed relation or independent source/evaluation gate.	Phase7BC model-domain pilot; no formal or real-world authorization.
 tests/test_relation_context.py	EXISTING_SUPPORT_KEEP	0	Typed relation or independent source/evaluation gate.	Phase7BC model-domain pilot; no formal or real-world authorization.
+python/rampd_core/learning/start_residual.py	PHASE7BC_MARKED	0	Keep scoped pilot; no Native authorization.	See module docstring and acceptance report.
+python/rampd_core/learning/marked_transition.py	PHASE7BC_MARKED	0	Keep scoped pilot; no Native authorization.	See module docstring and acceptance report.
+python/rampd_core/datasets/public_protocol_reference.py	PHASE7BC_MARKED	0	Keep scoped pilot; no Native authorization.	See module docstring and acceptance report.
+python/rampd_core/finite_commitment_reference.py	PHASE7BC_MARKED	0	Keep scoped pilot; no Native authorization.	See module docstring and acceptance report.

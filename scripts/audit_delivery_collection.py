@@ -6,7 +6,7 @@ TFRecord authenticity claim. Does not authorize labels.
 import argparse,json,sys,zipfile
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'python'))
-from rampd_core.datasets.incident_response import audit_pair,paired,verify_projected_source
+from rampd_core.datasets.incident_response import audit_pair,paired,verify_projected_source,eligible_route_recipients
 from rampd_core.datasets.incident_scenarios import route_integrity,verify_route_source,resource_applicability
 
 def load(path):
@@ -21,7 +21,7 @@ def load(path):
     return res
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--zero',required=True,type=Path);p.add_argument('--half',required=True,type=Path);p.add_argument('--full',required=True,type=Path);g=p.add_mutually_exclusive_group();g.add_argument('--inventory',type=Path);g.add_argument('--manifest',type=Path);p.add_argument('--output',default='reports/phase7bc_relation/delivery_audit.json',type=Path);a=p.parse_args();cohorts=[load(v) for v in (a.zero,a.half,a.full)];ids=set(cohorts[0]);errors=[];details=[]
+    p=argparse.ArgumentParser();p.add_argument('--zero',required=True,type=Path);p.add_argument('--half',required=True,type=Path);p.add_argument('--full',required=True,type=Path);g=p.add_mutually_exclusive_group();g.add_argument('--inventory',type=Path);g.add_argument('--manifest',type=Path);p.add_argument('--output',default='reports/phase7bc_marked/delivery_audit.json',type=Path);a=p.parse_args();cohorts=[load(v) for v in (a.zero,a.half,a.full)];ids=set(cohorts[0]);errors=[];details=[]
     if any(set(v)!=ids for v in cohorts):raise ValueError('coverage families differ')
     source={}
     if a.inventory:
@@ -33,7 +33,7 @@ def main():
         recs=[v[sid] for v in cohorts];specs=[r['spec'] for r in recs];fixed=lambda s:{k:v for k,v in s.items() if k not in ('receipts','all_current_receipts','recipient_model')}
         if not all(fixed(s)==fixed(specs[0]) for s in specs):errors.append([sid,'NON_DELIVERY_FACTOR_CHANGED'])
         rosters=[{i for i,t in s['receipts'].items() if i!=s['ego_id'] and t is not None} for s in specs]
-        expected=set(specs[0]['receipts'])-{specs[0]['ego_id']}
+        expected=set(eligible_route_recipients(specs[0],approach_only=specs[0].get('recipient_policy')=='route_approach_equipped'))-{specs[0]['ego_id']}
         if rosters[0] or not rosters[1]<=rosters[2] or rosters[2]!=expected or any(s['receipts'][s['ego_id']]!=specs[0]['receipts'][s['ego_id']] for s in specs):errors.append([sid,'RECIPIENT_COVERAGE'])
         result=[]
         for prob,r,s in zip((0,.5,1),recs,specs):

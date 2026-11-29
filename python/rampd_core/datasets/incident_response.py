@@ -68,6 +68,12 @@ def _projected_spec(meta, lane, current, eid):
     return dict(**meta,ego_id=eid,lane=lane,vehicles=[asdict(a) for a in vehicles],excluded_current=excluded,receipts=receipts,closure=asdict(closure),closure_lane_ids=scope_lanes,projected_widths=widths)
 
 
+def eligible_route_recipients(spec, *, approach_only=False):
+    """Forward-only declared route: already-cleared vehicles need no direct warning."""
+    end=spec['closure']['end'];eid=spec['ego_id']
+    return sorted(v['id'] for v in spec['vehicles'] if v['id']==eid or not approach_only or v['s']-v['length']/2<=end)
+
+
 def from_record(record, *, extend_route=False, clock_profile="nominal", prepend_route=False, recipient_policy="all_current_nearest", recipient_probability=.5, recipient_seed=7):
     """Restrictive 1-D projection, never a lane-membership or resource proof."""
     s=record['scene']; m=s['manifest']; k=m['current_time_index']; idx=m['metadata']['source_track_indices'].index(m['metadata']['sdc_track_index']); eid=str(s['tracks'][idx]['track_id']); lane=lane_proposal(record,max_distance=1.25,min_length=2. if extend_route else 25.,min_ahead=0. if extend_route else 10.,min_alignment=.9 if extend_route else .7)
@@ -79,17 +85,19 @@ def from_record(record, *, extend_route=False, clock_profile="nominal", prepend_
     cp=CLOCK_PROFILES[clock_profile]; c=spec['closure']; c.update({key:cp[key] for key in ('generation','issue','publication','planned_on','planned_off','effective_on','effective_off')});Closure(**c).validate()
     # Full current recipient roster, independent of projected actor inclusion.
     ego=next(st for i,_,st in current if i==eid); others=sorted((z for z in current if z[0]!=eid),key=lambda z:(math.hypot(z[2]['x']-ego['x'],z[2]['y']-ego['y']),z[0]))
-    if recipient_policy not in ('all_current_nearest','projected_nearest','route_equipped'):raise ValueError('recipient policy')
+    if recipient_policy not in ('all_current_nearest','projected_nearest','route_equipped','route_approach_equipped'):raise ValueError('recipient policy')
     if recipient_policy=='projected_nearest':
         e=next(v for v in spec['vehicles'] if v['id']==eid)
         selected=min((v for v in spec['vehicles'] if v['id']!=eid),key=lambda v:(abs(v['s']-e['s']),v['id']))['id']
     else:selected=others[0][0] if others else None
     all_rec={eid:cp['ego_receipt']};all_rec.update({a[0]:(cp['other_receipt'] if a[0]==selected else None) for a in others})
-    if recipient_policy=='route_equipped':
+    if recipient_policy in ('route_equipped','route_approach_equipped'):
         from .rule_lifecycle import route_equipped_recipients
-        cohort=route_equipped_recipients([v['id'] for v in spec['vehicles']],eid,source_digest=spec['source_digest'],other_receipt=cp['other_receipt'],ego_receipt=cp['ego_receipt'],probability=recipient_probability,seed=recipient_seed)
+        eligible=eligible_route_recipients(spec,approach_only=recipient_policy=='route_approach_equipped')
+        cohort=route_equipped_recipients(eligible,eid,source_digest=spec['source_digest'],other_receipt=cp['other_receipt'],ego_receipt=cp['ego_receipt'],probability=recipient_probability,seed=recipient_seed)
         all_rec={i:cohort.get(i) for i in all_rec}
         spec['recipient_model']=dict(probability=recipient_probability,seed=recipient_seed,scope='DECLARED_ROUTE_EQUIPMENT_NOT_EMPIRICAL')
+        if recipient_policy=='route_approach_equipped':spec['recipient_model'].update(scope='DECLARED_FORWARD_APPROACH_ONLY_NOT_EMPIRICAL',eligible_ids=eligible)
     spec.update(receipts={v['id']:all_rec[v['id']] for v in spec['vehicles']},all_current_receipts=all_rec,clock_profile=clock_profile,schedule_source='DECLARED_RAW_PROFILE',recipient_policy=recipient_policy)
     return spec
 
@@ -240,6 +248,9 @@ def audit_pair(pair):
     if Q(spec.get('reaction_delay_s','0'))<0:raise ValueError('negative response delay')
     ids={a['id'] for a in spec['vehicles']}; rec=spec['receipts']
     if pair['spec_sha256']!=canonical_digest(spec):errors.append('SPEC_HASH')
+    if spec.get('recipient_policy')=='route_approach_equipped':
+        eligible=eligible_route_recipients(spec,approach_only=True)
+        if spec.get('recipient_model',{}).get('eligible_ids')!=eligible or any(t is not None and i not in eligible for i,t in spec['receipts'].items()):errors.append('APPROACH_RECIPIENT_SCOPE')
     if 'all_current_receipts' in spec:
         full=spec['all_current_receipts'];expected=ids|{x[0] for x in spec['excluded_current']}
         if not expected<=full.keys() or (spec.get('schedule_source')=='DECLARED_RAW_PROFILE' and expected!=full.keys()) or any(rec[i]!=full[i] for i in ids):errors.append('FULL_RECIPIENT_ROSTER')
@@ -329,16 +340,18 @@ def reconfigure_projected_pair(pair, *, recipient_policy='preserve', recipient_p
     if not audit_pair(pair)['ok']:raise ValueError('source pair inconsistent')
     spec=copy.deepcopy(pair['spec']); spec['parent_spec_sha256']=pair['spec_sha256']
     if recipient_policy=='preserve':return spec
-    if recipient_policy not in ('projected_nearest','route_equipped') or spec.get('schedule_source')!='DECLARED_RAW_PROFILE' or spec.get('clock_profile') not in CLOCK_PROFILES:raise ValueError('reconfiguration requires declared raw profile')
+    if recipient_policy not in ('projected_nearest','route_equipped','route_approach_equipped') or spec.get('schedule_source')!='DECLARED_RAW_PROFILE' or spec.get('clock_profile') not in CLOCK_PROFILES:raise ValueError('reconfiguration requires declared raw profile')
     full=spec['all_current_receipts']; eid=spec['ego_id'];e=next(v for v in spec['vehicles'] if v['id']==eid)
     target=min((v for v in spec['vehicles'] if v['id']!=eid),key=lambda v:(abs(v['s']-e['s']),v['id']))['id']
     cp=CLOCK_PROFILES[spec['clock_profile']]
     spec['all_current_receipts']={i:(cp['ego_receipt'] if i==eid else cp['other_receipt'] if i==target else None) for i in full}
-    if recipient_policy=='route_equipped':
+    if recipient_policy in ('route_equipped','route_approach_equipped'):
         from .rule_lifecycle import route_equipped_recipients
-        cohort=route_equipped_recipients(list(spec['receipts']),eid,source_digest=spec['source_digest'],other_receipt=cp['other_receipt'],ego_receipt=cp['ego_receipt'],probability=recipient_probability,seed=recipient_seed)
+        eligible=eligible_route_recipients(spec,approach_only=recipient_policy=='route_approach_equipped')
+        cohort=route_equipped_recipients(eligible,eid,source_digest=spec['source_digest'],other_receipt=cp['other_receipt'],ego_receipt=cp['ego_receipt'],probability=recipient_probability,seed=recipient_seed)
         spec['all_current_receipts']={i:cohort.get(i) for i in full}
         spec['recipient_model']=dict(probability=recipient_probability,seed=recipient_seed,scope='DECLARED_ROUTE_EQUIPMENT_NOT_EMPIRICAL')
+        if recipient_policy=='route_approach_equipped':spec['recipient_model'].update(scope='DECLARED_FORWARD_APPROACH_ONLY_NOT_EMPIRICAL',eligible_ids=eligible)
     spec['receipts']={i:spec['all_current_receipts'][i] for i in spec['receipts']};spec['recipient_policy']=recipient_policy
     return spec
 

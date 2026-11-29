@@ -8,7 +8,7 @@ from rampd_core.datasets.shared_resource_labels import relation_rows
 from rampd_core.learning.resource_pilot import fit_relation_head
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--output',default='reports/phase7bc_relation/relation_pilot');p.add_argument('--epochs',type=int,default=15);p.add_argument('--seed',type=int,default=7);p.add_argument('--variants',nargs='+',choices=['flat','uniform','gated'],default=['flat','uniform','gated']);p.add_argument('--heads',nargs='+',choices=['event','occupancy','observation','start'],default=['event','occupancy','observation','start']);p.add_argument('--hide-protocol',action='store_true');p.add_argument('--drop-source',choices=['neighbor','resource','rule','information']);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--output',default='reports/phase7bc_marked/relation_pilot');p.add_argument('--epochs',type=int,default=15);p.add_argument('--seed',type=int,default=7);p.add_argument('--variants',nargs='+',choices=['flat','uniform','gated'],default=['flat','uniform','gated']);p.add_argument('--heads',nargs='+',choices=['event','occupancy','observation','start'],default=['event','occupancy','observation','start']);p.add_argument('--hide-protocol',action='store_true');p.add_argument('--drop-source',choices=['neighbor','resource','rule','information']);a=p.parse_args()
     if not 1<=a.epochs<=100:p.error('epochs')
     import torch
     torch.set_num_threads(2);out=Path(a.output);out.mkdir(parents=True,exist_ok=False);train=[];ev={'matched':[],'shift':[]};runs=[]

@@ -35,11 +35,13 @@ class RelationPilot(nn.Module):
         else:self.relation=RelationContext(hidden,gated=variant=='gated')
         self.global_head=head in ('event','observation')
         self.readout=nn.Sequential(nn.Linear(hidden*2,hidden),nn.SiLU(),nn.Linear(hidden,horizon+1 if self.global_head else horizon if head=='occupancy' else 1))
-    def forward(self,x,mask):
+    def encode(self,x,mask):
         if self.variant=='flat':
             z=self.flat(torch.cat((torch.where(mask[...,None],x,0.),mask[...,None].to(x.dtype)),dim=-1).flatten(-2));w=None
         else:z,w=self.relation(x,mask)
-        pooled=z.mean(1)
+        return z,w
+    def forward(self,x,mask):
+        z,w=self.encode(x,mask);pooled=z.mean(1)
         if self.global_head:
             l=self.readout(torch.cat((z[:,0],pooled),-1));# existence and conditional time, normalized joint distribution
             return torch.cat((nn.functional.logsigmoid(-l[:,:1]),nn.functional.logsigmoid(l[:,:1])+l[:,1:].log_softmax(-1)),1),w
@@ -63,3 +65,32 @@ class PublicRelationAdapter(nn.Module):
         key=torch.stack([m(safe[:,:,j]) for j,m in enumerate(self.key)],2);value=torch.stack([m(safe[:,:,j]) for j,m in enumerate(self.value)],2);q=self.query(agent);score=(q[:,:,None]*key).sum(-1)/self.d**.5+self.bias
         # Null-source case: exact identity, no NaN from all masked softmax.
         w=score.masked_fill(~mask,-1e9).softmax(-1)*mask;w=w/w.sum(-1,keepdim=True).clamp_min(1e-8);delta=self.residual((w[...,None]*value).sum(2));return agent+delta,w
+
+
+def actor_map_relations(inputs, *, per_kind=3):
+    """Bounded static segment query from the existing factual cache, not lane membership.
+    Uses closest point rather than segment midpoint; direction/degree/type preserved.
+    Does not recover map segments already omitted by cache cropping.
+    """
+    if type(per_kind) is not int or not 1<=per_kind<=8:raise ValueError('map query budget')
+    h=inputs['history'][:,:,-1];m=inputs['map'];av=inputs['actor_mask'];mv=inputs['map_mask']
+    a,b=m[...,:2],m[...,2:4];v=b-a;length=v.norm(dim=-1);delta=h[:,:,None,:2]-a[:,None]
+    frac=(delta*v[:,None]).sum(-1)/length[:,None].square().clamp_min(1e-8);frac=frac.clamp(0,1)
+    rel=a[:,None]+frac[...,None]*v[:,None]-h[:,:,None,:2];dist=rel.norm(dim=-1);t=v/length[...,None].clamp_min(1e-8)
+    f=torch.stack((h[...,3],h[...,2]),-1);left=torch.stack((-f[...,1],f[...,0]),-1)
+    feat=torch.cat((torch.stack(((rel*f[:,:,None]).sum(-1)/30,(rel*left[:,:,None]).sum(-1)/30,(t[:,None]*f[:,:,None]).sum(-1),(t[:,None]*left[:,:,None]).sum(-1),frac,dist/30,length[:,None].expand_as(dist)/30),-1),m[:,None,:,6:].expand(-1,h.shape[1],-1,-1)), -1)
+    values=[];masks=[];n=min(per_kind,m.shape[1]);
+    for kind in (0,3,2,4,1): # lane, stop sign, road edge, crosswalk, road line
+        mask=mv[:,None] & (m[:,None,:,8+kind]>.5) & av[...,None]
+        d,ix=dist.masked_fill(~mask,torch.inf).topk(n,largest=False);values.append(feat.gather(2,ix[...,None].expand(-1,-1,-1,feat.shape[-1])));masks.append(torch.isfinite(d))
+    out=torch.cat(values,2);valid=torch.cat(masks,2)
+    return torch.where(valid[...,None],out,0.),valid
+
+class ActorMapRelationQuery(nn.Module):
+    """Learn within-map attention from actor state and relative segment geometry."""
+    def __init__(self,d,hidden=16):
+        super().__init__();self.q=nn.Linear(d,hidden);self.k=nn.Linear(17,hidden);self.v=nn.Linear(17,hidden)
+    def forward(self,agent,features,valid):
+        x=torch.where(valid[...,None],features,0.);q=self.q(agent);s=(self.k(x)*q[:,:,None]).sum(-1)/q.shape[-1]**.5-x[...,5]
+        w=s.masked_fill(~valid,-1e9).softmax(-1)*valid;w=w/w.sum(-1,keepdim=True).clamp_min(1e-8)
+        return (w[...,None]*self.v(x)).sum(-2),w
