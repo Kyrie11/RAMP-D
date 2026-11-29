@@ -19,6 +19,7 @@ def release(run, *, split):
     if type(run['seed']) is not int or not 0<=run['seed']<=8 or run['family_id']!=f"shared-{run['seed']}":raise ValueError('spacing family identity')
     cfg={k:run[k] for k in ('seed','ego_wait_ticks','ack_delay_ticks','clearance_ticks','steps','green_ticks')}
     if 'release_delays' in run:cfg['release_delays']=run['release_delays']
+    if 'initial_ack_delay_ticks' in run:cfg['initial_ack_delay_ticks']=run['initial_ack_delay_ticks']
     if simulate(**cfg)!=run:raise ValueError('source reexecution mismatch')
     rows=[];last_signal=None;age=0
     for f,g in zip(run['frames'],run['frames'][1:]):

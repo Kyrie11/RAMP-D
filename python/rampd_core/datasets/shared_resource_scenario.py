@@ -25,14 +25,14 @@ def _occ(boxes):return {i:contact(b,b,RESOURCE,RESOURCE) is not None for i,b in 
 def _spans(a,b):return {i:contact(a[i],b[i],RESOURCE,RESOURCE) for i in a}
 def _serialize(spans):return {i:None if p is None else [str(x) for x in p] for i,p in spans.items()}
 
-def simulate(*,seed=0,ego_wait_ticks=0,ack_delay_ticks=1,clearance_ticks=2,steps=160,green_ticks=16,release_delays=None):
-    if any(type(x) is not int or x<0 for x in (seed,ego_wait_ticks,ack_delay_ticks)) or type(steps) is not int or steps<1:raise ValueError('scenario configuration')
+def simulate(*,seed=0,ego_wait_ticks=0,ack_delay_ticks=1,clearance_ticks=2,steps=160,green_ticks=16,release_delays=None,initial_ack_delay_ticks=0):
+    if any(type(x) is not int or x<0 for x in (seed,ego_wait_ticks,ack_delay_ticks,initial_ack_delay_ticks)) or type(steps) is not int or steps<1:raise ValueError('scenario configuration')
     if release_delays is not None and (set(release_delays)!=set(ROSTER) or any(type(d) is not int or not 0<=d<=8 for d in release_delays.values())):raise ValueError('release delay roster')
     delays=release_delays or dict.fromkeys(ROSTER,0);prior_permit=None;permit_age=0
     # The seed is a declared initial spacing variant, not an empirical distribution.
     states={'e':-10-seed%3,'a':-16-seed%3,'b':-10-(seed//3)%3,'c':-16-(seed//3)%3}
     c=SharedResourceController(ROSTER,clearance_ticks=clearance_ticks,green_ticks=green_ticks)
-    pending=[(0,c.command)];ack=None;empty=None;frames=[];last_command=c.command
+    pending=[(initial_ack_delay_ticks,c.command)];ack=None;empty=None;frames=[];last_command=c.command
     for k in range(steps):
         if pending and pending[0][0]<=k:
             _,ack=pending.pop(0)
@@ -61,6 +61,7 @@ def simulate(*,seed=0,ego_wait_ticks=0,ack_delay_ticks=1,clearance_ticks=2,steps
         states=nxt
     result=dict(schema='rampd.shared_corridor.v1',domain='DECLARED_2D_AFFINE_MODEL',family_id=f'shared-{seed}',seed=seed,ego_wait_ticks=ego_wait_ticks,ack_delay_ticks=ack_delay_ticks,clearance_ticks=clearance_ticks,green_ticks=green_ticks,steps=steps,resource=list(RESOURCE),roster=dict(ROSTER),frames=frames,final_state=states,formal_sc=False,real_world=False)
     if release_delays is not None:result['release_delays']=dict(release_delays)
+    if initial_ack_delay_ticks:result['initial_ack_delay_ticks']=initial_ack_delay_ticks
     result['digest']=canonical_digest(result);return result
 
 def audit(run):
@@ -76,7 +77,9 @@ def audit(run):
     if run['family_id']!=f"shared-{run['seed']}":errors.append('FAMILY_ID')
     expected_initial={'e':-10-run['seed']%3,'a':-16-run['seed']%3,'b':-10-(run['seed']//3)%3,'c':-16-(run['seed']//3)%3}
     if not run['frames'] or run['frames'][0]['state']!=expected_initial:errors.append('INITIAL_STATE')
-    pending=[(0,{'version':0,'direction':'RED'})];applied=None;issued={'version':0,'direction':'RED'}
+    initial_ack_delay=run.get('initial_ack_delay_ticks',0)
+    if type(initial_ack_delay) is not int or initial_ack_delay<0:return dict(ok=False,errors=['INITIAL_ACK_DELAY'])
+    pending=[(initial_ack_delay,{'version':0,'direction':'RED'})];applied=None;issued={'version':0,'direction':'RED'}
     for k,f in enumerate(run['frames']):
         if pending and pending[0][0]<=k:_,applied=pending.pop(0)
         if set(f['state'])!=set(ROSTER) or set(f['next_state'])!=set(ROSTER) or f['tick']!=k or Q(f['t_s'])!=Q(k,2) or last is not None and f['state']!=last['next_state']:errors.append('CLOCK_ROSTER_HANDOFF');break

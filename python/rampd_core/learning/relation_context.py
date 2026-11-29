@@ -94,3 +94,26 @@ class ActorMapRelationQuery(nn.Module):
         x=torch.where(valid[...,None],features,0.);q=self.q(agent);s=(self.k(x)*q[:,:,None]).sum(-1)/q.shape[-1]**.5-x[...,5]
         w=s.masked_fill(~valid,-1e9).softmax(-1)*valid;w=w/w.sum(-1,keepdim=True).clamp_min(1e-8)
         return (w[...,None]*self.v(x)).sum(-2),w
+
+
+def bind_public_actor_sources(scene_id,cutoff,actor_ids,sources,*,d=64,offline=False):
+    """Align typed actor source rows by ID, never by positional zip. Single scene.
+    Each source carries explicit scene/cutoff/domain, IDs and validity. This is
+    structural provenance checking, not proof that a caller's data are observed.
+    Caller batches/pads the result using the factual actor mask.
+    """
+    from fractions import Fraction
+    if not scene_id or not actor_ids or len(set(actor_ids))!=len(actor_ids) or type(d) is not int or d<1:raise ValueError('scene/actor identity')
+    domains=('PUBLIC_OBSERVED','DECLARED_HYPOTHESIS')+ (('OFFLINE_CURRENT_LOG_PROXY',) if offline else ())
+    if not set(sources)<=set(PublicRelationAdapter.TYPES):raise ValueError('unknown source type')
+    sample=next(iter(sources.values()),None);device=sample['values'].device if sample is not None else 'cpu';dtype=sample['values'].dtype if sample is not None else torch.float32
+    rows=[];masks=[];index={i:j for j,i in enumerate(actor_ids)}
+    for name in PublicRelationAdapter.TYPES:
+        out=torch.zeros(len(actor_ids),d,device=device,dtype=dtype);mask=torch.zeros(len(actor_ids),dtype=torch.bool,device=device)
+        if name in sources:
+            s=sources[name];ids=s['actor_ids'];v=s['values'];a=s['available']
+            if s['scene_id']!=scene_id or Fraction(str(s['cutoff']))!=Fraction(str(cutoff)) or s['domain'] not in domains or len(set(ids))!=len(ids) or not set(ids)<=set(index) or v.shape!=(len(ids),d) or a.shape!=(len(ids),) or a.dtype!=torch.bool or v.device!=out.device or v.dtype!=out.dtype or a.device!=out.device:raise ValueError('source identity/cutoff/domain/shape')
+            if not torch.isfinite(v[a]).all():raise ValueError('nonfinite available source')
+            ii=torch.tensor([index[i] for i in ids],device=device,dtype=torch.long);out=out.index_copy(0,ii,torch.where(a[:,None],v,0.));mask=mask.index_copy(0,ii,a)
+        rows.append(out);masks.append(mask)
+    return torch.stack(rows,1),torch.stack(masks,1)

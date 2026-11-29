@@ -47,3 +47,15 @@ class AwarenessProxyHead(nn.Module):
         self.head=nn.Sequential(nn.Linear(2*hidden,hidden),nn.SiLU(),nn.Linear(hidden,1))
     def forward(self,x,m):
         z,_=self.encoder.encode(x,m);return self.head(torch.cat((z,z.mean(1)[:,None].expand_as(z)),-1)).squeeze(-1)
+
+class ProgressIntervalOccupancy(nn.Module):
+    """Marginal logistic progress uncertainty around monotone mean path.
+    Contact probability is the mass of the known closed resource interval, not
+    a sigmoid of deterministic distance. Marginals are not joint support.
+    """
+    def __init__(self,H,hidden=32):
+        super().__init__();self.path=ProgressOccupancy(H,hidden=hidden);self.scale=nn.Parameter(torch.zeros(H))
+    def forward(self,x,m):
+        loc,_=self.path(x,m);scale=.03+nn.functional.softplus(self.scale)[None,:,None];a=(-8-loc)/scale;b=(20-loc)/scale
+        logp=nn.functional.logsigmoid(b)+nn.functional.logsigmoid(-a)+torch.log(-torch.expm1(a-b));logq=torch.logaddexp(nn.functional.logsigmoid(a),nn.functional.logsigmoid(-b))
+        return loc,scale,logp-logq

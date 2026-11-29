@@ -22,13 +22,52 @@ class StartResidualAdapter(nn.Module):
         H=mag.shape[-1];avg=mag.cumsum(-1)/torch.arange(1,H+1,device=mag.device,dtype=mag.dtype)
         feat=torch.cat((z[:,None,:,None].expand(-1,k,-1,H,-1),start[:,None,:,None,None].expand(-1,k,-1,H,-1),avg[...,None],mag[...,None]),-1)
         gate=2*self.gate(feat).sigmoid().squeeze(-1);scale=1+(1-speed).clamp(0,1)[:,None,:,None]*(gate-1)
-        return dict(xy=cv[:,None]+residual*scale[...,None],logits=pred['logits']),start
+        return dict(xy=pred['xy']+residual*(scale-1)[...,None],logits=pred['logits']),start
 
 def public_features(model,b,*,map_query=False):
-    x=b['inputs'];z=model.encode_scene(x);p=model.decode_candidate(x,z,b['candidate']);raw=motion_state_features(x);speed=x['history'][:,:,-1,4:6].norm(dim=-1)
+    model.require_prefix_consistent_mode_prior();x=b['inputs'];z=model.encode_scene(x);p=model.decode_candidate(x,z,b['candidate']);raw=motion_state_features(x);speed=x['history'][:,:,-1,4:6].norm(dim=-1)
     return z,raw,speed,b['cv'],p,actor_map_relations(x) if map_query else None
 
 def fixed_shrink(speed,cv,pred,amount):
     if not 0<=amount<=1:raise ValueError('shrink amount')
     scale=1-amount*(1-speed).clamp(0,1)
     return dict(logits=pred['logits'],xy=cv[:,None]+(pred['xy']-cv[:,None])*scale[:,None,:,None,None])
+
+class StartTimeResidualAdapter(nn.Module):
+    """Mode-conditional displacement-threshold time distribution and integrated
+    longitudinal correction. Not a physical onset label or an independent actor mode.
+    Candidate prefix is an explicit query, never an unobserved actual ego future.
+    """
+    def __init__(self,d,raw_dim,hidden=32):
+        super().__init__();self.context=nn.Sequential(nn.Linear(d+raw_dim,hidden),nn.SiLU(),nn.Linear(hidden,hidden),nn.SiLU())
+        self.step=nn.Sequential(nn.Linear(hidden+6,hidden),nn.SiLU(),nn.Linear(hidden,3))
+        with torch.no_grad():self.step[-1].weight[1:].zero_();self.step[-1].bias[1:].zero_();self.step[-1].bias[0].fill_(-4.)
+    def forward(self,encoded,raw,speed,cv,pred,heading,dt,candidate,vehicle):
+        from .public_temporal import hazard_log_probs
+        z=self.context(torch.cat((encoded,raw),-1));r=pred['xy']-cv[:,None];B,K,A,H,_=r.shape
+        along=(r*heading[:,None,:,None]).sum(-1);mag=r.norm(dim=-1);avg=mag.cumsum(-1)/torch.arange(1,H+1,device=r.device,dtype=r.dtype)
+        # Only candidate knot h and earlier residuals enter h. Candidate is a
+        # proposed path surrogate, not the realized world selected by a teacher.
+        rel=(candidate[:,None,:,:2]-cv)/30.;rel=rel[:,None].expand(B,K,A,H,2)
+        t=dt[:,None,None].expand(B,K,A,H)
+        feat=torch.cat((z[:,None,:,None].expand(B,K,A,H,-1),along[...,None],mag[...,None],avg[...,None],rel,t[...,None]),-1)
+        o=self.step(feat);lp=hazard_log_probs(o[...,0]);cdf=-torch.expm1(torch.nn.functional.logsigmoid(-o[...,0]).cumsum(-1)) # survival product complement
+        # integrate a bounded learned correction; not a complete dynamics model.
+        a=2*o[...,2].tanh()*cdf;step=torch.diff(dt,dim=-1,prepend=torch.zeros_like(dt[:,:1]))[:,None,None]
+        dv=a*step;vprior=torch.cat((torch.zeros_like(dv[...,:1]),dv.cumsum(-1)[...,:-1]),-1)
+        displacement=(vprior*step+.5*a*step.square()).cumsum(-1)
+        w=(1-speed).clamp(0,1)*vehicle;delta=w[:,None,:,None,None]*((2*o[...,1].sigmoid()-1)[...,None]*r+displacement[...,None]*heading[:,None,:,None])
+        xy=pred['xy']+delta
+        # Shared scene prior; mode-conditional hazards yield actor marginals
+        # only for supervision. No independently chosen actor trajectory.
+        logp=(pred['logits'].log_softmax(-1)[:,:,None,None]+lp).logsumexp(1)
+        return dict(xy=xy,logits=pred['logits']),logp
+
+
+def start_time_target(cur,target,valid,eligible):
+    """First observed 0.5m displacement, 0 = no crossing within complete horizon.
+    This is not physical acceleration onset. Missing future invalidates the label.
+    """
+    if cur.shape!=(*valid.shape[:-1],2) or target.shape!=(*valid.shape,2) or eligible.shape!=valid.shape[:-1] or valid.dtype!=torch.bool or eligible.dtype!=torch.bool:raise ValueError('start time shape/mask')
+    mask=valid.all(-1)&eligible;displacement=(torch.where(valid[...,None],target,cur[:,:,None])-cur[:,:,None]).norm(dim=-1);hit=displacement>=.5
+    ix=hit.long().argmax(-1)+1;return torch.where(hit.any(-1),ix,0),mask

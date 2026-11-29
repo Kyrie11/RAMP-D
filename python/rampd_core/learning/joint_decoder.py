@@ -18,12 +18,19 @@ class FactualJointModel(nn.Module):
             nn.init.zeros_(self.gate.weight); nn.init.constant_(self.gate.bias,0.)
         if query_modes: self.query_logits=nn.Sequential(nn.Linear(3*d,d),nn.SiLU(),nn.Linear(d,modes))
     def encode_scene(self,inputs): return self.encoder(inputs)
+    def require_prefix_consistent_mode_prior(self):
+        """Whole-query mode scorers are offline ranking options, not a causal prior."""
+        if self.query_modes or self.trajectory_modes:raise ValueError('whole-query mode scorer cannot be used as prefix-causal mode prior')
     def encode_public_context(self,inputs,adapter,source_embeddings,source_available):
         """Opt-in public/hypothesized context bridge; caller owns provenance gate.
         Original factual checkpoint and default forward remain unchanged.
         """
         encoded=self.encode_scene(inputs)
         return adapter(encoded,source_embeddings,source_available,inputs['actor_mask'])
+    def forward_public_context(self,inputs,candidate,adapter,source_embeddings,source_available):
+        self.require_prefix_consistent_mode_prior()
+        encoded,weights=self.encode_public_context(inputs,adapter,source_embeddings,source_available)
+        return self.decode_candidate(inputs,encoded,candidate),weights
     def decode_candidate(self,inputs,encoded,candidate):
         B,A,D=encoded.shape; H=candidate.shape[1]; K=self.modes
         c=candidate.clone(); c[...,:2]/=30.; cseq,_=self.candidate(c); mask=inputs['actor_mask']; pool=(encoded*mask[...,None]).sum(1)/mask.sum(1,keepdim=True).clamp_min(1)

@@ -374,3 +374,15 @@ def test_global_rigid_transform_keeps_factored_coordinate_inputs(source):
     x,y=collate([a]),collate([b]);model=FactualJointModel(16,3,4,motion_context=True,local_history=True).eval()
     with torch.no_grad():p=model(x['inputs'],x['candidate']);v=model(y['inputs'],y['candidate'])
     assert torch.allclose(p['xy'],v['xy'],atol=1e-5) and torch.allclose(p['logits'],v['logits'],atol=1e-5)
+
+def test_new_collate_rejects_misaligned_query_and_history(source):
+    f=features(source)[0];g=copy.deepcopy(f);g['candidate']['path'].pop()
+    with pytest.raises(ValueError,match='unaligned'):collate([f,g])
+    g=copy.deepcopy(f);g['inputs']['history'][1][0][9]=.5
+    with pytest.raises(ValueError):collate([g])
+
+def test_static_map_sidecar_future_signal_isolation(source):
+    from rampd_core.datasets.public_map_context import map_relations
+    r=records(source)[0];a=map_relations(r);q=copy.deepcopy(r);q['scene']['map_context']['signals']=[{'state':'hidden future','timestep':7}];q['scene']['tracks'][1]['states'][-1]['x']+=1000
+    assert map_relations(q)==a
+    assert all(not c['signal_known'] for i in a['actors'] for c in i['lane_hypotheses'])

@@ -100,3 +100,6 @@ All new outputs under `reports/phase7bc_relation/`. See `docs/PHASE7BC_RELATION_
 
 ### Phase7BC marked / prefix-causal continuation
 Use `reports/phase7bc_marked/` for all new outputs. See `docs/PHASE7BC_MARKED_RUNBOOK.md` and `docs/PHASE7BC_MARKED_ACCEPTANCE.md`. Frozen factual encoder/decoder retained; optional prefix-only residual adapter, static map query, marked transition, geometric progress and declared public-prefix protocol reference. Finite commitment/coalition teacher is offline diagnostic only. No real-world or Native training authorization.
+
+### Task and protocol uncertainty pilots
+New reports use `reports/phase7bc_task/`. See `docs/PHASE7BC_TASK_RUNBOOK.md` and `docs/PHASE7BC_TASK_ACCEPTANCE.md`. Frozen factual model retained. Optional mode-conditioned start-time correction, public temporal awareness, independent time/mark heads, declared ACK uncertainty, ID-bound relation inputs, exact restricted temporal task game and partial affine collision margin. No complete Native SC or real-world training authorization.

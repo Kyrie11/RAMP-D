@@ -358,3 +358,17 @@ python/rampd_core/learning/start_residual.py	PHASE7BC_MARKED	0	Keep scoped pilot
 python/rampd_core/learning/marked_transition.py	PHASE7BC_MARKED	0	Keep scoped pilot; no Native authorization.	See module docstring and acceptance report.
 python/rampd_core/datasets/public_protocol_reference.py	PHASE7BC_MARKED	0	Keep scoped pilot; no Native authorization.	See module docstring and acceptance report.
 python/rampd_core/finite_commitment_reference.py	PHASE7BC_MARKED	0	Keep scoped pilot; no Native authorization.	See module docstring and acceptance report.
+python/rampd_core/learning/public_temporal.py	PHASE7BC_TASK	0	Scoped task or uncertainty pilot.	No Native or real-world authorization.
+python/rampd_core/task_commitment_game.py	PHASE7BC_TASK	0	Scoped task or uncertainty pilot.	No Native or real-world authorization.
+python/rampd_core/datasets/public_map_context.py	PHASE7BC_TASK	0	Scoped task or uncertainty pilot.	No Native or real-world authorization.
+python/rampd_core/task_evaluation_metrics.py	PHASE7BC_TASK	0	Scoped task or uncertainty pilot.	No Native or real-world authorization.
+python/rampd_core/affine_margin_teacher.py	PHASE7BC_TASK	0	Scoped task or uncertainty pilot.	No Native or real-world authorization.
+scripts/run_temporal_uncertainty.py	PHASE7BC_TASK	0	Scoped task or uncertainty pilot.	No Native or real-world authorization.
+scripts/run_task_commitment_game.py	PHASE7BC_TASK	0	Scoped task or uncertainty pilot.	No Native or real-world authorization.
+scripts/check_protocol_ambiguity.py	PHASE7BC_TASK	0	Scoped task or uncertainty pilot.	No Native or real-world authorization.
+scripts/check_public_map_context.py	PHASE7BC_TASK	0	Scoped task or uncertainty pilot.	No Native or real-world authorization.
+scripts/run_occupancy_interval.py	PHASE7BC_TASK	0	Scoped task or uncertainty pilot.	No Native or real-world authorization.
+scripts/audit_late_detection.py	PHASE7BC_TASK	0	Scoped task or uncertainty pilot.	No Native or real-world authorization.
+scripts/audit_marked_weights.py	PHASE7BC_TASK	0	Scoped task or uncertainty pilot.	No Native or real-world authorization.
+scripts/run_partial_margin_teacher.py	PHASE7BC_TASK	0	Scoped task or uncertainty pilot.	No Native or real-world authorization.
+tests/test_temporal_task.py	PHASE7BC_TASK	0	Scoped task or uncertainty pilot.	No Native or real-world authorization.

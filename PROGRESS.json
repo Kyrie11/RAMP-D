@@ -752,6 +752,20 @@
     "status": "FACTUAL_FROZEN_TYPED_RELATION_PILOT_AND_FINITE_CRITICALITY",
     "version": "1.0.0.dev0"
   },
+  "phase7bc_task": {
+    "delivery_pairs_replayed": 60,
+    "eight_training_heads_ready": false,
+    "formal_sc": false,
+    "initial_ack_ambiguous_windows": 216,
+    "marked_weights_replayed": 27,
+    "partial_margin_pair_slabs": 30720,
+    "physical_simulator_verified": false,
+    "report_root": "reports/phase7bc_task",
+    "specialized_tests": 120,
+    "status": "FACTUAL_FROZEN_PROTOCOL_UNCERTAINTY_AND_DECLARED_TASK_PILOT",
+    "temporal_runs": 96,
+    "version": "1.0.0.dev0"
+  },
   "phase7bc_transition": {
     "finite_analytic_edges": 408,
     "formal_sc": false,

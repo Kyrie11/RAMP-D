@@ -16,7 +16,7 @@ HEADS = ('event','joint','occupancy','observation','viability','margin','deadlin
 def _onehot(value, choices):
     out = [0.]*len(choices); out[choices.index(value) if value in choices else len(choices)-1] = 1.; return out
 
-def build_features(record, *, horizon=10, history_steps=11, max_agents=128, max_map=256, radius=100.):
+def build_features(record, *, horizon=10, history_steps=11, max_agents=128, max_map=256, radius=100., closest_map_crop=False):
     if min(horizon,history_steps,max_agents,max_map) <= 0 or radius <= 0: raise ValueError('feature limits')
     row = factual(record,prefix_steps=horizon)
     scene=record['scene']; manifest=scene['manifest']; k=manifest['current_time_index']; times=manifest['timestamps']
@@ -64,6 +64,9 @@ def build_features(record, *, horizon=10, history_steps=11, max_agents=128, max_
         pairs=list(zip(coords[:-1],coords[1:])) if len(coords)>1 else [(coords[0],coords[0])]
         for j,(a,b) in enumerate(pairs):
             mid=[(a[0]+b[0])/2,(a[1]+b[1])/2]; d=math.hypot(*mid)
+            if closest_map_crop:
+                from .public_map_context import closest_segment
+                d=closest_segment((0.,0.),a,b)[0]
             if d<=radius:
                 feat=a+b+mid+[len(p['successors']),len(p['predecessors'])]+_onehot(kind,MAP_KINDS)
                 segments.append((d,str(p['feature_id']),j,feat))
@@ -89,6 +92,7 @@ def build_features(record, *, horizon=10, history_steps=11, max_agents=128, max_
         frame=dict(position_reference='bounding_box_center',origin=[ex,ey],yaw=heading),
         context=dict(decision_time_s=times[k],lane_candidates=lane_candidates,query_grid='FIXED_10HZ_APPROXIMATE_SAMPLE_ALIGNMENT',max_sample_time_error_s=float(np.max(np.abs(actual_dt-dt)))),
         heads={h:h=='joint' for h in HEADS},domain='REAL_FACTUAL_LOGGED_EGO_PATH_SURROGATE',formal_sc=False)
+    if closest_map_crop:result['context']['map_crop']='CLOSEST_SEGMENT'
     # Check only numeric tensor fields, not arbitrary provenance metadata.
     for value in (*result['inputs'].values(),candidate,out,cv):
         if not np.isfinite(np.asarray(value,dtype=np.float64)).all(): raise ValueError('nonfinite feature')

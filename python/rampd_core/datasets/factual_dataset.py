@@ -13,9 +13,10 @@ def file_sha(path):
         for b in iter(lambda:f.read(1024*1024),b''): h.update(b)
     return h.hexdigest()
 
-def prepare(manifest, output, *, horizon=10, history_steps=11, max_agents=128,max_map=256, reader=None, decoder=None):
+def prepare(manifest, output, *, horizon=10, history_steps=11, max_agents=128,max_map=256, closest_map_crop=False, reader=None, decoder=None):
     validate_manifest(manifest); out=Path(output); out.mkdir(parents=True,exist_ok=False)
     settings=dict(horizon=horizon,history_steps=history_steps,max_agents=max_agents,max_map=max_map)
+    if closest_map_crop:settings['closest_map_crop']=True
     expected={r['scenario_id']:r for r in manifest['records']}; seen=set(); accepted=[]; rejected=[]
     paths={s:out/f'{s}.jsonl' for s in ('training','validation')}
     with paths['training'].open('x') as train, paths['validation'].open('x') as val:
