@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+import argparse,json,sys
+from collections import Counter
+from pathlib import Path
+from itertools import islice
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'python'))
+from rampd_core.datasets.derived_supervision import factual_motion_rows,raw_geometry_labels
+from rampd_core.datasets.factual_dataset import load_cache
+from rampd_core.datasets.split_manifest import stream_records
+
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--cache',type=Path);g=p.add_mutually_exclusive_group();g.add_argument('--manifest',type=Path);g.add_argument('--inventory',type=Path);p.add_argument('--limit',type=int,default=50);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+ if not (a.cache or a.manifest or a.inventory) or a.limit<1:raise ValueError('source/limit')
+ a.output.mkdir(parents=True,exist_ok=False);summary={}
+ if a.cache:
+  sets,s=load_cache(a.cache);summary['cache_manifest']=s['manifest_sha256'];summary['motion']={}
+  for split,rows in sets.items():
+   counts=Counter()
+   with (a.output/(split+'_motion.jsonl')).open('w') as f:
+    for r in rows:
+     for q in factual_motion_rows(r):counts[q['kind']]+=1;f.write(json.dumps(q,allow_nan=False)+'\n')
+   summary['motion'][split]=dict(counts)
+ if a.manifest or a.inventory:
+  records=stream_records(json.loads(a.manifest.read_text())) if a.manifest else json.loads(a.inventory.read_text())['records'];counts=Counter()
+  with (a.output/'geometry_signal.jsonl').open('w') as f:
+   for r in islice(records,a.limit):
+    q=raw_geometry_labels(r);counts['scenes']+=1;counts['resource_scenes']+=q['resource_id'] is not None;counts['signal_lanes']+=len(q['signal_transitions']);counts['signal_changes']+=sum(x['first_sampled_change'] is not None for x in q['signal_transitions']);counts['sampled_known']+=sum(v is not None for x in q['occupancy'] for v in x['sampled_contact']);counts['sampled_occupied']+=sum(v is True for x in q['occupancy'] for v in x['sampled_contact']);counts['sampled_unknown']+=sum(v is None for x in q['occupancy'] for v in x['sampled_contact']);f.write(json.dumps(q,allow_nan=False)+'\n')
+  summary['raw']=dict(counts)
+ (a.output/'summary.json').write_text(json.dumps(summary,indent=2));print(summary)
+if __name__=='__main__':main()

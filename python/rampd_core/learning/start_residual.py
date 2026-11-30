@@ -38,8 +38,8 @@ class StartTimeResidualAdapter(nn.Module):
     longitudinal correction. Not a physical onset label or an independent actor mode.
     Candidate prefix is an explicit query, never an unobserved actual ego future.
     """
-    def __init__(self,d,raw_dim,hidden=32):
-        super().__init__();self.context=nn.Sequential(nn.Linear(d+raw_dim,hidden),nn.SiLU(),nn.Linear(hidden,hidden),nn.SiLU())
+    def __init__(self,d,raw_dim,hidden=32,*,interval_average=False):
+        super().__init__();self.interval_average=interval_average;self.context=nn.Sequential(nn.Linear(d+raw_dim,hidden),nn.SiLU(),nn.Linear(hidden,hidden),nn.SiLU())
         self.step=nn.Sequential(nn.Linear(hidden+6,hidden),nn.SiLU(),nn.Linear(hidden,3))
         with torch.no_grad():self.step[-1].weight[1:].zero_();self.step[-1].bias[1:].zero_();self.step[-1].bias[0].fill_(-4.)
     def forward(self,encoded,raw,speed,cv,pred,heading,dt,candidate,vehicle):
@@ -54,7 +54,8 @@ class StartTimeResidualAdapter(nn.Module):
         feat=torch.cat((z[:,None,:,None].expand(B,K,A,H,-1),along[...,None],mag[...,None],avg[...,None],rel,t[...,None]),-1)
         o=self.step(feat);lp=hazard_log_probs(o[...,0]);cdf=-torch.expm1(torch.nn.functional.logsigmoid(-o[...,0]).cumsum(-1)) # survival product complement
         # integrate a bounded learned correction; not a complete dynamics model.
-        a=2*o[...,2].tanh()*cdf;step=torch.diff(dt,dim=-1,prepend=torch.zeros_like(dt[:,:1]))[:,None,None]
+        prior=torch.cat((torch.zeros_like(cdf[...,:1]),cdf[...,:-1]),-1)
+        a=2*o[...,2].tanh()*((prior+cdf)/2 if self.interval_average else cdf);step=torch.diff(dt,dim=-1,prepend=torch.zeros_like(dt[:,:1]))[:,None,None]
         dv=a*step;vprior=torch.cat((torch.zeros_like(dv[...,:1]),dv.cumsum(-1)[...,:-1]),-1)
         displacement=(vprior*step+.5*a*step.square()).cumsum(-1)
         w=(1-speed).clamp(0,1)*vehicle;delta=w[:,None,:,None,None]*((2*o[...,1].sigmoid()-1)[...,None]*r+displacement[...,None]*heading[:,None,:,None])
@@ -101,3 +102,24 @@ class ResourceConditionedStartAdapter(StartTimeResidualAdapter):
         displacement=(vprior*step+.5*a*step.square()).cumsum(-1)
         w=(1-speed).clamp(0,1)*vehicle;delta=w[:,None,:,None,None]*((2*o[...,1].sigmoid()-1)[...,None]*r+displacement[...,None]*heading[:,None,:,None])
         return dict(xy=pred['xy']+delta,logits=pred['logits']), (pred['logits'].log_softmax(-1)[:,:,None,None]+lp).logsumexp(1)
+
+
+def start_time_support(cur,target,valid,eligible):
+    """First sampled crossing or right-censored observed prefix. Zero = >H.
+    No onset inference after a missing sample; no use of future validity as input.
+    """
+    if cur.shape!=(*valid.shape[:-1],2) or target.shape!=(*valid.shape,2) or eligible.shape!=valid.shape[:-1] or valid.dtype!=torch.bool or eligible.dtype!=torch.bool:raise ValueError('start support shape')
+    if valid.shape[-1]<1 or not torch.isfinite(cur[eligible]).all() or not torch.isfinite(target[valid&eligible[...,None]]).all():raise ValueError('valid start evidence')
+    prefix=valid.long().cumprod(-1).bool();safe=torch.where(prefix[...,None],target,cur[...,None,:]);hit=prefix&((safe-cur[...,None,:]).norm(dim=-1)>=.5)
+    first=hit.long().argmax(-1)+1;H=valid.shape[-1];bins=torch.arange(H+1,device=valid.device)
+    tail=(bins==0)|(bins>prefix.sum(-1)[...,None]);allowed=torch.where(hit.any(-1)[...,None],bins==first[...,None],tail)
+    return allowed,eligible&prefix.any(-1)
+
+
+def start_support_nll(logp,allowed,known):
+    if logp.shape!=allowed.shape or allowed.dtype!=torch.bool or known.shape!=logp.shape[:-1] or known.dtype!=torch.bool or (known&~allowed.any(-1)).any():raise ValueError('start support likelihood')
+    active=known&~allowed.all(-1)
+    if not active.any():return None
+    v=logp[active];a=allowed[active]
+    if not torch.isfinite(v).all() or not torch.allclose(v.logsumexp(-1),torch.zeros_like(v[...,0]),atol=2e-5):raise ValueError('normalized start distribution required')
+    return -v.masked_fill(~a,-torch.inf).logsumexp(-1).mean()

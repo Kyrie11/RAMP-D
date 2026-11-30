@@ -5,10 +5,19 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'python'))
 from rampd_core.datasets.public_map_context import temporal_lane_hypotheses
 
-def run(inventory,out):
+def run(inventory,out,manifest=None,limit=5,split=None):
     import matplotlib;matplotlib.use('Agg');import matplotlib.pyplot as plt
-    records=json.loads(inventory.read_text())['records'];out.mkdir(parents=True,exist_ok=False);rows=[]
-    for r in records[:5]:
+    from itertools import islice
+    from rampd_core.datasets.split_manifest import stream_records
+    if type(limit) is not int or limit<1:raise ValueError('limit')
+    if inventory:
+        records=(r for r in json.loads(inventory.read_text())['records'] if split is None or r['scene']['manifest']['split']==split)
+    else:
+        m=json.loads(manifest.read_text());ids=[r['scenario_id'] for r in m['records'] if split is None or r['split']==split][:limit]
+        if not ids:raise ValueError('no selected manifest scenes')
+        records=stream_records(m,selected_ids=ids)
+    out.mkdir(parents=True,exist_ok=False);rows=[]
+    for r in islice(records,limit):
         scene=r['scene'];side=temporal_lane_hypotheses(r);track={str(t['track_id']):t for t in scene['tracks']};k=scene['manifest']['current_time_index'];lanes={str(p['feature_id']):p for p in scene['map_context']['primitives'] if p['kind']=='lane'}
         actors=[a for a in side['actors'] if a['category']=='vehicle' and len(a['lane_hypotheses'])>1];
         if not actors:continue
@@ -20,4 +29,4 @@ def run(inventory,out):
         hist=[v for v in t['states'][max(0,k-10):k+1] if v['valid']];ax.plot([v['x'] for v in hist],[v['y'] for v in hist],'k.-',label='logged past/current');ax.scatter([x],[y],c='k',s=45);ax.set(xlim=(x-35,x+35),ylim=(y-35,y+35),aspect='equal',title=side['scenario_id']+' actor '+a['actor_id'],xlabel='world x (m)',ylabel='world y (m)');ax.legend(fontsize=7,loc='best');fig.tight_layout();name=side['scenario_id']+'.png';fig.savefig(out/name,dpi=150);plt.close(fig);rows.append(dict(scenario_id=side['scenario_id'],actor_id=a['actor_id'],candidate_ids=[q['lane_id'] for q in a['lane_hypotheses']],plot=name))
     (out/'summary.json').write_text(json.dumps(dict(scope='HISTORICAL_STANDARDIZED_MAP_QA_NOT_GROUND_TRUTH',rows=rows),indent=2));print(rows)
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--inventory',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();run(a.inventory,a.output)
+ p=argparse.ArgumentParser();g=p.add_mutually_exclusive_group(required=True);g.add_argument('--inventory',type=Path);g.add_argument('--manifest',type=Path);p.add_argument('--limit',type=int,default=5);p.add_argument('--split',choices=['training','validation']);p.add_argument('--output',type=Path,required=True);a=p.parse_args();run(a.inventory,a.output,a.manifest,a.limit,a.split)

@@ -109,3 +109,9 @@ New experiments use `reports/phase7bc_policy/` (see `docs/PHASE7BC_POLICY_RUNBOO
 
 ### Integrated restricted policy and behavior likelihood
 See `docs/PHASE7BC_INTEGRATED.md`. The new exact straight-line policy emits six-state trajectories and jerk/steering-rate controls; it is a restricted reference, not full Native SC. The learned motion-noise likelihood does not prune hard support. Resource-conditioned start is an opt-in, untrained interface. New reports use `reports/phase7bc_integrated/`.
+
+### Partial supervision and time-unrolled response
+See `docs/PHASE7BC_SUPERVISION.md` for scope, commands and exits. The factual
+checkpoint remains frozen. The new declared response rollout is a restricted
+conditional transition experiment; it is not the complete trained REA decoder,
+not a real counterfactual label source, and not a Native certificate.

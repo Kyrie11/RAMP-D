@@ -386,3 +386,12 @@ scripts/run_behavior_likelihood.py	PHASE7BC_INTEGRATED	0	Restricted reference or
 scripts/audit_policy_upload.py	PHASE7BC_INTEGRATED	0	Restricted reference or evidence audit.	Not full Native SC or real-world supervision.
 scripts/plot_map_hypotheses.py	PHASE7BC_INTEGRATED	0	Restricted reference or evidence audit.	Not full Native SC or real-world supervision.
 tests/test_integrated_policy.py	PHASE7BC_INTEGRATED	0	Restricted reference or evidence audit.	Not full Native SC or real-world supervision.
+python/rampd_core/datasets/joint_response_reference.py	DECLARED_OR_FACTUAL_PARTIAL_SUPERVISION	0	Keep scoped; no formal SC authorization.	Declared time-unrolled four-actor response domain; not a physical simulator.
+python/rampd_core/datasets/derived_supervision.py	DECLARED_OR_FACTUAL_PARTIAL_SUPERVISION	0	Keep scoped; no formal SC authorization.	Offline factual proxy labels; no future fields enter public features.
+scripts/run_unrolled_response.py	DECLARED_OR_FACTUAL_PARTIAL_SUPERVISION	0	Keep scoped; no formal SC authorization.	Train small conditional response head and measure teacher-forced + free rollout.
+scripts/check_cause_belief.py	DECLARED_OR_FACTUAL_PARTIAL_SUPERVISION	0	Keep scoped; no formal SC authorization.	Posterior over simulator response reasons; no private cause input to filter.
+scripts/audit_unrolled_response.py	DECLARED_OR_FACTUAL_PARTIAL_SUPERVISION	0	Keep scoped; no formal SC authorization.	Independent geometric and matched intervention audit of declared response runs.
+scripts/check_unrolled_world_predictions.py	DECLARED_OR_FACTUAL_PARTIAL_SUPERVISION	0	Keep scoped; no formal SC authorization.	Exact finite hypothesis posterior for event/observation/occupancy.
+scripts/export_derived_supervision.py	DECLARED_OR_FACTUAL_PARTIAL_SUPERVISION	0	Keep scoped; no formal SC authorization.	Regression tests
+scripts/replay_likelihood_upload.py	DECLARED_OR_FACTUAL_PARTIAL_SUPERVISION	0	Keep scoped; no formal SC authorization.	Regression tests
+tests/test_supervision_unrolled.py	DECLARED_OR_FACTUAL_PARTIAL_SUPERVISION	0	Keep scoped; no formal SC authorization.	Regression tests

@@ -22,7 +22,11 @@ def marked_target(time,mark,H):
 
 def marginal_time(logp,H):
     if logp.shape[-1]!=1+3*H:raise ValueError('marked shape')
-    return torch.cat((logp[:,:1],logp[:,1:].reshape(-1,H,3).logsumexp(-1)),1)
+    marks=logp[...,1:].reshape(*logp.shape[:-1],H,3)
+    possible=torch.isfinite(marks).any(-1)
+    safe=torch.where(possible[...,None],marks,torch.zeros_like(marks))
+    times=safe.logsumexp(-1).masked_fill(~possible,-torch.inf)
+    return torch.cat((logp[...,:1],times),-1)
 
 class ProgressOccupancy(nn.Module):
     """Declared corridor only: bounded nonnegative progress and known geometry.

@@ -7,7 +7,7 @@ import torch
 from rampd_core.datasets.factual_dataset import load_cache,file_sha
 from rampd_core.datasets.collate import collate
 from rampd_core.learning.joint_decoder import FactualJointModel
-from rampd_core.learning.start_residual import StartResidualAdapter,StartTimeResidualAdapter,start_time_target,public_features,fixed_shrink
+from rampd_core.learning.start_residual import StartResidualAdapter,StartTimeResidualAdapter,start_time_target,start_time_support,start_support_nll,public_features,fixed_shrink
 from rampd_core.learning.masked_losses import weak_motion_targets,weak_motion_bce,joint_nll,metric_sums
 from rampd_core.learning.rea_encoder import damped_acceleration_baseline
 
@@ -15,7 +15,7 @@ def ap(score,y):
  s=torch.cat(score);t=torch.cat(y).bool();order=s.argsort(descending=True);s=s[order];t=t[order];end=torch.cat((s[:-1]!=s[1:],torch.ones(1,dtype=torch.bool)));tp=t.cumsum(0)[end];cnt=torch.arange(1,len(s)+1)[end];return float(((tp-torch.cat((torch.zeros(1,dtype=tp.dtype),tp[:-1])))*tp/cnt).sum()/t.sum()) if t.any() else None
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--cache',required=True,type=Path);p.add_argument('--run',required=True,type=Path);p.add_argument('--output',required=True,type=Path);p.add_argument('--epochs',type=int,default=5);p.add_argument('--seed',type=int,default=7);p.add_argument('--replay-only',action='store_true');p.add_argument('--map-query',action='store_true');p.add_argument('--time-adapter',action='store_true');a=p.parse_args();torch.set_num_threads(2);a.output.mkdir(parents=True,exist_ok=False)
+ p=argparse.ArgumentParser();p.add_argument('--cache',required=True,type=Path);p.add_argument('--run',required=True,type=Path);p.add_argument('--output',required=True,type=Path);p.add_argument('--epochs',type=int,default=5);p.add_argument('--seed',type=int,default=7);p.add_argument('--replay-only',action='store_true');p.add_argument('--map-query',action='store_true');p.add_argument('--time-adapter',action='store_true');p.add_argument('--time-ablation',action='store_true');p.add_argument('--time-variant',choices=['all','endpoint','average','censored'],default='all');a=p.parse_args();a.time_adapter=a.time_adapter or a.time_ablation;torch.set_num_threads(2);a.output.mkdir(parents=True,exist_ok=False)
  sets,s=load_cache(a.cache);manifest=json.loads((a.cache/'manifest.json').read_text());r=json.loads((a.run/'training_report.json').read_text());cfg=r['settings'];w=a.run/'weights.pt'
  if file_sha(w)!=r['weights_sha256'] or manifest.get('base_manifest_sha256')!=r['cache_manifest_sha256']:raise ValueError('external cache ancestry/checkpoint mismatch')
  model=FactualJointModel(cfg['d'],cfg['modes'],cfg['neighbors'],**{k:cfg.get(k,False) for k in ('motion_context','soft_gate','query_modes','local_history','anchor_cv','trajectory_modes')});model.load_state_dict(torch.load(w,weights_only=True,map_location='cpu'));model.eval().requires_grad_(False)
@@ -44,20 +44,28 @@ def main():
  if not a.replay_only:
   for c in (.2,.5):out['models'][f'shrink_{c}']=evaluate(val,lambda f:(fixed_shrink(f[2],f[3],f[4],c),None))
   train=collect(sets['training']);print('training cached',len(train),flush=True)
-  for aux_weight,map_query in [(0.,False),(.1,False)]+([(.1,True)] if a.map_query else []):
+  for aux_weight,map_query in ([] if a.time_ablation else [(0.,False),(.1,False)]+([(.1,True)] if a.map_query else [])):
    torch.manual_seed(a.seed);m=StartResidualAdapter(cfg['d'],train[0][0][1].shape[-1],map_query=map_query);opt=torch.optim.AdamW(m.parameters(),lr=.003);rng=torch.Generator().manual_seed(a.seed)
    for ep in range(a.epochs):
     for ix in torch.randperm(len(train),generator=rng):
      f,t,v,y,mask,*_=train[ix];pred,logit=m(*f[:6]);loss=joint_nll(pred,t,v,family='radial_laplace');aux=weak_motion_bce(logit,y[...,0],mask[...,0]);loss=loss+aux_weight*aux if aux is not None else loss;opt.zero_grad();loss.backward();torch.nn.utils.clip_grad_norm_(m.parameters(),5,error_if_nonfinite=True);opt.step()
    k=f'gate_aux_{aux_weight}'+('_map' if map_query else '');out['models'][k]=evaluate(val,lambda f:m(*f[:6]));torch.save(m.state_dict(),a.output/f'{k}.pt');print(k,out['models'][k],flush=True)
   if a.time_adapter:
-   torch.manual_seed(a.seed);m=StartTimeResidualAdapter(cfg['d'],train[0][0][1].shape[-1]);opt=torch.optim.AdamW(m.parameters(),lr=.003);rng=torch.Generator().manual_seed(a.seed)
-   def call(f):return m(*f[:5],*f[6:])
-   for ep in range(a.epochs):
-    for ix in torch.randperm(len(train),generator=rng):
-     f,t,v,y,mask,_,cur,_=train[ix];pred,lp=call(f);target,ok=start_time_target(cur,t,v,mask[...,0]&f[-1]);loss=joint_nll(pred,t,v,family='radial_laplace');aux=torch.nn.functional.nll_loss(lp[ok],target[ok]) if ok.any() else None;loss=loss+.1*aux if aux is not None else loss;opt.zero_grad();loss.backward();torch.nn.utils.clip_grad_norm_(m.parameters(),5,error_if_nonfinite=True);opt.step()
-   def predict(f):
-    pred,lp=call(f);return pred,(-torch.expm1(lp[...,0])).clamp(1e-6,1-1e-6).logit()
-   out['models']['start_time_integrated']=evaluate(val,predict);torch.save(m.state_dict(),a.output/'start_time_integrated.pt');print('start_time_integrated',out['models']['start_time_integrated'],flush=True)
+   for interval,censored in ([(False,False),(True,False),(True,True)] if a.time_ablation else [(False,False)]):
+    variant='censored' if censored else 'average' if interval else 'endpoint'
+    if a.time_variant not in ('all',variant):continue
+    torch.manual_seed(a.seed);m=StartTimeResidualAdapter(cfg['d'],train[0][0][1].shape[-1],interval_average=interval);opt=torch.optim.AdamW(m.parameters(),lr=.003);rng=torch.Generator().manual_seed(a.seed)
+    def call(f):return m(*f[:5],*f[6:])
+    for ep in range(a.epochs):
+     for ix in torch.randperm(len(train),generator=rng):
+      f,t,v,y,mask,_,cur,_=train[ix];pred,lp=call(f);loss=joint_nll(pred,t,v,family='radial_laplace')
+      if censored:
+       eligible=(f[2]<.3)&f[-1];eligible=eligible.clone();eligible[:,0]=False;allowed,ok=start_time_support(cur,t,v,eligible);aux=start_support_nll(lp,allowed,ok)
+      else:
+       target,ok=start_time_target(cur,t,v,mask[...,0]&f[-1]);aux=torch.nn.functional.nll_loss(lp[ok],target[ok]) if ok.any() else None
+      loss=loss+.1*aux if aux is not None else loss;opt.zero_grad();loss.backward();torch.nn.utils.clip_grad_norm_(m.parameters(),5,error_if_nonfinite=True);opt.step()
+    def predict(f):
+     pred,lp=call(f);return pred,(-torch.expm1(lp[...,0])).clamp(1e-6,1-1e-6).logit()
+    name='start_time_integrated'+('_average' if interval else '')+('_censored' if censored else '');out['models'][name]=evaluate(val,predict);torch.save(m.state_dict(),a.output/(name+'.pt'));print(name,out['models'][name],flush=True)
  (a.output/'summary.json').write_text(json.dumps(out,indent=2,allow_nan=False)+'\n')
 if __name__=='__main__':main()
