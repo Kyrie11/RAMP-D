@@ -85,4 +85,24 @@ def marked_prefix(logp,h):
     """Marginalize later marked events into finite-window survival."""
     if logp.ndim<1 or (logp.shape[-1]-1)%3 or type(h) is not int or not 1<=h<=(logp.shape[-1]-1)//3:raise ValueError('marked window')
     if torch.isnan(logp).any() or torch.isposinf(logp).any() or not torch.allclose(logp.logsumexp(-1),torch.zeros_like(logp[...,0]),atol=2e-5):raise ValueError('normalized log probabilities required')
-    return torch.cat((torch.cat((logp[...,:1],logp[...,1+3*h:]),-1).logsumexp(-1,keepdim=True),logp[...,1:1+3*h]),-1)
+    tail=torch.cat((logp[...,:1],logp[...,1+3*h:]),-1)
+    possible=torch.isfinite(tail).any(-1,keepdim=True)
+    survival=torch.where(possible,tail,torch.zeros_like(tail)).logsumexp(-1,keepdim=True).masked_fill(~possible,-torch.inf)
+    return torch.cat((survival,logp[...,1:1+3*h]),-1)
+
+
+def marked_support_nll(logp,allowed,known):
+    """Finite-horizon event/observation evidence likelihood with structural zeros.
+    A known label incompatible with a proved protocol support is a data/model
+    conflict, never a finite pseudo-loss or an infinite backward pass.
+    Unknown/uninformative rows produce no gradient.
+    """
+    if logp.ndim<2 or (logp.shape[-1]-1)%3 or allowed.shape!=logp.shape or allowed.dtype!=torch.bool or known.shape!=logp.shape[:-1] or known.dtype!=torch.bool:raise ValueError('marked label shape')
+    if (known&~allowed.any(-1)).any():raise ValueError('empty evidence support')
+    active=known&~allowed.all(-1)
+    if not active.any():return None
+    p=logp[active];a=allowed[active]
+    if torch.isnan(p).any() or torch.isposinf(p).any() or not torch.allclose(p.logsumexp(-1),torch.zeros_like(p[...,0]),atol=2e-5):raise ValueError('normalized marked probability')
+    q=p.masked_fill(~a,-torch.inf)
+    if not torch.isfinite(q).any(-1).all():raise ValueError('evidence conflicts with declared protocol support')
+    return -q.logsumexp(-1).mean()

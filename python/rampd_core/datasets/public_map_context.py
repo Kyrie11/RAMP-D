@@ -6,6 +6,10 @@ import math
 from .split_manifest import canonical_digest
 
 
+def static_map_digest(mc):
+    """Digest normalized STATIC geometry, not raw map bytes or dynamic signals."""
+    return canonical_digest(dict(coordinate_frame=mc["coordinate_frame"],primitives=mc["primitives"]))
+
 def closest_segment(p,a,b):
     dx,dy=b[0]-a[0],b[1]-a[1];den=dx*dx+dy*dy
     t=max(0.,min(1.,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/den)) if den else 0.
@@ -46,10 +50,10 @@ def map_relations(record, *, distance_m=4., max_candidates=4):
             d,na,at,_=best
             succ=[str(j) for j in p['successors'] if str(j) in lanes and i in list(map(str,lanes[str(j)]['predecessors']))]
             pred=[str(j) for j in p['predecessors'] if str(j) in lanes and i in list(map(str,lanes[str(j)]['successors']))]
-            candidates.append(dict(lane_id=i,distance_m=d,heading_alignment=-na,arc_m=at,remaining_m=total-at,successors=sorted(succ),predecessors=sorted(pred),static_stop_sign_ids=sorted(stops[i]),speed_limit_mph=p['attributes'].get('speed_limit_mph'),public_signal=None,signal_known=False))
+            candidates.append(dict(association_kind="GEOMETRIC_ASSOCIATION_HYPOTHESIS",projection_role="START_ENDPOINT_PROXIMITY" if at<=1e-6 else "END_ENDPOINT_PROXIMITY" if total-at<=1e-6 else "INTERIOR_PROJECTION",lane_id=i,distance_m=d,heading_alignment=-na,arc_m=at,remaining_m=total-at,successors=sorted(succ),predecessors=sorted(pred),static_stop_sign_ids=sorted(stops[i]),speed_limit_mph=p['attributes'].get('speed_limit_mph'),public_signal=None,signal_known=False))
         candidates.sort(key=lambda q:(q['distance_m'],-q['heading_alignment'],q['lane_id']))
         actors.append(dict(actor_id=str(track['track_id']),category=track['category'],lane_hypotheses=candidates[:max_candidates],truncated=len(candidates)>max_candidates,association_is_hypothesis=True))
-    out=dict(schema='rampd.public_map_relation_sidecar.v1',scope='LOGGED_CURRENT_STATE_STATIC_MAP_NOT_VERIFIED_EGO_PERCEPTION',scenario_id=manifest['scenario_id'],source_digest=manifest['source_digest'],source_map_sha256=mc['source_map_sha256'],cutoff=manifest['timestamps'][k],actors=actors,formal_sc=False,training_allowed=False)
+    out=dict(schema='rampd.public_map_relation_sidecar.v1',scope='LOGGED_CURRENT_STATE_STATIC_MAP_NOT_VERIFIED_EGO_PERCEPTION',scenario_id=manifest['scenario_id'],source_digest=manifest['source_digest'],source_map_sha256=mc['source_map_sha256'],static_map_digest=static_map_digest(mc),cutoff=manifest['timestamps'][k],actors=actors,formal_sc=False,training_allowed=False)
     out['digest']=canonical_digest(out);return out
 
 
@@ -93,7 +97,13 @@ def bind_public_lane_signals(sidecar, observations):
     from copy import deepcopy
     out=deepcopy(sidecar);cutoff=Q(str(out['cutoff']));by_lane={}
     for o in observations:
-        if o.get('scenario_id')!=out['scenario_id'] or o.get('source_map_sha256')!=out['source_map_sha256']:raise ValueError('signal source identity')
+        if o.get('scenario_id')!=out['scenario_id']:raise ValueError('signal scene identity')
+        # Null raw map hashes are common for WOMD. Null equality is NOT identity.
+        if out.get('source_map_sha256') is not None:
+            if o.get('source_map_sha256')!=out['source_map_sha256']:raise ValueError('signal source identity')
+        elif not out.get('static_map_digest') or o.get('static_map_digest')!=out['static_map_digest']:
+            raise ValueError('missing static map binding')
+        if 'static_map_digest' in o and o['static_map_digest']!=out.get('static_map_digest'):raise ValueError('static map mismatch')
         channel=o.get('channel')
         if channel not in ('DIRECT_OBSERVATION','RECEIVED_REPORT','INFERRED_PROXY') or not isinstance(o.get('state'),str) or not o['state']:raise ValueError('signal evidence type')
         at=Q(str(o['evidence_time']));avail=Q(str(o['available_at']))

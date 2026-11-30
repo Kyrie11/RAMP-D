@@ -4,7 +4,7 @@ from collections import Counter
 from pathlib import Path
 from itertools import islice
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'python'))
-from rampd_core.datasets.derived_supervision import factual_motion_rows,raw_geometry_labels
+from rampd_core.datasets.derived_supervision import factual_motion_rows,raw_geometry_labels,factual_deceleration_rows
 from rampd_core.datasets.factual_dataset import load_cache
 from rampd_core.datasets.split_manifest import stream_records
 
@@ -14,12 +14,19 @@ def main():
  a.output.mkdir(parents=True,exist_ok=False);summary={}
  if a.cache:
   sets,s=load_cache(a.cache);summary['cache_manifest']=s['manifest_sha256'];summary['motion']={}
+  summary['deceleration']={}
   for split,rows in sets.items():
    counts=Counter()
    with (a.output/(split+'_motion.jsonl')).open('w') as f:
     for r in rows:
      for q in factual_motion_rows(r):counts[q['kind']]+=1;f.write(json.dumps(q,allow_nan=False)+'\n')
    summary['motion'][split]=dict(counts)
+   c=Counter()
+   with (a.output/(split+'_deceleration.jsonl')).open('w') as f:
+    for r in rows:
+     for q in factual_deceleration_rows(r):
+      c['known' if q['known'] else 'unknown']+=1;c['positive']+=q['deceleration_proxy'] is True;c['partial_known']+=q['known'] and not q['fully_observed'];f.write(json.dumps(q,allow_nan=False)+'\n')
+   summary['deceleration'][split]=dict(c)
  if a.manifest or a.inventory:
   records=stream_records(json.loads(a.manifest.read_text())) if a.manifest else json.loads(a.inventory.read_text())['records'];counts=Counter()
   with (a.output/'geometry_signal.jsonl').open('w') as f:

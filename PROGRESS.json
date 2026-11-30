@@ -730,6 +730,25 @@
     "physical_resource_verified": false,
     "status": "LOCAL_DIAGNOSTIC_PASS_NOT_NATIVE_OR_FULL_WORLD"
   },
+  "phase7bc_converge": {
+    "declared_label_replay_pass": true,
+    "declared_transition_training_rows": 32256,
+    "declared_transition_training_runs": 288,
+    "declared_transition_validation_rows": 16128,
+    "declared_transition_validation_runs": 144,
+    "eight_training_heads_ready": false,
+    "factual_base_frozen": true,
+    "factual_bridge_scenes": 10,
+    "full_sc": false,
+    "local_native_config": "MISSING_MPFR_DEVELOPMENT_HEADERS",
+    "native_ctest_uploaded_pass": false,
+    "real_resource_joint_training": false,
+    "start_censor_default": false,
+    "start_default": "INTERVAL_AVERAGE",
+    "status": "DECLARED_JOINT_WORLD_AND_SUPERVISION_BOUND_FACTUAL_BRIDGE_PILOT",
+    "uploaded_native_full_shard_tests": 1211,
+    "version": "1.0.0.dev0"
+  },
   "phase7bc_integrated": {
     "critical_rows_replayed": 120,
     "critical_weights_replayed": 3,

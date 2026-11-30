@@ -4,6 +4,8 @@ Phase7A factual-learning pilot on the same maintenance baseline derived from A75
 
 ## Start here
 
+- [Current joint-world convergence and supervision binding](docs/PHASE7BC_CONVERGE.md)
+
 - [Current Phase7A pilot implementation and acceptance](docs/PHASE7A_PILOT.md)
 - [Phase7A server commands](docs/PHASE7A_SERVER_RUNBOOK.md)
 

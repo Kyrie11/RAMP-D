@@ -27,7 +27,7 @@ for shard in 0 1 2 3; do
 done
 STAGE=native
 [ -n "${A5_NATIVE_BUILD_DIR:-}" ] && [ -f "${RAMPD_INTERVAL_LIB:-}" ] || { echo NEW_NATIVE_BUILD_REQUIRED >&2; exit 4; }
-ctest --test-dir "$A5_NATIVE_BUILD_DIR" --output-on-failure --output-junit "$REPORT_DIR/native.xml" | tee "$REPORT_DIR/native.log"
+python "$ROOT/scripts/check_native_ctest.py" --build "$A5_NATIVE_BUILD_DIR" --output "$REPORT_DIR"
 STAGE=picard
 python "$ROOT/scripts/a70_replay_native_microcase.py" --output-dir "$REPORT_DIR/native_microcase" | tee "$REPORT_DIR/native_microcase.log"
 STAGE=carla-review
@@ -40,13 +40,14 @@ STAGE=summary
 python - "$REPORT_DIR" <<'PY'
 import json,pathlib,sys,xml.etree.ElementTree as ET
 p=pathlib.Path(sys.argv[1]);stats={}
-for name in ('targeted','full_0','full_1','full_2','full_3','native'):
+for name in ('targeted','full_0','full_1','full_2','full_3'):
   root=ET.parse(p/(name+'.xml')).getroot()
   nodes=[root] if root.tag=='testsuite' else root.findall('testsuite')
   if not nodes:raise RuntimeError('EMPTY_JUNIT:'+name)
   counts={k:sum(int(n.get(k,'0')) for n in nodes) for k in ('tests','failures','errors','skipped')}
   if any(counts[k] for k in ('failures','errors','skipped')):raise RuntimeError('NONZERO_TEST_OUTCOMES:'+name+str(counts))
   stats[name]=counts
+stats['native']=json.loads((p/'native_ctest.json').read_text())
 if stats['targeted']['tests']<31 or sum(stats[k]['tests'] for k in ('full_0','full_1','full_2','full_3'))<940 or stats['native']['tests']!=3:
   raise RuntimeError('MISSING_EXPECTED_COVERAGE:'+str(stats))
 m=json.loads((p/'native_microcase/manifest_report.json').read_text())

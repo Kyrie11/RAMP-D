@@ -19,7 +19,7 @@ def res(d,s,m):return contact(rectangle(d,Q(s)),rectangle(d,Q(s+m)),RESOURCE,RES
 def run(source,out):
     groups=defaultdict(dict);intervals=entries=exits=collisions=conflicts=unpermitted=0;count=0
     for line in source.open():
-        r=json.loads(line);list(supervision(r,'training' if r['family']<6 else 'validation'));count+=1;key=(r['family'],r['ack'],tuple(r['release']),tuple(r['reaction']),r['green'],r['steps']);assert r['wait'] not in groups[key];groups[key][r['wait']]=r
+        r=json.loads(line);list(supervision(r,'training' if r['family']<6 else 'validation'));count+=1;key=(r['family'],r['ack'],r.get('initial_ack',0),tuple(r['release']),tuple(r['reaction']),r['green'],r['steps']);assert r['wait'] not in groups[key];groups[key][r['wait']]=r
         for f in r['frames']:
             intervals+=1;spans={}
             for i in IDS:

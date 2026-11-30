@@ -386,3 +386,20 @@ def test_static_map_sidecar_future_signal_isolation(source):
     r=records(source)[0];a=map_relations(r);q=copy.deepcopy(r);q['scene']['map_context']['signals']=[{'state':'hidden future','timestep':7}];q['scene']['tracks'][1]['states'][-1]['x']+=1000
     assert map_relations(q)==a
     assert all(not c['signal_known'] for i in a['actors'] for c in i['lane_hypotheses'])
+
+def test_causal_world_bridge_real_model_fixture(source):
+    from rampd_core.learning.causal_world_bridge import CausalWorldBridge
+    from rampd_core.learning.start_residual import ResourceConditionedStartAdapter
+    from rampd_core.learning.rea_encoder import motion_state_features
+    f=features(source)[0];b=collate([f]);x=b['inputs'];A=len(f['actor_ids']);K=3;H=b['candidate'].shape[1]
+    model=FactualJointModel(d=16,modes=K,neighbors=4,motion_context=True,local_history=True).eval();adapter=ResourceConditionedStartAdapter(16,motion_state_features(x).shape[-1]);bridge=CausalWorldBridge(model,adapter)
+    ids=tuple(f['actor_ids']);worlds=('a','b','c');meta=lambda h:dict(scene_id=f['scenario_id'],actor_ids=ids,world_ids=worlds,step=h,domain='DECLARED_HYPOTHESIS')
+    calls=[]
+    def provider(request,p,v):
+        calls.append(p.clone());q=torch.zeros(1,K,A,6);q[...,0]=p[...,0]/30;return request,q,torch.ones_like(q,dtype=torch.bool)
+    with torch.no_grad():
+        base=model(x,b['candidate']);out=bridge(x,b['candidate'],scene_id=f['scenario_id'],actor_ids=ids,world_ids=worlds,context_step=provider)
+        assert torch.equal(base['xy'][:,:,1:],out['xy'][:,:,1:]);assert torch.equal(out['xy'][:,:,0],b['candidate'][:,None,:,:2].expand(1,K,H,2));assert torch.equal(calls[1],out['xy'][...,0,:]);assert torch.equal(base['logits'],out['logits'])
+        adapter.step[-1].weight.fill_(.2);calls.clear();q=bridge(x,b['candidate'],scene_id=f['scenario_id'],actor_ids=ids,world_ids=worlds,context_step=provider)
+        candidate=b['candidate'].clone();candidate[:,3:]+=10;r=bridge(x,candidate,scene_id=f['scenario_id'],actor_ids=ids,world_ids=worlds,context_step=provider);assert torch.allclose(q['xy'][...,:3,:],r['xy'][...,:3,:],atol=1e-6)
+        with pytest.raises(ValueError):bridge(x,candidate,scene_id=f['scenario_id'],actor_ids=ids,world_ids=worlds,context_step=lambda request,p,v: ({**request,'step':request['step']+1},torch.zeros(1,K,A,6),torch.ones(1,K,A,6,dtype=torch.bool)))

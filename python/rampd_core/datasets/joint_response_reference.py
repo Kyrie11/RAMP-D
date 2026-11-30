@@ -18,12 +18,13 @@ def geometry(direction,s,move):
     return contact(a,a,RESOURCE,RESOURCE) is not None,contact(a,b,RESOURCE,RESOURCE)
 
 
-def rollout(*,family,wait,ack,release,reaction,steps=120,green=16,policy=None):
+def rollout(*,family,wait,ack,release,reaction,steps=120,green=16,policy=None,initial_ack=0):
     if type(family) is not int or not 0<=family<=8 or type(wait) is not int or wait<0 or type(ack) is not int or ack<0 or type(steps) is not int or steps<2 or type(green) is not int or green<1:raise ValueError('configuration')
+    if type(initial_ack) is not int or initial_ack<0:raise ValueError('initial ACK')
     if len(release)!=4 or len(reaction)!=4 or any(type(v) is not int or v<0 for v in (*release,*reaction)):raise ValueError('delay roster')
     states=dict(zip(IDS,(-10-family%3,-16-family%3,-10-family//3,-16-family//3)))
     ctrl=SharedResourceController(ROSTER,green_ticks=green,clearance_ticks=2)
-    pending=[(0,ctrl.command)];applied=None;old=ctrl.command;empty=None;prevpermit=None;permitage=0;age=dict.fromkeys(IDS,0);prev=dict.fromkeys(IDS,0);frames=[]
+    pending=[(initial_ack,ctrl.command)];applied=None;old=ctrl.command;empty=None;prevpermit=None;permitage=0;age=dict.fromkeys(IDS,0);prev=dict.fromkeys(IDS,0);frames=[]
     for k in range(steps):
         if pending and pending[0][0]<=k:_,applied=pending.pop(0)
         occ={i:geometry(ROSTER[i],states[i],0)[0] for i in IDS};g=ctrl.step(k,occ,prior_swept_empty=empty,ack=applied)
@@ -49,12 +50,14 @@ def rollout(*,family,wait,ack,release,reaction,steps=120,green=16,policy=None):
         frames.append(dict(cause_flags=causes,tick=k,state=dict(states),next_state=nxt,actions=moves,occupancy=occ,spans=_serialize(spans),command=g['command'],permit=permit,observed=perceived,features=feats,eligible=eligible,reasons=reasons))
         states=nxt;prev=moves
     out=dict(generated_by='DECLARED_RESPONSE' if policy is None else 'PREDICTED_RESPONSE',schema='rampd.declared_unrolled_response.v1',family=family,wait=wait,ack=ack,release=list(release),reaction=list(reaction),green=green,steps=steps,frames=frames,domain='DECLARED_COMPLIANT_UNIT_STEP_ONLY',formal_sc=False,real_world_training_allowed=False)
+    if initial_ack:out['initial_ack']=initial_ack
     out['digest']=canonical_digest(out);return out
 
 def supervision(run,split):
     """Exact replay gate; labels conditional on world, never public hidden truth."""
     if split not in ('training','validation'):raise ValueError('split')
     cfg={k:run[k] for k in ('family','wait','ack','release','reaction','green','steps')}
+    cfg['initial_ack']=run.get('initial_ack',0)
     if rollout(**cfg)!=run:raise ValueError('source replay mismatch')
     for f,g in zip(run['frames'],run['frames'][1:]):
         # Entry/exit and swept occupancy are different from endpoint samples.

@@ -395,3 +395,13 @@ scripts/check_unrolled_world_predictions.py	DECLARED_OR_FACTUAL_PARTIAL_SUPERVIS
 scripts/export_derived_supervision.py	DECLARED_OR_FACTUAL_PARTIAL_SUPERVISION	0	Keep scoped; no formal SC authorization.	Regression tests
 scripts/replay_likelihood_upload.py	DECLARED_OR_FACTUAL_PARTIAL_SUPERVISION	0	Keep scoped; no formal SC authorization.	Regression tests
 tests/test_supervision_unrolled.py	DECLARED_OR_FACTUAL_PARTIAL_SUPERVISION	0	Keep scoped; no formal SC authorization.	Regression tests
+python/rampd_core/datasets/sampled_label_contract.py	DECLARED_OR_FACTUAL_PARTIAL_SUPERVISION	0	Scoped; no full SC or real-world joint training authorization.	Joint-world convergence and label binding
+python/rampd_core/datasets/world_distribution.py	DECLARED_OR_FACTUAL_PARTIAL_SUPERVISION	0	Scoped; no full SC or real-world joint training authorization.	Joint-world convergence and label binding
+python/rampd_core/learning/causal_world_bridge.py	DECLARED_OR_FACTUAL_PARTIAL_SUPERVISION	0	Scoped; no full SC or real-world joint training authorization.	Joint-world convergence and label binding
+scripts/audit_joint_transition_labels.py	DECLARED_OR_FACTUAL_PARTIAL_SUPERVISION	0	Scoped; no full SC or real-world joint training authorization.	Joint-world convergence and label binding
+scripts/audit_sampled_labels.py	DECLARED_OR_FACTUAL_PARTIAL_SUPERVISION	0	Scoped; no full SC or real-world joint training authorization.	Joint-world convergence and label binding
+scripts/export_joint_transition_labels.py	DECLARED_OR_FACTUAL_PARTIAL_SUPERVISION	0	Scoped; no full SC or real-world joint training authorization.	Joint-world convergence and label binding
+scripts/probe_causal_world_bridge.py	DECLARED_OR_FACTUAL_PARTIAL_SUPERVISION	0	Scoped; no full SC or real-world joint training authorization.	Joint-world convergence and label binding
+scripts/run_joint_world_distribution.py	DECLARED_OR_FACTUAL_PARTIAL_SUPERVISION	0	Scoped; no full SC or real-world joint training authorization.	Joint-world convergence and label binding
+scripts/train_public_marked_grid.py	DECLARED_OR_FACTUAL_PARTIAL_SUPERVISION	0	Scoped; no full SC or real-world joint training authorization.	Joint-world convergence and label binding
+tests/test_world_convergence.py	DECLARED_OR_FACTUAL_PARTIAL_SUPERVISION	0	Scoped; no full SC or real-world joint training authorization.	Joint-world convergence and label binding

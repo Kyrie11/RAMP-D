@@ -4,6 +4,8 @@ rule effectiveness, actual awareness, or counterfactual trajectory truth.
 """
 import math
 from .split_manifest import canonical_digest
+from .public_map_context import static_map_digest
+from .sampled_label_contract import first_sample_support
 
 def crossing_support(cur,xy,valid,*,threshold=.5):
     """Bins 0=after horizon, 1..H first sampled crossing. Unknown tail censored.
@@ -28,12 +30,17 @@ def factual_motion_rows(row):
         if len(valid)!=H or len(xy)!=H:raise ValueError('horizon alignment')
         if speed>=.3 or s[-1]!=1:continue
         q=crossing_support(s[:2],xy,valid)
-        yield dict(scenario_id=row['scenario_id'],source_digest=row['source_digest'],split=row['split'],actor_id=a,cutoff=row['context']['decision_time_s'],horizon=H,**q,scope='FACTUAL_SAMPLED_DISPLACEMENT_NOT_INTENT',training_allowed=row['training_allowed'] and q['known'],formal_sc=False)
+        # Stronger discrete support also retains later valid samples across holes.
+        if any(v and (len(p)!=2 or not all(map(math.isfinite,p))) for p,v in zip(xy,valid)):raise ValueError('valid displacement sample')
+        sample_support=first_sample_support([math.dist(s[:2],p)>=.5 if v else None for p,v in zip(xy,valid)])
+        yield dict(scenario_id=row['scenario_id'],source_digest=row['source_digest'],split=row['split'],actor_id=a,cutoff=row['context']['decision_time_s'],horizon=H,**q,all_sample_support=sample_support,scope='FACTUAL_SAMPLED_DISPLACEMENT_NOT_INTENT',training_allowed=row['training_allowed'] and q['known'],formal_sc=False)
 
 def raw_geometry_labels(record,horizon=30,radius=60):
     from shapely.geometry import Polygon,Point
     if type(horizon) is not int or horizon<1 or not math.isfinite(radius) or radius<=0:raise ValueError('geometry query')
     scene=record['scene'];m=scene['manifest'];mc=scene['map_context'];k=m['current_time_index'];times=m['timestamps'];H=min(horizon,len(times)-k-1)
+    if any(not math.isfinite(t) for t in times) or any(b<=a for a,b in zip(times,times[1:])):raise ValueError('sample clock')
+    if len({str(t['track_id']) for t in scene['tracks']})!=len(scene['tracks']) or any(len(t['states'])!=len(times) for t in scene['tracks']):raise ValueError('track roster or time alignment')
     if H<1 or mc['scenario_id']!=m['scenario_id'] or mc['coordinate_frame']!=m['coordinate_frame']:raise ValueError('source contract')
     ego=[t for t in scene['tracks'] if t['is_sdc']]
     if len(ego)!=1 or not ego[0]['states'][k]['valid']:raise ValueError('ego')
@@ -73,7 +80,29 @@ def raw_geometry_labels(record,horizon=30,radius=60):
             if j not in d or 'UNKNOWN' in d[j]:break
             known=j-k
             if d[j]!=d[k]:event=dict(step=known,interval_s=[times[j-1],times[j]],next_state=d[j]);break
-        transitions.append(dict(lane_id=lane,current_state=d[k],observed_prefix=known,first_sampled_change=event,kind='SAMPLED_CHANGE' if event else 'RIGHT_CENSORED' if known<H else 'NO_SAMPLED_CHANGE',ego_observed=None,ego_observation_known=False))
+        sampled=[None if j not in d or 'UNKNOWN' in d[j] else d[j]!=d[k] for j in range(k+1,k+H+1)]
+        transitions.append(dict(lane_id=lane,current_state=d[k],first_sampled_change_support=first_sample_support(sampled),observed_prefix=known,first_sampled_change=event,kind='SAMPLED_CHANGE' if event else 'RIGHT_CENSORED' if known<H else 'NO_SAMPLED_CHANGE',ego_observed=None,ego_observation_known=False))
     births=[str(t['track_id']) for t in scene['tracks'] if not t['states'][k]['valid'] and any(s['valid'] for s in t['states'][k+1:k+H+1])]
-    out=dict(future_births_unmodelled=births,continuous_clearance_known=False,scenario_id=m['scenario_id'],split=m['split'],source_digest=m['source_digest'],map_digest=mc['source_map_sha256'],cutoff=times[k],sample_times=times[k:k+H+1],resource_id=resource[1] if resource else None,resource_polygon=list(resource[2].exterior.coords) if resource else None,occupancy=rows,signal_transitions=transitions,scope='LOGGED_SAMPLED_GEOMETRY_AND_SIGNAL_NOT_PERMISSION',formal_sc=False,training_allowed=False)
+    out=dict(future_births_unmodelled=births,continuous_clearance_known=False,scenario_id=m['scenario_id'],split=m['split'],source_digest=m['source_digest'],map_digest=mc['source_map_sha256'],static_map_digest=static_map_digest(mc),cutoff=times[k],sample_times=times[k:k+H+1],resource_id=resource[1] if resource else None,resource_polygon=list(resource[2].exterior.coords) if resource else None,occupancy=rows,signal_transitions=transitions,scope='LOGGED_SAMPLED_GEOMETRY_AND_SIGNAL_NOT_PERMISSION',formal_sc=False,training_allowed=False)
     out['digest']=canonical_digest(out);return out
+
+def factual_deceleration_rows(row):
+    """Terminal secant speed-drop proxy. Requires only its two sample endpoints,
+    not all intermediate samples. Not instantaneous acceleration or intent.
+    Use actual sample timestamps when present; keep nominal legacy separate.
+    """
+    ids=row['actor_ids'];inputs=row['inputs'];tar=row['targets'];H=len(inputs['forecast_dt'])
+    if H<6:return
+    time=tar.get('actual_dt',inputs['forecast_dt'])
+    if len(time)!=H:raise ValueError('speed proxy clock length')
+    dt=time[-1]-time[-6]
+    if len(time)!=H or not all(map(math.isfinite,time)) or any(b<=a for a,b in zip(time,time[1:])) or dt<=0:raise ValueError('speed proxy clock')
+    for i,a in enumerate(ids):
+        if a==row['ego_id'] or inputs['category'][i][0]!=1:continue
+        state=inputs['history'][i][-1];speed=math.hypot(*state[4:6]);v=tar['valid'][i];p=tar['xy'][i]
+        if speed<1 or state[-1]!=1:continue
+        if len(v)!=H or len(p)!=H or any(type(x) is not bool for x in v):raise ValueError('speed proxy alignment')
+        known=v[-1] and v[-6]
+        if known and not all(math.isfinite(z) for j in (-1,-6) for z in p[j]):raise ValueError('speed proxy observed endpoint')
+        end=math.dist(p[-1],p[-6])/dt if known else None
+        yield dict(scenario_id=row['scenario_id'],source_digest=row['source_digest'],split=row['split'],actor_id=a,cutoff=row['context']['decision_time_s'],known=known,fully_observed=all(v),end_secant_speed_mps=end,deceleration_proxy=None if end is None else end<=speed-1,clock='ACTUAL_SAMPLE' if 'actual_dt' in tar else 'NOMINAL_LEGACY',scope='FACTUAL_TERMINAL_SECANT_SPEED_NOT_INSTANT_ACCELERATION',training_allowed=bool(row['training_allowed'] and known and 'actual_dt' in tar),formal_sc=False)

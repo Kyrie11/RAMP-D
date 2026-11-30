@@ -38,7 +38,7 @@ class StartTimeResidualAdapter(nn.Module):
     longitudinal correction. Not a physical onset label or an independent actor mode.
     Candidate prefix is an explicit query, never an unobserved actual ego future.
     """
-    def __init__(self,d,raw_dim,hidden=32,*,interval_average=False):
+    def __init__(self,d,raw_dim,hidden=32,*,interval_average=True):
         super().__init__();self.interval_average=interval_average;self.context=nn.Sequential(nn.Linear(d+raw_dim,hidden),nn.SiLU(),nn.Linear(hidden,hidden),nn.SiLU())
         self.step=nn.Sequential(nn.Linear(hidden+6,hidden),nn.SiLU(),nn.Linear(hidden,3))
         with torch.no_grad():self.step[-1].weight[1:].zero_();self.step[-1].bias[1:].zero_();self.step[-1].bias[0].fill_(-4.)

@@ -10,11 +10,11 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'python'))
 from rampd_core.datasets.joint_response_reference import IDS,supervision
 
 def first(frames,k,H,head):
-    def state(f):return f['command']['direction'] if head=='event' else f['observed']['e']
+    def state(f):return (f['command']['version'],f['command']['direction']) if head=='event' else f['observed']['e']
     before=state(frames[k]);mark={None:0,'RED':0,'A':1,'B':2}
     for j in range(1,H+1):
         q=state(frames[k+j])
-        if q!=before:return 1+3*(j-1)+mark[q]
+        if q!=before:return 1+3*(j-1)+mark[q[1] if head=='event' else q]
     return 0
 
 def run(source,out,H=8):
