@@ -72,3 +72,32 @@ def start_time_target(cur,target,valid,eligible):
     if cur.shape!=(*valid.shape[:-1],2) or target.shape!=(*valid.shape,2) or eligible.shape!=valid.shape[:-1] or valid.dtype!=torch.bool or eligible.dtype!=torch.bool:raise ValueError('start time shape/mask')
     mask=valid.all(-1)&eligible;displacement=(torch.where(valid[...,None],target,cur[:,:,None])-cur[:,:,None]).norm(dim=-1);hit=displacement>=.5
     ix=hit.long().argmax(-1)+1;return torch.where(hit.any(-1),ix,0),mask
+
+class ResourceConditionedStartAdapter(StartTimeResidualAdapter):
+    """Optional world-conditioned response candidate; not enabled by default.
+    Context at h must be the *hypothesized start-of-interval* rule, occupancy,
+    awareness and queue context, generated under that same candidate prefix.
+    It is never a realized future label. The caller owns that provenance binding.
+    """
+    def __init__(self,d,raw_dim,context_dim=6,hidden=32):
+        super().__init__(d,raw_dim,hidden);self.context_dim=context_dim
+        self.step=nn.Sequential(nn.Linear(hidden+6+2*context_dim,hidden),nn.SiLU(),nn.Linear(hidden,3))
+        with torch.no_grad():self.step[-1].weight[1:].zero_();self.step[-1].bias[1:].zero_();self.step[-1].bias[0].fill_(-4.)
+    def forward(self,encoded,raw,speed,cv,pred,heading,dt,candidate,vehicle,world_context,context_known):
+        from .public_temporal import hazard_log_probs
+        B,K,A,H,D=pred['xy'].shape;shape=(B,K,A,H,self.context_dim)
+        if D!=2 or world_context.shape!=shape or context_known.shape!=shape or context_known.dtype!=torch.bool:raise ValueError('world context shape/mask')
+        if not torch.isfinite(world_context[context_known]).all():raise ValueError('known world context nonfinite')
+        if dt.shape!=(B,H) or not torch.isfinite(dt).all() or (dt[:,0]<=0).any() or (dt[:,1:]<=dt[:,:-1]).any():raise ValueError('clock')
+        if candidate.shape!=(B,H,3) or heading.shape!=(B,A,2) or vehicle.shape!=(B,A) or vehicle.dtype!=torch.bool:raise ValueError('candidate or actor axes')
+        z=self.context(torch.cat((encoded,raw),-1));r=pred['xy']-cv[:,None];along=(r*heading[:,None,:,None]).sum(-1);mag=r.norm(dim=-1);avg=mag.cumsum(-1)/torch.arange(1,H+1,device=r.device,dtype=r.dtype)
+        rel=((candidate[:,None,:,:2]-cv)/30.)[:,None].expand(B,K,A,H,2);t=dt[:,None,None].expand(B,K,A,H)
+        context=torch.where(context_known,world_context,torch.zeros_like(world_context))
+        feat=torch.cat((z[:,None,:,None].expand(B,K,A,H,-1),along[...,None],mag[...,None],avg[...,None],rel,t[...,None],context,context_known.to(r.dtype)),-1)
+        o=self.step(feat);lp=hazard_log_probs(o[...,0]);cdf=-torch.expm1(torch.nn.functional.logsigmoid(-o[...,0]).cumsum(-1));prior=torch.cat((torch.zeros_like(cdf[...,:1]),cdf[...,:-1]),-1)
+        # Interval-average CDF proxy avoids assigning all endpoint event mass to
+        # the beginning of the interval; this is still a learned correction.
+        a=2*o[...,2].tanh()*(prior+cdf)/2;step=torch.diff(dt,dim=-1,prepend=torch.zeros_like(dt[:,:1]))[:,None,None];dv=a*step;vprior=torch.cat((torch.zeros_like(dv[...,:1]),dv.cumsum(-1)[...,:-1]),-1)
+        displacement=(vprior*step+.5*a*step.square()).cumsum(-1)
+        w=(1-speed).clamp(0,1)*vehicle;delta=w[:,None,:,None,None]*((2*o[...,1].sigmoid()-1)[...,None]*r+displacement[...,None]*heading[:,None,:,None])
+        return dict(xy=pred['xy']+delta,logits=pred['logits']), (pred['logits'].log_softmax(-1)[:,:,None,None]+lp).logsumexp(1)

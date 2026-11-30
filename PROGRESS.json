@@ -797,5 +797,16 @@
     "python": "3.10",
     "simulator_mode": "headless",
     "sumo": "1.20"
+  },
+  "phase7bc_integrated": {
+    "version": "1.0.0.dev0",
+    "report_root": "reports/phase7bc_integrated",
+    "status": "RESTRICTED_CONTINUOUS_POLICY_AND_DECLARED_SOFT_BELIEF",
+    "formal_sc": false,
+    "native_verified": false,
+    "physical_simulator_verified": false,
+    "critical_weights_replayed": 3,
+    "critical_rows_replayed": 120,
+    "resource_conditioned_start_trained": false
   }
 }

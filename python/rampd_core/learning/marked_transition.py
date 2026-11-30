@@ -59,3 +59,26 @@ class ProgressIntervalOccupancy(nn.Module):
         loc,_=self.path(x,m);scale=.03+nn.functional.softplus(self.scale)[None,:,None];a=(-8-loc)/scale;b=(20-loc)/scale
         logp=nn.functional.logsigmoid(b)+nn.functional.logsigmoid(-a)+torch.log(-torch.expm1(a-b));logq=torch.logaddexp(nn.functional.logsigmoid(a),nn.functional.logsigmoid(-b))
         return loc,scale,logp-logq
+
+
+def protocol_marked_log_probs(hazard_logits,mark_logits,allowed_marks):
+    """Prefix first-transition hazard with *proved* legal mark masks.
+    A time slice with no allowed mark has zero event hazard. Unknown must use
+    all possible marks, never a mask guessed from the realized future.
+    Index zero is no transition within horizon, NOT permanent absence.
+    """
+    if hazard_logits.ndim<1 or hazard_logits.shape[-1]<1 or mark_logits.shape!=(*hazard_logits.shape,3) or allowed_marks.shape!=mark_logits.shape or allowed_marks.dtype!=torch.bool:raise ValueError('marked support shape')
+    if not torch.isfinite(hazard_logits).all() or not torch.isfinite(mark_logits).all():raise ValueError('finite raw logits required')
+    possible=allowed_marks.any(-1);survive=torch.where(possible,nn.functional.logsigmoid(-hazard_logits),torch.zeros_like(hazard_logits));log_event=nn.functional.logsigmoid(hazard_logits).masked_fill(~possible,-torch.inf)
+    prior=torch.cat((torch.zeros_like(survive[...,:1]),survive.cumsum(-1)[...,:-1]),-1)
+    # Avoid all -inf softmax (and NaN backward) on impossible time slices.
+    safe=allowed_marks|~possible[...,None];mark=mark_logits.masked_fill(~safe,-torch.inf).log_softmax(-1)
+    joint=(prior+log_event)[...,None]+mark
+    return torch.cat((survive.sum(-1,keepdim=True),joint.flatten(-2)),-1)
+
+
+def marked_prefix(logp,h):
+    """Marginalize later marked events into finite-window survival."""
+    if logp.ndim<1 or (logp.shape[-1]-1)%3 or type(h) is not int or not 1<=h<=(logp.shape[-1]-1)//3:raise ValueError('marked window')
+    if torch.isnan(logp).any() or torch.isposinf(logp).any() or not torch.allclose(logp.logsumexp(-1),torch.zeros_like(logp[...,0]),atol=2e-5):raise ValueError('normalized log probabilities required')
+    return torch.cat((torch.cat((logp[...,:1],logp[...,1+3*h:]),-1).logsumexp(-1,keepdim=True),logp[...,1:1+3*h]),-1)

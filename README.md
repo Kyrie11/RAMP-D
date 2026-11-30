@@ -106,3 +106,6 @@ New reports use `reports/phase7bc_task/`. See `docs/PHASE7BC_TASK_RUNBOOK.md` an
 
 ### Task policy and protocol belief
 New experiments use `reports/phase7bc_policy/` (see `docs/PHASE7BC_POLICY_RUNBOOK.md`). Finite policy search checks full declared support, with a task criticality probe and structural baseline; exact protocol belief fixes the candidate ego action and preserves ambiguous hypotheses. History-conditioned lane ranking and typed signal evidence are optional. No Native or real-world certification claim.
+
+### Integrated restricted policy and behavior likelihood
+See `docs/PHASE7BC_INTEGRATED.md`. The new exact straight-line policy emits six-state trajectories and jerk/steering-rate controls; it is a restricted reference, not full Native SC. The learned motion-noise likelihood does not prune hard support. Resource-conditioned start is an opt-in, untrained interface. New reports use `reports/phase7bc_integrated/`.

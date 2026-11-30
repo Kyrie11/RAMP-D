@@ -50,7 +50,7 @@ def verified_policy_search(game,order,budget=None):
     if budget is None:budget=len(order)
     if type(budget) is not int or budget<1:raise ValueError('budget')
     selected={order[0]};iterations=[]
-    for _ in range(budget):
+    for iteration in range(budget):
         result=game.solve(tuple(sorted(selected)))
         if not result['viable']:
             full=game.solve()
@@ -61,7 +61,8 @@ def verified_policy_search(game,order,budget=None):
         iterations.append(dict(selected=sorted(selected),failed_worlds=fails))
         if not fails:return dict(status='VERIFIED_FINITE_POLICY',iterations=iterations,selected=sorted(selected),policy=result['policies'],replay=replays,formal_sc=False)
         if any(i in selected for i in fails):raise AssertionError('selected policy failed')
-        selected.add(next(i for i in order if i in fails))
+        if iteration+1<budget:
+            selected.add(next(i for i in order if i in fails))
     return dict(status='UNKNOWN_BUDGET',iterations=iterations,selected=sorted(selected),policy=None,formal_sc=False)
 
 

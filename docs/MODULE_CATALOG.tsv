@@ -378,3 +378,11 @@ python/rampd_core/learning/partial_supervision.py	PHASE7BC_POLICY	0	Finite polic
 scripts/run_task_policy_pilot.py	PHASE7BC_POLICY	0	Finite policy, belief or masked-loss pilot.	No Native or real-world authorization.
 scripts/run_protocol_belief.py	PHASE7BC_POLICY	0	Finite policy, belief or masked-loss pilot.	No Native or real-world authorization.
 tests/test_task_policy_search.py	PHASE7BC_POLICY	0	Finite policy, belief or masked-loss pilot.	No Native or real-world authorization.
+python/rampd_core/continuous_corridor_reference.py	PHASE7BC_INTEGRATED	0	Restricted reference or evidence audit.	Not full Native SC or real-world supervision.
+python/rampd_core/learning/behavior_likelihood.py	PHASE7BC_INTEGRATED	0	Restricted reference or evidence audit.	Not full Native SC or real-world supervision.
+scripts/run_continuous_corridor.py	PHASE7BC_INTEGRATED	0	Restricted reference or evidence audit.	Not full Native SC or real-world supervision.
+scripts/replay_continuous_corridor_native.py	PHASE7BC_INTEGRATED	0	Restricted reference or evidence audit.	Not full Native SC or real-world supervision.
+scripts/run_behavior_likelihood.py	PHASE7BC_INTEGRATED	0	Restricted reference or evidence audit.	Not full Native SC or real-world supervision.
+scripts/audit_policy_upload.py	PHASE7BC_INTEGRATED	0	Restricted reference or evidence audit.	Not full Native SC or real-world supervision.
+scripts/plot_map_hypotheses.py	PHASE7BC_INTEGRATED	0	Restricted reference or evidence audit.	Not full Native SC or real-world supervision.
+tests/test_integrated_policy.py	PHASE7BC_INTEGRATED	0	Restricted reference or evidence audit.	Not full Native SC or real-world supervision.
