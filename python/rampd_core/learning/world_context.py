@@ -13,12 +13,19 @@ class ClosureHypothesis:
     effective:float
     expires:float
     receipt_delay:float
+    planned_on:float|None=None
+    planned_off:float|None=None
+    receipt_at:float|None=None
+    delivery_enabled:bool=True
     def __post_init__(self):
         if not self.world_id or not all(math.isfinite(x) for x in (self.effective,self.expires,self.receipt_delay)) or not 0<=self.effective<self.expires or self.receipt_delay<0:raise ValueError('declared closure clock')
+        a=self.effective if self.planned_on is None else self.planned_on;b=self.expires if self.planned_off is None else self.planned_off
+        if not math.isfinite(a) or not math.isfinite(b) or not 0<=a<b:raise ValueError('announced closure clock')
+        if type(self.delivery_enabled) is not bool or (self.receipt_at is not None and (not math.isfinite(self.receipt_at) or self.receipt_at<0)):raise ValueError('receipt clock')
 
 class RegionContext:
     """Six-channel semantic contract. No observed future labels accepted.
-    [perceived entry allowed, forward gap/60, sampled overlap, leader speed/10,
+    [no active perceived stop cue, forward gap/60, sampled overlap, leader speed/10,
      perceived restriction, receipt indicator]. A zero receipt indicator does not
      say an actor has no other possible awareness. No hard permission returned.
     Geometry is ego-local; heading is held as a proxy, not certified footprint.
@@ -44,7 +51,7 @@ class RegionContext:
         # Discrete geometric proxy. Do not infer continuous clearance.
         records=[]
         for l,w in enumerate(self.worlds):
-            on,off,delay=map(lambda x:Q(str(x)),(w.effective,w.expires,w.receipt_delay));actual=on<=t<off;receipt=t>=on+delay;perceived=actual and receipt
+            on,off,delay=map(lambda x:Q(str(x)),(w.effective,w.expires,w.receipt_delay));actual=on<=t<off;pa=Q(str(w.effective if w.planned_on is None else w.planned_on));pb=Q(str(w.expires if w.planned_off is None else w.planned_off));receipt=w.delivery_enabled and t>=(Q(str(w.receipt_at)) if w.receipt_at is not None else pa+delay);perceived=pa<=t<pb and receipt
             for i in range(A):
                 if not bool(self.actor_mask[0,i]):continue
                 x,y=map(float,p[0,l,i].detach());c,s=map(float,heading[0,i]);length,width=map(float,self.dimensions[0,i]);

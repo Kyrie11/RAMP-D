@@ -220,3 +220,23 @@ def enumerate_route_hypotheses(record,lane,*,max_lanes=12,max_paths=8):
             candidate=dict(lane,centerline=line.tolist(),centerline_length_m=segments[-1]['end_m'],route_segments=segments,route_joins=joins,route_stop='MAX_LANES' if len(segments)==max_lanes else 'NO_FURTHER_ACCEPTED_EDGE',scope='MAP_ONLY_ROUTE_HYPOTHESIS_NOT_INTENT_OR_PHYSICAL_SUPPORT')
             if verify_route_source(record,candidate)['ok']:paths.append(candidate)
     return dict(paths=paths,rejected_edges=rejected,unexplored_prefixes=len(stack),depth_cap_reached=any(p['route_stop']=='MAX_LANES' for p in paths),complete_physical_support=False)
+
+
+def rank_task_routes(record,paths,*,goal_xy,goal_radius_m=2.,max_keep=4):
+    """Rank already enumerated source-validated paths by explicit task goal.
+    A geometric goal contact is not a feasible terminal state or route intent.
+    Keep unresolved alternatives separately; never use this as hard support.
+    """
+    import math
+    if type(max_keep) is not int or max_keep<1 or not math.isfinite(goal_radius_m) or goal_radius_m<0:raise ValueError('task route query')
+    goal=np.asarray(goal_xy,float)
+    if goal.shape!=(2,) or not np.isfinite(goal).all():raise ValueError('explicit goal point')
+    scored=[]
+    for p in paths:
+        if not verify_route_source(record,p)['ok']:raise ValueError('unbound route')
+        q=np.asarray(p['centerline'],float);d=np.diff(q,axis=0);l=np.linalg.norm(d,axis=1);good=l>1e-6
+        if not good.any():raise ValueError('degenerate route')
+        u=d[good]/l[good,None];a=np.clip(((goal-q[:-1][good])*u).sum(1),0,l[good]);dist=float(np.linalg.norm(q[:-1][good]+a[:,None]*u-goal,axis=1).min())
+        # Geometric hit dominates extension length; use stable source IDs as final tie break.
+        scored.append((dist>goal_radius_m,dist,float(p['centerline_length_m']),tuple(s['lane_id'] for s in p['route_segments']),p))
+    scored.sort(key=lambda x:x[:4]);return dict(proposals=[dict(path=x[4],goal_distance_m=x[1],goal_geometry_hit=not x[0]) for x in scored[:max_keep]],omitted_ranked_paths=max(0,len(scored)-max_keep),complete_physical_support=False,unique_route_intent_known=False)

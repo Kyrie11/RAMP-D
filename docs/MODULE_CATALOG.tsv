@@ -412,3 +412,16 @@ scripts/probe_persistent_response.py	SCOPED_SUPERVISION_FINALIZATION	0	No full S
 scripts/audit_raw_map_motion.py	SCOPED_SUPERVISION_FINALIZATION	0	No full SC or real-world joint authorization.	Scoped objective and context validation
 scripts/audit_eight_supervision.py	SCOPED_SUPERVISION_FINALIZATION	0	No full SC or real-world joint authorization.	Scoped objective and context validation
 tests/test_supervision_finalization.py	SCOPED_SUPERVISION_FINALIZATION	0	No full SC or real-world joint authorization.	Scoped objective and context validation
+python/rampd_core/datasets/persistent_prior.py	EXISTING_SUPPORT_KEEP	0	Restricted diagnostic or evidence contract; no formal SC authorization.	Phase7BC closure.
+python/rampd_core/datasets/projected_mechanism.py	EXISTING_SUPPORT_KEEP	0	Restricted diagnostic or evidence contract; no formal SC authorization.	Phase7BC closure.
+python/rampd_core/datasets/resource_evidence.py	EXISTING_SUPPORT_KEEP	0	Restricted diagnostic or evidence contract; no formal SC authorization.	Phase7BC closure.
+python/rampd_core/learning/projected_world_context.py	EXISTING_SUPPORT_KEEP	0	Restricted diagnostic or evidence contract; no formal SC authorization.	Phase7BC closure.
+python/rampd_core/restricted_sc_chain.py	EXISTING_SUPPORT_KEEP	0	Restricted diagnostic or evidence contract; no formal SC authorization.	Phase7BC closure.
+scripts/audit_persistent_prior.py	EXISTING_SUPPORT_KEEP	0	Restricted diagnostic or evidence contract; no formal SC authorization.	Phase7BC closure.
+scripts/evaluate_release_challenge.py	EXISTING_SUPPORT_KEEP	0	Restricted diagnostic or evidence contract; no formal SC authorization.	Phase7BC closure.
+scripts/probe_task_route_rank.py	EXISTING_SUPPORT_KEEP	0	Restricted diagnostic or evidence contract; no formal SC authorization.	Phase7BC closure.
+scripts/replay_restricted_sc_chain.py	EXISTING_SUPPORT_KEEP	0	Restricted diagnostic or evidence contract; no formal SC authorization.	Phase7BC closure.
+scripts/run_projected_release_challenges.py	EXISTING_SUPPORT_KEEP	0	Restricted diagnostic or evidence contract; no formal SC authorization.	Phase7BC closure.
+scripts/run_restricted_sc_branch.py	EXISTING_SUPPORT_KEEP	0	Restricted diagnostic or evidence contract; no formal SC authorization.	Phase7BC closure.
+scripts/train_projected_context.py	EXISTING_SUPPORT_KEEP	0	Restricted diagnostic or evidence contract; no formal SC authorization.	Phase7BC closure.
+tests/test_phase7bc_closure.py	EXISTING_SUPPORT_KEEP	0	Restricted diagnostic or evidence contract; no formal SC authorization.	Phase7BC closure.

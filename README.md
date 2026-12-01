@@ -120,3 +120,6 @@ not a real counterfactual label source, and not a Native certificate.
 
 ### Phase7BC Finalize
 Scoped eight-objective arithmetic/evidence checks, persistent response composition stress, marked-window replay, and causal context transfer. See [scope and acceptance](docs/PHASE7BC_FINALIZE.md). No full joint training or formal SC authorization. Native CTest compatibility restored; complete server regression still required.
+
+### Phase7BC Closure
+See `docs/PHASE7BC_CLOSURE.md`. Actual resource-context adapter diagnosis, persistent factorized proposals, roster-aware resource evidence and an independently replayed restricted continuous SC chain (including a branching task). The neural context adapter is not promoted; general SC and full joint training remain unauthorized. New reports use `reports/phase7bc_closure/`.

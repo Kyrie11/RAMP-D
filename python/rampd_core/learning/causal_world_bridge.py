@@ -13,7 +13,7 @@ from .rea_encoder import motion_state_features
 class CausalWorldBridge(nn.Module):
     def __init__(self,factual,start_adapter):
         super().__init__();self.factual=factual;self.start=start_adapter
-    def forward(self,inputs,candidate,*,scene_id,actor_ids,world_ids,context_step,cutoff=0.,relation=None,mode_indices=None,conditional_log_prior=None):
+    def forward(self,inputs,candidate,*,scene_id,actor_ids,world_ids,context_step,cutoff=0.,relation=None,mode_indices=None,conditional_log_prior=None,source_digest=None):
         """context_step(request, previous_xy, previous_velocity) -> (metadata,values,known).
         h=0 is the first interval start. Context may encode only the current
         public or hypothesized state of the same candidate/world, never teacher
@@ -49,6 +49,9 @@ class CausalWorldBridge(nn.Module):
             # Only this candidate prefix is visible to the context provider.
             digest=hashlib.sha256(candidate[:,:h+1].detach().cpu().contiguous().numpy().tobytes()+dt[:,:h+1].detach().cpu().contiguous().numpy().tobytes()).hexdigest()
             request=dict(scene_id=scene_id,actor_ids=tuple(actor_ids),world_ids=tuple(world_ids),step=h,domain="DECLARED_HYPOTHESIS",candidate_digest=digest,cutoff=float(cutoff),interval_start_s=float(cutoff)+(float(dt[0,h-1]) if h else 0.))
+            if source_digest is not None:
+                if not isinstance(source_digest,str) or not source_digest:raise ValueError('source digest')
+                request['source_digest']=source_digest
             if mode_indices is not None:request['base_mode_indices']=tuple(mode_indices)
             meta,x,known=context_step(dict(request),prev.clone(),vel.clone())
             if meta!=request:raise ValueError('context identity/step/domain')
