@@ -744,6 +744,18 @@
     "uploaded_ctest_pass": 3,
     "uploaded_native_python_pass": 1225
   },
+  "phase7bc_conditional": {
+    "curved_conditional_root_rank": 1,
+    "declared_training_active_heads": 5,
+    "factual_following_probe": true,
+    "formal_sc": false,
+    "full_joint_training_allowed": false,
+    "real_closed_loop": false,
+    "real_resource_training_proved": false,
+    "report_root": "reports/phase7bc_conditional",
+    "scoped_teacher_rows": 12,
+    "status": "SCOPED_CONDITIONAL_CURVED_EXECUTION_AND_FIVE_HEAD_DECLARED_PILOT"
+  },
   "phase7bc_converge": {
     "declared_label_replay_pass": true,
     "declared_transition_training_rows": 32256,

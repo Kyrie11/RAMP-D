@@ -126,3 +126,6 @@ See `docs/PHASE7BC_CLOSURE.md`. Actual resource-context adapter diagnosis, persi
 
 ### Phase7BC delivery
 See `docs/PHASE7BC_DELIVERY.md`: source-family mechanism comparison, strict Native prerequisite handling, curved terminal-tail proof and scoped Teacher export. All new reports use `reports/phase7bc_delivery/`. The declared-domain evidence does not authorize full joint training or general SC.
+
+### Phase7BC conditional
+See `docs/PHASE7BC_CONDITIONAL.md` and `docs/PHASE7BC_CONDITIONAL_RUNBOOK.md`. This release adds a real-log history-only following probe, a declared two-world curved conditional policy with Native replay, restricted Teacher labels and a five-head declared training pilot. The declared execution adapter independently checks observation clock, Post containment and inherited completion budget. None of these authorize unrestricted real-road execution, general SC or full eight-head joint training. Keep all new reports under `reports/phase7bc_conditional/`.

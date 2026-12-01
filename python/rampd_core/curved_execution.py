@@ -1,0 +1,39 @@
+"""Declared continuous execution adapter: only replay-verified controls.
+No neural score authorizes actions. A simulated point observation is not a
+real sensor certificate; a violation invalidates the scoped task certificate.
+"""
+from fractions import Fraction as Q
+from .curved_branch_reference import solve,box,INITIAL,PREFIX,TAILS,GOAL
+from .safe_continuation import start_sc_execution,advance_sc_execution,SCExecutionError
+
+class Execution:
+    def __init__(self,certs,initial):
+        # Reverify from the original witnesses; never authorize from a summary.
+        from copy import deepcopy
+        certs=deepcopy(certs)
+        self.report,self.kernel=solve(certs,return_kernel=True)
+        self.certs=certs;self.budget=start_sc_execution(self.kernel,'root');self.time=Q(0);self.branch=None;self.index=0;self.pending=None;self.failed=False;self.done=False;self.current=tuple(initial)
+        self._require(box(INITIAL).contains(initial),'INITIAL_OUTSIDE_SUPPORT')
+    def _require(self,ok,reason):
+        if not ok:self.failed=True;raise SCExecutionError(reason)
+    def next_control(self):
+        self._require(not self.failed and not self.done and self.pending is None,'EXECUTION_NOT_READY')
+        if self.branch is None:cert=self.certs['prefix'][0];u=PREFIX
+        else:cert=self.certs[self.branch][self.index];u=TAILS[self.branch][self.index]
+        self._require(box(cert['initial']).contains(self.current),'STATE_OUTSIDE_CERTIFIED_INITIAL_BOX')
+        self._require(self.budget.remaining_completion_s>=1,'COMPLETION_BUDGET_EXHAUSTED')
+        self.pending=cert;return dict(start=str(self.time),duration='1',jerk=u[0],steering_rate=u[1],remaining_rank=self.budget.remaining_rank,remaining_completion=str(self.budget.remaining_completion_s))
+    def observe(self,time,state,observation):
+        from dataclasses import replace
+        self._require(not self.failed and self.pending is not None and Q(time)==self.time+1,'INVALID_OBSERVATION_CLOCK')
+        self._require(box(self.pending['endpoint']).contains(state),'STATE_OUTSIDE_CERTIFIED_POST')
+        if self.branch is None:
+            self._require(observation in TAILS,'UNKNOWN_PUBLIC_OBSERVATION')
+            self.budget=advance_sc_execution(self.kernel,self.budget,observation,observation);self.branch=observation
+        else:
+            self._require(observation==self.branch,'OBSERVATION_CONTRADICTS_SUPPORT')
+            self.index+=1;self.budget=replace(self.budget,remaining_completion_s=self.budget.remaining_completion_s-1)
+            if self.index==len(TAILS[self.branch]):
+                self._require(box(GOAL).contains(state),'TERMINAL_NOT_ACCEPTED');self.done=True
+        self.time=Q(time);self.current=tuple(state);self.pending=None
+        return dict(time=str(self.time),branch=self.branch,rank=self.budget.remaining_rank,remaining_completion=str(self.budget.remaining_completion_s),done=self.done)
