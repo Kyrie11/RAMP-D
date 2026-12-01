@@ -99,3 +99,43 @@ def curved_rows(certs,receipt=1,*,copies=0):
     from copy import deepcopy
     for i in range(copies):rows[f'upper_copy_{i}']=deepcopy(rows['upper'])
     return rows,policies,r
+
+
+def lazy_verified(worlds,policies,verify,*,budget=None):
+    """Ranked finite PUBLIC policy family, lazy cell oracle.
+
+    The caller must independently establish full support and nonanticipativity
+    of every policy. No precomputed all-pairs table needed. FAIL requires a
+    certified counterexample, UNKNOWN cannot eliminate a policy as infeasible.
+    Early rejection only prunes the current complete policy, never the world.
+    Budget counts actual oracle calls, not probability/score cutoffs.
+    """
+    worlds,policies=tuple(worlds),tuple(policies)
+    if not worlds or not policies or len(set(worlds))!=len(worlds) or len(set(policies))!=len(policies):raise ValueError('complete unique rosters required')
+    if budget is None:budget=len(worlds)*len(policies)
+    if type(budget) is not int or budget<1:raise ValueError('cell budget')
+    cells={};trace=[];rejected=[];unresolved=[];priority=list(worlds)
+    def result(status,policy=None):
+        return dict(status=status,policy=policy,checks=len(cells),full_cell_count=len(worlds)*len(policies),trace=trace,proven_rejected=rejected,unresolved=unresolved,full_support=list(worlds),formal_sc=False)
+    for p in policies:
+        unknown=False;fail=False;witness=[]
+        for w in list(priority):
+            if len(cells)>=budget:return result('UNKNOWN_BUDGET')
+            c=verify(w,p);v=c['verdict']
+            if v not in VERDICTS:raise ValueError('invalid oracle verdict')
+            if v=='PASS':
+                # Preserve the components, not just the worst scalar. No
+                # learned score may replace an independent oracle witness.
+                if not isinstance(c.get('margins'),dict) or not c['margins'] or not all(type(x) in (float,int) and isfinite(x) for x in c['margins'].values()) or type(c.get('completion')) not in (float,int) or not isfinite(c['completion']) or c['completion']<0:raise ValueError('missing positive witness')
+                witness.append(c)
+            cells[w,p]=c;trace.append(dict(world=w,policy=p,verdict=v))
+            if v=='FAIL':
+                rejected.append(p);priority.remove(w);priority.insert(0,w);fail=True;break
+            if v=='UNKNOWN':unknown=True
+        if fail:continue
+        if unknown:unresolved.append(p);continue
+        if len(witness)!=len(worlds):raise AssertionError('incomplete verifier support')
+        keys=set(witness[0]['margins'])
+        if any(set(c['margins'])!=keys for c in witness):raise ValueError('incompatible margin components')
+        r=result('VERIFIED_FINITE_CANDIDATE_POLICY',p);r['certified_component_minima']={k:min(c['margins'][k] for c in witness) for k in sorted(keys)};r['worst_completion']=max(c['completion'] for c in witness);return r
+    return result('INFEASIBLE_FINITE' if len(rejected)==len(policies) else 'UNKNOWN')

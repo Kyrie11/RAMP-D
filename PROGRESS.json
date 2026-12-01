@@ -851,6 +851,22 @@
     "status": "FACTUAL_FROZEN_TYPED_RELATION_PILOT_AND_FINITE_CRITICALITY",
     "version": "1.0.0.dev0"
   },
+  "phase7bc_staged": {
+    "coupled_mark_rows": 16128,
+    "formal_sc": false,
+    "full_joint_training_allowed": false,
+    "local_learning_pass": 174,
+    "local_targeted_pass": 27,
+    "queue_declared_source_runs": 432,
+    "queue_intervention_pairs": 144,
+    "real_simulator_verified": false,
+    "report_root": "reports/phase7bc_staged",
+    "status": "SCOPED_STAGED_OPTIMIZATION_LAZY_CURVE_MOVING_OBSTACLES_STREAMED_FACTUAL_LABELS",
+    "training_schedule_trials": 18,
+    "uploaded_native_full": 1243,
+    "uploaded_parallel_jobs": 14,
+    "version": "1.0.0.dev0"
+  },
   "phase7bc_supervision": {
     "declared_factorial_runs": 216,
     "declared_train_rows": 17136,

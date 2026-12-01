@@ -122,3 +122,49 @@ def raw_sampled_speed_rows(record,horizon=30):
         if v0 is None or v0<1:continue
         known=v1 is not None
         yield dict(scenario_id=m['scenario_id'],source_digest=m['source_digest'],split=m['split'],actor_id=str(t['track_id']),cutoff=times[k],target_time=times[end],initial_speed_mps=v0,terminal_speed_mps=v1,known=known,speed_drop_proxy=None if not known else v1<=v0-1.,scope='LOGGED_SAMPLED_SPEED_DROP_NOT_CAUSE_OR_BRAKE_ONSET',formal_sc=False,training_allowed=m['split']=='training' and known)
+
+
+def raw_queue_context_rows(record,horizon=30):
+    """Offline logged signal/queue associations, NOT verified driver perception.
+    Candidate lanes use only the cutoff geometry. Future labels retain all
+    sampled support; no inference of exact onset or rule-induced causality.
+    """
+    from .public_map_context import map_relations
+    scene=record['scene'];m=scene['manifest'];mc=scene['map_context'];k=m['current_time_index'];times=m['timestamps'];H=min(horizon,len(times)-k-1)
+    if type(horizon) is not int or horizon<1 or H<1 or any(not math.isfinite(t) for t in times) or any(b<=a for a,b in zip(times,times[1:])):raise ValueError('queue clock')
+    if record.get('record_sha256') is not None and record['record_sha256']!=m['source_digest']:raise ValueError('raw identity')
+    tracks={str(t['track_id']):t for t in scene['tracks']}
+    if len(tracks)!=len(scene['tracks']) or any(len(t['states'])!=len(times) for t in tracks.values()):raise ValueError('queue roster')
+    def valid(s):return s['valid'] and all(s.get(z) is not None and math.isfinite(s[z]) for z in ('x','y','vx','vy','heading','length')) and s['length']>0
+    vehicles={i:t for i,t in tracks.items() if t['category']=='vehicle' and valid(t['states'][k])}
+    # Retain current geometric lane hypotheses for every candidate vehicle.
+    side=map_relations(dict(record,scene=dict(scene,tracks=list(vehicles.values()))));by={a['actor_id']:a for a in side['actors']};sig={}
+    for s in mc.get('signals',[]):
+        j=s['timestep'];lane=str(s['lane_id']);state=s['state']
+        if not k<=j<=k+H:continue
+        if not math.isclose(s['timestamp_s'],times[j],rel_tol=0,abs_tol=1e-5):raise ValueError('signal timestamp')
+        d=sig.setdefault(lane,{})
+        if j in d and d[j]!=state:raise ValueError('conflicting signal')
+        d[j]=state
+    for i,t in vehicles.items():
+        s=t['states'][k]
+        if t['is_sdc'] or math.hypot(s['vx'],s['vy'])>=.3:continue
+        a=by[i];lane_ids={q['lane_id'] for q in a['lane_hypotheses']};leaders=[];signals=[];signal_targets=[];c,si=math.cos(s['heading']),math.sin(s['heading'])
+        for j,q in vehicles.items():
+            if j==i:continue
+            b=q['states'][k];dx=b['x']-s['x'];dy=b['y']-s['y'];gap=dx*c+dy*si-(s['length']+b['length'])/2
+            if .5<=gap<=35 and abs(-dx*si+dy*c)<=1.75 and math.cos(b['heading']-s['heading'])>=math.cos(math.radians(25)):
+                shared=sorted(lane_ids&{x['lane_id'] for x in by[j]['lane_hypotheses']});leaders.append(dict(actor_id=j,gap_m=gap,relative_speed_mps=(b['vx']-s['vx'])*c+(b['vy']-s['vy'])*si,shared_lane_hypotheses=shared))
+        for lane in sorted(lane_ids):
+            d=sig.get(lane,{});cur=d.get(k)
+            if cur is None or 'UNKNOWN' in cur:continue
+            values=[None if j not in d or 'UNKNOWN' in d[j] else d[j]!=cur for j in range(k+1,k+H+1)]
+            signals.append(dict(lane_id=lane,current_recorded_state=cur,driver_receipt_known=False));signal_targets.append(dict(lane_id=lane,first_sampled_change=first_sample_support(values)))
+        def start_support(track):
+            cur=track['states'][k];vs=track['states'][k+1:k+H+1]
+            return first_sample_support([math.hypot(v['x']-cur['x'],v['y']-cur['y'])>=.5 if v['valid'] and all(v.get(z) is not None and math.isfinite(v[z]) for z in ('x','y')) else None for v in vs])
+        start=start_support(t);leaders.sort(key=lambda q:(q['gap_m'],q['actor_id']));lead_targets=[]
+        for q in leaders[:4]:
+            lead=vehicles[q['actor_id']];b=lead['states'][k]
+            if math.hypot(b['vx'],b['vy'])<.3:lead_targets.append(dict(actor_id=q['actor_id'],first_sampled_start=start_support(lead)))
+        out=dict(scenario_id=m['scenario_id'],source_digest=m['source_digest'],static_map_digest=side['static_map_digest'],actor_id=i,split=m['split'],cutoff=times[k],sample_times=times[k:k+H+1],lane_hypotheses=sorted(lane_ids),lane_candidates_truncated=a['truncated'],leader_candidates=leaders[:4],leader_candidates_truncated=len(leaders)>4,recorded_signal_hypotheses=signals,targets=dict(first_sampled_start=start,signal_changes=signal_targets,leader_starts=lead_targets),scope='OFFLINE_FACTUAL_QUEUE_AND_LOGGED_SIGNAL_ASSOCIATIONS_NOT_PERCEPTION_OR_CAUSAL',training_allowed=False,formal_sc=False);out['digest']=canonical_digest(out);yield out

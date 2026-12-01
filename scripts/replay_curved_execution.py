@@ -23,23 +23,25 @@ def plant(x,u,d,cert):
         if (i+1)%32==0:points.append(x.tolist())
     return x.tolist(),points
 
-def run(certs,out):
+def run(certs,out,*,worlds_override=None):
     out.mkdir(parents=True,exist_ok=False);episodes=[]
     for true_world in ('upper','lower'):
         for shift in (-1,0,1):
-            x=[shift*.01,shift*.01,shift*.005,2.,0.,0.];ex=Execution(certs,x);trace=[]
+            x=[shift*.01,shift*.01,shift*.005,2.,0.,0.];ex=Execution(certs,x,worlds_override=worlds_override);trace=[]
             while not ex.done:
                 u=ex.next_control();x,points=plant(x,(u['jerk'],u['steering_rate']),(shift*.005,-shift*.005),ex.pending);r=ex.observe(ex.time+1,x,true_world);trace.append(dict(control=u,observation=true_world,post=r,endpoint=x,samples=points))
             episodes.append(dict(world=true_world,shift=shift,trace=trace,accepted=ex.done))
     failures={}
     for name,t,obs,state in [('unknown_observation',1,'UNKNOWN',None),('stale_clock',0,'upper',None),('out_of_support',1,'upper',[99,0,0,2,0,0])]:
-        ex=Execution(certs,[0,0,0,2,0,0]);u=ex.next_control();x,_=plant(ex.current,(u['jerk'],u['steering_rate']),(0,0),ex.pending)
+        ex=Execution(certs,[0,0,0,2,0,0],worlds_override=worlds_override);u=ex.next_control();x,_=plant(ex.current,(u['jerk'],u['steering_rate']),(0,0),ex.pending)
         try:ex.observe(t,state if state is not None else x,obs)
         except SCExecutionError as e:failures[name]=str(e)
         else:raise ValueError('invalid execution accepted')
         try:ex.next_control()
         except SCExecutionError:pass
         else:raise ValueError('invalidated execution continued')
-    r=dict(scope='DECLARED_CURVED_OBSERVATION_CONDITIONAL_EXECUTION_RK4_DIAGNOSTIC',episodes=episodes,rejections=failures,formal_sc=False,real_simulator=False);(out/'summary.json').write_text(json.dumps(r,indent=2));return r
+    r=dict(scope='DECLARED_CURVED_OBSERVATION_CONDITIONAL_EXECUTION_RK4_DIAGNOSTIC',episodes=episodes,rejections=failures,formal_sc=False,real_simulator=False);
+    if worlds_override is not None:r['worlds']=worlds_override
+    (out/'summary.json').write_text(json.dumps(r,indent=2));return r
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--certificates',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();r=run(json.loads(a.certificates.read_text()),a.output);print(len(r['episodes']),r['rejections'])

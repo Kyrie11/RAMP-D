@@ -132,3 +132,8 @@ See `docs/PHASE7BC_CONDITIONAL.md` and `docs/PHASE7BC_CONDITIONAL_RUNBOOK.md`. T
 
 ### Phase7BC parallel
 See `docs/PHASE7BC_PARALLEL.md` and `docs/PHASE7BC_PARALLEL_RUNBOOK.md`. Dependency-aware scoped acceptance, finite policy-family coverage, coherent world proposal diagnostics, replay-labelled task heads and eight-term scope-routed optimization. Outputs use `reports/phase7bc_parallel/`. No default-weight change, general SC or full joint-training authorization.
+
+
+## Phase7BC staged integration
+
+See `docs/PHASE7BC_STAGED_ACCEPTANCE.md` and `docs/PHASE7BC_STAGED_RUNBOOK.md`. The default parallel acceptance root is `reports/phase7bc_staged/`. Scoped diagnostics do not authorize full joint training or general SC.

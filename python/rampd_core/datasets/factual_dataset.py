@@ -40,21 +40,36 @@ def prepare(manifest, output, *, horizon=10, history_steps=11, max_agents=128,ma
     if not all(any(r['split']==s for r in accepted) for s in paths): raise ValueError('one split has no eligible scenes')
     return summary
 
-def load_cache(directory, *, max_rows=1000):
-    directory=Path(directory); manifest=json.loads((directory/'manifest.json').read_text()); summary=json.loads((directory/'summary.json').read_text()); validate_manifest(manifest)
-    if summary['schema']!='rampd.factual_cache.v1' or summary['manifest_sha256']!=canonical_digest(manifest): raise ValueError('cache manifest binding')
-    allow={r['scenario_id']:r for r in manifest['records']}; expected={r['scenario_id'] for r in summary['accepted']}; seen=set(); sets={}
+def cache_metadata(directory):
+    """Preflight both source file hashes and manifest roster before streaming."""
+    directory=Path(directory);manifest=json.loads((directory/'manifest.json').read_text());summary=json.loads((directory/'summary.json').read_text());validate_manifest(manifest)
+    if summary['schema']!='rampd.factual_cache.v1' or summary['manifest_sha256']!=canonical_digest(manifest):raise ValueError('cache manifest binding')
+    allow={r['scenario_id']:r for r in manifest['records']};accepted=summary['accepted'];expected={r['scenario_id']:r for r in accepted}
+    if len(expected)!=len(accepted) or any(sid not in allow or r['split']!=allow[sid]['split'] or r['record_sha256']!=allow[sid]['record_sha256'] for sid,r in expected.items()):raise ValueError('cache accepted identity mismatch')
     for split in ('training','validation'):
-        path=directory/f'{split}.jsonl'
-        if file_sha(path)!=summary['files'][split]: raise ValueError('cache bytes mismatch')
-        rows=[]
-        with path.open() as f:
+        if file_sha(directory/f'{split}.jsonl')!=summary['files'][split]:raise ValueError('cache bytes mismatch')
+    return manifest,summary,expected
+
+
+def iter_cache_rows(directory):
+    """One scene at a time; caller must exhaust iterator before authorizing export.
+    Byte digests bind the cache, not independent proof of raw observation.
+    """
+    directory=Path(directory);manifest,summary,expected=cache_metadata(directory);allow={r['scenario_id']:r for r in manifest['records']};seen=set()
+    for split in ('training','validation'):
+        count=0
+        with (directory/f'{split}.jsonl').open() as f:
             for line in f:
-                if len(rows)>=max_rows: raise ValueError('pilot cache too large; use bounded pilot')
-                r=json.loads(line); sid=r['scenario_id']; e=allow.get(sid)
-                if (e is None or sid in seen or sid not in expected or e['record_sha256']!=r['source_digest'] or e['split']!=split or r['split']!=split or r['training_allowed'] is not (split=='training')): raise ValueError('cache split authorization failure')
-                seen.add(sid); rows.append(r)
-        if not rows: raise ValueError('empty split')
-        sets[split]=rows
-    if seen!=expected: raise ValueError('cache accepted roster mismatch')
-    return sets,summary
+                r=json.loads(line);sid=r['scenario_id'];e=allow.get(sid)
+                if e is None or sid in seen or sid not in expected or e['record_sha256']!=r['source_digest'] or e['split']!=split or r['split']!=split or r['training_allowed'] is not (split=='training'):raise ValueError('cache split authorization failure')
+                seen.add(sid);count+=1;yield split,r
+        if not count:raise ValueError('empty split')
+    if seen!=set(expected):raise ValueError('cache accepted roster mismatch')
+
+
+def load_cache(directory, *, max_rows=1000):
+    sets={s:[] for s in ('training','validation')}
+    for split,r in iter_cache_rows(directory):
+        if len(sets[split])>=max_rows:raise ValueError('pilot cache too large; use bounded pilot')
+        sets[split].append(r)
+    return sets,json.loads((Path(directory)/'summary.json').read_text())

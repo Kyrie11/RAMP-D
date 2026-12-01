@@ -31,6 +31,12 @@ def execute_graph(jobs,out,root,max_workers=2):
                     if name=='native_regression':ok=ok and evidence.get('status')=='CONDITIONAL_NATIVE_AND_FINITE_SUBGATES_ONLY' and evidence.get('full_sc_certified') is False
                     if name=='scored_planner':ok=ok and evidence['reports']['1']['executed_episodes']==6 and evidence['reports']['2']['executed_episodes']==0
                     if name=='eight':ok=ok and len(evidence['first_batch_denominators'])==8 and all(v>0 for v in evidence['first_batch_denominators'].values())
+                    if name in ('staged8','staged32'):ok=ok and len(evidence['results'])==9 and evidence['release_default_weights_changed'] is False and all(all(v['norm']>0 and v['denominator']>0 for v in r['gradient_audit'].values()) for r in evidence['results'])
+                    if name=='lazy_search':ok=ok and evidence['reports']['1']['executed_episodes']==6 and evidence['reports']['2']['comparisons']['score']['status']=='INFEASIBLE_FINITE'
+                    if name=='moving_curve':ok=ok and evidence['executed_episodes']==6 and evidence['collision_lower']>0
+                    if name=='queue_conditions':ok=ok and evidence['source_runs']>0 and len(evidence['results'])==9 and evidence['counts']['validation']['positive']>0
+                    if name=='world_coupling':ok=ok and evidence['metrics']['coupled_unsupported']==0 and evidence['hard_support_reduction_allowed'] is False
+                    if name=='derived_stream':ok=ok and evidence['status']=='SCOPED_DERIVATION_COMPLETE' and all((j.result.parent/n).is_file() for n in evidence['output_sha256'])
                 except (ValueError,KeyError,TypeError):ok=False
             if ok and j.result is not None and j.result.suffix=='.xml':
                 try:
@@ -75,13 +81,22 @@ def graph(root,report,cache,grid,previous,lib=None,build=None):
       'task_heads':Job((py,s/'train_curve_task_heads.py','--certificates',cert,'--output',task),('curve_branch',),(cert,lib),task/'summary.json',native),
       'eight':Job((py,s/'train_scoped_eight.py','--source',source,'--marked',marked,'--world',world,'--task-dir',task,'--certificates',cert,'--output',report/'eight_routed'),('task_heads','reconcile'),grid_files+mark_files+(world/'summary.json',world/'weights.pt',cert,lib),report/'eight_routed/summary.json',native),
       'scored_planner':Job((py,s/'run_scored_curve_planner.py','--certificates',cert,'--task-dir',task,'--output',report/'scored_planner'),('coverage','task_heads'),(cert,lib),report/'scored_planner/summary.json',native),
+      'queue_conditions':Job((py,s/'probe_queue_conditions.py','--source',source/'source_runs.jsonl','--output',report/'queue_conditions'),('integrity',),(source/'source_runs.jsonl',),report/'queue_conditions/summary.json'),
+      'world_coupling':Job((py,s/'audit_world_coupling.py','--source',source,'--marked',marked,'--output',report/'world_coupling'),('integrity',),grid_files+mark_files,report/'world_coupling/summary.json'),
+      'lazy_search':Job((py,s/'probe_lazy_curve_search.py','--certificates',cert,'--task-dir',task,'--output',report/'lazy_search'),('task_heads',),(cert,lib,task/'weights.pt'),report/'lazy_search/summary.json',native),
+      'moving_curve':Job((py,s/'run_moving_curve.py','--certificates',cert,'--output',report/'moving_curve'),('curve_branch',),(cert,lib),report/'moving_curve/summary.json',native),
+      'derived_stream':Job((py,s/'export_derived_supervision.py','--cache',cache,'--manifest',cache/'manifest.json','--raw-split','validation','--limit','50','--queue-context','--output',report/'derived_stream'),('integrity',),cache_files,report/'derived_stream/summary.json'),
       'learning_regression':Job(('bash',s/'validate_learning_pilot.sh'),('integrity',),result=report/'learning_regression/learning.xml',env=(('REPORT_DIR',str(report/'learning_regression')),)),
       'cleanup_regression':Job(('bash',s/'validate_cleanup_regression.sh'),('integrity',),result=report/'cleanup_regression/status.txt',env=(('REPORT_DIR',str(report/'cleanup_regression')),)),
       'native_regression':Job(('bash',s/'validate_native_regression.sh'),nd,(lib,build/'CTestTestfile.cmake'),report/'native_regression/a75_acceptance.json',native+(('REPORT_DIR',str(report/'native_regression')),('RAMPD_RESTRICTED_SOURCE',''),('RAMPD_RESTRICTED_CERTS',''))),
-    });return jobs
+    })
+    for updates in (8,32):
+        name='staged'+str(updates)
+        jobs[name]=Job((py,s/'probe_staged_supervision.py','--source',source,'--marked',marked,'--world',world,'--task-dir',task,'--certificates',cert,'--updates',str(updates),'--output',report/name),('task_heads',),grid_files+mark_files+(world/'summary.json',world/'weights.pt',cert,lib),report/name/'summary.json',native)
+    return jobs
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--root',type=Path,default=Path('/home/senzeyu2/code/RAMP-D'));p.add_argument('--output',type=Path);p.add_argument('--cache',type=Path);p.add_argument('--grid',type=Path);p.add_argument('--previous',type=Path);p.add_argument('--native-lib',type=Path);p.add_argument('--native-build',type=Path);p.add_argument('--jobs',type=int,default=2);p.add_argument('--select',nargs='+');a=p.parse_args();root=a.root.resolve();reports=root/'reports';out=(a.output or reports/'phase7bc_parallel').resolve();out.mkdir(parents=True,exist_ok=False);jobs=graph(root,out,(a.cache or reports/'phase7bc_relation/factual_external').resolve(),(a.grid or reports/'phase7bc_converge').resolve(),(a.previous or reports/'phase7bc_conditional').resolve(),a.native_lib.resolve() if a.native_lib else None,a.native_build.resolve() if a.native_build else None)
+    p=argparse.ArgumentParser();p.add_argument('--root',type=Path,default=Path('/home/senzeyu2/code/RAMP-D'));p.add_argument('--output',type=Path);p.add_argument('--cache',type=Path);p.add_argument('--grid',type=Path);p.add_argument('--previous',type=Path);p.add_argument('--native-lib',type=Path);p.add_argument('--native-build',type=Path);p.add_argument('--jobs',type=int,default=2);p.add_argument('--select',nargs='+');a=p.parse_args();root=a.root.resolve();reports=root/'reports';out=(a.output or reports/'phase7bc_staged').resolve();out.mkdir(parents=True,exist_ok=False);jobs=graph(root,out,(a.cache or reports/'phase7bc_relation/factual_external').resolve(),(a.grid or reports/'phase7bc_converge').resolve(),(a.previous or reports/'phase7bc_conditional').resolve(),a.native_lib.resolve() if a.native_lib else None,a.native_build.resolve() if a.native_build else None)
     if a.select:
         chosen=set(a.select)
         if not chosen<=set(jobs):raise ValueError('unknown job name')

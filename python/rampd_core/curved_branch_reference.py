@@ -29,6 +29,35 @@ def generate(initial,controls):
         out.append(to_dict(r));state=r.endpoint
     return out
 
+def _time_interval(a,b):
+    """Outward binary64 enclosure of exact rational time boundaries."""
+    import math
+    lo,hi=float(a),float(b)
+    if Q(lo)>a:lo=math.nextafter(lo,-math.inf)
+    if Q(hi)<b:hi=math.nextafter(hi,math.inf)
+    return Interval(lo,hi)
+
+
+def obstacle_box(world,a,b,*,inner=False):
+    """Declared translating axis-aligned obstacle. Bounded velocity on each
+    axis (possibly varying) from t=0; outer sweep for separation, inner
+    intersection at a single time for a sufficient collision witness."""
+    import math
+    r=world['obstacle'];vel=world.get('obstacle_velocity')
+    if len(r)!=2 or any(len(x)!=2 or not all(math.isfinite(v) for v in x) or x[0]>=x[1] for x in r):raise ValueError('declared obstacle')
+    a,b=Q(a),Q(b)
+    if a<0 or b<a or inner and a!=b:raise ValueError('obstacle clock')
+    if vel is None:return tuple(tuple(x) for x in r)
+    if len(vel)!=2 or any(len(v)!=2 or not all(math.isfinite(x) for x in v) or v[0]>v[1] for v in vel):raise ValueError('declared obstacle velocity')
+    clock=_time_interval(a,b);out=[]
+    for (lo,hi),v in zip(r,vel):
+        d=Interval(*v)*clock;l=Interval.point(lo)+d;h=Interval.point(hi)+d
+        bounds=(l.hi,h.lo) if inner else (l.lo,h.hi)
+        if bounds[0]>bounds[1]:return None
+        out.append(bounds)
+    return tuple(out)
+
+
 def verify_path(initial,certs,controls,world,offset=Q(0),terminal=False,*,world_override=None,deadline=DEADLINE):
     if len(certs)!=len(controls) or not certs:raise ValueError('path shape')
     w=WORLDS[world] if world_override is None else world_override
@@ -41,7 +70,7 @@ def verify_path(initial,certs,controls,world,offset=Q(0),terminal=False,*,world_
         for seg in z['segments']:
             a,b=(offset+i+Q(*map(int,seg[k])) for k in ('start_time_exact','end_time_exact'));s=box(seg['tube']);f=SweptFootprint(s,GEOM,a,b).aabb;xy=((f.x.lo,f.x.hi),(f.y.lo,f.y.hi))
             road=min(min((Interval.point(x[0])-Interval.point(r[0])).lo,(Interval.point(r[1])-Interval.point(x[1])).lo) for x,r in zip(xy,ROAD))
-            sep=max(gap(x,r) for x,r in zip(xy,w['obstacle']));touch=max(gap(x,r) for x,r in zip(xy,RESOURCE))<=0;permission=not touch or a>=Q(w['opens']);clear=max(gap(x,r) for x,r in zip(w['obstacle'],RESOURCE))>0
+            obstacle=obstacle_box(w,a,b);sep=max(gap(x,r) for x,r in zip(xy,obstacle));touch=max(gap(x,r) for x,r in zip(xy,RESOURCE))<=0;permission=not touch or a>=Q(w['opens']);clear=max(gap(x,r) for x,r in zip(obstacle,RESOURCE))>0
             fr=friction_value_enclosure(s,PARAMS).hi;limits=s.v.lo>=0 and s.v.hi<=4 and s.a.lo>=-2 and s.a.hi<=2 and max(abs(s.delta.lo),abs(s.delta.hi))<=.2 and abs(u[0])<=1 and abs(u[1])<=.1
             row=dict(start=str(a),end=str(b),road_lower=road,collision_lower=sep,friction_upper=fr,permission=permission,other_clear=clear,limits=limits)
             rows.append(row)
@@ -53,22 +82,25 @@ def verify_path(initial,certs,controls,world,offset=Q(0),terminal=False,*,world_
     px,py,psi,*_=end.as_tuple();corner_y=1. if world=='lower' else -1.
     qx=px+Interval.point(3.)*cos(psi)-Interval.point(corner_y)*sin(psi)
     qy=py+Interval.point(3.)*sin(psi)+Interval.point(corner_y)*cos(psi)
-    collision=all(Interval(*r).contains(x) for r,x in zip(w['obstacle'],(qx,qy)))
+    inner=obstacle_box(w,t,t,inner=True);collision=inner is not None and all(Interval(*r).contains(x) for r,x in zip(inner,(qx,qy)))
     return dict(ok=not bad and accepted,endpoint=prev,rows=rows,failed_slabs=len(bad),accepted=accepted,endpoint_collision_proved=collision,body_point_box=[[qx.lo,qx.hi],[qy.lo,qy.hi]])
 
-def solve(certs,receipt=Q(1),*,return_kernel=False):
+def solve(certs,receipt=Q(1),*,return_kernel=False,worlds_override=None):
+    worlds=WORLDS if worlds_override is None else worlds_override
+    if set(worlds)!=set(WORLDS):raise ValueError('world roster')
     receipt=Q(receipt)
     if receipt not in (Q(1),Q(2)):raise ValueError('this declared experiment uses receipt at tick 1 or 2')
     if set(certs)!={'prefix',*TAILS}:raise ValueError('incomplete option witnesses')
     # Exact discrete observation at each decision time; no hidden-world input
     # to the root action. Both worlds share the same prefix certificate.
     if len(certs['prefix'])!=1:raise ValueError('prefix length')
-    prefix={w:verify_path(INITIAL,certs['prefix'],[PREFIX],w) for w in WORLDS}
-    end=certs['prefix'][-1]['endpoint'];checks={o:{w:verify_path(end,certs[o],TAILS[o],w,STEP,True) for w in WORLDS} for o in TAILS}
+    prefix={w:verify_path(INITIAL,certs['prefix'],[PREFIX],w,world_override=worlds[w]) for w in WORLDS}
+    end=certs['prefix'][-1]['endpoint'];checks={o:{w:verify_path(end,certs[o],TAILS[o],w,STEP,True,world_override=worlds[w]) for w in WORLDS} for o in TAILS}
     # Distinguish a proven collision from a merely unresolved verification.
     cross=all(checks[o][w]['endpoint_collision_proved'] for o in TAILS for w in WORLDS if o!=w)
     good=all(prefix[w]['ok'] and checks[w][w]['ok'] for w in WORLDS)
-    report=dict(scope='DECLARED_CURVED_TWO_WORLD_FIXED_STRAIGHT_PREFIX_TWO_STEERING_TAILS_POSITION_DISTURBANCE',receipt=str(receipt),prefix=prefix,checks=checks,formal_sc=False,full_joint_training_allowed=False,restricted_cross_collision_proved=cross,deferral=dict(quantity='FIXED_PREFIX_BRANCH_DECISION_DEFERRAL_IN_DECLARED_OPTION_FAMILY',lower=None,upper=None),status='UNKNOWN')
+    report=dict(scope='DECLARED_CURVED_TWO_WORLD_FIXED_STRAIGHT_PREFIX_TWO_STEERING_TAILS_POSITION_DISTURBANCE' if worlds_override is None else 'DECLARED_CURVED_BOUNDED_TRANSLATING_OBSTACLE_CONDITIONAL_POLICY',receipt=str(receipt),prefix=prefix,checks=checks,formal_sc=False,full_joint_training_allowed=False,restricted_cross_collision_proved=cross,deferral=dict(quantity='FIXED_PREFIX_BRANCH_DECISION_DEFERRAL_IN_DECLARED_OPTION_FAMILY',lower=None,upper=None),status='UNKNOWN')
+    if worlds_override is not None:report['worlds']=worlds
     # Deadline and 3-second fixed tails force n<=1. The option family has
     # no other actions; late receipt prevents selecting distinct tails at t=1.
     # n=0 candidates are not excluded by this proof; don't claim family
@@ -83,7 +115,7 @@ def solve(certs,receipt=Q(1),*,return_kernel=False):
     def atom(w,t,state):return SupportAtom(w+'@'+str(t),box(state),mode={'world':w,'clock':str(t)})
     root_atoms=tuple(atom(w,0,INITIAL) for w in WORLDS);children={w:BeliefCell(w,(atom(w,1,end),)) for w in WORLDS}
     trs=tuple(AtomTransition(a.atom_id,EvidenceVerdict.PROVED,digest(prefix[w]),(ObservationSuccessors(w,children[w].atoms),)) for a,w in zip(root_atoms,WORLDS));act=ActionWitness('STRAIGHT_PREFIX',PREFIX,trs);root=BeliefCell('root',root_atoms,(act,));cells=[root,*children.values()]
-    ctx=SCContract(digest({'worlds':WORLDS,'receipt':str(receipt)}),digest({'step':'1','deadline':'4'}),digest({'certs':certs,'dist':DIST,'road':ROAD,'resource':RESOURCE,'geom':GEOM.__dict__,'params':PARAMS.__dict__}),digest({'goal':GOAL,'clear':True}),STEP,1)
+    ctx=SCContract(digest({'worlds':worlds,'receipt':str(receipt)}),digest({'step':'1','deadline':'4'}),digest({'certs':certs,'dist':DIST,'road':ROAD,'resource':RESOURCE,'geom':GEOM.__dict__,'params':PARAMS.__dict__}),digest({'goal':GOAL,'clear':True}),STEP,1)
     tails=[TerminalTailCertificate(w,digest(TAILS[w]),digest(checks[w][w]),Q(3),ctx.protocol_digest,ctx.clock_digest,ctx.model_digest,ctx.task_digest) for w in WORLDS];tm={t.cell_id:t for t in tails}
     domain=SafeDomain(box([[-2.,14.],[-3.,3.],[-.3,.3],[0.,4.],[-2.,2.],[-.2,.2]]),allowed_modes=(('world',tuple(WORLDS)),),required_mode_fields=('clock','world'),friction=PARAMS)
     def ev(ec,k):return k==ctx and ec.cell==root and ec.action==act and ec.source_atom in root_atoms and ec.transition==trs[root_atoms.index(ec.source_atom)]

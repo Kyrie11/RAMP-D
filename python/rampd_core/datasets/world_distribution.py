@@ -83,3 +83,31 @@ def reaction_prior(runs,profiles):
         if p not in profiles:raise ValueError('unregistered profile')
         counts[p]+=1
     return {p:Q(counts[p]+1,sum(counts.values())+len(profiles)) for p in profiles}
+
+
+def proposal_on_support(probabilities,marks,*,support_complete):
+    """Proposal only: categories not represented by enumerated worlds retain an
+    explicit mass diagnostic. A zero statistical weight is NOT a hard exclusion.
+    When support is incomplete, do not condition away unrepresented mass.
+    """
+    if type(support_complete) is not bool:raise ValueError('support completeness evidence')
+    q=tuple(float(x) for x in probabilities);marks=tuple(marks)
+    if not q or not marks or any(not math.isfinite(x) or x<0 for x in q) or not math.isclose(sum(q),1,rel_tol=1e-6,abs_tol=1e-8) or any(type(x) is not int or not 0<=x<len(q) for x in marks):raise ValueError('mark proposal contract')
+    # Normalize tiny arithmetic drift only. Support depends on identities,
+    # never on whether a particular world has positive soft weight.
+    q=tuple(x/sum(q) for x in q);allowed=set(marks);mass=sum(q[i] for i in allowed);missing=sum(q[i] for i in range(len(q)) if i not in allowed)
+    return dict(allowed_marks=sorted(allowed),unrepresented_mass=missing,proposed_mark_probabilities=[q[i]/mass if i in allowed else 0. for i in range(len(q))] if support_complete and mass>0 else None,status='CONDITIONAL_PROPOSAL_ONLY' if support_complete and mass>0 else 'UNKNOWN_INCOMPLETE_OR_ZERO_MASS',hard_support_unchanged=True)
+
+
+def coupled_mark_mass(event,observation,weights):
+    """Return the exact empirical joint mark table and the independent product's
+    mass on absent combinations. Enumerated world support includes zero weight
+    worlds. Inputs are hypothetical marks from the SAME world path.
+    """
+    from collections import defaultdict
+    e,o,w=tuple(event),tuple(observation),tuple(weights)
+    if not e or len(e)!=len(o) or len(e)!=len(w) or any(type(i) is not int or i<0 for i in e+o) or any(not math.isfinite(float(p)) or p<0 for p in w) or not math.isclose(float(sum(w)),1,rel_tol=1e-8,abs_tol=1e-10):raise ValueError('coupled mark roster')
+    joint=defaultdict(float);a=defaultdict(float);b=defaultdict(float)
+    for i,j,p in zip(e,o,w):joint[i,j]+=float(p);a[i]+=float(p);b[j]+=float(p)
+    unsupported=sum(p*q for i,p in a.items() for j,q in b.items() if (i,j) not in joint)
+    return dict(joint=dict(joint),independent_unsupported_mass=unsupported,world_support_size=len(e))

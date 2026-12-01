@@ -7,11 +7,13 @@ from .curved_branch_reference import solve,box,INITIAL,PREFIX,TAILS,GOAL
 from .safe_continuation import start_sc_execution,advance_sc_execution,SCExecutionError
 
 class Execution:
-    def __init__(self,certs,initial):
+    def __init__(self,certs,initial,*,worlds_override=None):
         # Reverify from the original witnesses; never authorize from a summary.
         from copy import deepcopy
         certs=deepcopy(certs)
-        self.report,self.kernel=solve(certs,return_kernel=True)
+        proof=solve(certs,return_kernel=True,worlds_override=deepcopy(worlds_override))
+        if not isinstance(proof,tuple) or proof[0]['status']!='VERIFIED_RESTRICTED_CURVED_CONDITIONAL_POLICY':raise SCExecutionError('UNVERIFIED_EXECUTION_SUPPORT')
+        self.report,self.kernel=proof
         self._certs=certs;self.budget=start_sc_execution(self.kernel,'root');self.time=Q(0);self.branch=None;self.index=0;self._pending=None;self.failed=False;self.done=False;self.current=tuple(initial)
         self._require(box(INITIAL).contains(initial),'INITIAL_OUTSIDE_SUPPORT')
     @property
