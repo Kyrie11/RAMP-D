@@ -33,7 +33,7 @@ def factual_motion_rows(row):
         # Stronger discrete support also retains later valid samples across holes.
         if any(v and (len(p)!=2 or not all(map(math.isfinite,p))) for p,v in zip(xy,valid)):raise ValueError('valid displacement sample')
         sample_support=first_sample_support([math.dist(s[:2],p)>=.5 if v else None for p,v in zip(xy,valid)])
-        yield dict(scenario_id=row['scenario_id'],source_digest=row['source_digest'],split=row['split'],actor_id=a,cutoff=row['context']['decision_time_s'],horizon=H,**q,all_sample_support=sample_support,scope='FACTUAL_SAMPLED_DISPLACEMENT_NOT_INTENT',training_allowed=row['training_allowed'] and q['known'],formal_sc=False)
+        yield dict(scenario_id=row['scenario_id'],source_digest=row['source_digest'],split=row['split'],actor_id=a,cutoff=row['context']['decision_time_s'],horizon=H,**q,all_sample_support=sample_support,all_sample_support_training_allowed=bool(row['training_allowed'] and sample_support['known'] and not all(sample_support['allowed'])),scope='FACTUAL_SAMPLED_DISPLACEMENT_NOT_INTENT',training_allowed=row['training_allowed'] and q['known'],formal_sc=False)
 
 def raw_geometry_labels(record,horizon=30,radius=60):
     from shapely.geometry import Polygon,Point
@@ -106,3 +106,19 @@ def factual_deceleration_rows(row):
         if known and not all(math.isfinite(z) for j in (-1,-6) for z in p[j]):raise ValueError('speed proxy observed endpoint')
         end=math.dist(p[-1],p[-6])/dt if known else None
         yield dict(scenario_id=row['scenario_id'],source_digest=row['source_digest'],split=row['split'],actor_id=a,cutoff=row['context']['decision_time_s'],known=known,fully_observed=all(v),end_secant_speed_mps=end,deceleration_proxy=None if end is None else end<=speed-1,clock='ACTUAL_SAMPLE' if 'actual_dt' in tar else 'NOMINAL_LEGACY',scope='FACTUAL_TERMINAL_SECANT_SPEED_NOT_INSTANT_ACCELERATION',training_allowed=bool(row['training_allowed'] and known and 'actual_dt' in tar),formal_sc=False)
+
+
+def raw_sampled_speed_rows(record,horizon=30):
+    """Direct logged velocity magnitude drop when valid; distinct from cached
+    terminal chord speed. No assumed cause, instantaneous braking or CF label."""
+    scene=record['scene'];m=scene['manifest'];k=m['current_time_index'];times=m['timestamps'];end=min(k+horizon,len(times)-1)
+    if type(horizon) is not int or horizon<1 or not 0<=k<end<len(times) or any(not math.isfinite(t) for t in times) or any(b<=a for a,b in zip(times,times[1:])):raise ValueError('speed sample clock')
+    def speed(s):
+        return math.hypot(s['vx'],s['vy']) if s['valid'] and all(s.get(z) is not None and math.isfinite(s[z]) for z in ('vx','vy')) else None
+    for t in scene['tracks']:
+        if t['is_sdc'] or t['category']!='vehicle':continue
+        if len(t['states'])!=len(times):raise ValueError('speed roster')
+        a,b=t['states'][k],t['states'][end];v0=speed(a);v1=speed(b)
+        if v0 is None or v0<1:continue
+        known=v1 is not None
+        yield dict(scenario_id=m['scenario_id'],source_digest=m['source_digest'],split=m['split'],actor_id=str(t['track_id']),cutoff=times[k],target_time=times[end],initial_speed_mps=v0,terminal_speed_mps=v1,known=known,speed_drop_proxy=None if not known else v1<=v0-1.,scope='LOGGED_SAMPLED_SPEED_DROP_NOT_CAUSE_OR_BRAKE_ONSET',formal_sc=False,training_allowed=m['split']=='training' and known)

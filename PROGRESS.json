@@ -749,6 +749,18 @@
     "uploaded_native_full_shard_tests": 1211,
     "version": "1.0.0.dev0"
   },
+  "phase7bc_finalize": {
+    "declared_runs_replayed": 432,
+    "formal_sc": false,
+    "full_joint_training_allowed": false,
+    "local_targeted_tests": 156,
+    "marked_weights_replayed": 12,
+    "native_full_regression_pass": false,
+    "native_server_ctest_passed": 3,
+    "native_server_ode_segments": 20,
+    "status": "SCOPED_EIGHT_LOSS_ARITHMETIC_PASS_NOT_FINAL_TRAINING_AUTHORIZATION",
+    "transition_rows_replayed": 48384
+  },
   "phase7bc_integrated": {
     "critical_rows_replayed": 120,
     "critical_weights_replayed": 3,

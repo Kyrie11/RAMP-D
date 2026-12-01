@@ -55,7 +55,7 @@ def rollout(*,family,wait,ack,release,reaction,steps=120,green=16,policy=None,in
 
 def supervision(run,split):
     """Exact replay gate; labels conditional on world, never public hidden truth."""
-    if split not in ('training','validation'):raise ValueError('split')
+    if split not in ('training','validation') or (run['family']<6)!=(split=='training'):raise ValueError('split/family')
     cfg={k:run[k] for k in ('family','wait','ack','release','reaction','green','steps')}
     cfg['initial_ack']=run.get('initial_ack',0)
     if rollout(**cfg)!=run:raise ValueError('source replay mismatch')

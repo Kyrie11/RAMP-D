@@ -15,6 +15,7 @@ def public_frame(frame):
     return (tuple(frame['state'][i] for i in IDS),frame['observed']['e'])
 
 def first_mark(frames,k,h,head):
+    if head not in ('event','observation') or type(k) is not int or type(h) is not int or not 0<=k<k+h<len(frames):raise ValueError('mark query')
     # Command changes include version, not just color. Distinguish this target
     # from permission or actual legal effectivity. Observation is Ego signal.
     def state(f):return (f['command']['version'],f['command']['direction']) if head=='event' else f['observed']['e']
@@ -37,6 +38,9 @@ class JointWorldDistribution:
         for r in self.runs:
             if r['digest']!=canonical_digest({k:v for k,v in r.items() if k!='digest'}):raise ValueError('path digest')
             if len(r['frames'])!=r['steps']:raise ValueError('horizon')
+            # Exact filtering is only for independently replayable declared paths.
+            cfg={k:r[k] for k in ('family','wait','ack','release','reaction','green','steps')};cfg['initial_ack']=r.get('initial_ack',0)
+            if r!=rollout(**cfg):raise ValueError('not an exact declared source path')
         for k in CONFIG:
             if len({r[k] for r in self.runs})!=1:raise ValueError('mixed candidate/context '+k)
         p=[Q(1,n)]*n if prior is None else list(map(Q,prior))

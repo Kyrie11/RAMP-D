@@ -1,3 +1,4 @@
+import math
 """Pure training tests; mock raw Scenario decoder only in unit fixtures.
 No fixture is a real data or safety certificate.
 """
@@ -394,12 +395,16 @@ def test_causal_world_bridge_real_model_fixture(source):
     f=features(source)[0];b=collate([f]);x=b['inputs'];A=len(f['actor_ids']);K=3;H=b['candidate'].shape[1]
     model=FactualJointModel(d=16,modes=K,neighbors=4,motion_context=True,local_history=True).eval();adapter=ResourceConditionedStartAdapter(16,motion_state_features(x).shape[-1]);bridge=CausalWorldBridge(model,adapter)
     ids=tuple(f['actor_ids']);worlds=('a','b','c');meta=lambda h:dict(scene_id=f['scenario_id'],actor_ids=ids,world_ids=worlds,step=h,domain='DECLARED_HYPOTHESIS')
-    calls=[]
+    calls=[];digests=[]
     def provider(request,p,v):
-        calls.append(p.clone());q=torch.zeros(1,K,A,6);q[...,0]=p[...,0]/30;return request,q,torch.ones_like(q,dtype=torch.bool)
+        calls.append(p.clone());digests.append(request["candidate_digest"]);q=torch.zeros(1,p.shape[1],A,6);q[...,0]=p[...,0]/30;return request,q,torch.ones_like(q,dtype=torch.bool)
     with torch.no_grad():
         base=model(x,b['candidate']);out=bridge(x,b['candidate'],scene_id=f['scenario_id'],actor_ids=ids,world_ids=worlds,context_step=provider)
         assert torch.equal(base['xy'][:,:,1:],out['xy'][:,:,1:]);assert torch.equal(out['xy'][:,:,0],b['candidate'][:,None,:,:2].expand(1,K,H,2));assert torch.equal(calls[1],out['xy'][...,0,:]);assert torch.equal(base['logits'],out['logits'])
-        adapter.step[-1].weight.fill_(.2);calls.clear();q=bridge(x,b['candidate'],scene_id=f['scenario_id'],actor_ids=ids,world_ids=worlds,context_step=provider)
-        candidate=b['candidate'].clone();candidate[:,3:]+=10;r=bridge(x,candidate,scene_id=f['scenario_id'],actor_ids=ids,world_ids=worlds,context_step=provider);assert torch.allclose(q['xy'][...,:3,:],r['xy'][...,:3,:],atol=1e-6)
+        adapter.step[-1].weight.fill_(.2);calls.clear();digests.clear();q=bridge(x,b['candidate'],scene_id=f['scenario_id'],actor_ids=ids,world_ids=worlds,context_step=provider)
+        d=digests.copy();digests.clear();candidate=b['candidate'].clone();candidate[:,3:,:2]+=10;r=bridge(x,candidate,scene_id=f['scenario_id'],actor_ids=ids,world_ids=worlds,context_step=provider);assert torch.allclose(q['xy'][...,:3,:],r['xy'][...,:3,:],atol=1e-6);assert d[:3]==digests[:3]
+        expanded=bridge(x,b['candidate'],scene_id=f['scenario_id'],actor_ids=ids,world_ids=('a0','a1','b0','b1','c0','c1'),context_step=provider,mode_indices=[0,0,1,1,2,2],conditional_log_prior=torch.full((6,),-math.log(2)))
+        assert torch.allclose(expanded['xy'],q['xy'].repeat_interleave(2,1),atol=1e-6);assert torch.allclose(expanded['logits'].softmax(-1).reshape(1,3,2).sum(-1),q['logits'].softmax(-1),atol=1e-6)
+        wrong=candidate.clone();wrong[...,2]+=1
+        with pytest.raises(ValueError):bridge(x,wrong,scene_id=f['scenario_id'],actor_ids=ids,world_ids=worlds,context_step=provider)
         with pytest.raises(ValueError):bridge(x,candidate,scene_id=f['scenario_id'],actor_ids=ids,world_ids=worlds,context_step=lambda request,p,v: ({**request,'step':request['step']+1},torch.zeros(1,K,A,6),torch.ones(1,K,A,6,dtype=torch.bool)))

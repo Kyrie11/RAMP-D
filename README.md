@@ -117,3 +117,6 @@ See `docs/PHASE7BC_SUPERVISION.md` for scope, commands and exits. The factual
 checkpoint remains frozen. The new declared response rollout is a restricted
 conditional transition experiment; it is not the complete trained REA decoder,
 not a real counterfactual label source, and not a Native certificate.
+
+### Phase7BC Finalize
+Scoped eight-objective arithmetic/evidence checks, persistent response composition stress, marked-window replay, and causal context transfer. See [scope and acceptance](docs/PHASE7BC_FINALIZE.md). No full joint training or formal SC authorization. Native CTest compatibility restored; complete server regression still required.

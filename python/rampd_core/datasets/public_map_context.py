@@ -96,8 +96,10 @@ def bind_public_lane_signals(sidecar, observations):
     from fractions import Fraction as Q
     from copy import deepcopy
     out=deepcopy(sidecar);cutoff=Q(str(out['cutoff']));by_lane={}
+    if 'digest' in out and out['digest']!=canonical_digest({k:v for k,v in out.items() if k!='digest'}):raise ValueError('sidecar digest')
     for o in observations:
         if o.get('scenario_id')!=out['scenario_id']:raise ValueError('signal scene identity')
+        if 'source_digest' in out and o.get('source_digest')!=out['source_digest']:raise ValueError('signal source record binding')
         # Null raw map hashes are common for WOMD. Null equality is NOT identity.
         if out.get('source_map_sha256') is not None:
             if o.get('source_map_sha256')!=out['source_map_sha256']:raise ValueError('signal source identity')

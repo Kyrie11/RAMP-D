@@ -405,3 +405,10 @@ scripts/probe_causal_world_bridge.py	DECLARED_OR_FACTUAL_PARTIAL_SUPERVISION	0	S
 scripts/run_joint_world_distribution.py	DECLARED_OR_FACTUAL_PARTIAL_SUPERVISION	0	Scoped; no full SC or real-world joint training authorization.	Joint-world convergence and label binding
 scripts/train_public_marked_grid.py	DECLARED_OR_FACTUAL_PARTIAL_SUPERVISION	0	Scoped; no full SC or real-world joint training authorization.	Joint-world convergence and label binding
 tests/test_world_convergence.py	DECLARED_OR_FACTUAL_PARTIAL_SUPERVISION	0	Scoped; no full SC or real-world joint training authorization.	Joint-world convergence and label binding
+python/rampd_core/learning/world_context.py	SCOPED_SUPERVISION_FINALIZATION	0	No full SC or real-world joint authorization.	Scoped objective and context validation
+python/rampd_core/learning/supervision_objectives.py	SCOPED_SUPERVISION_FINALIZATION	0	No full SC or real-world joint authorization.	Scoped objective and context validation
+scripts/replay_marked_windows.py	SCOPED_SUPERVISION_FINALIZATION	0	No full SC or real-world joint authorization.	Scoped objective and context validation
+scripts/probe_persistent_response.py	SCOPED_SUPERVISION_FINALIZATION	0	No full SC or real-world joint authorization.	Scoped objective and context validation
+scripts/audit_raw_map_motion.py	SCOPED_SUPERVISION_FINALIZATION	0	No full SC or real-world joint authorization.	Scoped objective and context validation
+scripts/audit_eight_supervision.py	SCOPED_SUPERVISION_FINALIZATION	0	No full SC or real-world joint authorization.	Scoped objective and context validation
+tests/test_supervision_finalization.py	SCOPED_SUPERVISION_FINALIZATION	0	No full SC or real-world joint authorization.	Scoped objective and context validation
