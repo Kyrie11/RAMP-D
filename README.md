@@ -123,3 +123,6 @@ Scoped eight-objective arithmetic/evidence checks, persistent response compositi
 
 ### Phase7BC Closure
 See `docs/PHASE7BC_CLOSURE.md`. Actual resource-context adapter diagnosis, persistent factorized proposals, roster-aware resource evidence and an independently replayed restricted continuous SC chain (including a branching task). The neural context adapter is not promoted; general SC and full joint training remain unauthorized. New reports use `reports/phase7bc_closure/`.
+
+### Phase7BC delivery
+See `docs/PHASE7BC_DELIVERY.md`: source-family mechanism comparison, strict Native prerequisite handling, curved terminal-tail proof and scoped Teacher export. All new reports use `reports/phase7bc_delivery/`. The declared-domain evidence does not authorize full joint training or general SC.

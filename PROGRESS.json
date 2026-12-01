@@ -763,6 +763,17 @@
     "uploaded_native_full_shard_tests": 1211,
     "version": "1.0.0.dev0"
   },
+  "phase7bc_delivery": {
+    "curved_world_slabs": 192,
+    "formal_sc": false,
+    "full_joint_training_allowed": false,
+    "mechanism_pairs": 116,
+    "real_world_training_allowed": false,
+    "report_root": "reports/phase7bc_delivery",
+    "scoped_teacher_rows": 16,
+    "status": "SCOPED_CURVED_TAIL_AND_MECHANISM_DIAGNOSTIC",
+    "version": "1.0.0.dev0"
+  },
   "phase7bc_finalize": {
     "declared_runs_replayed": 432,
     "formal_sc": false,

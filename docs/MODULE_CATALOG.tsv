@@ -425,3 +425,11 @@ scripts/run_projected_release_challenges.py	EXISTING_SUPPORT_KEEP	0	Restricted d
 scripts/run_restricted_sc_branch.py	EXISTING_SUPPORT_KEEP	0	Restricted diagnostic or evidence contract; no formal SC authorization.	Phase7BC closure.
 scripts/train_projected_context.py	EXISTING_SUPPORT_KEEP	0	Restricted diagnostic or evidence contract; no formal SC authorization.	Phase7BC closure.
 tests/test_phase7bc_closure.py	EXISTING_SUPPORT_KEEP	0	Restricted diagnostic or evidence contract; no formal SC authorization.	Phase7BC closure.
+python/rampd_core/learning/mechanism_response.py	SCOPED_DELIVERY	0	Keep as scoped diagnostic or proof reference; no full joint authorization.	Phase7BC delivery.
+python/rampd_core/curved_tail_reference.py	SCOPED_DELIVERY	0	Keep as scoped diagnostic or proof reference; no full joint authorization.	Phase7BC delivery.
+scripts/check_planning_paths.py	SCOPED_DELIVERY	0	Keep as scoped diagnostic or proof reference; no full joint authorization.	Phase7BC delivery.
+scripts/train_mechanism_response.py	SCOPED_DELIVERY	0	Keep as scoped diagnostic or proof reference; no full joint authorization.	Phase7BC delivery.
+scripts/replay_mechanism_response.py	SCOPED_DELIVERY	0	Keep as scoped diagnostic or proof reference; no full joint authorization.	Phase7BC delivery.
+scripts/run_curved_tail.py	SCOPED_DELIVERY	0	Keep as scoped diagnostic or proof reference; no full joint authorization.	Phase7BC delivery.
+scripts/export_scoped_teacher.py	SCOPED_DELIVERY	0	Keep as scoped diagnostic or proof reference; no full joint authorization.	Phase7BC delivery.
+tests/test_phase7bc_delivery.py	SCOPED_DELIVERY	0	Keep as scoped diagnostic or proof reference; no full joint authorization.	Phase7BC delivery.
