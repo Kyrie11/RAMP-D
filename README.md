@@ -129,3 +129,6 @@ See `docs/PHASE7BC_DELIVERY.md`: source-family mechanism comparison, strict Nati
 
 ### Phase7BC conditional
 See `docs/PHASE7BC_CONDITIONAL.md` and `docs/PHASE7BC_CONDITIONAL_RUNBOOK.md`. This release adds a real-log history-only following probe, a declared two-world curved conditional policy with Native replay, restricted Teacher labels and a five-head declared training pilot. The declared execution adapter independently checks observation clock, Post containment and inherited completion budget. None of these authorize unrestricted real-road execution, general SC or full eight-head joint training. Keep all new reports under `reports/phase7bc_conditional/`.
+
+### Phase7BC parallel
+See `docs/PHASE7BC_PARALLEL.md` and `docs/PHASE7BC_PARALLEL_RUNBOOK.md`. Dependency-aware scoped acceptance, finite policy-family coverage, coherent world proposal diagnostics, replay-labelled task heads and eight-term scope-routed optimization. Outputs use `reports/phase7bc_parallel/`. No default-weight change, general SC or full joint-training authorization.

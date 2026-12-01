@@ -29,9 +29,13 @@ def generate(initial,controls):
         out.append(to_dict(r));state=r.endpoint
     return out
 
-def verify_path(initial,certs,controls,world,offset=Q(0),terminal=False):
+def verify_path(initial,certs,controls,world,offset=Q(0),terminal=False,*,world_override=None,deadline=DEADLINE):
     if len(certs)!=len(controls) or not certs:raise ValueError('path shape')
-    w=WORLDS[world];prev=initial;rows=[];bad=[]
+    w=WORLDS[world] if world_override is None else world_override
+    if world not in WORLDS or Q(deadline)<=0 or Q(w['opens'])<0:raise ValueError('declared task clock')
+    import math
+    if len(w['obstacle'])!=2 or any(len(r)!=2 or not all(math.isfinite(x) for x in r) or r[0]>=r[1] for r in w['obstacle']):raise ValueError('declared obstacle')
+    prev=initial;rows=[];bad=[]
     for i,(z,u) in enumerate(zip(certs,controls)):
         if (not replay_certificate(z).ok or z['initial']!=prev or z['control']!=[[v,v] for v in u] or z['derivative_disturbance']!=DIST or z['params']!=PARAMS.__dict__ or Q(float.fromhex(z['horizon_hex']))!=STEP):raise ValueError('Native witness linkage')
         for seg in z['segments']:
@@ -43,7 +47,7 @@ def verify_path(initial,certs,controls,world,offset=Q(0),terminal=False):
             rows.append(row)
             if not (road>=0 and sep>0 and fr<=1 and limits and permission and clear):bad.append(row)
         prev=z['endpoint']
-    t=offset+len(certs);end=box(prev);accepted=not terminal or (box(GOAL).contains(end) and SweptFootprint(end,GEOM,t,t).aabb.x.lo>RESOURCE[0][1] and t<=DEADLINE)
+    t=offset+len(certs);end=box(prev);accepted=not terminal or (box(GOAL).contains(end) and SweptFootprint(end,GEOM,t,t).aabb.x.lo>RESOURCE[0][1] and t<=Q(deadline))
     # A fixed body point inside the obstacle for ALL endpoint states is a
     # sufficient collision witness (not merely overlap of outer footprints).
     px,py,psi,*_=end.as_tuple();corner_y=1. if world=='lower' else -1.

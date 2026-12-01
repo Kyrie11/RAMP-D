@@ -818,6 +818,17 @@
     "report_root": "reports/phase7bc_marked",
     "status": "LOCAL_DECLARED_AND_FACTUAL_DIAGNOSTIC_NATIVE_PENDING"
   },
+  "phase7bc_parallel": {
+    "curved_candidate_rows": 162,
+    "default_weights_changed": false,
+    "formal_sc": false,
+    "full_joint_training_allowed": false,
+    "physical_simulator_verified": false,
+    "report_root": "reports/phase7bc_parallel",
+    "scoped_optimizer_terms": 8,
+    "status": "SCOPED_PARALLEL_INTEGRATION_DIAGNOSTIC",
+    "version": "1.0.0.dev0"
+  },
   "phase7bc_policy": {
     "critical_head_default": false,
     "native_sc": false,
