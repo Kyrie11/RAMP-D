@@ -62,7 +62,7 @@ def run(args):
         binding='DECLARED_FIXTURE_NOT_REAL';family='gaussian';split_gate=None
     else:
         if not args.cache or not args.run or not args.original_cache:raise ValueError('cache, original-cache, run required')
-        sets,summary=load_cache(args.cache);r=json.loads((args.run/'training.jsonl').read_text());old=json.loads((args.original_cache/'summary.json').read_text());w=args.run/'weights.pt';settings=r['settings'];
+        sets,summary=load_cache(args.cache);r=json.loads((args.run/'training_report.json').read_text());old=json.loads((args.original_cache/'summary.json').read_text());w=args.run/'weights.pt';settings=r['settings'];
         if file_sha(w)!=r['weights_sha256'] or file_sha(args.original_cache/'summary.json')!=r['cache_summary_sha256'] or old['manifest_sha256']!=r['cache_manifest_sha256'] or old['settings']!=summary['settings']:raise ValueError('checkpoint/cache binding')
         old_manifest,_,_=cache_metadata(args.original_cache);new_manifest,_,_=cache_metadata(args.cache);split_gate=validate_external_evaluation(old_manifest,new_manifest);family=settings.get('objective','gaussian')
         base=FactualJointModel(settings['d'],settings['modes'],settings['neighbors'],**{k:settings.get(k,False) for k in ('motion_context','soft_gate','query_modes','local_history','anchor_cv','trajectory_modes')});base.load_state_dict(torch.load(w,map_location='cpu',weights_only=True));binding=file_sha(w)
