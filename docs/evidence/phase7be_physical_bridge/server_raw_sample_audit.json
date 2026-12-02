@@ -1,0 +1,20 @@
+{
+  "status": "BOUNDED_RAW_REPLAY_PASS_NOT_TRAINING_AUTHORIZATION",
+  "counts": {
+    "anchors": 240,
+    "sampled_contacts_checked": 214582,
+    "response_rows": 5672,
+    "training/exact_first_bin": 2029,
+    "training/horizon_ambiguous": 832,
+    "training/uninformative": 28,
+    "training/missing_state_samples": 12237,
+    "validation/exact_first_bin": 2005,
+    "validation/horizon_ambiguous": 805,
+    "validation/uninformative": 25,
+    "validation/missing_state_samples": 11366
+  },
+  "scenes": 40,
+  "export_consistency": "EXPORTED_CONSISTENCY_PASS_NOT_RAW_LABEL_OR_TRAINING_AUTHORIZATION",
+  "training_allowed": false,
+  "formal_sc": false
+}

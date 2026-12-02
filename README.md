@@ -139,3 +139,5 @@ See `docs/PHASE7BC_PARALLEL.md` and `docs/PHASE7BC_PARALLEL_RUNBOOK.md`. Depende
 See `docs/PHASE7BC_STAGED_ACCEPTANCE.md` and `docs/PHASE7BC_STAGED_RUNBOOK.md`. The default parallel acceptance root is `reports/phase7bc_staged/`. Scoped diagnostics do not authorize full joint training or general SC.
 
 Phase 7BD review-only update: see `docs/PHASE7BD_WORLD_ROLES_ACCEPTANCE.md` and `docs/PHASE7BD_WORLD_ROLES_RUNBOOK.md`. This release does not authorize full dataset production or replace default model weights.
+
+Phase 7BE sampled physical bridge diagnostic: `docs/PHASE7BE_PHYSICAL_BRIDGE_ACCEPTANCE.md` and `docs/PHASE7BE_PHYSICAL_BRIDGE_RUNBOOK.md`. Actual review V3 checkpoints exposed missing probability mass in a declared action kernel; not a production world generator, no default weight or hard-support change. Weak finite coalition supervision and archived proof reuse only.

@@ -1,0 +1,2444 @@
+{
+  "scope": "DECLARED_PERSISTENT_PATH_COMPATIBILITY_NOT_JOINT_PROBABILITY",
+  "first": {
+    "A": 8,
+    "B": 11,
+    "C": 14,
+    "cross": 3
+  },
+  "trace": [
+    {
+      "tick": 1,
+      "events": [],
+      "rule": "OPEN",
+      "observation": "OPEN",
+      "occupancy": {
+        "ego": false,
+        "A": true,
+        "B": false,
+        "C": false,
+        "cross": false
+      },
+      "states": {
+        "ego": {
+          "x": -5.94,
+          "y": -5.0,
+          "heading": 0.0,
+          "v": 0.6,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "A": {
+          "x": 0.00999999973333334,
+          "y": 1.9999999733333347e-06,
+          "heading": 0.0004000000000000001,
+          "v": 0.2,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "B": {
+          "x": -6.0,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 0.0,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "C": {
+          "x": -12.0,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 0.0,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "cross": {
+          "x": 2.0009999916666943,
+          "y": -5.800003333316667,
+          "heading": 1.5607963267948965,
+          "v": 2.0,
+          "length": 4.5,
+          "width": 1.8
+        }
+      },
+      "sampled_contacts": [],
+      "first": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "cross": null
+      },
+      "prior_observation": "OPEN",
+      "hazards": {
+        "A": null,
+        "B": 8.931049524107948e-05,
+        "C": 7.862773782107979e-05,
+        "cross": null
+      },
+      "actual_gaps": {
+        "B": [
+          1.5
+        ],
+        "C": [
+          1.5,
+          7.5
+        ]
+      }
+    },
+    {
+      "tick": 2,
+      "events": [],
+      "rule": "OPEN",
+      "observation": "OPEN",
+      "occupancy": {
+        "ego": false,
+        "A": true,
+        "B": false,
+        "C": false,
+        "cross": false
+      },
+      "states": {
+        "ego": {
+          "x": -5.880000000000001,
+          "y": -5.0,
+          "heading": 0.0,
+          "v": 0.6,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "A": {
+          "x": 0.03999998293333553,
+          "y": 3.199999317333393e-05,
+          "heading": 0.0016000000000000003,
+          "v": 0.4,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "B": {
+          "x": -5.997922878562057,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 0.04154242875886894,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "C": {
+          "x": -12.0,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 0.0,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "cross": {
+          "x": 2.0039998666684444,
+          "y": -5.600026666133338,
+          "heading": 1.5507963267948965,
+          "v": 2.0,
+          "length": 4.5,
+          "width": 1.8
+        }
+      },
+      "sampled_contacts": [],
+      "first": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "cross": null
+      },
+      "prior_observation": "OPEN",
+      "hazards": {
+        "A": null,
+        "B": 0.00010653710342012346,
+        "C": 8.66641930770129e-05,
+        "cross": null
+      },
+      "actual_gaps": {
+        "B": [
+          1.5096401797429309
+        ],
+        "C": [
+          1.5,
+          7.509640179742931
+        ]
+      }
+    },
+    {
+      "tick": 3,
+      "events": [
+        "EXTERNAL_CLOSE"
+      ],
+      "rule": "CLOSED",
+      "observation": "OPEN",
+      "occupancy": {
+        "ego": false,
+        "A": true,
+        "B": false,
+        "C": false,
+        "cross": false
+      },
+      "states": {
+        "ego": {
+          "x": -5.820000000000001,
+          "y": -5.0,
+          "heading": 0.0,
+          "v": 0.6,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "A": {
+          "x": 0.08999980560012599,
+          "y": 0.00016199982504007567,
+          "heading": 0.0036000000000000008,
+          "v": 0.6000000000000001,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "B": {
+          "x": -5.989892174036886,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 0.11907166174456363,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "C": {
+          "x": -11.999567958740908,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 0.00864082518184469,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "cross": {
+          "x": 2.0089993250202496,
+          "y": -5.400089995950087,
+          "heading": 1.5407963267948965,
+          "v": 2.0,
+          "length": 4.5,
+          "width": 1.8
+        }
+      },
+      "sampled_contacts": [],
+      "first": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "cross": 3
+      },
+      "prior_observation": "OPEN",
+      "hazards": {
+        "A": null,
+        "B": 0.00012417692050803453,
+        "C": 9.464213508181274e-05,
+        "cross": null
+      },
+      "actual_gaps": {
+        "B": [
+          1.536485742109178
+        ],
+        "C": [
+          1.5020771214379431,
+          7.5385628635471225
+        ]
+      }
+    },
+    {
+      "tick": 4,
+      "events": [],
+      "rule": "CLOSED",
+      "observation": "OPEN",
+      "occupancy": {
+        "ego": false,
+        "A": true,
+        "B": false,
+        "C": false,
+        "cross": false
+      },
+      "states": {
+        "ego": {
+          "x": -5.760000000000002,
+          "y": -5.0,
+          "heading": 0.0,
+          "v": 0.6,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "A": {
+          "x": 0.15999890773557032,
+          "y": 0.0005119982523757196,
+          "heading": 0.006400000000000001,
+          "v": 0.8,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "B": {
+          "x": -5.9725623919469175,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 0.2275239800547966,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "C": {
+          "x": -11.997522161579464,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 0.03227511804703205,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "cross": {
+          "x": 2.0159978667804412,
+          "y": -5.200213316267317,
+          "heading": 1.5307963267948965,
+          "v": 2.0,
+          "length": 4.5,
+          "width": 1.8
+        }
+      },
+      "sampled_contacts": [],
+      "first": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "cross": 3
+      },
+      "prior_observation": "OPEN",
+      "hazards": {
+        "A": null,
+        "B": 0.000143573313835077,
+        "C": 0.00010304836177965626,
+        "cross": null
+      },
+      "actual_gaps": {
+        "B": [
+          1.5766665666196604
+        ],
+        "C": [
+          1.5096757847040223,
+          7.586342351323683
+        ]
+      }
+    },
+    {
+      "tick": 5,
+      "events": [],
+      "rule": "CLOSED",
+      "observation": "OPEN",
+      "occupancy": {
+        "ego": false,
+        "A": true,
+        "B": false,
+        "C": false,
+        "cross": false
+      },
+      "states": {
+        "ego": {
+          "x": -5.700000000000002,
+          "y": -5.0,
+          "heading": 0.0,
+          "v": 0.6,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "A": {
+          "x": 0.24999583335416667,
+          "y": 0.001249989583368056,
+          "heading": 0.010000000000000002,
+          "v": 1.0,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "B": {
+          "x": -5.943070454391212,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 0.36231477105931265,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "C": {
+          "x": -11.992142482997624,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 0.07531845358979249,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "cross": {
+          "x": 2.0249947921006752,
+          "y": -5.000416614586434,
+          "heading": 1.5207963267948965,
+          "v": 2.0,
+          "length": 4.5,
+          "width": 1.8
+        }
+      },
+      "sampled_contacts": [],
+      "first": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "cross": 3
+      },
+      "prior_observation": "OPEN",
+      "hazards": {
+        "A": null,
+        "B": 0.0001653400104260072,
+        "C": 0.00011204770999029279,
+        "cross": null
+      },
+      "actual_gaps": {
+        "B": [
+          1.626847418846721
+        ],
+        "C": [
+          1.524959769632547,
+          7.6518071884792676
+        ]
+      }
+    },
+    {
+      "tick": 6,
+      "events": [],
+      "rule": "CLOSED",
+      "observation": "CLOSED",
+      "occupancy": {
+        "ego": false,
+        "A": true,
+        "B": false,
+        "C": false,
+        "cross": false
+      },
+      "states": {
+        "ego": {
+          "x": -5.640000000000002,
+          "y": -5.0,
+          "heading": 0.0,
+          "v": 0.6,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "A": {
+          "x": 0.35998755852899395,
+          "y": 0.002591955210549587,
+          "heading": 0.014400000000000003,
+          "v": 1.2,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "B": {
+          "x": -5.898988693501417,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 0.5193204467365912,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "C": {
+          "x": -11.981348098235097,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 0.14056924166072232,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "cross": {
+          "x": 2.035989201295917,
+          "y": -4.8007198704111085,
+          "heading": 1.5107963267948965,
+          "v": 2.0,
+          "length": 4.5,
+          "width": 1.8
+        }
+      },
+      "sampled_contacts": [],
+      "first": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "cross": 3
+      },
+      "prior_observation": "OPEN",
+      "hazards": {
+        "A": null,
+        "B": 0.0001898808404803276,
+        "C": 0.000121749282698147,
+        "cross": null
+      },
+      "actual_gaps": {
+        "B": [
+          1.6841789368071316
+        ],
+        "C": [
+          1.5490720286064112,
+          7.733250965413543
+        ]
+      }
+    },
+    {
+      "tick": 7,
+      "events": [],
+      "rule": "CLOSED",
+      "observation": "CLOSED",
+      "occupancy": {
+        "ego": false,
+        "A": true,
+        "B": false,
+        "C": false,
+        "cross": false
+      },
+      "states": {
+        "ego": {
+          "x": -5.580000000000003,
+          "y": -5.0,
+          "heading": 0.0,
+          "v": 0.6,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "A": {
+          "x": 0.4899686275359417,
+          "y": 0.00480184627394186,
+          "heading": 0.019600000000000003,
+          "v": 1.4,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "B": {
+          "x": -5.838279853487985,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 0.6948563535320437,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "C": {
+          "x": -11.962844786780396,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 0.22949698743328487,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "cross": {
+          "x": 2.0489799949344087,
+          "y": -4.601143053249345,
+          "heading": 1.5007963267948965,
+          "v": 2.0,
+          "length": 4.5,
+          "width": 1.8
+        }
+      },
+      "sampled_contacts": [],
+      "first": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "cross": 3
+      },
+      "prior_observation": "CLOSED",
+      "hazards": {
+        "A": null,
+        "B": 0.00021754606859758496,
+        "C": 0.00013226477312855422,
+        "cross": null
+      },
+      "actual_gaps": {
+        "B": [
+          1.746249975892317
+        ],
+        "C": [
+          1.5823594047336798,
+          7.828609380625997
+        ]
+      }
+    },
+    {
+      "tick": 8,
+      "events": [],
+      "rule": "CLOSED",
+      "observation": "CLOSED",
+      "occupancy": {
+        "ego": false,
+        "A": true,
+        "B": false,
+        "C": false,
+        "cross": false
+      },
+      "states": {
+        "ego": {
+          "x": -5.520000000000003,
+          "y": -5.0,
+          "heading": 0.0,
+          "v": 0.6,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "A": {
+          "x": 0.6399300972239469,
+          "y": 0.008191552617346658,
+          "heading": 0.025600000000000005,
+          "v": 1.5999999999999999,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "B": {
+          "x": -5.759254447457323,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 0.885651767081201,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "C": {
+          "x": -11.93424497490974,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 0.3424992499798224,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "cross": {
+          "x": 2.0639658739476126,
+          "y": -4.401706120616547,
+          "heading": 1.4907963267948965,
+          "v": 2.0,
+          "length": 4.5,
+          "width": 1.8
+        }
+      },
+      "sampled_contacts": [],
+      "first": {
+        "A": 8,
+        "B": null,
+        "C": null,
+        "cross": 3
+      },
+      "prior_observation": "CLOSED",
+      "hazards": {
+        "A": null,
+        "B": 0.00024867235333658755,
+        "C": 0.00014372164150699973,
+        "cross": null
+      },
+      "actual_gaps": {
+        "B": [
+          1.8110417765972877
+        ],
+        "C": [
+          1.6245649332924108,
+          7.935606709889699
+        ]
+      }
+    },
+    {
+      "tick": 9,
+      "events": [],
+      "rule": "CLOSED",
+      "observation": "CLOSED",
+      "occupancy": {
+        "ego": false,
+        "A": true,
+        "B": false,
+        "C": false,
+        "cross": true
+      },
+      "states": {
+        "ego": {
+          "x": -5.4600000000000035,
+          "y": -5.0,
+          "heading": 0.0,
+          "v": 0.6,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "A": {
+          "x": 0.8098582898382876,
+          "y": 0.013120852127607007,
+          "heading": 0.032400000000000005,
+          "v": 1.7999999999999998,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "B": {
+          "x": -5.660689270749203,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 1.085651767081201,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "C": {
+          "x": -11.893163600521124,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 0.47912823779248487,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "cross": {
+          "x": 2.080945339760115,
+          "y": -4.20242901603978,
+          "heading": 1.4807963267948965,
+          "v": 2.0,
+          "length": 4.5,
+          "width": 1.8
+        }
+      },
+      "sampled_contacts": [],
+      "first": {
+        "A": 8,
+        "B": null,
+        "C": null,
+        "cross": 3
+      },
+      "prior_observation": "CLOSED",
+      "hazards": {
+        "A": null,
+        "B": 0.00035526364808902144,
+        "C": 0.00018419104162603617,
+        "cross": null
+      },
+      "actual_gaps": {
+        "B": [
+          1.8768843009167688
+        ],
+        "C": [
+          1.674990527452417,
+          8.051874828369186
+        ]
+      }
+    },
+    {
+      "tick": 10,
+      "events": [],
+      "rule": "CLOSED",
+      "observation": "CLOSED",
+      "occupancy": {
+        "ego": false,
+        "A": true,
+        "B": false,
+        "C": false,
+        "cross": true
+      },
+      "states": {
+        "ego": {
+          "x": -5.400000000000004,
+          "y": -5.0,
+          "heading": 0.0,
+          "v": 0.6,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "A": {
+          "x": 0.999733354665854,
+          "y": 0.0199973334755515,
+          "heading": 0.04000000000000001,
+          "v": 1.9999999999999998,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "B": {
+          "x": -5.542124094041083,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 1.2856517670812009,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "C": {
+          "x": -11.837325746810812,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 0.6376288364137355,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "cross": {
+          "x": 2.099916694439485,
+          "y": -4.003331667063438,
+          "heading": 1.4707963267948965,
+          "v": 2.0,
+          "length": 4.5,
+          "width": 1.8
+        }
+      },
+      "sampled_contacts": [],
+      "first": {
+        "A": 8,
+        "B": null,
+        "C": null,
+        "cross": 3
+      },
+      "prior_observation": "CLOSED",
+      "hazards": {
+        "A": null,
+        "B": 0.0005023051053285599,
+        "C": 0.00022685772273689508,
+        "cross": null
+      },
+      "actual_gaps": {
+        "B": [
+          1.942573538844797
+        ],
+        "C": [
+          1.7324743297719207,
+          8.175047868616717
+        ]
+      }
+    },
+    {
+      "tick": 11,
+      "events": [],
+      "rule": "CLOSED",
+      "observation": "CLOSED",
+      "occupancy": {
+        "ego": false,
+        "A": true,
+        "B": false,
+        "C": false,
+        "cross": true
+      },
+      "states": {
+        "ego": {
+          "x": -5.340000000000004,
+          "y": -5.0,
+          "heading": 0.0,
+          "v": 0.6,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "A": {
+          "x": 1.2095276390634198,
+          "y": 0.02927628420950893,
+          "heading": 0.048400000000000006,
+          "v": 2.1999999999999997,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "B": {
+          "x": -5.403558917332963,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 1.4856517670812008,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "C": {
+          "x": -11.764721020640605,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 0.8144656869903852,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "cross": {
+          "x": 2.1208780408660632,
+          "y": -3.8044339832565046,
+          "heading": 1.4607963267948965,
+          "v": 2.0,
+          "length": 4.5,
+          "width": 1.8
+        }
+      },
+      "sampled_contacts": [],
+      "first": {
+        "A": 8,
+        "B": 11,
+        "C": null,
+        "cross": 3
+      },
+      "prior_observation": "CLOSED",
+      "hazards": {
+        "A": null,
+        "B": 0.0007166334544308484,
+        "C": 0.00027844213764183223,
+        "cross": null
+      },
+      "actual_gaps": {
+        "B": [
+          2.0076668079517654
+        ],
+        "C": [
+          1.7952016527697294,
+          8.302868460721495
+        ]
+      }
+    },
+    {
+      "tick": 12,
+      "events": [],
+      "rule": "CLOSED",
+      "observation": "CLOSED",
+      "occupancy": {
+        "ego": false,
+        "A": true,
+        "B": false,
+        "C": false,
+        "cross": true
+      },
+      "states": {
+        "ego": {
+          "x": -5.280000000000005,
+          "y": -5.0,
+          "heading": 0.0,
+          "v": 0.6,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "A": {
+          "x": 1.4392038696799432,
+          "y": 0.0414605350894325,
+          "heading": 0.057600000000000005,
+          "v": 2.4,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "B": {
+          "x": -5.244993740624842,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 1.6856517670812008,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "C": {
+          "x": -11.673673294314197,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 1.0064888395377711,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "cross": {
+          "x": 2.1438272829226754,
+          "y": -3.6057558542216137,
+          "heading": 1.4507963267948965,
+          "v": 2.0,
+          "length": 4.5,
+          "width": 1.8
+        }
+      },
+      "sampled_contacts": [],
+      "first": {
+        "A": 8,
+        "B": 11,
+        "C": null,
+        "cross": 3
+      },
+      "prior_observation": "CLOSED",
+      "hazards": {
+        "A": null,
+        "B": null,
+        "C": 0.0004327244823798537,
+        "cross": null
+      },
+      "actual_gaps": {
+        "B": [
+          2.072178426968955
+        ],
+        "C": [
+          1.8611621033076426,
+          8.433340530276599
+        ]
+      }
+    },
+    {
+      "tick": 13,
+      "events": [],
+      "rule": "CLOSED",
+      "observation": "CLOSED",
+      "occupancy": {
+        "ego": false,
+        "A": true,
+        "B": false,
+        "C": false,
+        "cross": true
+      },
+      "states": {
+        "ego": {
+          "x": -5.220000000000005,
+          "y": -5.0,
+          "heading": 0.0,
+          "v": 0.6,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "A": {
+          "x": 1.6687582869401307,
+          "y": 0.05575726184960651,
+          "heading": 0.0668,
+          "v": 2.1999999999999997,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "B": {
+          "x": -5.068285081587534,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 1.8485214136649606,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "C": {
+          "x": -11.56302441036042,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 1.206488839537771,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "cross": {
+          "x": 2.1687621257042395,
+          "y": -3.4073171476061037,
+          "heading": 1.4407963267948964,
+          "v": 2.0,
+          "length": 4.5,
+          "width": 1.8
+        }
+      },
+      "sampled_contacts": [],
+      "first": {
+        "A": 8,
+        "B": 11,
+        "C": null,
+        "cross": 3
+      },
+      "prior_observation": "CLOSED",
+      "hazards": {
+        "A": null,
+        "B": null,
+        "C": 0.0006913715042173862,
+        "cross": null
+      },
+      "actual_gaps": {
+        "B": [
+          2.1361177191543566
+        ],
+        "C": [
+          1.9286795536893546,
+          8.56479727284371
+        ]
+      }
+    },
+    {
+      "tick": 14,
+      "events": [],
+      "rule": "CLOSED",
+      "observation": "CLOSED",
+      "occupancy": {
+        "ego": false,
+        "A": true,
+        "B": false,
+        "C": false,
+        "cross": true
+      },
+      "states": {
+        "ego": {
+          "x": -5.1600000000000055,
+          "y": -5.0,
+          "heading": 0.0,
+          "v": 0.6,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "A": {
+          "x": 1.8782285884110266,
+          "y": 0.07065469432308732,
+          "heading": 0.0752,
+          "v": 1.9999999999999998,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "B": {
+          "x": -4.876918154357688,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 1.9788171309319684,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "C": {
+          "x": -11.432375526406643,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 1.406488839537771,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "cross": {
+          "x": 2.1956800757472568,
+          "y": -3.2091377071152714,
+          "heading": 1.4307963267948964,
+          "v": 2.0,
+          "length": 4.5,
+          "width": 1.8
+        }
+      },
+      "sampled_contacts": [],
+      "first": {
+        "A": 8,
+        "B": 11,
+        "C": 14,
+        "cross": 3
+      },
+      "prior_observation": "CLOSED",
+      "hazards": {
+        "A": null,
+        "B": null,
+        "C": 0.0011601875303313136,
+        "cross": null
+      },
+      "actual_gaps": {
+        "B": [
+          2.181986223764285
+        ],
+        "C": [
+          1.9947393287728854,
+          8.676725552537171
+        ]
+      }
+    },
+    {
+      "tick": 15,
+      "events": [],
+      "rule": "CLOSED",
+      "observation": "CLOSED",
+      "occupancy": {
+        "ego": false,
+        "A": true,
+        "B": false,
+        "C": false,
+        "cross": true
+      },
+      "states": {
+        "ego": {
+          "x": -5.100000000000006,
+          "y": -5.0,
+          "heading": 0.0,
+          "v": 0.6,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "A": {
+          "x": 2.0676355458615148,
+          "y": 0.08564905020622544,
+          "heading": 0.0828,
+          "v": 1.7999999999999998,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "B": {
+          "x": -4.673824612573811,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 2.083053704745575,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "C": {
+          "x": -11.281726642452867,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 1.606488839537771,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "cross": {
+          "x": 2.2245784412791543,
+          "y": -3.0112373505280168,
+          "heading": 1.4207963267948964,
+          "v": 2.0,
+          "length": 4.5,
+          "width": 1.8
+        }
+      },
+      "sampled_contacts": [
+        [
+          "A",
+          "cross"
+        ]
+      ],
+      "first": {
+        "A": 8,
+        "B": 11,
+        "C": 14,
+        "cross": 3
+      },
+      "prior_observation": "CLOSED",
+      "hazards": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "cross": null
+      },
+      "actual_gaps": {
+        "B": [
+          2.193889436074996
+        ],
+        "C": [
+          2.055457372048955,
+          8.749346808123951
+        ]
+      }
+    },
+    {
+      "tick": 16,
+      "events": [],
+      "rule": "CLOSED",
+      "observation": "CLOSED",
+      "occupancy": {
+        "ego": false,
+        "A": true,
+        "B": false,
+        "C": false,
+        "cross": true
+      },
+      "states": {
+        "ego": {
+          "x": -5.040000000000006,
+          "y": -5.0,
+          "heading": 0.0,
+          "v": 0.6,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "A": {
+          "x": 2.237004023128648,
+          "y": 0.10028488113757064,
+          "heading": 0.0896,
+          "v": 1.5999999999999999,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "B": {
+          "x": -4.462951909600286,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 2.134400354724919,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "C": {
+          "x": -11.112142646894467,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 1.7851910716302168,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "cross": {
+          "x": 2.255454332487461,
+          "y": -2.813635867715082,
+          "heading": 1.4107963267948964,
+          "v": 2.0,
+          "length": 4.5,
+          "width": 1.8
+        }
+      },
+      "sampled_contacts": [
+        [
+          "A",
+          "cross"
+        ]
+      ],
+      "first": {
+        "A": 8,
+        "B": 11,
+        "C": 14,
+        "cross": 3
+      },
+      "prior_observation": "CLOSED",
+      "hazards": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "cross": null
+      },
+      "actual_gaps": {
+        "B": [
+          2.1747336933028714
+        ],
+        "C": [
+          2.107902029879056,
+          8.782635723181928
+        ]
+      }
+    },
+    {
+      "tick": 17,
+      "events": [],
+      "rule": "CLOSED",
+      "observation": "CLOSED",
+      "occupancy": {
+        "ego": false,
+        "A": true,
+        "B": false,
+        "C": false,
+        "cross": true
+      },
+      "states": {
+        "ego": {
+          "x": -4.980000000000007,
+          "y": -5.0,
+          "heading": 0.0,
+          "v": 0.6,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "A": {
+          "x": 2.3863611515020735,
+          "y": 0.11415501827189918,
+          "heading": 0.0956,
+          "v": 1.4,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "B": {
+          "x": -4.249828282257454,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 2.1280721921317247,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "C": {
+          "x": -10.926475450447748,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 1.9281528573041735,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "cross": {
+          "x": 2.2883046618087857,
+          "y": -2.616353018660081,
+          "heading": 1.4007963267948964,
+          "v": 2.0,
+          "length": 4.5,
+          "width": 1.8
+        }
+      },
+      "sampled_contacts": [
+        [
+          "A",
+          "cross"
+        ]
+      ],
+      "first": {
+        "A": 8,
+        "B": 11,
+        "C": 14,
+        "cross": 3
+      },
+      "prior_observation": "CLOSED",
+      "hazards": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "cross": null
+      },
+      "actual_gaps": {
+        "B": [
+          2.1284494271986842
+        ],
+        "C": [
+          2.149190737294181,
+          8.777640164492865
+        ]
+      }
+    },
+    {
+      "tick": 18,
+      "events": [],
+      "rule": "CLOSED",
+      "observation": "CLOSED",
+      "occupancy": {
+        "ego": false,
+        "A": true,
+        "B": false,
+        "C": false,
+        "cross": true
+      },
+      "states": {
+        "ego": {
+          "x": -4.920000000000007,
+          "y": -5.0,
+          "heading": 0.0,
+          "v": 0.6,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "A": {
+          "x": 2.5157346986862983,
+          "y": 0.12690049620221217,
+          "heading": 0.1008,
+          "v": 1.2,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "B": {
+          "x": -4.039817349893999,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 2.072146455137368,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "C": {
+          "x": -10.727941693290372,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 2.0425222858433387,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "cross": {
+          "x": 2.3231261442375715,
+          "y": -2.419408531483518,
+          "heading": 1.3907963267948964,
+          "v": 2.0,
+          "length": 4.5,
+          "width": 1.8
+        }
+      },
+      "sampled_contacts": [
+        [
+          "A",
+          "cross"
+        ]
+      ],
+      "first": {
+        "A": 8,
+        "B": 11,
+        "C": 14,
+        "cross": 3
+      },
+      "prior_observation": "CLOSED",
+      "hazards": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "cross": null
+      },
+      "actual_gaps": {
+        "B": [
+          2.060554383949924
+        ],
+        "C": [
+          2.1766471681902946,
+          8.737201552140219
+        ]
+      }
+    },
+    {
+      "tick": 19,
+      "events": [],
+      "rule": "CLOSED",
+      "observation": "CLOSED",
+      "occupancy": {
+        "ego": false,
+        "A": true,
+        "B": false,
+        "C": false,
+        "cross": true
+      },
+      "states": {
+        "ego": {
+          "x": -4.860000000000007,
+          "y": -5.0,
+          "heading": 0.0,
+          "v": 0.6,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "A": {
+          "x": 2.6251516310990706,
+          "y": 0.13821046437449452,
+          "heading": 0.1052,
+          "v": 1.0,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "B": {
+          "x": -3.83751291577895,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 1.9739422271636207,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "C": {
+          "x": -10.519114687564471,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 2.134017828674671,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "cross": {
+          "x": 2.3599152976545934,
+          "y": -2.22282210046999,
+          "heading": 1.3807963267948964,
+          "v": 2.0,
+          "length": 4.5,
+          "width": 1.8
+        }
+      },
+      "sampled_contacts": [
+        [
+          "A",
+          "cross"
+        ]
+      ],
+      "first": {
+        "A": 8,
+        "B": 11,
+        "C": 14,
+        "cross": 3
+      },
+      "prior_observation": "CLOSED",
+      "hazards": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "cross": null
+      },
+      "actual_gaps": {
+        "B": [
+          1.97640664408579
+        ],
+        "C": [
+          2.188124343396373,
+          8.664530987482163
+        ]
+      }
+    },
+    {
+      "tick": 20,
+      "events": [],
+      "rule": "CLOSED",
+      "observation": "CLOSED",
+      "occupancy": {
+        "ego": false,
+        "A": true,
+        "B": false,
+        "C": false,
+        "cross": true
+      },
+      "states": {
+        "ego": {
+          "x": -4.800000000000008,
+          "y": -5.0,
+          "heading": 0.0,
+          "v": 0.6,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "A": {
+          "x": 2.7146368691379745,
+          "y": 0.1478220940554835,
+          "heading": 0.10880000000000001,
+          "v": 0.8,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "B": {
+          "x": -3.6468133310946067,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 1.8400494665232419,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "C": {
+          "x": -10.30205308298375,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 2.207214262939737,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "cross": {
+          "x": 2.398668443175167,
+          "y": -2.026613384098777,
+          "heading": 1.3707963267948964,
+          "v": 2.0,
+          "length": 4.5,
+          "width": 1.8
+        }
+      },
+      "sampled_contacts": [
+        [
+          "A",
+          "cross"
+        ]
+      ],
+      "first": {
+        "A": 8,
+        "B": 11,
+        "C": 14,
+        "cross": 3
+      },
+      "prior_observation": "CLOSED",
+      "hazards": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "cross": null
+      },
+      "actual_gaps": {
+        "B": [
+          1.880598029952158
+        ],
+        "C": [
+          2.1816017717855214,
+          8.56219980173768
+        ]
+      }
+    },
+    {
+      "tick": 21,
+      "events": [],
+      "rule": "CLOSED",
+      "observation": "CLOSED",
+      "occupancy": {
+        "ego": false,
+        "A": true,
+        "B": false,
+        "C": false,
+        "cross": true
+      },
+      "states": {
+        "ego": {
+          "x": -4.740000000000008,
+          "y": -5.0,
+          "heading": 0.0,
+          "v": 0.6,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "A": {
+          "x": 2.784212234979245,
+          "y": 0.15552048783086553,
+          "heading": 0.1116,
+          "v": 0.6000000000000001,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "B": {
+          "x": -3.470992661016246,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 1.6763639350439707,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "C": {
+          "x": -10.079761386638829,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 2.2386196639587013,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "cross": {
+          "x": 2.4393817055170346,
+          "y": -1.8308020030780099,
+          "heading": 1.3607963267948964,
+          "v": 2.0,
+          "length": 4.5,
+          "width": 1.8
+        }
+      },
+      "sampled_contacts": [
+        [
+          "A",
+          "cross"
+        ]
+      ],
+      "first": {
+        "A": 8,
+        "B": 11,
+        "C": 14,
+        "cross": 3
+      },
+      "prior_observation": "CLOSED",
+      "hazards": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "cross": null
+      },
+      "actual_gaps": {
+        "B": [
+          1.7770272614086076
+        ],
+        "C": [
+          2.1552397518891437,
+          8.432267013297752
+        ]
+      }
+    },
+    {
+      "tick": 22,
+      "events": [],
+      "rule": "CLOSED",
+      "observation": "CLOSED",
+      "occupancy": {
+        "ego": false,
+        "A": true,
+        "B": false,
+        "C": false,
+        "cross": true
+      },
+      "states": {
+        "ego": {
+          "x": -4.680000000000009,
+          "y": -5.0,
+          "heading": 0.0,
+          "v": 0.6,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "A": {
+          "x": 2.8338955924550033,
+          "y": 0.16113859753100312,
+          "heading": 0.1136,
+          "v": 0.4000000000000001,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "B": {
+          "x": -3.3127681460667606,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 1.4881263639457392,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "C": {
+          "x": -9.856651827727125,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 2.2235715142753683,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "cross": {
+          "x": 2.4820510133878897,
+          "y": -1.635407538382615,
+          "heading": 1.3507963267948964,
+          "v": 2.0,
+          "length": 4.5,
+          "width": 1.8
+        }
+      },
+      "sampled_contacts": [
+        [
+          "A",
+          "cross"
+        ]
+      ],
+      "first": {
+        "A": 8,
+        "B": 11,
+        "C": 14,
+        "cross": 3
+      },
+      "prior_observation": "CLOSED",
+      "hazards": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "cross": null
+      },
+      "actual_gaps": {
+        "B": [
+          1.6689700994410162
+        ],
+        "C": [
+          2.108768725622583,
+          8.277738825063599
+        ]
+      }
+    },
+    {
+      "tick": 23,
+      "events": [],
+      "rule": "CLOSED",
+      "observation": "CLOSED",
+      "occupancy": {
+        "ego": false,
+        "A": true,
+        "B": true,
+        "C": false,
+        "cross": true
+      },
+      "states": {
+        "ego": {
+          "x": -4.620000000000009,
+          "y": -5.0,
+          "heading": 0.0,
+          "v": 0.6,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "A": {
+          "x": 2.863700178579793,
+          "y": 0.16455715540385096,
+          "heading": 0.11480000000000001,
+          "v": 0.20000000000000007,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "B": {
+          "x": -3.1743636055438746,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 1.2799644465119793,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "C": {
+          "x": -9.637298058349602,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 2.1635038732751006,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "cross": {
+          "x": 2.5266720998925027,
+          "y": -1.4404495292962336,
+          "heading": 1.3407963267948964,
+          "v": 2.0,
+          "length": 4.5,
+          "width": 1.8
+        }
+      },
+      "sampled_contacts": [
+        [
+          "A",
+          "cross"
+        ]
+      ],
+      "first": {
+        "A": 8,
+        "B": 11,
+        "C": 14,
+        "cross": 3
+      },
+      "prior_observation": "CLOSED",
+      "hazards": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "cross": null
+      },
+      "actual_gaps": {
+        "B": [
+          1.5591459709711741
+        ],
+        "C": [
+          2.0438836816603647,
+          8.103029652631538
+        ]
+      }
+    },
+    {
+      "tick": 24,
+      "events": [],
+      "rule": "CLOSED",
+      "observation": "CLOSED",
+      "occupancy": {
+        "ego": false,
+        "A": true,
+        "B": true,
+        "C": false,
+        "cross": true
+      },
+      "states": {
+        "ego": {
+          "x": -4.560000000000009,
+          "y": -5.0,
+          "heading": 0.0,
+          "v": 0.6,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "A": {
+          "x": 2.8736341263567087,
+          "y": 0.16570462228013783,
+          "heading": 0.11520000000000001,
+          "v": 5.551115123125783e-17,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "B": {
+          "x": -3.0575685595843476,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 1.055936472678566,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "C": {
+          "x": -9.426079589667276,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 2.060865500371393,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "cross": {
+          "x": 2.5732405029594076,
+          "y": -1.2459474714573098,
+          "heading": 1.3307963267948963,
+          "v": 2.0,
+          "length": 4.5,
+          "width": 1.8
+        }
+      },
+      "sampled_contacts": [
+        [
+          "A",
+          "cross"
+        ]
+      ],
+      "first": {
+        "A": 8,
+        "B": 11,
+        "C": 14,
+        "cross": 3
+      },
+      "prior_observation": "CLOSED",
+      "hazards": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "cross": null
+      },
+      "actual_gaps": {
+        "B": [
+          1.4497807216811416
+        ],
+        "C": [
+          1.9629344528057278,
+          7.912715174486868
+        ]
+      }
+    },
+    {
+      "tick": 25,
+      "events": [],
+      "rule": "CLOSED",
+      "observation": "CLOSED",
+      "occupancy": {
+        "ego": false,
+        "A": true,
+        "B": true,
+        "C": false,
+        "cross": true
+      },
+      "states": {
+        "ego": {
+          "x": -4.50000000000001,
+          "y": -5.0,
+          "heading": 0.0,
+          "v": 0.6,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "A": {
+          "x": 2.8736341263567087,
+          "y": 0.16570462228013783,
+          "heading": 0.11520000000000001,
+          "v": 5.551115123125783e-17,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "B": {
+          "x": -2.9625342770432765,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 0.8447491781428529,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "C": {
+          "x": -9.227094241666402,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 1.918841459646096,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "cross": {
+          "x": 2.621751565787104,
+          "y": -1.051920814909543,
+          "heading": 1.3207963267948963,
+          "v": 2.0,
+          "length": 4.5,
+          "width": 1.8
+        }
+      },
+      "sampled_contacts": [
+        [
+          "A",
+          "cross"
+        ]
+      ],
+      "first": {
+        "A": 8,
+        "B": 11,
+        "C": 14,
+        "cross": 3
+      },
+      "prior_observation": "CLOSED",
+      "hazards": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "cross": null
+      },
+      "actual_gaps": {
+        "B": [
+          1.3426652733974267
+        ],
+        "C": [
+          1.8685110300829288,
+          7.711176303480356
+        ]
+      }
+    },
+    {
+      "tick": 26,
+      "events": [],
+      "rule": "CLOSED",
+      "observation": "CLOSED",
+      "occupancy": {
+        "ego": false,
+        "A": true,
+        "B": true,
+        "C": false,
+        "cross": true
+      },
+      "states": {
+        "ego": {
+          "x": -4.44000000000001,
+          "y": -5.0,
+          "heading": 0.0,
+          "v": 0.6,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "A": {
+          "x": 2.8736341263567087,
+          "y": 0.16570462228013783,
+          "heading": 0.11520000000000001,
+          "v": 5.551115123125783e-17,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "B": {
+          "x": -2.8865068510104197,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 0.6757993425142823,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "C": {
+          "x": -9.043834538799839,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 1.7463525976851475,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "cross": {
+          "x": 2.672200437309735,
+          "y": -0.8583889621568996,
+          "heading": 1.3107963267948963,
+          "v": 2.0,
+          "length": 4.5,
+          "width": 1.8
+        }
+      },
+      "sampled_contacts": [
+        [
+          "A",
+          "cross"
+        ]
+      ],
+      "first": {
+        "A": 8,
+        "B": 11,
+        "C": 14,
+        "cross": 3
+      },
+      "prior_observation": "CLOSED",
+      "hazards": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "cross": null
+      },
+      "actual_gaps": {
+        "B": [
+          1.247630990856356
+        ],
+        "C": [
+          1.7645599646231247,
+          7.512190955479482
+        ]
+      }
+    },
+    {
+      "tick": 27,
+      "events": [],
+      "rule": "CLOSED",
+      "observation": "CLOSED",
+      "occupancy": {
+        "ego": false,
+        "A": true,
+        "B": true,
+        "C": false,
+        "cross": true
+      },
+      "states": {
+        "ego": {
+          "x": -4.3800000000000106,
+          "y": -5.0,
+          "heading": 0.0,
+          "v": 0.6,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "A": {
+          "x": 2.8736341263567087,
+          "y": 0.16570462228013783,
+          "heading": 0.11520000000000001,
+          "v": 5.551115123125783e-17,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "B": {
+          "x": -2.825684910184134,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 0.5406394740114259,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "C": {
+          "x": -8.878646190080717,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 1.5574143766972814,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "cross": {
+          "x": 2.7245820726821894,
+          "y": -0.665371266223379,
+          "heading": 1.3007963267948963,
+          "v": 2.0,
+          "length": 4.5,
+          "width": 1.8
+        }
+      },
+      "sampled_contacts": [
+        [
+          "A",
+          "cross"
+        ]
+      ],
+      "first": {
+        "A": 8,
+        "B": 11,
+        "C": 14,
+        "cross": 3
+      },
+      "prior_observation": "CLOSED",
+      "hazards": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "cross": null
+      },
+      "actual_gaps": {
+        "B": [
+          1.1716035648234993
+        ],
+        "C": [
+          1.6573276877894187,
+          7.328931252612919
+        ]
+      }
+    },
+    {
+      "tick": 28,
+      "events": [],
+      "rule": "CLOSED",
+      "observation": "CLOSED",
+      "occupancy": {
+        "ego": false,
+        "A": true,
+        "B": true,
+        "C": false,
+        "cross": true
+      },
+      "states": {
+        "ego": {
+          "x": -4.320000000000011,
+          "y": -5.0,
+          "heading": 0.0,
+          "v": 0.6,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "A": {
+          "x": 2.8736341263567087,
+          "y": 0.16570462228013783,
+          "heading": 0.11520000000000001,
+          "v": 5.551115123125783e-17,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "B": {
+          "x": -2.7770273575231057,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 0.4325115792091407,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "C": {
+          "x": -8.732648811198676,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 1.3625332009435636,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "cross": {
+          "x": 2.778891233784581,
+          "y": -0.472887028717727,
+          "heading": 1.2907963267948963,
+          "v": 2.0,
+          "length": 4.5,
+          "width": 1.8
+        }
+      },
+      "sampled_contacts": [
+        [
+          "A",
+          "cross"
+        ]
+      ],
+      "first": {
+        "A": 8,
+        "B": 11,
+        "C": 14,
+        "cross": 3
+      },
+      "prior_observation": "CLOSED",
+      "hazards": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "cross": null
+      },
+      "actual_gaps": {
+        "B": [
+          1.1107816239972133
+        ],
+        "C": [
+          1.552961279896583,
+          7.163742903893797
+        ]
+      }
+    },
+    {
+      "tick": 29,
+      "events": [],
+      "rule": "CLOSED",
+      "observation": "CLOSED",
+      "occupancy": {
+        "ego": false,
+        "A": true,
+        "B": true,
+        "C": false,
+        "cross": true
+      },
+      "states": {
+        "ego": {
+          "x": -4.260000000000011,
+          "y": -5.0,
+          "heading": 0.0,
+          "v": 0.6,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "A": {
+          "x": 2.8736341263567087,
+          "y": 0.16570462228013783,
+          "heading": 0.11520000000000001,
+          "v": 5.551115123125783e-17,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "B": {
+          "x": -2.738101315394283,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 0.3460092633673125,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "C": {
+          "x": -8.606050735692259,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 1.1694283091847701,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "cross": {
+          "x": 2.8351224897460563,
+          "y": -0.280955497903291,
+          "heading": 1.2807963267948963,
+          "v": 2.0,
+          "length": 4.5,
+          "width": 1.8
+        }
+      },
+      "sampled_contacts": [
+        [
+          "A",
+          "cross"
+        ]
+      ],
+      "first": {
+        "A": 8,
+        "B": 11,
+        "C": 14,
+        "cross": 3
+      },
+      "prior_observation": "CLOSED",
+      "hazards": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "cross": null
+      },
+      "actual_gaps": {
+        "B": [
+          1.0621240713361848
+        ],
+        "C": [
+          1.4556214536755698,
+          7.0177455250117555
+        ]
+      }
+    },
+    {
+      "tick": 30,
+      "events": [],
+      "rule": "CLOSED",
+      "observation": "CLOSED",
+      "occupancy": {
+        "ego": false,
+        "A": true,
+        "B": true,
+        "C": false,
+        "cross": true
+      },
+      "states": {
+        "ego": {
+          "x": -4.200000000000012,
+          "y": -5.0,
+          "heading": 0.0,
+          "v": 0.6,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "A": {
+          "x": 2.8736341263567087,
+          "y": 0.16570462228013783,
+          "heading": 0.11520000000000001,
+          "v": 5.551115123125783e-17,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "B": {
+          "x": -2.7069604816912247,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 0.27680741069385,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "C": {
+          "x": -8.498398499869573,
+          "y": 0.0,
+          "heading": 0.0,
+          "v": 0.9836164072689547,
+          "length": 4.5,
+          "width": 1.8
+        },
+        "cross": {
+          "x": 2.8932702174878795,
+          "y": -0.08959586677321016,
+          "heading": 1.2707963267948963,
+          "v": 2.0,
+          "length": 4.5,
+          "width": 1.8
+        }
+      },
+      "sampled_contacts": [
+        [
+          "A",
+          "cross"
+        ]
+      ],
+      "first": {
+        "A": 8,
+        "B": 11,
+        "C": 14,
+        "cross": 3
+      },
+      "prior_observation": "CLOSED",
+      "hazards": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "cross": null
+      },
+      "actual_gaps": {
+        "B": [
+          1.0231980292073626
+        ],
+        "C": [
+          1.3679494202979754,
+          6.891147449505339
+        ]
+      }
+    }
+  ],
+  "response_nll": {
+    "B": 7.24308897838959,
+    "C": 6.761860439210515
+  },
+  "unknown_mass": null,
+  "formal_sc": false,
+  "online_allowed": false,
+  "hard_support_unchanged": true,
+  "mode": 0,
+  "lead_delay_ticks": 0,
+  "seed": 7
+}

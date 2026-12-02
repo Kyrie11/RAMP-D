@@ -14,7 +14,8 @@ from rampd_core.datasets.response_clock import POLICY,sampled_condition_span,win
 from rampd_core.datasets.response_evidence import support_outcome
 from rampd_core.learning.response_hazard import support_nll,hazard_log_mass,ResponseHazard
 from rampd_core.learning.reversible_response import ReversibleResponse,mix_path_mass,ProtectedHistoryResponse
-from rampd_core.learning.response_distribution_review import distribution_review
+from rampd_core.learning.response_distribution_review import distribution_review, paired_brier_delta_bounds
+from rampd_core.learning.response_world_proposal import static_features,leader_features
 from audit_response_evidence import load,metrics,ap
 from rampd_core.datasets.factual_dataset import file_sha
 
@@ -24,8 +25,7 @@ def encode(row):
     z=row['inputs'];leads=z['leader_candidates'];q=leads[0] if leads else {};hist=z['history'];lh=q.get('history',{});ref=row['offline_reference'];paths=ref['leader_paths'];a=ref['targets']['first_sampled_start']['allowed'];y=support_outcome(ref['targets']['first_sampled_start']);H=len(a)-1
     if H!=30 or len(row['sample_times'])!=H+1 or row['sample_times'][0]!=row['cutoff']:raise ValueError('fixed horizon')
     if row.get('clock_review',{}).get('policy')!=POLICY or not window_clock(row['sample_times'],0,H)['accepted']:raise ValueError('regenerate labels under current clock policy')
-    def scaled(x,scale):return [0.,0.] if x is None else [float(np.clip(x/scale,-3,3)),1.]
-    static=[float(bool(leads)),float(bool(q.get('shared_lane_hypotheses'))),min(len(leads),4)/4,float(z['leader_candidates_truncated']),min(len(z['lane_hypotheses']),4)/4,float(z['lane_candidates_truncated'])]+scaled(q.get('projected_gap_m'),35)+scaled(q.get('relative_speed_mps'),10)+scaled(hist.get('stationary_age_lower_s'),3)+[float(hist.get('age_left_censored',False))]+scaled(hist.get('speed_mps'),.3)+scaled(hist.get('accel_proxy_mps2'),2)+scaled(hist.get('history_motion_m'),.5)+scaled(lh.get('speed_mps'),5)+scaled(lh.get('accel_proxy_mps2'),2)+scaled(lh.get('history_motion_m'),1)
+    static=static_features(z)
     age=hist.get('stationary_age_lower_s') or 0.;meta=dict(long_wait=age>=.8,wait_2s=age>=2.,wait_3s=age>=3.)
     if [p['actor_id'] for p in paths]!=[p['actor_id'] for p in leads] or any(len(p['samples'])!=H+1 for p in paths):raise ValueError('leader roster')
     dynamic=encode_leader_paths([p['samples'][:H] for p in paths],H)
@@ -36,15 +36,7 @@ def encode(row):
     meta['leader']=bool(leads);meta['stopped_leader']=bool(leads and (leads[0]['history']['speed_mps'] is not None and leads[0]['history']['speed_mps']<.3));return static,dynamic,a,y,meta
 
 def encode_leader_paths(paths,H):
-    dynamic=np.zeros((H,4*9),dtype=np.float32)
-    for i,vals in enumerate(paths):
-        if i>=4 or len(vals)!=H:raise ValueError('leader cap/clock')
-        ages=sampled_condition_span([v['opening_proxy'] if v is not None else None for v in vals])
-        for j,v in enumerate(vals):
-            if v is None:continue
-            def scale(z,s):return 0. if z is None else float(np.clip(z/s,-3,3))
-            dynamic[j,i*9:(i+1)*9]=[1.,float(v['related']),scale(v['gap_m'],35),scale(v['opening_m'],5),scale(v['longitudinal_speed_mps'],10),float(v['opening_proxy'] is True),float(v['opening_proxy'] is not None),ages[j]/3.,float(v['longitudinal_speed_mps'] is not None)]
-    return dynamic
+    return leader_features(paths,H)[:,:36].copy()
 
 
 def encode_anchor(row):
@@ -104,8 +96,8 @@ def library_paths(x,anchor,tr,va,meta,k=8):
             result.append(chosen)
     return result
 
-def run(path,summary,out,epochs=8,max_rows=60000,protected=False):
-    source_summary=json.loads(summary.read_text());expected=source_summary['output_sha256'];rows,schema=load(path,expected,None,max_rows)
+def run(path,summary,out,epochs=8,max_rows=60000,protected=False,max_scenes=None):
+    source_summary=json.loads(summary.read_text());expected=source_summary['output_sha256'];rows,schema=load(path,expected,max_scenes,max_rows)
     if source_summary.get('clock_policy')!=POLICY:raise ValueError('regenerate labels under current clock policy')
     if epochs<1:raise ValueError('positive epochs required')
     if schema!=SCHEMA:raise ValueError('v3 only')
@@ -159,7 +151,7 @@ def run(path,summary,out,epochs=8,max_rows=60000,protected=False):
                         l=model(x[q:q+1].expand(len(inds),-1),torch.cat((p,torch.zeros((len(inds),H,signal.shape[-1]),dtype=p.dtype)),dim=-1));v=hazard_log_mass(l).exp();m=v.mean(0);vals.append(float(m[1:].sum()));masses.append(m.numpy())
                     key='history_matched_proposal' if kind=='reversible_oracle' else 'protected_proposal';pred[key]=np.array(vals);distributions[key]=np.array(masses)
         for kind,p in pred.items():
-            mask=np.isfinite(p);r0=dict(seed=seed,kind=kind,metrics=metrics(vy[mask],p[mask]),subgroups={k:metrics(vy[m&mask],p[m&mask]) for k,m in masks.items()},masked_nll=losses.get(kind),same_available_cohort=metrics(vy[available&mask],p[available&mask]),available=int(mask.sum()),threshold_sweep=threshold_report(vy[mask],p[mask]));r0['scene_bootstrap_AP_delta_vs_history']=paired_bootstrap(vy[mask],p[mask],pred['history'][mask],sids[mask]);r0['distribution_review']=distribution_review(distributions[kind][mask],a[va].numpy()[mask]) if mask.any() else None;res.append(r0);print(r0,flush=True)
+            mask=np.isfinite(p);r0=dict(seed=seed,kind=kind,metrics=metrics(vy[mask],p[mask]),subgroups={k:metrics(vy[m&mask],p[m&mask]) for k,m in masks.items()},masked_nll=losses.get(kind),same_available_cohort=metrics(vy[available&mask],p[available&mask]),available=int(mask.sum()),threshold_sweep=threshold_report(vy[mask],p[mask]));r0['scene_bootstrap_AP_delta_vs_history']=paired_bootstrap(vy[mask],p[mask],pred['history'][mask],sids[mask]);r0['distribution_review']=distribution_review(distributions[kind][mask],a[va].numpy()[mask]) if mask.any() else None;r0['paired_brier_delta_vs_history']=paired_brier_delta_bounds(distributions[kind][mask],distributions['history'][mask],a[va].numpy()[mask]) if mask.any() else None;res.append(r0);print(r0,flush=True)
     result=dict(scope='V3_REVIEW_ONLY_CONDITION_PROPOSAL_NOT_PHYSICAL_WORLD',clock_policy=POLICY,source_sha256=expected,rows=len(rows),train_informative=len(tr),validation_rows=len(va),proposal_available=int(available.sum()),validation_previously_inspected=True,results=res,formal_sc=False,training_allowed=False,online_allowed=False);(out/'summary.json').write_text(json.dumps(result,indent=2,allow_nan=False));return result
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--labels',type=Path,required=True);p.add_argument('--summary',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--epochs',type=int,default=8);p.add_argument('--max-rows',type=int,default=60000);p.add_argument('--protected-history',action='store_true');a=p.parse_args();run(a.labels,a.summary,a.output,a.epochs,a.max_rows,a.protected_history)
+    p=argparse.ArgumentParser();p.add_argument('--labels',type=Path,required=True);p.add_argument('--summary',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--epochs',type=int,default=8);p.add_argument('--max-rows',type=int,default=60000);p.add_argument('--protected-history',action='store_true');p.add_argument('--max-scenes-per-split',type=int);a=p.parse_args();run(a.labels,a.summary,a.output,a.epochs,a.max_rows,a.protected_history,a.max_scenes_per_split)

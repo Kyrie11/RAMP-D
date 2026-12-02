@@ -1,0 +1,65 @@
+{
+  "scope": "REUSE_ARCHIVED_FINITE_EVIDENCE_NOT_NEW_NATIVE_OR_GENERAL_SC",
+  "counts": {
+    "training/finite_viability/0": 20,
+    "training/candidate_rows": 108,
+    "training/margin_rows": 8,
+    "training/known_protocol_clock": 108,
+    "training/true_general_deferral": 0,
+    "training/finite_viability/-1": 8,
+    "training/finite_viability/1": 8,
+    "validation/finite_viability/0": 10,
+    "validation/candidate_rows": 54,
+    "validation/margin_rows": 6,
+    "validation/known_protocol_clock": 54,
+    "validation/true_general_deferral": 0,
+    "validation/finite_viability/1": 6,
+    "validation/finite_viability/-1": 2
+  },
+  "task_groups": 54,
+  "tables": {
+    "1": {
+      "targets": {
+        "viability": 1,
+        "policy_verdicts": {
+          "lower/lower": "FAIL",
+          "lower/upper": "FAIL",
+          "upper/lower": "PASS",
+          "upper/upper": "FAIL"
+        },
+        "certified_policies": [
+          "upper/lower"
+        ],
+        "margin_lower_targets": {
+          "upper/lower": 0.06545981266635947
+        },
+        "completion_upper_targets": {
+          "upper/lower": 4
+        },
+        "formal_sc": false
+      },
+      "role_tokens": 104,
+      "local_opportunities": 10
+    },
+    "2": {
+      "targets": {
+        "viability": 0,
+        "policy_verdicts": {
+          "lower/lower": "FAIL",
+          "upper/upper": "FAIL"
+        },
+        "certified_policies": [],
+        "margin_lower_targets": {},
+        "completion_upper_targets": {},
+        "formal_sc": false
+      },
+      "role_tokens": 85,
+      "local_opportunities": 8
+    }
+  },
+  "labels_sha256": "adb48f4f4aa9654ad8139d6ecd7941fde31be45a35926b5b06e01638c647725d",
+  "certificates_sha256": "db1f4664bdcc31fa499e5913ef318ad8437e2de3772c639e86b07e7c37b03261",
+  "report_sha256": "f1f92cd3375360bfdcc824f6b476eaffcdf0c233acb121509fe8d300c6129de6",
+  "formal_sc": false,
+  "training_allowed": false
+}
