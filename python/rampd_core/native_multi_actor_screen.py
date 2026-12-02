@@ -46,7 +46,7 @@ def geometry_guard_screen(certs,geometry,resources,guards,conflicts):
     return dict(reasons=sorted(set(reasons)),may_occupy=may,hulls={a:list(map(str,h)) for a,h in hulls.items()},actual_occupancy_known=False)
 
 
-def audit_joint_native(certs,declarations,geometry,resources,guard_by_slab,conflicts,worlds,*,start,end,ego,history_events=()):
+def audit_joint_native(certs,declarations,geometry,resources,guard_by_slab,conflicts,worlds,*,start,end,ego,history_events=(),time_aligned=False,static_obstacles=None):
     """certs[actor][(world,lo,hi)]; declarations are independent input model.
     Each actor has its own disturbance/control envelope (not ego awareness).
     Shared ego controls are checked by value over each public-history class.
@@ -66,8 +66,54 @@ def audit_joint_native(certs,declarations,geometry,resources,guard_by_slab,confl
             for _,ids in groups:
                 values={tuple(tuple(v) for v in certs[ego][(w,lo,hi)]['control']) for w in ids}
                 if len(values)!=1:reasons.append('HIDDEN_WORLD_EGO_CONTROL_MISMATCH')
+    if static_obstacles is not None and not time_aligned:raise ValueError('static obstacles require time-aligned screen')
     rows=[]
     if not reasons:
         for k in sorted(expected):
-            s=geometry_guard_screen({a:r[k] for a,r in certs.items()},geometry,resources,guard_by_slab[k],conflicts);rows.append(dict(world=k[0],start=str(k[1]),end=str(k[2]),**s));reasons.extend(s['reasons'])
+            cs={a:r[k] for a,r in certs.items()}
+            s=aligned_geometry_guard_screen(cs,geometry,resources,guard_by_slab[k],conflicts,duration=k[2]-k[1],static_obstacles=static_obstacles) if time_aligned else geometry_guard_screen(cs,geometry,resources,guard_by_slab[k],conflicts)
+            rows.append(dict(world=k[0],start=str(k[1]),end=str(k[2]),**s));reasons.extend(s['reasons'])
     return dict(status='CONDITIONAL_DECLARED_NATIVE_MULTI_ACTOR_GEOMETRY_GUARD_SCREEN' if not reasons else 'UNKNOWN',reasons=sorted(set(reasons)),rows=rows,expected_actor_slabs=len(expected)*len(geometry),full_sc=False,formal_labels_authorized=False,external_roster_verified=False,dynamics_limits_verified=False,terminal_tail_verified=False)
+
+
+def aligned_geometry_guard_screen(certs,geometry,resources,guards,conflicts,*,duration,static_obstacles=None):
+    """Time-aligned conservative geometry QA on already validated actor tubes.
+
+    A common refinement reuses the full source-segment enclosure on each
+    overlapping closed subinterval. Static physical obstacles are explicit
+    polygons, not resource permissions. Missing actor support is still the
+    caller's responsibility. No Native replay or SC authorization here.
+    """
+    from .native_certificate_context import bounds
+    duration=_q(duration);conflicts=tuple(conflicts)
+    if duration<=0 or not certs or set(certs)!=set(geometry):raise ValueError('actor roster / horizon')
+    obstacles={} if static_obstacles is None else {k:polygon_vertices(v) for k,v in static_obstacles.items()}
+    clocks={Q(0),duration};parts={}
+    for actor,c in certs.items():
+        rows=[];prev=Q(0)
+        for s in c['segments']:
+            def exact_pair(v):
+                if len(v)!=2 or any(type(q) not in (str,int) for q in v):raise ValueError('exact segment clock fields')
+                return Q(*map(int,v))
+            a,b=(exact_pair(s[k]) for k in ('start_time_exact','end_time_exact'))
+            if a!=prev or b<=a:raise ValueError('noncontiguous actor segment clock')
+            bounds(s['tube']);prev=b
+            if a<duration:
+                rows.append((a,min(b,duration),s));clocks.update((a,min(b,duration)))
+        if not rows or rows[-1][1]!=duration:raise ValueError('actor tube does not cover declared horizon')
+        parts[actor]=rows
+    timeline=sorted(clocks);idx=dict.fromkeys(parts,0);out=[];reasons=[]
+    for a,b in zip(timeline,timeline[1:]):
+        fragments={}
+        for actor,rows in parts.items():
+            while rows[idx[actor]][1]<=a:idx[actor]+=1
+            x,y,s=rows[idx[actor]]
+            if not x<=a<b<=y:raise ValueError('alignment failed')
+            fragments[actor]={'segments':[s]}
+        r=geometry_guard_screen(fragments,geometry,resources,guards,conflicts)
+        for actor,c in fragments.items():
+            l,w,ox,oy=geometry[actor]
+            for name,poly in obstacles.items():
+                if guaranteed_polygon_separation(c['segments'][0]['tube'],poly,length_m=l,width_m=w,offset_x_m=ox,offset_y_m=oy)['status']!='DECLARED_TUBE_POLYGON_STRICTLY_SEPARATED':r['reasons'].append('POSSIBLE_STATIC_OBSTACLE_CONTACT:'+actor+':'+name)
+        r['reasons']=sorted(set(r['reasons']));reasons.extend(r['reasons']);out.append(dict(start=str(a),end=str(b),**r))
+    return dict(status='CONDITIONAL_ALIGNED_GEOMETRY_ONLY' if not reasons else 'UNKNOWN',reasons=sorted(set(reasons)),rows=out,native_replayed_here=False,complete_actor_roster_proved=False,formal_sc=False)

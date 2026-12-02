@@ -10,11 +10,11 @@ from fractions import Fraction as Q
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'python'))
 import torch
 from torch import nn
-from rampd_core.curved_branch_reference import INITIAL,PREFIX,TAILS,WORLDS,verify_path,digest
 from rampd_core.learning.supervision_objectives import viability_term,margin_bound_term,deadline_term
 from rampd_core.datasets.factual_dataset import file_sha
 
 def generate(certs):
+    from rampd_core.curved_branch_reference import INITIAL,PREFIX,TAILS,WORLDS,verify_path,digest
     if set(certs)!={'prefix',*TAILS} or len(certs['prefix'])!=1:raise ValueError('certificate roster')
     end=certs['prefix'][0]['endpoint'];rows=[]
     # Vary obstacle extent independently of receipt and deadline; no future

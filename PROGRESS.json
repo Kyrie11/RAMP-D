@@ -851,6 +851,24 @@
     "status": "FACTUAL_FROZEN_TYPED_RELATION_PILOT_AND_FINITE_CRITICALITY",
     "version": "1.0.0.dev0"
   },
+  "phase7bc_response_contract": {
+    "default_weights_replaced": false,
+    "formal_sc": false,
+    "full_joint_training_allowed": false,
+    "local_learning_pass": 183,
+    "local_native_rebuild": false,
+    "local_new_tests": 9,
+    "local_response_rows": 16292,
+    "local_response_training_runs": 15,
+    "native_dependent_deselected": 5,
+    "raw_v2_server_validated": false,
+    "real_simulator_verified": false,
+    "report_root": "reports/phase7bc_response_contract",
+    "status": "REVIEW_ONLY_RESPONSE_HAZARD_AND_PARTIAL_WORLD_CONTRACT_LOCAL_DIAGNOSTICS",
+    "uploaded_native_full": 1248,
+    "uploaded_staged_jobs": 21,
+    "version": "1.0.0.dev0"
+  },
   "phase7bc_staged": {
     "coupled_mark_rows": 16128,
     "formal_sc": false,

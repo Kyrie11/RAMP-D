@@ -124,7 +124,7 @@ def raw_sampled_speed_rows(record,horizon=30):
         yield dict(scenario_id=m['scenario_id'],source_digest=m['source_digest'],split=m['split'],actor_id=str(t['track_id']),cutoff=times[k],target_time=times[end],initial_speed_mps=v0,terminal_speed_mps=v1,known=known,speed_drop_proxy=None if not known else v1<=v0-1.,scope='LOGGED_SAMPLED_SPEED_DROP_NOT_CAUSE_OR_BRAKE_ONSET',formal_sc=False,training_allowed=m['split']=='training' and known)
 
 
-def raw_queue_context_rows(record,horizon=30):
+def raw_queue_context_rows(record,horizon=30,*,include_close=False):
     """Offline logged signal/queue associations, NOT verified driver perception.
     Candidate lanes use only the cutoff geometry. Future labels retain all
     sampled support; no inference of exact onset or rule-induced causality.
@@ -153,7 +153,10 @@ def raw_queue_context_rows(record,horizon=30):
         for j,q in vehicles.items():
             if j==i:continue
             b=q['states'][k];dx=b['x']-s['x'];dy=b['y']-s['y'];gap=dx*c+dy*si-(s['length']+b['length'])/2
-            if .5<=gap<=35 and abs(-dx*si+dy*c)<=1.75 and math.cos(b['heading']-s['heading'])>=math.cos(math.radians(25)):
+            # V2 also retains close/overlapping longitudinal projections. These
+            # are candidates, not confirmed blockers or collision labels.
+            longitudinal=dx*c+dy*si
+            if (-5. if include_close else .5)<=gap<=35 and longitudinal>0 and abs(-dx*si+dy*c)<=1.75 and math.cos(b['heading']-s['heading'])>=math.cos(math.radians(25)):
                 shared=sorted(lane_ids&{x['lane_id'] for x in by[j]['lane_hypotheses']});leaders.append(dict(actor_id=j,gap_m=gap,relative_speed_mps=(b['vx']-s['vx'])*c+(b['vy']-s['vy'])*si,shared_lane_hypotheses=shared))
         for lane in sorted(lane_ids):
             d=sig.get(lane,{});cur=d.get(k)

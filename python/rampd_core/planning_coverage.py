@@ -127,6 +127,7 @@ def lazy_verified(worlds,policies,verify,*,budget=None):
                 # Preserve the components, not just the worst scalar. No
                 # learned score may replace an independent oracle witness.
                 if not isinstance(c.get('margins'),dict) or not c['margins'] or not all(type(x) in (float,int) and isfinite(x) for x in c['margins'].values()) or type(c.get('completion')) not in (float,int) or not isfinite(c['completion']) or c['completion']<0:raise ValueError('missing positive witness')
+                if c['margins'].get('road',0)<0 or 'collision' in c['margins'] and c['margins']['collision']<=0:raise ValueError('contradictory PASS margin witness')
                 witness.append(c)
             cells[w,p]=c;trace.append(dict(world=w,policy=p,verdict=v))
             if v=='FAIL':
