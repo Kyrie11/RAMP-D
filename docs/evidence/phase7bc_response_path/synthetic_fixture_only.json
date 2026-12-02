@@ -1,0 +1,842 @@
+{
+  "scope": "V3_REVIEW_ONLY_CONDITION_PROPOSAL_NOT_PHYSICAL_WORLD",
+  "source_sha256": "c85b179b5a335cda75e07d5fcdd7fcb90468717e6b299575a343c866f2bc8d4b",
+  "rows": 16,
+  "train_informative": 8,
+  "validation_rows": 8,
+  "proposal_available": 8,
+  "validation_previously_inspected": true,
+  "results": [
+    {
+      "seed": 7,
+      "kind": "no_history",
+      "metrics": {
+        "n": 8,
+        "positive": 6,
+        "AP": 0.9166666666666666,
+        "Brier": 0.18934132226467604,
+        "TP": 6,
+        "FP": 2
+      },
+      "subgroups": {
+        "leader": {
+          "n": 4,
+          "positive": 2,
+          "AP": 0.5,
+          "Brier": 0.2898303023598743,
+          "TP": 2,
+          "FP": 2
+        },
+        "stopped_leader": {
+          "n": 4,
+          "positive": 2,
+          "AP": 0.5,
+          "Brier": 0.2898303023598743,
+          "TP": 2,
+          "FP": 2
+        },
+        "long_wait": {
+          "n": 8,
+          "positive": 6,
+          "AP": 0.9166666666666666,
+          "Brier": 0.18934132226467604,
+          "TP": 6,
+          "FP": 2
+        },
+        "wait_2s": {
+          "n": 0,
+          "positive": 0,
+          "AP": null,
+          "Brier": null,
+          "TP": 0,
+          "FP": 0
+        },
+        "wait_3s": {
+          "n": 0,
+          "positive": 0,
+          "AP": null,
+          "Brier": null,
+          "TP": 0,
+          "FP": 0
+        }
+      },
+      "masked_nll": 2.767556667327881,
+      "same_available_cohort": {
+        "n": 8,
+        "positive": 6,
+        "AP": 0.9166666666666666,
+        "Brier": 0.18934132226467604,
+        "TP": 6,
+        "FP": 2
+      },
+      "available": 8,
+      "scene_bootstrap_AP_delta_vs_history": {
+        "replicates": 200,
+        "lo": 0.0,
+        "hi": 0.0
+      }
+    },
+    {
+      "seed": 7,
+      "kind": "history",
+      "metrics": {
+        "n": 8,
+        "positive": 6,
+        "AP": 0.9166666666666666,
+        "Brier": 0.18926857638317074,
+        "TP": 6,
+        "FP": 2
+      },
+      "subgroups": {
+        "leader": {
+          "n": 4,
+          "positive": 2,
+          "AP": 0.5,
+          "Brier": 0.29022081247563847,
+          "TP": 2,
+          "FP": 2
+        },
+        "stopped_leader": {
+          "n": 4,
+          "positive": 2,
+          "AP": 0.5,
+          "Brier": 0.29022081247563847,
+          "TP": 2,
+          "FP": 2
+        },
+        "long_wait": {
+          "n": 8,
+          "positive": 6,
+          "AP": 0.9166666666666666,
+          "Brier": 0.18926857638317074,
+          "TP": 6,
+          "FP": 2
+        },
+        "wait_2s": {
+          "n": 0,
+          "positive": 0,
+          "AP": null,
+          "Brier": null,
+          "TP": 0,
+          "FP": 0
+        },
+        "wait_3s": {
+          "n": 0,
+          "positive": 0,
+          "AP": null,
+          "Brier": null,
+          "TP": 0,
+          "FP": 0
+        }
+      },
+      "masked_nll": 2.7669663429260254,
+      "same_available_cohort": {
+        "n": 8,
+        "positive": 6,
+        "AP": 0.9166666666666666,
+        "Brier": 0.18926857638317074,
+        "TP": 6,
+        "FP": 2
+      },
+      "available": 8,
+      "scene_bootstrap_AP_delta_vs_history": {
+        "replicates": 200,
+        "lo": 0.0,
+        "hi": 0.0
+      }
+    },
+    {
+      "seed": 7,
+      "kind": "reversible_oracle",
+      "metrics": {
+        "n": 8,
+        "positive": 6,
+        "AP": 0.9166666666666666,
+        "Brier": 0.18835563669488842,
+        "TP": 6,
+        "FP": 2
+      },
+      "subgroups": {
+        "leader": {
+          "n": 4,
+          "positive": 2,
+          "AP": 0.5,
+          "Brier": 0.28978596785044886,
+          "TP": 2,
+          "FP": 2
+        },
+        "stopped_leader": {
+          "n": 4,
+          "positive": 2,
+          "AP": 0.5,
+          "Brier": 0.28978596785044886,
+          "TP": 2,
+          "FP": 2
+        },
+        "long_wait": {
+          "n": 8,
+          "positive": 6,
+          "AP": 0.9166666666666666,
+          "Brier": 0.18835563669488842,
+          "TP": 6,
+          "FP": 2
+        },
+        "wait_2s": {
+          "n": 0,
+          "positive": 0,
+          "AP": null,
+          "Brier": null,
+          "TP": 0,
+          "FP": 0
+        },
+        "wait_3s": {
+          "n": 0,
+          "positive": 0,
+          "AP": null,
+          "Brier": null,
+          "TP": 0,
+          "FP": 0
+        }
+      },
+      "masked_nll": 2.763798236846924,
+      "same_available_cohort": {
+        "n": 8,
+        "positive": 6,
+        "AP": 0.9166666666666666,
+        "Brier": 0.18835563669488842,
+        "TP": 6,
+        "FP": 2
+      },
+      "available": 8,
+      "scene_bootstrap_AP_delta_vs_history": {
+        "replicates": 200,
+        "lo": 0.0,
+        "hi": 0.0
+      }
+    },
+    {
+      "seed": 7,
+      "kind": "history_matched_proposal",
+      "metrics": {
+        "n": 8,
+        "positive": 6,
+        "AP": 0.9166666666666666,
+        "Brier": 0.18835563669488842,
+        "TP": 6,
+        "FP": 2
+      },
+      "subgroups": {
+        "leader": {
+          "n": 4,
+          "positive": 2,
+          "AP": 0.5,
+          "Brier": 0.28978596785044886,
+          "TP": 2,
+          "FP": 2
+        },
+        "stopped_leader": {
+          "n": 4,
+          "positive": 2,
+          "AP": 0.5,
+          "Brier": 0.28978596785044886,
+          "TP": 2,
+          "FP": 2
+        },
+        "long_wait": {
+          "n": 8,
+          "positive": 6,
+          "AP": 0.9166666666666666,
+          "Brier": 0.18835563669488842,
+          "TP": 6,
+          "FP": 2
+        },
+        "wait_2s": {
+          "n": 0,
+          "positive": 0,
+          "AP": null,
+          "Brier": null,
+          "TP": 0,
+          "FP": 0
+        },
+        "wait_3s": {
+          "n": 0,
+          "positive": 0,
+          "AP": null,
+          "Brier": null,
+          "TP": 0,
+          "FP": 0
+        }
+      },
+      "masked_nll": null,
+      "same_available_cohort": {
+        "n": 8,
+        "positive": 6,
+        "AP": 0.9166666666666666,
+        "Brier": 0.18835563669488842,
+        "TP": 6,
+        "FP": 2
+      },
+      "available": 8,
+      "scene_bootstrap_AP_delta_vs_history": {
+        "replicates": 200,
+        "lo": 0.0,
+        "hi": 0.0
+      }
+    },
+    {
+      "seed": 17,
+      "kind": "no_history",
+      "metrics": {
+        "n": 8,
+        "positive": 6,
+        "AP": 0.9166666666666666,
+        "Brier": 0.18924175409829402,
+        "TP": 6,
+        "FP": 2
+      },
+      "subgroups": {
+        "leader": {
+          "n": 4,
+          "positive": 2,
+          "AP": 0.5,
+          "Brier": 0.2895431619734019,
+          "TP": 2,
+          "FP": 2
+        },
+        "stopped_leader": {
+          "n": 4,
+          "positive": 2,
+          "AP": 0.5,
+          "Brier": 0.2895431619734019,
+          "TP": 2,
+          "FP": 2
+        },
+        "long_wait": {
+          "n": 8,
+          "positive": 6,
+          "AP": 0.9166666666666666,
+          "Brier": 0.18924175409829402,
+          "TP": 6,
+          "FP": 2
+        },
+        "wait_2s": {
+          "n": 0,
+          "positive": 0,
+          "AP": null,
+          "Brier": null,
+          "TP": 0,
+          "FP": 0
+        },
+        "wait_3s": {
+          "n": 0,
+          "positive": 0,
+          "AP": null,
+          "Brier": null,
+          "TP": 0,
+          "FP": 0
+        }
+      },
+      "masked_nll": 2.767343044281006,
+      "same_available_cohort": {
+        "n": 8,
+        "positive": 6,
+        "AP": 0.9166666666666666,
+        "Brier": 0.18924175409829402,
+        "TP": 6,
+        "FP": 2
+      },
+      "available": 8,
+      "scene_bootstrap_AP_delta_vs_history": {
+        "replicates": 200,
+        "lo": 0.0,
+        "hi": 0.0
+      }
+    },
+    {
+      "seed": 17,
+      "kind": "history",
+      "metrics": {
+        "n": 8,
+        "positive": 6,
+        "AP": 0.9166666666666666,
+        "Brier": 0.1891606593937727,
+        "TP": 6,
+        "FP": 2
+      },
+      "subgroups": {
+        "leader": {
+          "n": 4,
+          "positive": 2,
+          "AP": 0.5,
+          "Brier": 0.28989161214418857,
+          "TP": 2,
+          "FP": 2
+        },
+        "stopped_leader": {
+          "n": 4,
+          "positive": 2,
+          "AP": 0.5,
+          "Brier": 0.28989161214418857,
+          "TP": 2,
+          "FP": 2
+        },
+        "long_wait": {
+          "n": 8,
+          "positive": 6,
+          "AP": 0.9166666666666666,
+          "Brier": 0.1891606593937727,
+          "TP": 6,
+          "FP": 2
+        },
+        "wait_2s": {
+          "n": 0,
+          "positive": 0,
+          "AP": null,
+          "Brier": null,
+          "TP": 0,
+          "FP": 0
+        },
+        "wait_3s": {
+          "n": 0,
+          "positive": 0,
+          "AP": null,
+          "Brier": null,
+          "TP": 0,
+          "FP": 0
+        }
+      },
+      "masked_nll": 2.7668099403381348,
+      "same_available_cohort": {
+        "n": 8,
+        "positive": 6,
+        "AP": 0.9166666666666666,
+        "Brier": 0.1891606593937727,
+        "TP": 6,
+        "FP": 2
+      },
+      "available": 8,
+      "scene_bootstrap_AP_delta_vs_history": {
+        "replicates": 200,
+        "lo": 0.0,
+        "hi": 0.0
+      }
+    },
+    {
+      "seed": 17,
+      "kind": "reversible_oracle",
+      "metrics": {
+        "n": 8,
+        "positive": 6,
+        "AP": 0.9166666666666666,
+        "Brier": 0.18842306233638517,
+        "TP": 6,
+        "FP": 2
+      },
+      "subgroups": {
+        "leader": {
+          "n": 4,
+          "positive": 2,
+          "AP": 0.5,
+          "Brier": 0.2900139677795188,
+          "TP": 2,
+          "FP": 2
+        },
+        "stopped_leader": {
+          "n": 4,
+          "positive": 2,
+          "AP": 0.5,
+          "Brier": 0.2900139677795188,
+          "TP": 2,
+          "FP": 2
+        },
+        "long_wait": {
+          "n": 8,
+          "positive": 6,
+          "AP": 0.9166666666666666,
+          "Brier": 0.18842306233638517,
+          "TP": 6,
+          "FP": 2
+        },
+        "wait_2s": {
+          "n": 0,
+          "positive": 0,
+          "AP": null,
+          "Brier": null,
+          "TP": 0,
+          "FP": 0
+        },
+        "wait_3s": {
+          "n": 0,
+          "positive": 0,
+          "AP": null,
+          "Brier": null,
+          "TP": 0,
+          "FP": 0
+        }
+      },
+      "masked_nll": 2.764009952545166,
+      "same_available_cohort": {
+        "n": 8,
+        "positive": 6,
+        "AP": 0.9166666666666666,
+        "Brier": 0.18842306233638517,
+        "TP": 6,
+        "FP": 2
+      },
+      "available": 8,
+      "scene_bootstrap_AP_delta_vs_history": {
+        "replicates": 200,
+        "lo": 0.0,
+        "hi": 0.0
+      }
+    },
+    {
+      "seed": 17,
+      "kind": "history_matched_proposal",
+      "metrics": {
+        "n": 8,
+        "positive": 6,
+        "AP": 0.9166666666666666,
+        "Brier": 0.18842306233638517,
+        "TP": 6,
+        "FP": 2
+      },
+      "subgroups": {
+        "leader": {
+          "n": 4,
+          "positive": 2,
+          "AP": 0.5,
+          "Brier": 0.2900139677795188,
+          "TP": 2,
+          "FP": 2
+        },
+        "stopped_leader": {
+          "n": 4,
+          "positive": 2,
+          "AP": 0.5,
+          "Brier": 0.2900139677795188,
+          "TP": 2,
+          "FP": 2
+        },
+        "long_wait": {
+          "n": 8,
+          "positive": 6,
+          "AP": 0.9166666666666666,
+          "Brier": 0.18842306233638517,
+          "TP": 6,
+          "FP": 2
+        },
+        "wait_2s": {
+          "n": 0,
+          "positive": 0,
+          "AP": null,
+          "Brier": null,
+          "TP": 0,
+          "FP": 0
+        },
+        "wait_3s": {
+          "n": 0,
+          "positive": 0,
+          "AP": null,
+          "Brier": null,
+          "TP": 0,
+          "FP": 0
+        }
+      },
+      "masked_nll": null,
+      "same_available_cohort": {
+        "n": 8,
+        "positive": 6,
+        "AP": 0.9166666666666666,
+        "Brier": 0.18842306233638517,
+        "TP": 6,
+        "FP": 2
+      },
+      "available": 8,
+      "scene_bootstrap_AP_delta_vs_history": {
+        "replicates": 200,
+        "lo": 0.0,
+        "hi": 0.0
+      }
+    },
+    {
+      "seed": 27,
+      "kind": "no_history",
+      "metrics": {
+        "n": 8,
+        "positive": 6,
+        "AP": 0.9166666666666666,
+        "Brier": 0.18940431709464178,
+        "TP": 6,
+        "FP": 2
+      },
+      "subgroups": {
+        "leader": {
+          "n": 4,
+          "positive": 2,
+          "AP": 0.5,
+          "Brier": 0.2901645059500879,
+          "TP": 2,
+          "FP": 2
+        },
+        "stopped_leader": {
+          "n": 4,
+          "positive": 2,
+          "AP": 0.5,
+          "Brier": 0.2901645059500879,
+          "TP": 2,
+          "FP": 2
+        },
+        "long_wait": {
+          "n": 8,
+          "positive": 6,
+          "AP": 0.9166666666666666,
+          "Brier": 0.18940431709464178,
+          "TP": 6,
+          "FP": 2
+        },
+        "wait_2s": {
+          "n": 0,
+          "positive": 0,
+          "AP": null,
+          "Brier": null,
+          "TP": 0,
+          "FP": 0
+        },
+        "wait_3s": {
+          "n": 0,
+          "positive": 0,
+          "AP": null,
+          "Brier": null,
+          "TP": 0,
+          "FP": 0
+        }
+      },
+      "masked_nll": 2.7677314281463623,
+      "same_available_cohort": {
+        "n": 8,
+        "positive": 6,
+        "AP": 0.9166666666666666,
+        "Brier": 0.18940431709464178,
+        "TP": 6,
+        "FP": 2
+      },
+      "available": 8,
+      "scene_bootstrap_AP_delta_vs_history": {
+        "replicates": 200,
+        "lo": 0.0,
+        "hi": 0.0
+      }
+    },
+    {
+      "seed": 27,
+      "kind": "history",
+      "metrics": {
+        "n": 8,
+        "positive": 6,
+        "AP": 0.9166666666666666,
+        "Brier": 0.18936370798216906,
+        "TP": 6,
+        "FP": 2
+      },
+      "subgroups": {
+        "leader": {
+          "n": 4,
+          "positive": 2,
+          "AP": 0.5,
+          "Brier": 0.29059845424606934,
+          "TP": 2,
+          "FP": 2
+        },
+        "stopped_leader": {
+          "n": 4,
+          "positive": 2,
+          "AP": 0.5,
+          "Brier": 0.29059845424606934,
+          "TP": 2,
+          "FP": 2
+        },
+        "long_wait": {
+          "n": 8,
+          "positive": 6,
+          "AP": 0.9166666666666666,
+          "Brier": 0.18936370798216906,
+          "TP": 6,
+          "FP": 2
+        },
+        "wait_2s": {
+          "n": 0,
+          "positive": 0,
+          "AP": null,
+          "Brier": null,
+          "TP": 0,
+          "FP": 0
+        },
+        "wait_3s": {
+          "n": 0,
+          "positive": 0,
+          "AP": null,
+          "Brier": null,
+          "TP": 0,
+          "FP": 0
+        }
+      },
+      "masked_nll": 2.767254590988159,
+      "same_available_cohort": {
+        "n": 8,
+        "positive": 6,
+        "AP": 0.9166666666666666,
+        "Brier": 0.18936370798216906,
+        "TP": 6,
+        "FP": 2
+      },
+      "available": 8,
+      "scene_bootstrap_AP_delta_vs_history": {
+        "replicates": 200,
+        "lo": 0.0,
+        "hi": 0.0
+      }
+    },
+    {
+      "seed": 27,
+      "kind": "reversible_oracle",
+      "metrics": {
+        "n": 8,
+        "positive": 6,
+        "AP": 0.9166666666666666,
+        "Brier": 0.1887833389497704,
+        "TP": 6,
+        "FP": 2
+      },
+      "subgroups": {
+        "leader": {
+          "n": 4,
+          "positive": 2,
+          "AP": 0.5,
+          "Brier": 0.29117271244163945,
+          "TP": 2,
+          "FP": 2
+        },
+        "stopped_leader": {
+          "n": 4,
+          "positive": 2,
+          "AP": 0.5,
+          "Brier": 0.29117271244163945,
+          "TP": 2,
+          "FP": 2
+        },
+        "long_wait": {
+          "n": 8,
+          "positive": 6,
+          "AP": 0.9166666666666666,
+          "Brier": 0.1887833389497704,
+          "TP": 6,
+          "FP": 2
+        },
+        "wait_2s": {
+          "n": 0,
+          "positive": 0,
+          "AP": null,
+          "Brier": null,
+          "TP": 0,
+          "FP": 0
+        },
+        "wait_3s": {
+          "n": 0,
+          "positive": 0,
+          "AP": null,
+          "Brier": null,
+          "TP": 0,
+          "FP": 0
+        }
+      },
+      "masked_nll": 2.7646331787109375,
+      "same_available_cohort": {
+        "n": 8,
+        "positive": 6,
+        "AP": 0.9166666666666666,
+        "Brier": 0.1887833389497704,
+        "TP": 6,
+        "FP": 2
+      },
+      "available": 8,
+      "scene_bootstrap_AP_delta_vs_history": {
+        "replicates": 200,
+        "lo": 0.0,
+        "hi": 0.0
+      }
+    },
+    {
+      "seed": 27,
+      "kind": "history_matched_proposal",
+      "metrics": {
+        "n": 8,
+        "positive": 6,
+        "AP": 0.9166666666666666,
+        "Brier": 0.1887833389497704,
+        "TP": 6,
+        "FP": 2
+      },
+      "subgroups": {
+        "leader": {
+          "n": 4,
+          "positive": 2,
+          "AP": 0.5,
+          "Brier": 0.29117271244163945,
+          "TP": 2,
+          "FP": 2
+        },
+        "stopped_leader": {
+          "n": 4,
+          "positive": 2,
+          "AP": 0.5,
+          "Brier": 0.29117271244163945,
+          "TP": 2,
+          "FP": 2
+        },
+        "long_wait": {
+          "n": 8,
+          "positive": 6,
+          "AP": 0.9166666666666666,
+          "Brier": 0.1887833389497704,
+          "TP": 6,
+          "FP": 2
+        },
+        "wait_2s": {
+          "n": 0,
+          "positive": 0,
+          "AP": null,
+          "Brier": null,
+          "TP": 0,
+          "FP": 0
+        },
+        "wait_3s": {
+          "n": 0,
+          "positive": 0,
+          "AP": null,
+          "Brier": null,
+          "TP": 0,
+          "FP": 0
+        }
+      },
+      "masked_nll": null,
+      "same_available_cohort": {
+        "n": 8,
+        "positive": 6,
+        "AP": 0.9166666666666666,
+        "Brier": 0.1887833389497704,
+        "TP": 6,
+        "FP": 2
+      },
+      "available": 8,
+      "scene_bootstrap_AP_delta_vs_history": {
+        "replicates": 200,
+        "lo": 0.0,
+        "hi": 0.0
+      }
+    }
+  ],
+  "formal_sc": false,
+  "training_allowed": false,
+  "online_allowed": false
+}

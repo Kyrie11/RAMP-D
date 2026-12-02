@@ -20,6 +20,9 @@ def signature(rows,selected):
     for p in sorted(policies):
         cells=[rows[w]['policies'][p] for w in ids];v={c['verdict'] for c in cells}
         if not v<=VERDICTS:raise ValueError('verdict')
+        # Validate each positive cell, even if another world already FAILs.
+        for c in cells:
+            if c['verdict']=='PASS' and (type(c.get('margin')) not in (int,float) or not isfinite(c['margin']) or c['margin']<0 or type(c.get('completion')) not in (int,float) or not isfinite(c['completion']) or c['completion']<0):raise ValueError('invalid positive cell')
         # Preserve proven negative and unresolved evidence separately, even
         # when a different world already proves failure.
         verdict='FAIL' if 'FAIL' in v else 'UNKNOWN' if 'UNKNOWN' in v else 'PASS'

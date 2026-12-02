@@ -1,0 +1,85 @@
+{
+  "scope": "DECLARED_COMPLIANT_MECHANISM_ONLY",
+  "source_sha256": "6e2275bef6179cf891afa30542c154e7d5eabf5905a53373d43dbe4e18ea1b2c",
+  "train_rows": 32368,
+  "validation_rows": 15444,
+  "empirical": {
+    "BCE": 0.07453484833240509,
+    "eligible_BCE": 0.6045771837234497,
+    "Brier": 0.025995945557951927,
+    "TP": 366,
+    "FP": 86
+  },
+  "age_probabilities": [
+    0.5,
+    0.3734739124774933,
+    0.3407079577445984,
+    0.7573726773262024,
+    0.9945054650306702,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+  ],
+  "results": [
+    {
+      "seed": 7,
+      "kind": "mlp",
+      "BCE": 0.07599644362926483,
+      "eligible_BCE": 0.6164326667785645,
+      "Brier": 0.026253947988152504,
+      "TP": 510,
+      "FP": 234
+    },
+    {
+      "seed": 7,
+      "kind": "empirical_residual",
+      "BCE": 0.0715968906879425,
+      "eligible_BCE": 0.5807464122772217,
+      "Brier": 0.02473405748605728,
+      "TP": 435,
+      "FP": 119
+    },
+    {
+      "seed": 17,
+      "kind": "mlp",
+      "BCE": 0.07620074599981308,
+      "eligible_BCE": 0.6180897951126099,
+      "Brier": 0.026331838220357895,
+      "TP": 510,
+      "FP": 234
+    },
+    {
+      "seed": 17,
+      "kind": "empirical_residual",
+      "BCE": 0.0717262327671051,
+      "eligible_BCE": 0.5817954540252686,
+      "Brier": 0.024768702685832977,
+      "TP": 366,
+      "FP": 86
+    },
+    {
+      "seed": 27,
+      "kind": "mlp",
+      "BCE": 0.07592003792524338,
+      "eligible_BCE": 0.6158128380775452,
+      "Brier": 0.026338422670960426,
+      "TP": 510,
+      "FP": 234
+    },
+    {
+      "seed": 27,
+      "kind": "empirical_residual",
+      "BCE": 0.07154712080955505,
+      "eligible_BCE": 0.5803425908088684,
+      "Brier": 0.02472146600484848,
+      "TP": 435,
+      "FP": 137
+    }
+  ],
+  "formal_sc": false,
+  "real_world_training_allowed": false,
+  "release_default_weights_changed": false
+}

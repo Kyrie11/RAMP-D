@@ -35,6 +35,7 @@ def mix_world_crossing(worlds,*,unknown_mass,support_complete=False):
         ids.add(w['world_id']);q,r=w['weight'],w['crossing_probability']
         if not all(math.isfinite(v) and 0<=v<=1 for v in (q,r)):raise ValueError('world probability')
         total+=q;p+=q*r
+    if unknown_mass is None and total>1.+1e-9:raise ValueError('represented mass exceeds one')
     if unknown_mass is None:return dict(lower=0.,upper=1.,unknown_mass=None,status='UNKNOWN',hard_support_unchanged=True,formal_sc=False)
     if not math.isclose(total,1,rel_tol=0,abs_tol=1e-9):raise ValueError('mass must sum to one')
     return dict(lower=p,upper=min(1.,p+unknown_mass),unknown_mass=unknown_mass,status='UNKNOWN' if unknown_mass>0 or not support_complete else 'CONDITIONAL_PROPOSAL',hard_support_unchanged=True,formal_sc=False)

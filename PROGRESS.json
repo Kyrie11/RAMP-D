@@ -935,5 +935,15 @@
     "python": "3.10",
     "simulator_mode": "headless",
     "sumo": "1.20"
+  },
+  "phase7bc_response_path_review": {
+    "status": "LOCAL_SCOPED_DIAGNOSTICS_PASS_RAW_NATIVE_SERVER_PENDING",
+    "learning_passed": 192,
+    "learning_deselected": 5,
+    "declared_residual_runs": 6,
+    "schedule_smoke_runs": 9,
+    "full_generation_authorized": false,
+    "default_weights_changed": false,
+    "formal_sc": false
   }
 }

@@ -1,0 +1,671 @@
+{
+  "scope": "DECLARED_SCOPE_EIGHT_TERM_SCHEDULE_SMOKE_NOT_FULL_REA",
+  "initial": {
+    "joint": 0.9779803156852722,
+    "causal": 0.44929540157318115,
+    "event": 0.9389863014221191,
+    "observation": 0.9924911260604858,
+    "occupancy": 0.03725831210613251,
+    "viability": 0.13084469735622406,
+    "margin": 0.008549767546355724,
+    "deadline": 0.012269712053239346,
+    "task_metrics": {
+      "AP": 1.0,
+      "margin_MAE": [
+        0.026074865832924843,
+        0.10940816253423691
+      ],
+      "margin_overestimate": [
+        3,
+        3
+      ],
+      "margin_max_overestimate": [
+        0.038163721561431885,
+        0.16634219884872437
+      ]
+    }
+  },
+  "gradient_cosines": {
+    "joint/occupancy": {
+      "n": 32,
+      "mean": -0.10819482915394474,
+      "negative": 24,
+      "negative_fraction": 0.75,
+      "min": -0.47327443957328796,
+      "max": 0.21602338552474976
+    },
+    "joint/causal": {
+      "n": 32,
+      "mean": 0.02361582666344475,
+      "negative": 13,
+      "negative_fraction": 0.40625,
+      "min": -0.16115012764930725,
+      "max": 0.24309222400188446
+    },
+    "occupancy/causal": {
+      "n": 32,
+      "mean": -0.06870615319348872,
+      "negative": 30,
+      "negative_fraction": 0.9375,
+      "min": -0.18806295096874237,
+      "max": 0.017477884888648987
+    },
+    "viability/margin": {
+      "n": 32,
+      "mean": -0.09406686606234871,
+      "negative": 20,
+      "negative_fraction": 0.625,
+      "min": -0.6500127911567688,
+      "max": 0.6431211233139038
+    },
+    "viability/deadline": {
+      "n": 32,
+      "mean": -0.19775112625211477,
+      "negative": 21,
+      "negative_fraction": 0.65625,
+      "min": -0.6216835975646973,
+      "max": 0.3185512125492096
+    },
+    "margin/deadline": {
+      "n": 32,
+      "mean": -0.09569360362365842,
+      "negative": 23,
+      "negative_fraction": 0.71875,
+      "min": -0.3412613570690155,
+      "max": 0.221217542886734
+    }
+  },
+  "gradient_skipped": {},
+  "gradient_batches": 32,
+  "results": [
+    {
+      "seed": 7,
+      "mode": "simultaneous",
+      "updates_per_term": {
+        "joint": 8,
+        "occupancy": 8,
+        "causal": 8,
+        "event": 8,
+        "observation": 8,
+        "viability": 8,
+        "margin": 8,
+        "deadline": 8
+      },
+      "optimizer_steps": 8,
+      "validation": {
+        "joint": 0.9773024916648865,
+        "causal": 0.44543203711509705,
+        "event": 0.9675333499908447,
+        "observation": 1.0177332162857056,
+        "occupancy": 0.03682652860879898,
+        "viability": 0.12973931431770325,
+        "margin": 0.008528084494173527,
+        "deadline": 0.012052534148097038,
+        "task_metrics": {
+          "AP": 1.0,
+          "margin_MAE": [
+            0.025756994262337685,
+            0.10926086455583572
+          ],
+          "margin_overestimate": [
+            3,
+            3
+          ],
+          "margin_max_overestimate": [
+            0.038197100162506104,
+            0.1666308045387268
+          ]
+        }
+      },
+      "changed": [
+        "world.enc.0.weight",
+        "world.enc.0.bias",
+        "world.enc.2.weight",
+        "world.enc.2.bias",
+        "world.prior.weight",
+        "world.prior.bias",
+        "world.motion.weight",
+        "world.motion.bias",
+        "event.0.weight",
+        "event.0.bias",
+        "event.2.weight",
+        "event.2.bias",
+        "event.4.weight",
+        "event.4.bias",
+        "observation.0.weight",
+        "observation.0.bias",
+        "observation.2.weight",
+        "observation.2.bias",
+        "observation.4.weight",
+        "observation.4.bias",
+        "task.encoder.0.weight",
+        "task.encoder.0.bias",
+        "task.encoder.2.weight",
+        "task.encoder.2.bias",
+        "task.viability.weight",
+        "task.viability.bias",
+        "task.margin.weight",
+        "task.margin.bias",
+        "task.deadline.weight",
+        "task.deadline.bias"
+      ]
+    },
+    {
+      "seed": 7,
+      "mode": "staged",
+      "updates_per_term": {
+        "joint": 8,
+        "event": 8,
+        "observation": 8,
+        "occupancy": 8,
+        "causal": 8,
+        "viability": 8,
+        "margin": 8,
+        "deadline": 8
+      },
+      "optimizer_steps": 56,
+      "validation": {
+        "joint": 0.9766805171966553,
+        "causal": 0.4475392997264862,
+        "event": 0.9675333499908447,
+        "observation": 1.0177332162857056,
+        "occupancy": 0.03748118504881859,
+        "viability": 0.13070379197597504,
+        "margin": 0.008520020171999931,
+        "deadline": 0.012129598297178745,
+        "task_metrics": {
+          "AP": 1.0,
+          "margin_MAE": [
+            0.025639107450842857,
+            0.10922682285308838
+          ],
+          "margin_overestimate": [
+            3,
+            3
+          ],
+          "margin_max_overestimate": [
+            0.037762224674224854,
+            0.1664818674325943
+          ]
+        }
+      },
+      "changed": [
+        "world.enc.0.weight",
+        "world.enc.0.bias",
+        "world.enc.2.weight",
+        "world.enc.2.bias",
+        "world.prior.weight",
+        "world.prior.bias",
+        "world.motion.weight",
+        "world.motion.bias",
+        "event.0.weight",
+        "event.0.bias",
+        "event.2.weight",
+        "event.2.bias",
+        "event.4.weight",
+        "event.4.bias",
+        "observation.0.weight",
+        "observation.0.bias",
+        "observation.2.weight",
+        "observation.2.bias",
+        "observation.4.weight",
+        "observation.4.bias",
+        "task.viability.weight",
+        "task.viability.bias",
+        "task.margin.weight",
+        "task.margin.bias",
+        "task.deadline.weight",
+        "task.deadline.bias"
+      ]
+    },
+    {
+      "seed": 7,
+      "mode": "protected_split",
+      "updates_per_term": {
+        "joint": 8,
+        "occupancy": 8,
+        "causal": 8,
+        "margin": 8
+      },
+      "optimizer_steps": 24,
+      "validation": {
+        "joint": 0.9766805171966553,
+        "causal": 0.4475392997264862,
+        "event": 0.9389863014221191,
+        "observation": 0.9924911260604858,
+        "occupancy": 0.03748118504881859,
+        "viability": 0.13084469735622406,
+        "margin": 0.009381559677422047,
+        "deadline": 0.012269712053239346,
+        "task_metrics": {
+          "AP": 1.0,
+          "margin_MAE": [
+            0.025905221700668335,
+            0.1136583611369133
+          ],
+          "margin_overestimate": [
+            3,
+            2
+          ],
+          "margin_max_overestimate": [
+            0.023879706859588623,
+            0.13367238640785217
+          ]
+        }
+      },
+      "changed": [
+        "world.enc.0.weight",
+        "world.enc.0.bias",
+        "world.enc.2.weight",
+        "world.enc.2.bias",
+        "world.prior.weight",
+        "world.prior.bias",
+        "world.motion.weight",
+        "world.motion.bias",
+        "task.encoders.margin.0.weight",
+        "task.encoders.margin.0.bias",
+        "task.encoders.margin.2.weight",
+        "task.encoders.margin.2.bias",
+        "task.heads.margin.weight",
+        "task.heads.margin.bias"
+      ]
+    },
+    {
+      "seed": 17,
+      "mode": "simultaneous",
+      "updates_per_term": {
+        "joint": 8,
+        "occupancy": 8,
+        "causal": 8,
+        "event": 8,
+        "observation": 8,
+        "viability": 8,
+        "margin": 8,
+        "deadline": 8
+      },
+      "optimizer_steps": 8,
+      "validation": {
+        "joint": 0.9769695401191711,
+        "causal": 0.44517818093299866,
+        "event": 0.950464129447937,
+        "observation": 0.9924998879432678,
+        "occupancy": 0.03691030293703079,
+        "viability": 0.12973931431770325,
+        "margin": 0.008528084494173527,
+        "deadline": 0.012052534148097038,
+        "task_metrics": {
+          "AP": 1.0,
+          "margin_MAE": [
+            0.025756994262337685,
+            0.10926086455583572
+          ],
+          "margin_overestimate": [
+            3,
+            3
+          ],
+          "margin_max_overestimate": [
+            0.038197100162506104,
+            0.1666308045387268
+          ]
+        }
+      },
+      "changed": [
+        "world.enc.0.weight",
+        "world.enc.0.bias",
+        "world.enc.2.weight",
+        "world.enc.2.bias",
+        "world.prior.weight",
+        "world.prior.bias",
+        "world.motion.weight",
+        "world.motion.bias",
+        "event.0.weight",
+        "event.0.bias",
+        "event.2.weight",
+        "event.2.bias",
+        "event.4.weight",
+        "event.4.bias",
+        "observation.0.weight",
+        "observation.0.bias",
+        "observation.2.weight",
+        "observation.2.bias",
+        "observation.4.weight",
+        "observation.4.bias",
+        "task.encoder.0.weight",
+        "task.encoder.0.bias",
+        "task.encoder.2.weight",
+        "task.encoder.2.bias",
+        "task.viability.weight",
+        "task.viability.bias",
+        "task.margin.weight",
+        "task.margin.bias",
+        "task.deadline.weight",
+        "task.deadline.bias"
+      ]
+    },
+    {
+      "seed": 17,
+      "mode": "staged",
+      "updates_per_term": {
+        "joint": 8,
+        "event": 8,
+        "observation": 8,
+        "occupancy": 8,
+        "causal": 8,
+        "viability": 8,
+        "margin": 8,
+        "deadline": 8
+      },
+      "optimizer_steps": 56,
+      "validation": {
+        "joint": 0.9765658974647522,
+        "causal": 0.44723308086395264,
+        "event": 0.950464129447937,
+        "observation": 0.9924998879432678,
+        "occupancy": 0.0374469980597496,
+        "viability": 0.13070379197597504,
+        "margin": 0.008520020171999931,
+        "deadline": 0.012129598297178745,
+        "task_metrics": {
+          "AP": 1.0,
+          "margin_MAE": [
+            0.025639107450842857,
+            0.10922682285308838
+          ],
+          "margin_overestimate": [
+            3,
+            3
+          ],
+          "margin_max_overestimate": [
+            0.037762224674224854,
+            0.1664818674325943
+          ]
+        }
+      },
+      "changed": [
+        "world.enc.0.weight",
+        "world.enc.0.bias",
+        "world.enc.2.weight",
+        "world.enc.2.bias",
+        "world.prior.weight",
+        "world.prior.bias",
+        "world.motion.weight",
+        "world.motion.bias",
+        "event.0.weight",
+        "event.0.bias",
+        "event.2.weight",
+        "event.2.bias",
+        "event.4.weight",
+        "event.4.bias",
+        "observation.0.weight",
+        "observation.0.bias",
+        "observation.2.weight",
+        "observation.2.bias",
+        "observation.4.weight",
+        "observation.4.bias",
+        "task.viability.weight",
+        "task.viability.bias",
+        "task.margin.weight",
+        "task.margin.bias",
+        "task.deadline.weight",
+        "task.deadline.bias"
+      ]
+    },
+    {
+      "seed": 17,
+      "mode": "protected_split",
+      "updates_per_term": {
+        "joint": 8,
+        "occupancy": 8,
+        "causal": 8,
+        "margin": 8
+      },
+      "optimizer_steps": 24,
+      "validation": {
+        "joint": 0.9765658974647522,
+        "causal": 0.44723308086395264,
+        "event": 0.9389863014221191,
+        "observation": 0.9924911260604858,
+        "occupancy": 0.0374469980597496,
+        "viability": 0.13084469735622406,
+        "margin": 0.009381559677422047,
+        "deadline": 0.012269712053239346,
+        "task_metrics": {
+          "AP": 1.0,
+          "margin_MAE": [
+            0.025905221700668335,
+            0.1136583611369133
+          ],
+          "margin_overestimate": [
+            3,
+            2
+          ],
+          "margin_max_overestimate": [
+            0.023879706859588623,
+            0.13367238640785217
+          ]
+        }
+      },
+      "changed": [
+        "world.enc.0.weight",
+        "world.enc.0.bias",
+        "world.enc.2.weight",
+        "world.enc.2.bias",
+        "world.prior.weight",
+        "world.prior.bias",
+        "world.motion.weight",
+        "world.motion.bias",
+        "task.encoders.margin.0.weight",
+        "task.encoders.margin.0.bias",
+        "task.encoders.margin.2.weight",
+        "task.encoders.margin.2.bias",
+        "task.heads.margin.weight",
+        "task.heads.margin.bias"
+      ]
+    },
+    {
+      "seed": 27,
+      "mode": "simultaneous",
+      "updates_per_term": {
+        "joint": 8,
+        "occupancy": 8,
+        "causal": 8,
+        "event": 8,
+        "observation": 8,
+        "viability": 8,
+        "margin": 8,
+        "deadline": 8
+      },
+      "optimizer_steps": 8,
+      "validation": {
+        "joint": 0.9772124290466309,
+        "causal": 0.44523367285728455,
+        "event": 0.95912766456604,
+        "observation": 1.0117011070251465,
+        "occupancy": 0.0367022305727005,
+        "viability": 0.12973931431770325,
+        "margin": 0.008528084494173527,
+        "deadline": 0.012052534148097038,
+        "task_metrics": {
+          "AP": 1.0,
+          "margin_MAE": [
+            0.025756994262337685,
+            0.10926086455583572
+          ],
+          "margin_overestimate": [
+            3,
+            3
+          ],
+          "margin_max_overestimate": [
+            0.038197100162506104,
+            0.1666308045387268
+          ]
+        }
+      },
+      "changed": [
+        "world.enc.0.weight",
+        "world.enc.0.bias",
+        "world.enc.2.weight",
+        "world.enc.2.bias",
+        "world.prior.weight",
+        "world.prior.bias",
+        "world.motion.weight",
+        "world.motion.bias",
+        "event.0.weight",
+        "event.0.bias",
+        "event.2.weight",
+        "event.2.bias",
+        "event.4.weight",
+        "event.4.bias",
+        "observation.0.weight",
+        "observation.0.bias",
+        "observation.2.weight",
+        "observation.2.bias",
+        "observation.4.weight",
+        "observation.4.bias",
+        "task.encoder.0.weight",
+        "task.encoder.0.bias",
+        "task.encoder.2.weight",
+        "task.encoder.2.bias",
+        "task.viability.weight",
+        "task.viability.bias",
+        "task.margin.weight",
+        "task.margin.bias",
+        "task.deadline.weight",
+        "task.deadline.bias"
+      ]
+    },
+    {
+      "seed": 27,
+      "mode": "staged",
+      "updates_per_term": {
+        "joint": 8,
+        "event": 8,
+        "observation": 8,
+        "occupancy": 8,
+        "causal": 8,
+        "viability": 8,
+        "margin": 8,
+        "deadline": 8
+      },
+      "optimizer_steps": 56,
+      "validation": {
+        "joint": 0.9769478440284729,
+        "causal": 0.4472036361694336,
+        "event": 0.95912766456604,
+        "observation": 1.0117011070251465,
+        "occupancy": 0.03722183778882027,
+        "viability": 0.13070379197597504,
+        "margin": 0.008520020171999931,
+        "deadline": 0.012129598297178745,
+        "task_metrics": {
+          "AP": 1.0,
+          "margin_MAE": [
+            0.025639107450842857,
+            0.10922682285308838
+          ],
+          "margin_overestimate": [
+            3,
+            3
+          ],
+          "margin_max_overestimate": [
+            0.037762224674224854,
+            0.1664818674325943
+          ]
+        }
+      },
+      "changed": [
+        "world.enc.0.weight",
+        "world.enc.0.bias",
+        "world.enc.2.weight",
+        "world.enc.2.bias",
+        "world.prior.weight",
+        "world.prior.bias",
+        "world.motion.weight",
+        "world.motion.bias",
+        "event.0.weight",
+        "event.0.bias",
+        "event.2.weight",
+        "event.2.bias",
+        "event.4.weight",
+        "event.4.bias",
+        "observation.0.weight",
+        "observation.0.bias",
+        "observation.2.weight",
+        "observation.2.bias",
+        "observation.4.weight",
+        "observation.4.bias",
+        "task.viability.weight",
+        "task.viability.bias",
+        "task.margin.weight",
+        "task.margin.bias",
+        "task.deadline.weight",
+        "task.deadline.bias"
+      ]
+    },
+    {
+      "seed": 27,
+      "mode": "protected_split",
+      "updates_per_term": {
+        "joint": 8,
+        "occupancy": 8,
+        "causal": 8,
+        "margin": 8
+      },
+      "optimizer_steps": 24,
+      "validation": {
+        "joint": 0.9769478440284729,
+        "causal": 0.4472036361694336,
+        "event": 0.9389863014221191,
+        "observation": 0.9924911260604858,
+        "occupancy": 0.03722183778882027,
+        "viability": 0.13084469735622406,
+        "margin": 0.009381559677422047,
+        "deadline": 0.012269712053239346,
+        "task_metrics": {
+          "AP": 1.0,
+          "margin_MAE": [
+            0.025905221700668335,
+            0.1136583611369133
+          ],
+          "margin_overestimate": [
+            3,
+            2
+          ],
+          "margin_max_overestimate": [
+            0.023879706859588623,
+            0.13367238640785217
+          ]
+        }
+      },
+      "changed": [
+        "world.enc.0.weight",
+        "world.enc.0.bias",
+        "world.enc.2.weight",
+        "world.enc.2.bias",
+        "world.prior.weight",
+        "world.prior.bias",
+        "world.motion.weight",
+        "world.motion.bias",
+        "task.encoders.margin.0.weight",
+        "task.encoders.margin.0.bias",
+        "task.encoders.margin.2.weight",
+        "task.encoders.margin.2.bias",
+        "task.heads.margin.weight",
+        "task.heads.margin.bias"
+      ]
+    }
+  ],
+  "source_hashes": {
+    "source_runs.jsonl": "6e2275bef6179cf891afa30542c154e7d5eabf5905a53373d43dbe4e18ea1b2c",
+    "training.jsonl": "5cba1e7b8605ff5a75a1ba5d70b53b97e683637a28efe71e4d0c2e130891a3a6",
+    "validation.jsonl": "3ef5b8d2475720d2f71a9e18db4208f7b4e6b50295052028e0cb1d16986bcc7b"
+  },
+  "checkpoint_sha256": "06f2a9bf89e0ee5393c2bf6de1ef5047c6a84636d9a629a522fa671d35ad4a01",
+  "task_label_sha256": "adb48f4f4aa9654ad8139d6ecd7941fde31be45a35926b5b06e01638c647725d",
+  "certificate_sha256": "db1f4664bdcc31fa499e5913ef318ad8437e2de3772c639e86b07e7c37b03261",
+  "task_native_replayed": false,
+  "validation_previously_inspected": true,
+  "full_joint_training_allowed": false,
+  "release_default_weights_changed": false,
+  "formal_sc": false
+}

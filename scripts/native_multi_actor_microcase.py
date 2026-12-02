@@ -18,7 +18,7 @@ from rampd_core.native_multi_actor_screen import audit_joint_native
 from rampd_core.public_successor_binding import audit_native_successors
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--output-dir',type=Path,required=True);a=p.parse_args();out=a.output_dir
+    p=argparse.ArgumentParser();p.add_argument('--output-dir',type=Path,required=True);p.add_argument('--time-aligned',action='store_true');a=p.parse_args();out=a.output_dir
     if out.exists():raise SystemExit('REFUSE_OVERWRITE')
     out.mkdir(parents=True);h=Q(1,20);params=BicycleParameters(3,.9);u=ControlBounds.point(0,0);z=(Interval.point(0),)*6
     worlds=tuple(ClockWorld(w,(ClockEvent('switch-'+w,'RULE_EFFECTIVE',h,'DECLARED_TOY_MODEL'),),declared_complete=True,public_history_id='same') for w in ('A','B'))
@@ -33,14 +33,15 @@ def main():
         for k,c in certs[actor].items():
             (out/(actor+'_'+k[0]+'_'+str(k[1]).replace('/','_')+'.json')).write_text(json.dumps(c,allow_nan=False))
             guards[k]={'r':dict(entry=True,stay=True,exit=True,all_directions=True,ack=True,version=1,ack_version=1,capacity=1)}
-    run=lambda:audit_joint_native(certs,decl,geometry,resource,guards,[],worlds,start=Q(0),end=2*h,ego='ego')
+    run=lambda:audit_joint_native(certs,decl,geometry,resource,guards,[],worlds,start=Q(0),end=2*h,ego='ego',time_aligned=a.time_aligned)
     pos=run()
+    static_test=audit_joint_native(certs,decl,geometry,resource,guards,[],worlds,start=Q(0),end=2*h,ego='ego',time_aligned=True,static_obstacles={'wall':[[-.2,-1],[.2,-1],[.2,1],[-.2,1]]}) if a.time_aligned else None
     # Independent generous endpoint cells for declared straight motion; not taken from certificates.
     target={w:dict(latent=w,actors={'ego':[[-1,1],[-1,1],[-1,1],[3,5],[-1,1],[-1,1]],'other':[[19,21],[-1,1],[-1,1],[3,5],[-1,1],[-1,1]]}) for w in ('A','B')}
     outcomes={w:[dict(observation='[]',atom=w,latent=w)] for w in ('A','B')}
     def succ(targets):return audit_native_successors(certs,decl,geometry,resource,guards,[],worlds,start=Q(0),end=2*h,ego='ego',roster=('ego','other'),outcomes=outcomes,targets=targets)
     post=succ({'[]':target});missing=succ({'[]':{'A':target['A']}})
     next(iter(guards.values()))['r']['entry']=False;neg=run()
-    result={'positive':pos,'closed_guard':neg,'public_post':post,'missing_posterior_atom':missing,'formal_labels_authorized':False};(out/'review.json').write_text(json.dumps(result,indent=2)+'\n')
-    print(pos['status'],neg['status']);return 0 if pos['status'].startswith('CONDITIONAL') and neg['status']=='UNKNOWN' and post['status']=='CONDITIONAL_DECLARED_NATIVE_POST_SUPPORT' and missing['status']=='UNKNOWN' else 4
+    result={'positive':pos,'closed_guard':neg,'time_aligned':a.time_aligned,'static_obstacle':static_test,'public_post':post,'missing_posterior_atom':missing,'formal_labels_authorized':False};(out/'review.json').write_text(json.dumps(result,indent=2)+'\n')
+    print(pos['status'],neg['status']);return 0 if pos['status'].startswith('CONDITIONAL') and neg['status']=='UNKNOWN' and post['status']=='CONDITIONAL_DECLARED_NATIVE_POST_SUPPORT' and missing['status']=='UNKNOWN' and (static_test is None or (static_test['status']=='UNKNOWN' and 'POSSIBLE_STATIC_OBSTACLE_CONTACT:ego:wall' in static_test['reasons'])) else 4
 if __name__=='__main__':raise SystemExit(main())

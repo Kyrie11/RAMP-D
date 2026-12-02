@@ -126,6 +126,7 @@ def partial_coupled_mark_mass(paths, *, unknown_mass, support_complete=False):
         if not isinstance(i,str) or not i or i in ids or any(type(v) is not int or v<0 for v in (e,o)) or not math.isfinite(p) or not 0<=p<=1:raise ValueError('path identity or mass')
         ids.add(i);total+=p;joint[e,o]=joint.get((e,o),0.)+p;event[e]=event.get(e,0.)+p;observation[o]=observation.get(o,0.)+p
     if unknown_mass is None:
+        if total>1.+1e-9:raise ValueError('represented mass exceeds one')
         return dict(joint=None,event=None,observation=None,relative_joint_scores=joint,unknown_mass=None,world_ids=sorted(ids),status='UNKNOWN_UNQUANTIFIED_MASS',hard_support_unchanged=True,formal_sc=False)
     if not math.isclose(total,1.,rel_tol=0,abs_tol=1e-9):raise ValueError('path mass plus residual must sum to one')
     return dict(joint=joint,event=event,observation=observation,unknown_mass=unknown_mass,world_ids=sorted(ids),status='UNKNOWN_INCOMPLETE_PROPOSAL' if unknown_mass>0 or not support_complete else 'CONDITIONAL_PROPOSAL_ONLY',hard_support_unchanged=True,formal_sc=False)
