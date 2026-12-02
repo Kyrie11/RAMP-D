@@ -1,0 +1,241 @@
+{
+  "scope": "ACTUAL_V3_WEIGHTS_DECLARED_KINEMATIC_PROPOSAL_NOT_REAL_DRIVER_OR_SC",
+  "results": [
+    {
+      "seed": 7,
+      "lead_delay_ticks": 0,
+      "checkpoint_sha256": "65ff0207c24cd1beb29175d39f0993ff1c9584990f697feb659561ee236bdfc3",
+      "source_sha256": "e5e4385cd7c53c6b19c9f0bb05fe0c09b2c75535e538c1879d476d01af89dfe6",
+      "unknown_mass": 0.8849745743384184,
+      "end": {
+        "tick": 30,
+        "represented": 0.11502542566158253,
+        "incompatible_action_mass": 0.8849745743384184,
+        "beam_residual": 0.0,
+        "worlds": 96,
+        "effective_sample_size": 12.20926040137206
+      },
+      "represented_first_hit_mass": {
+        "B": 0.0006441542062499608,
+        "C": 0.00037355935063842404
+      },
+      "first_hit_envelope": {
+        "B": [
+          0.0006441542062499608,
+          0.8856187285446684
+        ],
+        "C": [
+          0.00037355935063842404,
+          0.8853481336890568
+        ]
+      },
+      "mass_scope": "MONTE_CARLO_ESTIMATE_OF_DECLARED_KERNEL_NOT_SUPPORT_BOUND",
+      "first_step": {
+        "tick": 1,
+        "represented": 0.9998320687892199,
+        "incompatible_action_mass": 0.0001679312107799592,
+        "beam_residual": 0.0,
+        "worlds": 96,
+        "effective_sample_size": 96.0
+      },
+      "represented_paths": 96
+    },
+    {
+      "seed": 7,
+      "lead_delay_ticks": 4,
+      "checkpoint_sha256": "65ff0207c24cd1beb29175d39f0993ff1c9584990f697feb659561ee236bdfc3",
+      "source_sha256": "e5e4385cd7c53c6b19c9f0bb05fe0c09b2c75535e538c1879d476d01af89dfe6",
+      "unknown_mass": 0.8830748801603233,
+      "end": {
+        "tick": 30,
+        "represented": 0.11692511983967722,
+        "incompatible_action_mass": 0.8830748801603233,
+        "beam_residual": 0.0,
+        "worlds": 96,
+        "effective_sample_size": 12.165296867770845
+      },
+      "represented_first_hit_mass": {
+        "B": 0.0005434726532978329,
+        "C": 0.0002753562692047881
+      },
+      "first_hit_envelope": {
+        "B": [
+          0.0005434726532978329,
+          0.8836183528136211
+        ],
+        "C": [
+          0.0002753562692047881,
+          0.8833502364295281
+        ]
+      },
+      "mass_scope": "MONTE_CARLO_ESTIMATE_OF_DECLARED_KERNEL_NOT_SUPPORT_BOUND",
+      "first_step": {
+        "tick": 1,
+        "represented": 0.9998320687892199,
+        "incompatible_action_mass": 0.0001679312107799592,
+        "beam_residual": 0.0,
+        "worlds": 96,
+        "effective_sample_size": 96.0
+      },
+      "represented_paths": 96
+    },
+    {
+      "seed": 17,
+      "lead_delay_ticks": 0,
+      "checkpoint_sha256": "4597c852a6aee9c36344314f444e5256fe26604f77c7eaa2d144d9b0acff1464",
+      "source_sha256": "e5e4385cd7c53c6b19c9f0bb05fe0c09b2c75535e538c1879d476d01af89dfe6",
+      "unknown_mass": 0.8644167086795994,
+      "end": {
+        "tick": 30,
+        "represented": 0.13558329132040092,
+        "incompatible_action_mass": 0.8644167086795994,
+        "beam_residual": 0.0,
+        "worlds": 96,
+        "effective_sample_size": 15.356804774890508
+      },
+      "represented_first_hit_mass": {
+        "B": 0.0004892651435184928,
+        "C": 0.0011310830947069365
+      },
+      "first_hit_envelope": {
+        "B": [
+          0.0004892651435184928,
+          0.864905973823118
+        ],
+        "C": [
+          0.0011310830947069365,
+          0.8655477917743063
+        ]
+      },
+      "mass_scope": "MONTE_CARLO_ESTIMATE_OF_DECLARED_KERNEL_NOT_SUPPORT_BOUND",
+      "first_step": {
+        "tick": 1,
+        "represented": 0.9997750303095715,
+        "incompatible_action_mass": 0.00022496969042840072,
+        "beam_residual": 0.0,
+        "worlds": 96,
+        "effective_sample_size": 96.0
+      },
+      "represented_paths": 96
+    },
+    {
+      "seed": 17,
+      "lead_delay_ticks": 4,
+      "checkpoint_sha256": "4597c852a6aee9c36344314f444e5256fe26604f77c7eaa2d144d9b0acff1464",
+      "source_sha256": "e5e4385cd7c53c6b19c9f0bb05fe0c09b2c75535e538c1879d476d01af89dfe6",
+      "unknown_mass": 0.8614235074322278,
+      "end": {
+        "tick": 30,
+        "represented": 0.13857649256777155,
+        "incompatible_action_mass": 0.8614235074322278,
+        "beam_residual": 0.0,
+        "worlds": 96,
+        "effective_sample_size": 15.30588133222338
+      },
+      "represented_first_hit_mass": {
+        "B": 0.00044560050124545735,
+        "C": 0.0009766363230191443
+      },
+      "first_hit_envelope": {
+        "B": [
+          0.00044560050124545735,
+          0.8618691079334733
+        ],
+        "C": [
+          0.0009766363230191443,
+          0.862400143755247
+        ]
+      },
+      "mass_scope": "MONTE_CARLO_ESTIMATE_OF_DECLARED_KERNEL_NOT_SUPPORT_BOUND",
+      "first_step": {
+        "tick": 1,
+        "represented": 0.9997750303095715,
+        "incompatible_action_mass": 0.00022496969042840072,
+        "beam_residual": 0.0,
+        "worlds": 96,
+        "effective_sample_size": 96.0
+      },
+      "represented_paths": 96
+    },
+    {
+      "seed": 27,
+      "lead_delay_ticks": 0,
+      "checkpoint_sha256": "1de2151522a3d6360eaec4939ed8b73d0c180a642f85763fa60e1edb2cc4baa2",
+      "source_sha256": "e5e4385cd7c53c6b19c9f0bb05fe0c09b2c75535e538c1879d476d01af89dfe6",
+      "unknown_mass": 0.8893496842083892,
+      "end": {
+        "tick": 30,
+        "represented": 0.11065031579161275,
+        "incompatible_action_mass": 0.8893496842083892,
+        "beam_residual": 0.0,
+        "worlds": 96,
+        "effective_sample_size": 12.221342040686537
+      },
+      "represented_first_hit_mass": {
+        "B": 0.010083168553635929,
+        "C": 0.0002591809478029222
+      },
+      "first_hit_envelope": {
+        "B": [
+          0.010083168553635929,
+          0.8994328527620251
+        ],
+        "C": [
+          0.0002591809478029222,
+          0.8896088651561922
+        ]
+      },
+      "mass_scope": "MONTE_CARLO_ESTIMATE_OF_DECLARED_KERNEL_NOT_SUPPORT_BOUND",
+      "first_step": {
+        "tick": 1,
+        "represented": 0.9996737411125017,
+        "incompatible_action_mass": 0.0003262588874981541,
+        "beam_residual": 0.0,
+        "worlds": 96,
+        "effective_sample_size": 96.0
+      },
+      "represented_paths": 96
+    },
+    {
+      "seed": 27,
+      "lead_delay_ticks": 4,
+      "checkpoint_sha256": "1de2151522a3d6360eaec4939ed8b73d0c180a642f85763fa60e1edb2cc4baa2",
+      "source_sha256": "e5e4385cd7c53c6b19c9f0bb05fe0c09b2c75535e538c1879d476d01af89dfe6",
+      "unknown_mass": 0.8849897193234053,
+      "end": {
+        "tick": 30,
+        "represented": 0.11501028067659472,
+        "incompatible_action_mass": 0.8849897193234053,
+        "beam_residual": 0.0,
+        "worlds": 96,
+        "effective_sample_size": 12.142640894265448
+      },
+      "represented_first_hit_mass": {
+        "B": 0.010253433562220094,
+        "C": 0.00014578282910531154
+      },
+      "first_hit_envelope": {
+        "B": [
+          0.010253433562220094,
+          0.8952431528856254
+        ],
+        "C": [
+          0.00014578282910531154,
+          0.8851355021525106
+        ]
+      },
+      "mass_scope": "MONTE_CARLO_ESTIMATE_OF_DECLARED_KERNEL_NOT_SUPPORT_BOUND",
+      "first_step": {
+        "tick": 1,
+        "represented": 0.9996737411125017,
+        "incompatible_action_mass": 0.0003262588874981541,
+        "beam_residual": 0.0,
+        "worlds": 96,
+        "effective_sample_size": 96.0
+      },
+      "represented_paths": 96
+    }
+  ],
+  "formal_sc": false,
+  "online_allowed": false
+}

@@ -1,0 +1,82 @@
+{
+  "scope": "DECLARED_FINITE_CANDIDATE_REPLAY_FEEDBACK_NOT_NATIVE",
+  "train_families": 140,
+  "validation_families": 60,
+  "candidate_queries": 584,
+  "replayed_omitted_world_labels": 1301,
+  "failed_labels": 711,
+  "results": [
+    {
+      "kind": "fixed",
+      "verified_agreement": 60,
+      "viable": 36,
+      "evaluations": 3.033333333333333,
+      "iterations": 2.55,
+      "selected": 2.55
+    },
+    {
+      "kind": "structural",
+      "verified_agreement": 60,
+      "viable": 36,
+      "evaluations": 2.7333333333333334,
+      "iterations": 2.35,
+      "selected": 2.35
+    },
+    {
+      "seed": 7,
+      "kind": "learned",
+      "verified_agreement": 60,
+      "viable": 36,
+      "evaluations": 2.466666666666667,
+      "iterations": 2.2666666666666666,
+      "selected": 2.2666666666666666
+    },
+    {
+      "seed": 7,
+      "kind": "hybrid",
+      "verified_agreement": 60,
+      "viable": 36,
+      "evaluations": 2.5,
+      "iterations": 2.283333333333333,
+      "selected": 2.283333333333333
+    },
+    {
+      "seed": 17,
+      "kind": "learned",
+      "verified_agreement": 60,
+      "viable": 36,
+      "evaluations": 2.45,
+      "iterations": 2.283333333333333,
+      "selected": 2.283333333333333
+    },
+    {
+      "seed": 17,
+      "kind": "hybrid",
+      "verified_agreement": 60,
+      "viable": 36,
+      "evaluations": 2.466666666666667,
+      "iterations": 2.283333333333333,
+      "selected": 2.283333333333333
+    },
+    {
+      "seed": 27,
+      "kind": "learned",
+      "verified_agreement": 60,
+      "viable": 36,
+      "evaluations": 2.45,
+      "iterations": 2.3,
+      "selected": 2.3
+    },
+    {
+      "seed": 27,
+      "kind": "hybrid",
+      "verified_agreement": 60,
+      "viable": 36,
+      "evaluations": 2.466666666666667,
+      "iterations": 2.3,
+      "selected": 2.3
+    }
+  ],
+  "formal_sc": false,
+  "training_allowed": false
+}

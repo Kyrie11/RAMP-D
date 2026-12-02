@@ -1,0 +1,27 @@
+{
+  "status": "EXPORTED_CONSISTENCY_PASS_NOT_RAW_LABEL_OR_TRAINING_AUTHORIZATION",
+  "clock_policy": "NOMINAL_10HZ_STEP_5MS_PHASE_50MS_V1",
+  "anchors": 1800,
+  "response_rows": 36792,
+  "geometry": {
+    "resource": 1402,
+    "no_resource": 394
+  },
+  "sample_strata": 26,
+  "counts": {
+    "training/anchors": 900,
+    "training/clock_accepted": 899,
+    "training/clock_rejected/FUTURE_STEP_OUTSIDE_TOLERANCE": 1,
+    "validation/anchors": 900,
+    "validation/clock_accepted": 897,
+    "validation/clock_rejected/FUTURE_STEP_OUTSIDE_TOLERANCE": 3,
+    "training/outcome/0": 11466,
+    "training/outcome/None": 4787,
+    "training/outcome/1": 582,
+    "validation/outcome/None": 5668,
+    "validation/outcome/0": 13756,
+    "validation/outcome/1": 533
+  },
+  "formal_sc": false,
+  "training_allowed": false
+}

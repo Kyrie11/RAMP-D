@@ -977,6 +977,20 @@
     "status": "REVIEW_ONLY_PHYSICAL_BRIDGE_NEGATIVE_MASS_DIAGNOSTIC_AND_WEAK_PLANNING",
     "weak_critical_train_runs": 9
   },
+  "phase7bf_joint_feedback": {
+    "actual_v3_weights_on_fixture_scores": 6,
+    "formal_sc": false,
+    "full_label_production_authorized": false,
+    "joint_fixture_training_runs": 9,
+    "local_new_contract_tests": 7,
+    "paper_edited": false,
+    "real_joint_training_completed": false,
+    "search_feedback_training_runs": 3,
+    "server_sample150_rows": 36792,
+    "simulator_interventions_completed": false,
+    "status": "BOUNDED_JOINT_FEEDBACK_AND_FINITE_SEARCH_REVIEW_ONLY",
+    "temporal_training_runs": 6
+  },
   "release": "0.9.24",
   "requires_carla": false,
   "requires_dataset": false,
