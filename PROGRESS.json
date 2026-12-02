@@ -851,6 +851,18 @@
     "status": "FACTUAL_FROZEN_TYPED_RELATION_PILOT_AND_FINITE_CRITICALITY",
     "version": "1.0.0.dev0"
   },
+  "phase7bc_response_clock": {
+    "declared_residual_AP": 0.7402309469016027,
+    "default_weights_changed": false,
+    "formal_sc": false,
+    "full_joint_training_allowed": false,
+    "historical_clock_accepted": 752,
+    "historical_clock_windows": 756,
+    "local_learning_deselected": 5,
+    "local_learning_passed": 197,
+    "raw_v3_verified": false,
+    "status": "LOCAL_CLOCK_AND_EXPORTED_CONSISTENCY_PASS_REAL_RAW_PENDING"
+  },
   "phase7bc_response_contract": {
     "default_weights_replaced": false,
     "formal_sc": false,
@@ -868,6 +880,16 @@
     "uploaded_native_full": 1248,
     "uploaded_staged_jobs": 21,
     "version": "1.0.0.dev0"
+  },
+  "phase7bc_response_path_review": {
+    "declared_residual_runs": 6,
+    "default_weights_changed": false,
+    "formal_sc": false,
+    "full_generation_authorized": false,
+    "learning_deselected": 5,
+    "learning_passed": 192,
+    "schedule_smoke_runs": 9,
+    "status": "LOCAL_SCOPED_DIAGNOSTICS_PASS_RAW_NATIVE_SERVER_PENDING"
   },
   "phase7bc_staged": {
     "coupled_mark_rows": 16128,
@@ -935,15 +957,5 @@
     "python": "3.10",
     "simulator_mode": "headless",
     "sumo": "1.20"
-  },
-  "phase7bc_response_path_review": {
-    "status": "LOCAL_SCOPED_DIAGNOSTICS_PASS_RAW_NATIVE_SERVER_PENDING",
-    "learning_passed": 192,
-    "learning_deselected": 5,
-    "declared_residual_runs": 6,
-    "schedule_smoke_runs": 9,
-    "full_generation_authorized": false,
-    "default_weights_changed": false,
-    "formal_sc": false
   }
 }

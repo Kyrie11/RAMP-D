@@ -12,22 +12,22 @@ SCHEMA='rampd.response_evidence.v2'
 def _speed(s):
     return math.hypot(s['vx'],s['vy']) if s.get('valid') is True and all(s.get(z) is not None and math.isfinite(s[z]) for z in ('vx','vy')) else None
 
-def history_features(states,times,k):
+def history_features(states,times,k,*,history_start=0):
     """Contiguous valid *past* low-speed sampled span, left-censored if
     the prior transition was not observed. Not a continuous rest proof.
     Invalid samples never mean stationary. No future state is examined."""
-    if not 0<=k<len(states) or len(states)!=len(times) or any(not math.isfinite(t) for t in times[:k+1]) or any(b<=a for a,b in zip(times[:k],times[1:k+1])):raise ValueError('history clock')
+    if not 0<=history_start<=k<len(states) or len(states)!=len(times) or any(not math.isfinite(t) for t in times[:k+1]) or any(b<=a for a,b in zip(times[:k],times[1:k+1])):raise ValueError('history clock')
     v=_speed(states[k]);j=k
     if v is None:return dict(speed_mps=None,stationary_age_lower_s=None,age_left_censored=True,accel_proxy_mps2=None,history_motion_m=None)
     censored=False
     if v<.3:
-        while j>0:
+        while j>history_start:
             u=_speed(states[j-1])
             if u is None:censored=True;break
             if u>=.3:break
             j-=1
-        censored=censored or j==0
-    p=max(0,k-5);a=_speed(states[p]);dt=times[k]-times[p]
+        censored=censored or j==history_start
+    p=max(history_start,k-5);a=_speed(states[p]);dt=times[k]-times[p]
     xy=lambda s: s.get('valid') is True and all(s.get(z) is not None and math.isfinite(s[z]) for z in ('x','y'))
     return dict(speed_mps=v,stationary_age_lower_s=times[k]-times[j],age_left_censored=censored,accel_proxy_mps2=(v-a)/dt if a is not None and dt>0 else None,history_motion_m=math.hypot(states[k]['x']-states[p]['x'],states[k]['y']-states[p]['y']) if dt>0 and xy(states[k]) and xy(states[p]) else None)
 
@@ -40,7 +40,7 @@ def projected_gap(follower,leader):
     a=follower['heading'];d=leader['heading']-a
     return ((leader['x']-follower['x'])*math.cos(a)+(leader['y']-follower['y'])*math.sin(a)-follower['length']/2-(leader['length']*abs(math.cos(d))+leader['width']*abs(math.sin(d)))/2)
 
-def response_rows(record,horizon=30):
+def response_rows(record,horizon=30,*,history_start=0):
     scene=record['scene'];m=scene['manifest'];k=m['current_time_index'];times=m['timestamps'];tracks={str(t['track_id']):t['states'] for t in scene['tracks']}
     signals={}
     for sig in scene['map_context'].get('signals',[]):
@@ -49,10 +49,10 @@ def response_rows(record,horizon=30):
     for row in raw_queue_context_rows(record,horizon=horizon,include_close=True):
         actor=tracks[row['actor_id']];leaders=[]
         for q in row['leader_candidates']:
-            st=tracks[q['actor_id']];leaders.append(dict(q,projected_gap_m=projected_gap(actor[k],st[k]),history=history_features(st,times,k)))
+            st=tracks[q['actor_id']];leaders.append(dict(q,projected_gap_m=projected_gap(actor[k],st[k]),history=history_features(st,times,k,history_start=history_start)))
         # No recorded dynamic signal here. It is only available in the offline
         # reference below. Lane candidates are hypotheses, never hard truth.
-        inputs=dict(history=history_features(actor,times,k),lane_hypotheses=row['lane_hypotheses'],lane_candidates_truncated=row['lane_candidates_truncated'],leader_candidates=leaders,leader_candidates_truncated=row['leader_candidates_truncated'])
+        inputs=dict(history=history_features(actor,times,k,history_start=history_start),lane_hypotheses=row['lane_hypotheses'],lane_candidates_truncated=row['lane_candidates_truncated'],leader_candidates=leaders,leader_candidates_truncated=row['leader_candidates_truncated'])
         H=len(row['sample_times'])-1;targets=dict(row['targets']);targets['leader_gap_opening']=[];targets['signal_go_proxy']=[]
         for q in leaders:
             st=tracks[q['actor_id']];base=q['projected_gap_m'];values=[]

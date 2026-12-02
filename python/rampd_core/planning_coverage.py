@@ -42,13 +42,28 @@ def signature(rows,selected):
         by_prefix.append((h,cells))
     return (tuple(sorted(histories)),out,by_prefix)
 
-def minimum_cover(rows,order=None,*,max_exact=12):
+def opportunity_signature(rows,selected):
+    """Additional extrema of *certified PASS cells*, even in mixed histories.
+    Exact finite table only; no claim about unseen controls or continuous worlds.
+    """
+    ids=tuple(selected);base=signature(rows,ids);out=[]
+    for h,_ in base[2]:
+        subset=[w for w in ids if tuple(rows[w]['history'])[:len(h)]==h]
+        cells={}
+        for p in base[1]:
+            good=[rows[w]['policies'][p] for w in subset if rows[w]['policies'][p]['verdict']=='PASS']
+            cells[p]=None if not good else (min(c['margin'] for c in good),max(c['margin'] for c in good),min(c['completion'] for c in good),max(c['completion'] for c in good))
+        out.append((h,cells))
+    return base,out
+
+def minimum_cover(rows,order=None,*,max_exact=12,preserve_opportunities=False):
     ids=tuple(rows) if order is None else tuple(order)
     if len(set(ids))!=len(ids) or set(ids)!=set(rows):raise ValueError('priority roster')
-    target=signature(rows,ids);checks=0
+    sig=opportunity_signature if preserve_opportunities else signature
+    target=sig(rows,ids);checks=0
     def same(s):
         nonlocal checks
-        checks+=1;return signature(rows,s)==target
+        checks+=1;return sig(rows,s)==target
     if len(ids)<=max_exact:
         for n in range(1,len(ids)+1):
             for s in combinations(ids,n):

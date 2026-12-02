@@ -7,6 +7,7 @@ from fractions import Fraction
 from .response_evidence import response_rows, projected_gap, history_features
 from .sampled_label_contract import first_sample_support
 from .split_manifest import canonical_digest
+from .response_clock import window_clock
 
 SCHEMA='rampd.response_path.v3'
 GO={'LANE_STATE_GO','LANE_STATE_ARROW_GO'}
@@ -45,9 +46,8 @@ def condition_age(values):
 
 def rows_v3(record,horizon=30):
     scene=record['scene'];m=scene['manifest'];k=m['current_time_index'];times=m['timestamps']
-    if k+horizon>=len(times):raise ValueError('fixed horizon required')
-    # Fixed 10Hz contract. An irregular clock cannot silently change the task.
-    if any(abs(b-a-.1)>1e-6 for a,b in zip(times[:k+horizon],times[1:k+horizon+1])):raise ValueError('non-10Hz record')
+    clock=window_clock(times,k,horizon)
+    if not clock['accepted']:raise ValueError(clock['reason'])
     tracks={str(t['track_id']):t['states'] for t in scene['tracks']}
     signals={}
     for s in scene['map_context'].get('signals',[]):
@@ -55,20 +55,23 @@ def rows_v3(record,horizon=30):
             key=(str(s['lane_id']),s['timestep']);val=s['state']
             if key in signals and signals[key]!=val:raise ValueError('conflicting signals')
             signals[key]=val
-    for v2 in response_rows(record,horizon):
-        actor=tracks[v2['actor_id']];reference=actor[k];inputs=v2['inputs'];ref=v2['offline_reference']
+    for v2 in response_rows(record,horizon,history_start=clock['history_start_index']):
+        actor=tracks[v2['actor_id']];reference=actor[k];inputs=dict(v2['inputs'],leader_candidates=[dict(q) for q in v2['inputs']['leader_candidates']]);ref=v2['offline_reference']
         paths=[]
         for q in inputs['leader_candidates']:
             st=tracks[q['actor_id']];base=q['projected_gap_m'];path=[condition_sample(reference,s,base) for s in st[k:k+horizon+1]]
             paths.append(dict(actor_id=q['actor_id'],samples=path))
+            # Explicitly historical anchor channel, not read from future path by proposal.
+            q['anchor_condition']=condition_sample(reference,st[k],base)
         sp=[dict(lane_id=lane,samples=[signal_sample(signals.get((lane,j))) for j in range(k,k+horizon+1)]) for lane in inputs['lane_hypotheses']]
         # Source-level replay: exact sampled label, no missing data imputation.
-        values=[math.hypot(s['x']-reference['x'],s['y']-reference['y'])>=.5 if good(s,('x','y')) else None for s in actor[k+1:k+horizon+1]]
+        distances=[math.hypot(s['x']-reference['x'],s['y']-reference['y']) if good(s,('x','y')) else None for s in actor[k+1:k+horizon+1]]
+        values=[None if d is None else d>=.5 for d in distances]
         target=first_sample_support(values)
         if target!=ref['targets']['first_sampled_start']:raise ValueError('sample support replay mismatch')
         # Preserve only anchor and past features in inputs. Logged dynamic signal
         # is offline, even at the anchor, because ego visibility is unverified.
-        out=dict(v2);out.pop('digest');out.update(schema=SCHEMA,parent_v2_digest=v2['digest'],offline_reference=dict(ref,leader_paths=paths,signal_paths=sp,displacement_hits=values),scope='LOGGED_REVERSIBLE_CONDITION_REVIEW_ONLY')
+        out=dict(v2);out.pop('digest');out.update(schema=SCHEMA,inputs=inputs,clock_review=clock,parent_v2_digest=v2['digest'],offline_reference=dict(ref,leader_paths=paths,signal_paths=sp,displacement_hits=values,displacement_distances_m=distances,displacement_threshold_m=.5,tightening_applied=False),scope='LOGGED_REVERSIBLE_CONDITION_REVIEW_ONLY')
         out['digest']=canonical_digest(out);yield out
 
 def tighten_sample_support(values,distances,times,*,verified_speed_cap=None,threshold=.5):

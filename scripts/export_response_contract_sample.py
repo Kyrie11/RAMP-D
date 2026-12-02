@@ -8,6 +8,7 @@ from rampd_core.datasets.split_manifest import stream_records,validate_manifest,
 from rampd_core.datasets.factual_dataset import file_sha
 from rampd_core.datasets.response_evidence import replay_cutoffs,support_outcome
 from rampd_core.datasets.response_path import rows_v3,good
+from rampd_core.datasets.response_clock import window_clock,POLICY
 from rampd_core.datasets.derived_supervision import raw_geometry_labels
 from rampd_core.datasets.sampled_label_contract import enrich_geometry
 from rampd_core.datasets.occupancy_review import sampled_count_bounds
@@ -48,18 +49,24 @@ def run(manifest,out,n,stride):
     if not 1<=n<=150 or stride<1:raise ValueError('bounded audit only: 1..150 per split')
     chosen={r['scenario_id'] for s in ('training','validation') for r in sorted((r for r in m['records'] if r['split']==s),key=lambda r:hashlib.sha256(('response-v3:'+r['scenario_id']).encode()).hexdigest())[:n]}
     out.mkdir(parents=True,exist_ok=False);(out/'samples').mkdir();counts=Counter();scenes=Counter();seen=set();samples={};scene_rows=Counter();births=Counter();occupancy=Counter()
-    with (out/'response_v3.jsonl').open('x') as f,(out/'geometry_review.jsonl').open('x') as g:
+    with (out/'response_v3.jsonl').open('x') as f,(out/'geometry_review.jsonl').open('x') as g,(out/'clock_review.jsonl').open('x') as cf:
         for record in stream_records(m,selected_ids=chosen):
             sid=record['scene']['manifest']['scenario_id'];split=record['scene']['manifest']['split'];seen.add(sid);scenes[split]+=1
             for replay in replay_cutoffs(record,stride=stride):
                 counts[split+'/anchors']+=1
+                rm=replay['scene']['manifest'];clock=window_clock(rm['timestamps'],rm['current_time_index'])
+                cf.write(json.dumps(dict(scenario_id=sid,split=split,source_digest=rm['source_digest'],sample_times=rm['timestamps'][rm['current_time_index']:rm['current_time_index']+31],**clock),allow_nan=False)+'\n')
+                if not clock['accepted']:
+                    counts[split+'/clock_rejected/'+clock['reason']]+=1;continue
+                counts[split+'/clock_accepted']+=1
+                counts[split+'/history_clock_truncated']+=int(clock['history_clock_truncated'])
                 try:geo=raw_geometry_labels(replay)
                 except ValueError as e:
                     # Do not silently drop invalid ego/geometry at a rolling anchor.
-                    counts[split+'/geometry_rejected']+=1;g.write(json.dumps(dict(scenario_id=sid,cutoff=replay['scene']['manifest']['current_time_index'],error=str(e)))+'\n');geo=None
+                    counts[split+'/geometry_rejected']+=1;g.write(json.dumps(dict(scenario_id=sid,cutoff=replay['scene']['manifest']['current_time_index'],split=split,source_digest=rm['source_digest'],error=str(e)))+'\n');geo=None
                 if geo is not None:
                     births[split]+=len(geo['future_births_unmodelled']);occupancy[split+'/resource_anchors']+=int(geo['resource_id'] is not None)
-                if geo is not None and geo['resource_id'] is not None:
+                if geo is not None:
                     rich=enrich_geometry(geo);bounds=sampled_count_bounds({a['actor_id']:a['sampled_contact'] for a in geo['occupancy']}) if geo['occupancy'] else None;g.write(json.dumps(dict(raw=geo,derived=rich,count_bounds=bounds),allow_nan=False)+'\n')
                     for a in geo['occupancy']:
                         for v in a['sampled_contact']:occupancy[split+'/'+str(v)]+=1
@@ -77,6 +84,7 @@ def run(manifest,out,n,stride):
                         if not st or name in samples:continue
                         samples[name]=r['digest'];(out/'samples'/f'{name}.json').write_text(json.dumps(r,indent=2,allow_nan=False));write_sample(r,replay,out/'samples'/f'{name}.png')
     if seen!=chosen:raise ValueError('incomplete manifest replay')
-    s=dict(scope='BOUNDED_REVIEW_NOT_TRAINING_AUTHORIZATION',manifest_sha256=file_sha(manifest),scenes=dict(scenes),scene_ids=sorted(seen),rows_per_scene=dict(scene_rows),counts=dict(counts),future_birth_counts=dict(births),sampled_occupancy=dict(occupancy),samples=samples,output_sha256=file_sha(out/'response_v3.jsonl'),geometry_sha256=file_sha(out/'geometry_review.jsonl'),training_allowed=False,formal_sc=False);(out/'summary.json').write_text(json.dumps(s,indent=2,allow_nan=False));return s
+    if any(counts[s+'/clock_accepted']==0 for s in ('training','validation')):raise ValueError('no accepted clock anchors in one split; retain clock_review.jsonl')
+    s=dict(scope='BOUNDED_REVIEW_NOT_TRAINING_AUTHORIZATION',clock_policy=POLICY,clock_sha256=file_sha(out/'clock_review.jsonl'),manifest_sha256=file_sha(manifest),scenes=dict(scenes),scene_ids=sorted(seen),rows_per_scene=dict(scene_rows),counts=dict(counts),future_birth_counts=dict(births),sampled_occupancy=dict(occupancy),tightening_applied=False,samples=samples,output_sha256=file_sha(out/'response_v3.jsonl'),geometry_sha256=file_sha(out/'geometry_review.jsonl'),training_allowed=False,formal_sc=False);(out/'summary.json').write_text(json.dumps(s,indent=2,allow_nan=False));return s
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--manifest',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--scenes-per-split',type=int,default=20);p.add_argument('--stride',type=int,default=10);a=p.parse_args();print(run(a.manifest,a.output,a.scenes_per_split,a.stride))

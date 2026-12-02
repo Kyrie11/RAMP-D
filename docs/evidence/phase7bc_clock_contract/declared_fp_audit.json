@@ -1,0 +1,1105 @@
+{
+  "scope": "DECLARED_ONLY_DIAGNOSTIC_DELAY_TRUTH_USED_FOR_ERROR_GROUPS_NOT_INPUT",
+  "source_sha256": "6e2275bef6179cf891afa30542c154e7d5eabf5905a53373d43dbe4e18ea1b2c",
+  "train_rows": 32368,
+  "validation_rows": 15444,
+  "empirical": {
+    "BCE": 0.07453484833240509,
+    "eligible_BCE": 0.6045771837234497,
+    "Brier": 0.025995945557951927,
+    "TP": 366,
+    "FP": 86,
+    "AP": 0.6466623619253729,
+    "threshold_sweep": [
+      {
+        "threshold": 0.05,
+        "TP": 894,
+        "FP": 1010,
+        "FN": 0,
+        "TN": 13540,
+        "recall": 1.0,
+        "precision": 0.4695378151260504
+      },
+      {
+        "threshold": 0.1,
+        "TP": 894,
+        "FP": 1010,
+        "FN": 0,
+        "TN": 13540,
+        "recall": 1.0,
+        "precision": 0.4695378151260504
+      },
+      {
+        "threshold": 0.2,
+        "TP": 894,
+        "FP": 1010,
+        "FN": 0,
+        "TN": 13540,
+        "recall": 1.0,
+        "precision": 0.4695378151260504
+      },
+      {
+        "threshold": 0.3,
+        "TP": 894,
+        "FP": 1010,
+        "FN": 0,
+        "TN": 13540,
+        "recall": 1.0,
+        "precision": 0.4695378151260504
+      },
+      {
+        "threshold": 0.5,
+        "TP": 366,
+        "FP": 86,
+        "FN": 528,
+        "TN": 14464,
+        "recall": 0.40939597315436244,
+        "precision": 0.8097345132743363
+      },
+      {
+        "threshold": 0.7,
+        "TP": 366,
+        "FP": 86,
+        "FN": 528,
+        "TN": 14464,
+        "recall": 0.40939597315436244,
+        "precision": 0.8097345132743363
+      },
+      {
+        "threshold": 0.9,
+        "TP": 86,
+        "FP": 0,
+        "FN": 808,
+        "TN": 14550,
+        "recall": 0.09619686800894854,
+        "precision": 1.0
+      }
+    ],
+    "FP_group": {
+      "age": {
+        "3": 86
+      },
+      "delay": {
+        "3": 86
+      },
+      "reason": {
+        "REACTION_WAIT": 86
+      },
+      "actor": {
+        "a": 86
+      },
+      "entry": {
+        "False": 86
+      },
+      "lead": {
+        "True": 86
+      },
+      "perceived": {
+        "False": 51,
+        "True": 35
+      },
+      "gap": {
+        "7": 10,
+        "8": 52,
+        "6": 24
+      },
+      "family": {
+        "6": 30,
+        "7": 28,
+        "8": 28
+      }
+    },
+    "added_FP_group": {
+      "age": {},
+      "delay": {},
+      "reason": {},
+      "actor": {},
+      "entry": {},
+      "lead": {},
+      "perceived": {},
+      "gap": {},
+      "family": {}
+    },
+    "removed_FP_group": {
+      "age": {},
+      "delay": {},
+      "reason": {},
+      "actor": {},
+      "entry": {},
+      "lead": {},
+      "perceived": {},
+      "gap": {},
+      "family": {}
+    },
+    "added_FP": 0,
+    "removed_FP": 0,
+    "blocked_FP": 0
+  },
+  "age_probabilities": [
+    0.5,
+    0.3734739124774933,
+    0.3407079577445984,
+    0.7573726773262024,
+    0.9945054650306702,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+  ],
+  "results": [
+    {
+      "seed": 7,
+      "kind": "mlp",
+      "BCE": 0.07599644362926483,
+      "eligible_BCE": 0.6164326667785645,
+      "Brier": 0.026253947988152504,
+      "TP": 510,
+      "FP": 234,
+      "AP": 0.7167514369220113,
+      "threshold_sweep": [
+        {
+          "threshold": 0.05,
+          "TP": 894,
+          "FP": 1010,
+          "FN": 0,
+          "TN": 13540,
+          "recall": 1.0,
+          "precision": 0.4695378151260504
+        },
+        {
+          "threshold": 0.1,
+          "TP": 894,
+          "FP": 1010,
+          "FN": 0,
+          "TN": 13540,
+          "recall": 1.0,
+          "precision": 0.4695378151260504
+        },
+        {
+          "threshold": 0.2,
+          "TP": 894,
+          "FP": 1010,
+          "FN": 0,
+          "TN": 13540,
+          "recall": 1.0,
+          "precision": 0.4695378151260504
+        },
+        {
+          "threshold": 0.3,
+          "TP": 723,
+          "FP": 675,
+          "FN": 171,
+          "TN": 13875,
+          "recall": 0.8087248322147651,
+          "precision": 0.5171673819742489
+        },
+        {
+          "threshold": 0.5,
+          "TP": 510,
+          "FP": 234,
+          "FN": 384,
+          "TN": 14316,
+          "recall": 0.5704697986577181,
+          "precision": 0.6854838709677419
+        },
+        {
+          "threshold": 0.7,
+          "TP": 244,
+          "FP": 19,
+          "FN": 650,
+          "TN": 14531,
+          "recall": 0.27293064876957496,
+          "precision": 0.9277566539923955
+        },
+        {
+          "threshold": 0.9,
+          "TP": 0,
+          "FP": 0,
+          "FN": 894,
+          "TN": 14550,
+          "recall": 0.0,
+          "precision": null
+        }
+      ],
+      "FP_group": {
+        "age": {
+          "2": 148,
+          "3": 86
+        },
+        "delay": {
+          "2": 122,
+          "3": 112
+        },
+        "reason": {
+          "REACTION_WAIT": 234
+        },
+        "actor": {
+          "a": 138,
+          "b": 96
+        },
+        "entry": {
+          "False": 186,
+          "True": 48
+        },
+        "lead": {
+          "True": 138,
+          "False": 96
+        },
+        "perceived": {
+          "False": 151,
+          "True": 83
+        },
+        "gap": {
+          "7": 62,
+          "60": 96,
+          "8": 52,
+          "6": 24
+        },
+        "family": {
+          "6": 78,
+          "7": 78,
+          "8": 78
+        }
+      },
+      "added_FP_group": {
+        "age": {
+          "2": 148
+        },
+        "delay": {
+          "2": 122,
+          "3": 26
+        },
+        "reason": {
+          "REACTION_WAIT": 148
+        },
+        "actor": {
+          "a": 52,
+          "b": 96
+        },
+        "entry": {
+          "False": 100,
+          "True": 48
+        },
+        "lead": {
+          "True": 52,
+          "False": 96
+        },
+        "perceived": {
+          "False": 100,
+          "True": 48
+        },
+        "gap": {
+          "7": 52,
+          "60": 96
+        },
+        "family": {
+          "6": 48,
+          "7": 50,
+          "8": 50
+        }
+      },
+      "removed_FP_group": {
+        "age": {},
+        "delay": {},
+        "reason": {},
+        "actor": {},
+        "entry": {},
+        "lead": {},
+        "perceived": {},
+        "gap": {},
+        "family": {}
+      },
+      "added_FP": 148,
+      "removed_FP": 0,
+      "blocked_FP": 0
+    },
+    {
+      "seed": 7,
+      "kind": "empirical_residual",
+      "BCE": 0.0715968906879425,
+      "eligible_BCE": 0.5807464122772217,
+      "Brier": 0.02473405748605728,
+      "TP": 435,
+      "FP": 119,
+      "AP": 0.7402309469016027,
+      "threshold_sweep": [
+        {
+          "threshold": 0.05,
+          "TP": 894,
+          "FP": 1010,
+          "FN": 0,
+          "TN": 13540,
+          "recall": 1.0,
+          "precision": 0.4695378151260504
+        },
+        {
+          "threshold": 0.1,
+          "TP": 894,
+          "FP": 1010,
+          "FN": 0,
+          "TN": 13540,
+          "recall": 1.0,
+          "precision": 0.4695378151260504
+        },
+        {
+          "threshold": 0.2,
+          "TP": 894,
+          "FP": 1008,
+          "FN": 0,
+          "TN": 13542,
+          "recall": 1.0,
+          "precision": 0.47003154574132494
+        },
+        {
+          "threshold": 0.3,
+          "TP": 798,
+          "FP": 678,
+          "FN": 96,
+          "TN": 13872,
+          "recall": 0.8926174496644296,
+          "precision": 0.540650406504065
+        },
+        {
+          "threshold": 0.5,
+          "TP": 435,
+          "FP": 119,
+          "FN": 459,
+          "TN": 14431,
+          "recall": 0.4865771812080537,
+          "precision": 0.7851985559566786
+        },
+        {
+          "threshold": 0.7,
+          "TP": 334,
+          "FP": 54,
+          "FN": 560,
+          "TN": 14496,
+          "recall": 0.37360178970917224,
+          "precision": 0.8608247422680413
+        },
+        {
+          "threshold": 0.9,
+          "TP": 86,
+          "FP": 0,
+          "FN": 808,
+          "TN": 14550,
+          "recall": 0.09619686800894854,
+          "precision": 1.0
+        }
+      ],
+      "FP_group": {
+        "age": {
+          "3": 86,
+          "1": 33
+        },
+        "delay": {
+          "3": 102,
+          "2": 17
+        },
+        "reason": {
+          "REACTION_WAIT": 119
+        },
+        "actor": {
+          "a": 119
+        },
+        "entry": {
+          "False": 119
+        },
+        "lead": {
+          "True": 119
+        },
+        "perceived": {
+          "False": 84,
+          "True": 35
+        },
+        "gap": {
+          "7": 10,
+          "8": 52,
+          "6": 57
+        },
+        "family": {
+          "6": 42,
+          "7": 39,
+          "8": 38
+        }
+      },
+      "added_FP_group": {
+        "age": {
+          "1": 33
+        },
+        "delay": {
+          "2": 17,
+          "3": 16
+        },
+        "reason": {
+          "REACTION_WAIT": 33
+        },
+        "actor": {
+          "a": 33
+        },
+        "entry": {
+          "False": 33
+        },
+        "lead": {
+          "True": 33
+        },
+        "perceived": {
+          "False": 33
+        },
+        "gap": {
+          "6": 33
+        },
+        "family": {
+          "6": 12,
+          "7": 11,
+          "8": 10
+        }
+      },
+      "removed_FP_group": {
+        "age": {},
+        "delay": {},
+        "reason": {},
+        "actor": {},
+        "entry": {},
+        "lead": {},
+        "perceived": {},
+        "gap": {},
+        "family": {}
+      },
+      "added_FP": 33,
+      "removed_FP": 0,
+      "blocked_FP": 0
+    },
+    {
+      "seed": 17,
+      "kind": "mlp",
+      "BCE": 0.07620074599981308,
+      "eligible_BCE": 0.6180897951126099,
+      "Brier": 0.026331838220357895,
+      "TP": 510,
+      "FP": 234,
+      "AP": 0.7090854086227665,
+      "threshold_sweep": [
+        {
+          "threshold": 0.05,
+          "TP": 894,
+          "FP": 1010,
+          "FN": 0,
+          "TN": 13540,
+          "recall": 1.0,
+          "precision": 0.4695378151260504
+        },
+        {
+          "threshold": 0.1,
+          "TP": 894,
+          "FP": 1010,
+          "FN": 0,
+          "TN": 13540,
+          "recall": 1.0,
+          "precision": 0.4695378151260504
+        },
+        {
+          "threshold": 0.2,
+          "TP": 894,
+          "FP": 1010,
+          "FN": 0,
+          "TN": 13540,
+          "recall": 1.0,
+          "precision": 0.4695378151260504
+        },
+        {
+          "threshold": 0.3,
+          "TP": 723,
+          "FP": 675,
+          "FN": 171,
+          "TN": 13875,
+          "recall": 0.8087248322147651,
+          "precision": 0.5171673819742489
+        },
+        {
+          "threshold": 0.5,
+          "TP": 510,
+          "FP": 234,
+          "FN": 384,
+          "TN": 14316,
+          "recall": 0.5704697986577181,
+          "precision": 0.6854838709677419
+        },
+        {
+          "threshold": 0.7,
+          "TP": 244,
+          "FP": 19,
+          "FN": 650,
+          "TN": 14531,
+          "recall": 0.27293064876957496,
+          "precision": 0.9277566539923955
+        },
+        {
+          "threshold": 0.9,
+          "TP": 0,
+          "FP": 0,
+          "FN": 894,
+          "TN": 14550,
+          "recall": 0.0,
+          "precision": null
+        }
+      ],
+      "FP_group": {
+        "age": {
+          "2": 148,
+          "3": 86
+        },
+        "delay": {
+          "2": 122,
+          "3": 112
+        },
+        "reason": {
+          "REACTION_WAIT": 234
+        },
+        "actor": {
+          "a": 138,
+          "b": 96
+        },
+        "entry": {
+          "False": 186,
+          "True": 48
+        },
+        "lead": {
+          "True": 138,
+          "False": 96
+        },
+        "perceived": {
+          "False": 151,
+          "True": 83
+        },
+        "gap": {
+          "7": 62,
+          "60": 96,
+          "8": 52,
+          "6": 24
+        },
+        "family": {
+          "6": 78,
+          "7": 78,
+          "8": 78
+        }
+      },
+      "added_FP_group": {
+        "age": {
+          "2": 148
+        },
+        "delay": {
+          "2": 122,
+          "3": 26
+        },
+        "reason": {
+          "REACTION_WAIT": 148
+        },
+        "actor": {
+          "a": 52,
+          "b": 96
+        },
+        "entry": {
+          "False": 100,
+          "True": 48
+        },
+        "lead": {
+          "True": 52,
+          "False": 96
+        },
+        "perceived": {
+          "False": 100,
+          "True": 48
+        },
+        "gap": {
+          "7": 52,
+          "60": 96
+        },
+        "family": {
+          "6": 48,
+          "7": 50,
+          "8": 50
+        }
+      },
+      "removed_FP_group": {
+        "age": {},
+        "delay": {},
+        "reason": {},
+        "actor": {},
+        "entry": {},
+        "lead": {},
+        "perceived": {},
+        "gap": {},
+        "family": {}
+      },
+      "added_FP": 148,
+      "removed_FP": 0,
+      "blocked_FP": 0
+    },
+    {
+      "seed": 17,
+      "kind": "empirical_residual",
+      "BCE": 0.0717262327671051,
+      "eligible_BCE": 0.5817954540252686,
+      "Brier": 0.024768702685832977,
+      "TP": 366,
+      "FP": 86,
+      "AP": 0.7402309469016027,
+      "threshold_sweep": [
+        {
+          "threshold": 0.05,
+          "TP": 894,
+          "FP": 1010,
+          "FN": 0,
+          "TN": 13540,
+          "recall": 1.0,
+          "precision": 0.4695378151260504
+        },
+        {
+          "threshold": 0.1,
+          "TP": 894,
+          "FP": 1010,
+          "FN": 0,
+          "TN": 13540,
+          "recall": 1.0,
+          "precision": 0.4695378151260504
+        },
+        {
+          "threshold": 0.2,
+          "TP": 894,
+          "FP": 1008,
+          "FN": 0,
+          "TN": 13542,
+          "recall": 1.0,
+          "precision": 0.47003154574132494
+        },
+        {
+          "threshold": 0.3,
+          "TP": 750,
+          "FP": 600,
+          "FN": 144,
+          "TN": 13950,
+          "recall": 0.8389261744966443,
+          "precision": 0.5555555555555556
+        },
+        {
+          "threshold": 0.5,
+          "TP": 366,
+          "FP": 86,
+          "FN": 528,
+          "TN": 14464,
+          "recall": 0.40939597315436244,
+          "precision": 0.8097345132743363
+        },
+        {
+          "threshold": 0.7,
+          "TP": 249,
+          "FP": 19,
+          "FN": 645,
+          "TN": 14531,
+          "recall": 0.2785234899328859,
+          "precision": 0.9291044776119403
+        },
+        {
+          "threshold": 0.9,
+          "TP": 86,
+          "FP": 0,
+          "FN": 808,
+          "TN": 14550,
+          "recall": 0.09619686800894854,
+          "precision": 1.0
+        }
+      ],
+      "FP_group": {
+        "age": {
+          "3": 86
+        },
+        "delay": {
+          "3": 86
+        },
+        "reason": {
+          "REACTION_WAIT": 86
+        },
+        "actor": {
+          "a": 86
+        },
+        "entry": {
+          "False": 86
+        },
+        "lead": {
+          "True": 86
+        },
+        "perceived": {
+          "False": 51,
+          "True": 35
+        },
+        "gap": {
+          "7": 10,
+          "8": 52,
+          "6": 24
+        },
+        "family": {
+          "6": 30,
+          "7": 28,
+          "8": 28
+        }
+      },
+      "added_FP_group": {
+        "age": {},
+        "delay": {},
+        "reason": {},
+        "actor": {},
+        "entry": {},
+        "lead": {},
+        "perceived": {},
+        "gap": {},
+        "family": {}
+      },
+      "removed_FP_group": {
+        "age": {},
+        "delay": {},
+        "reason": {},
+        "actor": {},
+        "entry": {},
+        "lead": {},
+        "perceived": {},
+        "gap": {},
+        "family": {}
+      },
+      "added_FP": 0,
+      "removed_FP": 0,
+      "blocked_FP": 0
+    },
+    {
+      "seed": 27,
+      "kind": "mlp",
+      "BCE": 0.07592003792524338,
+      "eligible_BCE": 0.6158128380775452,
+      "Brier": 0.026338422670960426,
+      "TP": 510,
+      "FP": 234,
+      "AP": 0.7288230190738888,
+      "threshold_sweep": [
+        {
+          "threshold": 0.05,
+          "TP": 894,
+          "FP": 1010,
+          "FN": 0,
+          "TN": 13540,
+          "recall": 1.0,
+          "precision": 0.4695378151260504
+        },
+        {
+          "threshold": 0.1,
+          "TP": 894,
+          "FP": 1010,
+          "FN": 0,
+          "TN": 13540,
+          "recall": 1.0,
+          "precision": 0.4695378151260504
+        },
+        {
+          "threshold": 0.2,
+          "TP": 894,
+          "FP": 1010,
+          "FN": 0,
+          "TN": 13540,
+          "recall": 1.0,
+          "precision": 0.4695378151260504
+        },
+        {
+          "threshold": 0.3,
+          "TP": 793,
+          "FP": 806,
+          "FN": 101,
+          "TN": 13744,
+          "recall": 0.8870246085011185,
+          "precision": 0.4959349593495935
+        },
+        {
+          "threshold": 0.5,
+          "TP": 510,
+          "FP": 234,
+          "FN": 384,
+          "TN": 14316,
+          "recall": 0.5704697986577181,
+          "precision": 0.6854838709677419
+        },
+        {
+          "threshold": 0.7,
+          "TP": 244,
+          "FP": 19,
+          "FN": 650,
+          "TN": 14531,
+          "recall": 0.27293064876957496,
+          "precision": 0.9277566539923955
+        },
+        {
+          "threshold": 0.9,
+          "TP": 7,
+          "FP": 0,
+          "FN": 887,
+          "TN": 14550,
+          "recall": 0.007829977628635347,
+          "precision": 1.0
+        }
+      ],
+      "FP_group": {
+        "age": {
+          "2": 148,
+          "3": 86
+        },
+        "delay": {
+          "2": 122,
+          "3": 112
+        },
+        "reason": {
+          "REACTION_WAIT": 234
+        },
+        "actor": {
+          "a": 138,
+          "b": 96
+        },
+        "entry": {
+          "False": 186,
+          "True": 48
+        },
+        "lead": {
+          "True": 138,
+          "False": 96
+        },
+        "perceived": {
+          "False": 151,
+          "True": 83
+        },
+        "gap": {
+          "7": 62,
+          "60": 96,
+          "8": 52,
+          "6": 24
+        },
+        "family": {
+          "6": 78,
+          "7": 78,
+          "8": 78
+        }
+      },
+      "added_FP_group": {
+        "age": {
+          "2": 148
+        },
+        "delay": {
+          "2": 122,
+          "3": 26
+        },
+        "reason": {
+          "REACTION_WAIT": 148
+        },
+        "actor": {
+          "a": 52,
+          "b": 96
+        },
+        "entry": {
+          "False": 100,
+          "True": 48
+        },
+        "lead": {
+          "True": 52,
+          "False": 96
+        },
+        "perceived": {
+          "False": 100,
+          "True": 48
+        },
+        "gap": {
+          "7": 52,
+          "60": 96
+        },
+        "family": {
+          "6": 48,
+          "7": 50,
+          "8": 50
+        }
+      },
+      "removed_FP_group": {
+        "age": {},
+        "delay": {},
+        "reason": {},
+        "actor": {},
+        "entry": {},
+        "lead": {},
+        "perceived": {},
+        "gap": {},
+        "family": {}
+      },
+      "added_FP": 148,
+      "removed_FP": 0,
+      "blocked_FP": 0
+    },
+    {
+      "seed": 27,
+      "kind": "empirical_residual",
+      "BCE": 0.07154712080955505,
+      "eligible_BCE": 0.5803425908088684,
+      "Brier": 0.02472146600484848,
+      "TP": 435,
+      "FP": 137,
+      "AP": 0.7402309469016027,
+      "threshold_sweep": [
+        {
+          "threshold": 0.05,
+          "TP": 894,
+          "FP": 1010,
+          "FN": 0,
+          "TN": 13540,
+          "recall": 1.0,
+          "precision": 0.4695378151260504
+        },
+        {
+          "threshold": 0.1,
+          "TP": 894,
+          "FP": 1010,
+          "FN": 0,
+          "TN": 13540,
+          "recall": 1.0,
+          "precision": 0.4695378151260504
+        },
+        {
+          "threshold": 0.2,
+          "TP": 894,
+          "FP": 1008,
+          "FN": 0,
+          "TN": 13542,
+          "recall": 1.0,
+          "precision": 0.47003154574132494
+        },
+        {
+          "threshold": 0.3,
+          "TP": 798,
+          "FP": 718,
+          "FN": 96,
+          "TN": 13832,
+          "recall": 0.8926174496644296,
+          "precision": 0.5263852242744064
+        },
+        {
+          "threshold": 0.5,
+          "TP": 435,
+          "FP": 137,
+          "FN": 459,
+          "TN": 14413,
+          "recall": 0.4865771812080537,
+          "precision": 0.7604895104895105
+        },
+        {
+          "threshold": 0.7,
+          "TP": 334,
+          "FP": 54,
+          "FN": 560,
+          "TN": 14496,
+          "recall": 0.37360178970917224,
+          "precision": 0.8608247422680413
+        },
+        {
+          "threshold": 0.9,
+          "TP": 86,
+          "FP": 0,
+          "FN": 808,
+          "TN": 14550,
+          "recall": 0.09619686800894854,
+          "precision": 1.0
+        }
+      ],
+      "FP_group": {
+        "age": {
+          "2": 18,
+          "3": 86,
+          "1": 33
+        },
+        "delay": {
+          "2": 26,
+          "3": 111
+        },
+        "reason": {
+          "REACTION_WAIT": 137
+        },
+        "actor": {
+          "a": 137
+        },
+        "entry": {
+          "False": 137
+        },
+        "lead": {
+          "True": 137
+        },
+        "perceived": {
+          "False": 102,
+          "True": 35
+        },
+        "gap": {
+          "7": 28,
+          "8": 52,
+          "6": 57
+        },
+        "family": {
+          "6": 58,
+          "7": 41,
+          "8": 38
+        }
+      },
+      "added_FP_group": {
+        "age": {
+          "2": 18,
+          "1": 33
+        },
+        "delay": {
+          "2": 26,
+          "3": 25
+        },
+        "reason": {
+          "REACTION_WAIT": 51
+        },
+        "actor": {
+          "a": 51
+        },
+        "entry": {
+          "False": 51
+        },
+        "lead": {
+          "True": 51
+        },
+        "perceived": {
+          "False": 51
+        },
+        "gap": {
+          "7": 18,
+          "6": 33
+        },
+        "family": {
+          "6": 28,
+          "7": 13,
+          "8": 10
+        }
+      },
+      "removed_FP_group": {
+        "age": {},
+        "delay": {},
+        "reason": {},
+        "actor": {},
+        "entry": {},
+        "lead": {},
+        "perceived": {},
+        "gap": {},
+        "family": {}
+      },
+      "added_FP": 51,
+      "removed_FP": 0,
+      "blocked_FP": 0
+    }
+  ],
+  "formal_sc": false,
+  "real_world_training_allowed": false,
+  "release_default_weights_changed": false
+}
