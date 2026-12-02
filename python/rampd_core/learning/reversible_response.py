@@ -35,3 +35,25 @@ def mix_path_mass(logits,weights,unknown_mass):
     if not torch.isfinite(weights).all() or not torch.isfinite(unknown_mass).all() or (weights<0).any() or (unknown_mass<0).any() or not torch.allclose(weights.sum(-1)+unknown_mass,torch.ones_like(unknown_mass),rtol=0,atol=1e-6):raise ValueError('mass')
     mass=(hazard_log_mass(logits).exp()*weights.unsqueeze(-1)).sum(1)
     lo=mass[:,1:].sum(-1);return mass,lo,(lo+unknown_mass).clamp(max=1)
+
+class ProtectedHistoryResponse(nn.Module):
+    """Candidate: frozen time-dependent diagnostic history baseline plus a
+    causal dynamic *contrast*. No future evidence => exactly baseline logits.
+    Does not replace the original full trajectory/start predictor.
+    """
+    def __init__(self, history, static_dim, dynamic_dim, width=24):
+        super().__init__()
+        import copy
+        self.history=copy.deepcopy(history).requires_grad_(False)
+        self.context=nn.Linear(static_dim,width)
+        self.rnn=nn.GRU(dynamic_dim,width,batch_first=True)
+        self.residual=nn.Linear(width,1,bias=False)
+        nn.init.zeros_(self.residual.weight)
+    def forward(self,static,dynamic):
+        if static.ndim!=2 or dynamic.ndim!=3 or len(static)!=len(dynamic) or dynamic.shape[1]<1:raise ValueError('feature shape')
+        n,h,_=dynamic.shape
+        tick=torch.arange(h,device=static.device,dtype=static.dtype)[None,:,None]/h
+        hist=self.history(torch.cat((static[:,None,:].expand(-1,h,-1),tick.expand(n,-1,-1)),dim=-1))
+        hidden=torch.tanh(self.context(static)).unsqueeze(0)
+        z,_=self.rnn(dynamic,hidden);z0,_=self.rnn(torch.zeros_like(dynamic),hidden)
+        return hist+self.residual(z-z0).squeeze(-1)

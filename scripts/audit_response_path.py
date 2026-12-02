@@ -3,7 +3,7 @@
 history-matched path library is a statistical conditional proposal, NOT a full
 world generator or a calibrated support-complete distribution.
 """
-import argparse,json,sys,math
+import argparse,json,sys,math,copy
 from pathlib import Path
 from collections import defaultdict
 import numpy as np
@@ -13,7 +13,8 @@ from rampd_core.datasets.response_path import SCHEMA
 from rampd_core.datasets.response_clock import POLICY,sampled_condition_span,window_clock
 from rampd_core.datasets.response_evidence import support_outcome
 from rampd_core.learning.response_hazard import support_nll,hazard_log_mass,ResponseHazard
-from rampd_core.learning.reversible_response import ReversibleResponse,mix_path_mass
+from rampd_core.learning.reversible_response import ReversibleResponse,mix_path_mass,ProtectedHistoryResponse
+from rampd_core.learning.response_distribution_review import distribution_review
 from audit_response_evidence import load,metrics,ap
 from rampd_core.datasets.factual_dataset import file_sha
 
@@ -103,7 +104,7 @@ def library_paths(x,anchor,tr,va,meta,k=8):
             result.append(chosen)
     return result
 
-def run(path,summary,out,epochs=8,max_rows=60000):
+def run(path,summary,out,epochs=8,max_rows=60000,protected=False):
     source_summary=json.loads(summary.read_text());expected=source_summary['output_sha256'];rows,schema=load(path,expected,None,max_rows)
     if source_summary.get('clock_policy')!=POLICY:raise ValueError('regenerate labels under current clock policy')
     if epochs<1:raise ValueError('positive epochs required')
@@ -114,32 +115,37 @@ def run(path,summary,out,epochs=8,max_rows=60000):
     anchor=torch.tensor(np.array([encode_anchor(v) for v in rows]));signal=torch.tensor(np.array([encode_signal_oracle(v) for v in rows]));library_train=torch.tensor([i for i,v in enumerate(rows) if v['split']=='training']);lib=library_paths(x,anchor,library_train,va,meta);available=np.array([v is not None for v in lib]);H=dyn.shape[1];t=torch.arange(H,dtype=torch.float32)[None,:,None]/H;xx=torch.cat((x[:,None,:].expand(-1,H,-1),t.expand(len(x),-1,-1)),dim=-1)
     vy=y[va.numpy()];sids=np.array([meta[i]['scenario_id'] for i in va.tolist()]);masks={k:np.array([meta[i][k] for i in va.tolist()]) for k in ('leader','stopped_leader','long_wait','wait_2s','wait_3s')};res=[]
     for seed in (7,17,27):
-        pred={};losses={}
-        for kind in ('no_history','history','recurrent_history','reversible_oracle','signal_oracle','joint_oracle'):
+        pred={};losses={}; distributions={}
+        for kind in ('no_history','history','recurrent_history','reversible_oracle','signal_oracle','joint_oracle')+(('protected_oracle',) if protected else ()):
             torch.manual_seed(seed);z=xx.clone()
             # public feature order inherited from v2 features(): remove age,
             # censoring, acceleration, motion, leader history; retain current speed.
             if kind=='no_history':z[:,:,10:13]=0;z[:,:,15:19]=0;z[:,:,21:25]=0
             recurrent=kind not in ('no_history','history')
             # Same recurrent parameter size for all four GRU ablations.
-            d=torch.cat((dyn if kind in ('reversible_oracle','joint_oracle') else torch.zeros_like(dyn),signal if kind in ('signal_oracle','joint_oracle') else torch.zeros_like(signal)),dim=-1) if recurrent else None
+            d=torch.cat((dyn if kind in ('reversible_oracle','joint_oracle','protected_oracle') else torch.zeros_like(dyn),signal if kind in ('signal_oracle','joint_oracle') else torch.zeros_like(signal)),dim=-1) if recurrent else None
             model=ReversibleResponse(x.shape[-1],dyn.shape[-1]+signal.shape[-1]) if recurrent else ResponseHazard(z.shape[-1])
             # Same train-only rare-event initialization for all candidates.
             # Rough horizon prevalence is an initialization, not a censoring correction.
             ty=y[tr.numpy()];known=ty>=0;rate=(float(ty[known].sum())+1)/(int(known.sum())+2);h0=1-(1-rate)**(1/H);last=model.base[-1] if recurrent else model.net[-1]
-            torch.nn.init.zeros_(last.weight);torch.nn.init.constant_(last.bias,math.log(h0/(1-h0)));opt=torch.optim.AdamW(model.parameters(),lr=.003)
+            torch.nn.init.zeros_(last.weight);torch.nn.init.constant_(last.bias,math.log(h0/(1-h0)))
+            if kind=='protected_oracle':model=ProtectedHistoryResponse(history_model,x.shape[-1],dyn.shape[-1]+signal.shape[-1])
+            opt=torch.optim.AdamW([p for p in model.parameters() if p.requires_grad],lr=.003)
             def f(ids):return model(x[ids],d[ids]) if recurrent else model(z[ids])
             for _ in range(epochs):
                 for ids in tr[torch.randperm(len(tr))].split(256):
                     loss,n=support_nll(f(ids),a[ids]);opt.zero_grad();loss.backward();opt.step()
+            if kind=='history':history_model=copy.deepcopy(model)
+            if kind=='protected_oracle' and any(not torch.equal(p,q) for p,q in zip(model.history.parameters(),history_model.parameters())):raise AssertionError('history weights changed')
+            torch.save({'state_dict':model.state_dict(),'kind':kind,'seed':seed,'static_dim':x.shape[-1],'dynamic_dim':dyn.shape[-1]+signal.shape[-1],'source_sha256':expected,'review_only':True},out/f'{kind}_{seed}.pt')
             with torch.no_grad():
-                logits=f(va);loss,n=support_nll(logits,a[va]);pred[kind]=-torch.expm1(hazard_log_mass(logits)[:,0]).numpy();losses[kind]=float(loss) if loss is not None else None
-                if kind=='reversible_oracle':
+                logits=f(va);loss,n=support_nll(logits,a[va]);distributions[kind]=hazard_log_mass(logits).exp().numpy();pred[kind]=-torch.expm1(hazard_log_mass(logits)[:,0]).numpy();losses[kind]=float(loss) if loss is not None else None
+                if kind in ('reversible_oracle','protected_oracle'):
                     # No future validation fields are used here. Proposed abstract
                     # path is borrowed from training data; replace tick 0 with query anchor.
-                    vals=[]
+                    vals=[]; masses=[]
                     for q,inds in zip(va.tolist(),lib):
-                        if inds is None:vals.append(float('nan'));continue
+                        if inds is None:vals.append(float('nan'));masses.append(np.full(H+1,np.nan));continue
                         p=dyn[inds].clone();p[:,0]=anchor[q]
                         # Re-anchor abstract neighbor gap increments to the query.
                         # This is still not a physically integrated multi-actor world.
@@ -150,10 +156,10 @@ def run(path,summary,out,epochs=8,max_rows=60000):
                             u[:,:,2]=(u[:,0:1,2]+u[:,:,3]*(5/35)).clamp(-3,3)*u[:,:,0]
                             for c in range(len(inds)):
                                 av=[None if not v[6] else bool(v[5]) for v in u[c].tolist()];u[c,:,7]=torch.tensor(sampled_condition_span(av))/3.
-                        l=model(x[q:q+1].expand(len(inds),-1),torch.cat((p,torch.zeros((len(inds),H,signal.shape[-1]),dtype=p.dtype)),dim=-1));v=-torch.expm1(hazard_log_mass(l)[:,0]);vals.append(float(v.mean()))
-                    pred['history_matched_proposal']=np.array(vals)
+                        l=model(x[q:q+1].expand(len(inds),-1),torch.cat((p,torch.zeros((len(inds),H,signal.shape[-1]),dtype=p.dtype)),dim=-1));v=hazard_log_mass(l).exp();m=v.mean(0);vals.append(float(m[1:].sum()));masses.append(m.numpy())
+                    key='history_matched_proposal' if kind=='reversible_oracle' else 'protected_proposal';pred[key]=np.array(vals);distributions[key]=np.array(masses)
         for kind,p in pred.items():
-            mask=np.isfinite(p);r0=dict(seed=seed,kind=kind,metrics=metrics(vy[mask],p[mask]),subgroups={k:metrics(vy[m&mask],p[m&mask]) for k,m in masks.items()},masked_nll=losses.get(kind),same_available_cohort=metrics(vy[available&mask],p[available&mask]),available=int(mask.sum()),threshold_sweep=threshold_report(vy[mask],p[mask]));r0['scene_bootstrap_AP_delta_vs_history']=paired_bootstrap(vy[mask],p[mask],pred['history'][mask],sids[mask]);res.append(r0);print(r0,flush=True)
+            mask=np.isfinite(p);r0=dict(seed=seed,kind=kind,metrics=metrics(vy[mask],p[mask]),subgroups={k:metrics(vy[m&mask],p[m&mask]) for k,m in masks.items()},masked_nll=losses.get(kind),same_available_cohort=metrics(vy[available&mask],p[available&mask]),available=int(mask.sum()),threshold_sweep=threshold_report(vy[mask],p[mask]));r0['scene_bootstrap_AP_delta_vs_history']=paired_bootstrap(vy[mask],p[mask],pred['history'][mask],sids[mask]);r0['distribution_review']=distribution_review(distributions[kind][mask],a[va].numpy()[mask]) if mask.any() else None;res.append(r0);print(r0,flush=True)
     result=dict(scope='V3_REVIEW_ONLY_CONDITION_PROPOSAL_NOT_PHYSICAL_WORLD',clock_policy=POLICY,source_sha256=expected,rows=len(rows),train_informative=len(tr),validation_rows=len(va),proposal_available=int(available.sum()),validation_previously_inspected=True,results=res,formal_sc=False,training_allowed=False,online_allowed=False);(out/'summary.json').write_text(json.dumps(result,indent=2,allow_nan=False));return result
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--labels',type=Path,required=True);p.add_argument('--summary',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--epochs',type=int,default=8);p.add_argument('--max-rows',type=int,default=60000);a=p.parse_args();run(a.labels,a.summary,a.output,a.epochs,a.max_rows)
+    p=argparse.ArgumentParser();p.add_argument('--labels',type=Path,required=True);p.add_argument('--summary',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--epochs',type=int,default=8);p.add_argument('--max-rows',type=int,default=60000);p.add_argument('--protected-history',action='store_true');a=p.parse_args();run(a.labels,a.summary,a.output,a.epochs,a.max_rows,a.protected_history)

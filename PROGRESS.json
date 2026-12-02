@@ -948,7 +948,20 @@
     "training_head_performance_gate_passed": false,
     "version": "1.0.0.dev0"
   },
-  "release": "0.9.22",
+  "phase7bd_world_roles": {
+    "declared_queue_pairs_per_model": 192,
+    "default_weights_changed": false,
+    "formal_sc": false,
+    "full_joint_training_allowed": false,
+    "learning_tests": 204,
+    "native_dependent_deselected": 5,
+    "raw_womd_local": false,
+    "server_previous_sample_consistency": true,
+    "server_sample_raw_replay": false,
+    "status": "PARTIAL_STATISTICAL_RESPONSE_AND_FINITE_ROLE_INTERFACE",
+    "task_route_smoke_runs": 9
+  },
+  "release": "0.9.23",
   "requires_carla": false,
   "requires_dataset": false,
   "requires_sumo": false,
