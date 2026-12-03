@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-import argparse,json,sys,types
+import argparse,json,sys
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'python'));pkg=types.ModuleType('rampd_core');pkg.__path__=[str(ROOT/'python'/'rampd_core')];sys.modules['rampd_core']=pkg
+ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'python'))
 from rampd_core.carla_run_diagnostics import campaign
 
 def main():

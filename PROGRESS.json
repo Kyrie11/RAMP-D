@@ -1004,6 +1004,24 @@
     "sumo_pairs_audited": 3,
     "temporal_cells": 4964
   },
+  "phase7c_planner_evidence": {
+    "carla_calibration_pending": true,
+    "finite_cases": 300,
+    "formal_sc": false,
+    "full_planner": false,
+    "learning_deselected": 5,
+    "learning_passed": 237,
+    "native_library": "uploaded server library, no new compilation",
+    "native_policy_rows": 120,
+    "native_tasks": 8,
+    "native_unknown_tasks": 3,
+    "native_verified_tasks": 5,
+    "paper_modified": false,
+    "real_mc_and_hybrid_pending": true,
+    "server_receipt_checkpoints": 18,
+    "status": "LOCAL_PYTHON_AND_DECLARED_NATIVE_EVIDENCE_PASS_REAL_INTEGRATION_PENDING",
+    "training_allowed": false
+  },
   "phase7c_world_integration": {
     "carla_town06_verified": false,
     "finite_tasks": 60,

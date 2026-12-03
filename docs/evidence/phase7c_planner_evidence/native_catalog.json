@@ -1,0 +1,59 @@
+{
+  "scope": "EVIDENCE_CATALOG_ONLY_NOT_TRAINING_AUTHORIZATION",
+  "sources": [
+    {
+      "kind": "native_fixed_class",
+      "summary_sha256": "537a40a6a7e47675dab073fc5133343bc65fc3204b6f547be04e31f8f316dc4a",
+      "rows_sha256": "f4145826c7a1984c520ddf24a25b49f4f54a3418214432b544f5c3eece8841c9",
+      "audit_sha256": "c19c557bfe1c6971e0683a208408db9726807bee0a02767401858fe2b472ca96",
+      "families": 4,
+      "counts": {
+        "rows": 120,
+        "viability": 75,
+        "margin": 24,
+        "deadline": 120,
+        "candidate_UNKNOWN": 45,
+        "candidate_FAIL": 51,
+        "candidate_PASS": 24,
+        "task_labels_known": 5
+      },
+      "available_scoped_targets": {
+        "viability": "candidate-level finite public policy verdict; task label separately scoped",
+        "margin": "certified per-component lower bounds, PASS only",
+        "deadline": "declared observation clock only, NOT general deferral"
+      },
+      "training_allowed": false,
+      "formal_sc": false
+    }
+  ],
+  "objectives": {
+    "joint": [],
+    "event": [],
+    "occupancy": [],
+    "observation": [],
+    "viability": [
+      {
+        "kind": "native_fixed_class",
+        "scope": "candidate-level finite public policy verdict; task label separately scoped",
+        "count": 75
+      }
+    ],
+    "margin": [
+      {
+        "kind": "native_fixed_class",
+        "scope": "certified per-component lower bounds, PASS only",
+        "count": 24
+      }
+    ],
+    "deadline": [
+      {
+        "kind": "native_fixed_class",
+        "scope": "declared observation clock only, NOT general deferral",
+        "count": 120
+      }
+    ],
+    "causal": []
+  },
+  "training_allowed": false,
+  "formal_sc": false
+}

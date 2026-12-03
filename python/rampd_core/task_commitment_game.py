@@ -43,6 +43,8 @@ class Task:
     allowed_routes:tuple
     def __post_init__(self):
         object.__setattr__(self,'deadline',clock(self.deadline))
+        if isinstance(self.allowed_routes,(str,bytes)):raise ValueError('route roster')
+        object.__setattr__(self,'allowed_routes',tuple(self.allowed_routes))
         if not self.goal or self.deadline<=0 or not self.allowed_routes or 'WAIT' in self.allowed_routes or len(set(self.allowed_routes))!=len(self.allowed_routes):raise ValueError('task')
 
 class CommitmentGame:

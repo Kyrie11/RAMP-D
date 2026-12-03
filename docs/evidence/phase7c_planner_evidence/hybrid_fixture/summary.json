@@ -1,0 +1,192 @@
+{
+  "scope": "FIXTURE_EXPANSION_SOFTWARE_ONLY",
+  "hashes": {},
+  "base_binding": "DECLARED_FIXTURE",
+  "split_gate": null,
+  "summary": [
+    {
+      "post_brier_bounds": [
+        9.33863523915872e-05,
+        0.9632205331293813
+      ],
+      "post_mean_horizon_width": 0.9737388004618293,
+      "evaluated": 24,
+      "mean_pool_worlds": null,
+      "budget": 4,
+      "kind": "likelihood",
+      "scenes": 12,
+      "mean_represented_mass": 0.026261199538170726,
+      "full_factored_zero": 12,
+      "pre_queries": 48,
+      "post_queries": 48,
+      "queries_available": 72,
+      "pre_zero": 16,
+      "post_zero": 16,
+      "changed_bins": 0
+    },
+    {
+      "post_brier_bounds": [
+        0.00012211950473916728,
+        0.9686198864054631
+      ],
+      "post_mean_horizon_width": 0.9737388004618293,
+      "evaluated": 24,
+      "mean_pool_worlds": null,
+      "budget": 4,
+      "kind": "witness",
+      "scenes": 12,
+      "mean_represented_mass": 0.026261199538170726,
+      "full_factored_zero": 12,
+      "pre_queries": 60,
+      "post_queries": 60,
+      "queries_available": 72,
+      "pre_zero": 21,
+      "post_zero": 21,
+      "changed_bins": 0
+    },
+    {
+      "post_brier_bounds": [
+        0.00010057072997280873,
+        0.9685551421098205
+      ],
+      "post_mean_horizon_width": 0.9737388004618293,
+      "evaluated": 24,
+      "mean_pool_worlds": 13,
+      "budget": 4,
+      "kind": "hybrid",
+      "scenes": 12,
+      "mean_represented_mass": 0.026261199538170726,
+      "full_factored_zero": 12,
+      "pre_queries": 72,
+      "post_queries": 72,
+      "queries_available": 72,
+      "pre_zero": 15,
+      "post_zero": 15,
+      "changed_bins": 0
+    },
+    {
+      "post_brier_bounds": [
+        0.0003950913759021482,
+        0.9273966041521012
+      ],
+      "post_mean_horizon_width": 0.9474776009236585,
+      "evaluated": 24,
+      "mean_pool_worlds": null,
+      "budget": 8,
+      "kind": "likelihood",
+      "scenes": 12,
+      "mean_represented_mass": 0.05252239907634145,
+      "full_factored_zero": 12,
+      "pre_queries": 48,
+      "post_queries": 48,
+      "queries_available": 72,
+      "pre_zero": 16,
+      "post_zero": 16,
+      "changed_bins": 0
+    },
+    {
+      "post_brier_bounds": [
+        0.00038790854786767344,
+        0.9325731676725808
+      ],
+      "post_mean_horizon_width": 0.9474776009236585,
+      "evaluated": 24,
+      "mean_pool_worlds": null,
+      "budget": 8,
+      "kind": "witness",
+      "scenes": 12,
+      "mean_represented_mass": 0.05252239907634145,
+      "full_factored_zero": 12,
+      "pre_queries": 72,
+      "post_queries": 72,
+      "queries_available": 72,
+      "pre_zero": 15,
+      "post_zero": 15,
+      "changed_bins": 0
+    },
+    {
+      "post_brier_bounds": [
+        0.00038790854786767344,
+        0.9325731676725808
+      ],
+      "post_mean_horizon_width": 0.9474776009236585,
+      "evaluated": 24,
+      "mean_pool_worlds": 24,
+      "budget": 8,
+      "kind": "hybrid",
+      "scenes": 12,
+      "mean_represented_mass": 0.05252239907634145,
+      "full_factored_zero": 12,
+      "pre_queries": 72,
+      "post_queries": 72,
+      "queries_available": 72,
+      "pre_zero": 15,
+      "post_zero": 15,
+      "changed_bins": 0
+    },
+    {
+      "post_brier_bounds": [
+        0.002234111323018075,
+        0.8933279605595721
+      ],
+      "post_mean_horizon_width": 0.894955201847317,
+      "evaluated": 24,
+      "mean_pool_worlds": null,
+      "budget": 16,
+      "kind": "likelihood",
+      "scenes": 12,
+      "mean_represented_mass": 0.1050447981526829,
+      "full_factored_zero": 12,
+      "pre_queries": 60,
+      "post_queries": 60,
+      "queries_available": 72,
+      "pre_zero": 15,
+      "post_zero": 15,
+      "changed_bins": 0
+    },
+    {
+      "post_brier_bounds": [
+        0.0020114095639209265,
+        0.8882088689606489
+      ],
+      "post_mean_horizon_width": 0.894955201847317,
+      "evaluated": 24,
+      "mean_pool_worlds": null,
+      "budget": 16,
+      "kind": "witness",
+      "scenes": 12,
+      "mean_represented_mass": 0.1050447981526829,
+      "full_factored_zero": 12,
+      "pre_queries": 72,
+      "post_queries": 72,
+      "queries_available": 72,
+      "pre_zero": 15,
+      "post_zero": 15,
+      "changed_bins": 0
+    },
+    {
+      "post_brier_bounds": [
+        0.0020114095639209265,
+        0.8882088689606489
+      ],
+      "post_mean_horizon_width": 0.894955201847317,
+      "evaluated": 24,
+      "mean_pool_worlds": 48,
+      "budget": 16,
+      "kind": "hybrid",
+      "scenes": 12,
+      "mean_represented_mass": 0.1050447981526829,
+      "full_factored_zero": 12,
+      "pre_queries": 72,
+      "post_queries": 72,
+      "queries_available": 72,
+      "pre_zero": 15,
+      "post_zero": 15,
+      "changed_bins": 0
+    }
+  ],
+  "real_world_residual": null,
+  "formal_sc": false,
+  "training_allowed": false,
+  "online_allowed": false
+}

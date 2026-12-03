@@ -65,7 +65,7 @@ class RegionContext:
                 box=Polygon([(x+c*a-s*b,y+s*a+c*b) for a,b in ((-length/2,-width/2),(length/2,-width/2),(length/2,width/2),(-length/2,width/2))]);contact=box.intersects(self.poly)
                 out[0,l,i,2]=float(contact);known[0,l,i,2]=True
                 # Region applicability is only a declared local approach proxy.
-                ar=receipt if receipt_map is None else (None if self.ids[i] not in receipt_map else receipt_map[self.ids[i]] is not None and t>=Q(str(receipt_map[self.ids[i]])))
+                ar=False if not w.delivery_enabled else receipt if receipt_map is None else (None if self.ids[i] not in receipt_map else receipt_map[self.ids[i]] is not None and t>=Q(str(receipt_map[self.ids[i]])))
                 ap=None if ar is None else pa<=t<pb and ar
                 per_actor[self.ids[i]]=dict(receipt=ar,message_only_restriction=ap)
                 if box.distance(self.poly)<=25 and ar is not None:

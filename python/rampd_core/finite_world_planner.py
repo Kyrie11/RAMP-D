@@ -8,28 +8,38 @@ import math
 from copy import deepcopy
 
 
-def search_public_game(game, proposals=(), *, priority=None, expand=None, max_replays=None):
+def search_public_game(game, proposals=(), *, priority=None, expand=None, max_replays=None, initial_limit=1):
     """proposals: declared mappings to existing independent world IDs, NOT
     automatic nearest trajectory matches. expand receives a verified rejected
     world ID, but cannot alter the game or support. max_replays counts *explicit*
     independent replay calls only, not exact subset synthesis internals.
     """
+    from .task_commitment_game import CommitmentGame
+    if type(game) is not CommitmentGame:raise ValueError('declared exact commitment game required')
+    original=game
+    # Fresh, independent game: do not consume potentially stale lru_cache
+    # results from an externally mutated/reused object. Callback cannot access
+    # this local replay instance through its normal arguments.
+    game=CommitmentGame(deepcopy(original.worlds),deepcopy(original.task))
+    if (original.worlds,original.task,original.grid,original.root)!=(game.worlds,game.task,game.grid,game.root):raise ValueError('declared support/grid mismatch')
     root=tuple(game.root); support=tuple(game.worlds[i].name for i in root)
     if not root or len(set(support))!=len(root):raise ValueError('support identity')
     snapshot=(game.worlds,game.task,game.grid,game.root)
     def check_support():
-        if (game.worlds,game.task,game.grid,game.root)!=snapshot:raise ValueError("independent support changed")
+        if (original.worlds,original.task,original.grid,original.root)!=snapshot or (game.worlds,game.task,game.grid,game.root)!=snapshot:raise ValueError("independent support changed")
     ids=dict(zip(support,root));order=list(proposals)
     if len(set(order))!=len(order) or not set(order)<=set(ids):raise ValueError('proposal mapping')
     if max_replays is not None and (type(max_replays) is not int or max_replays<0):raise ValueError('replay budget')
-    selected={ids[order[0]] if order else root[0]};trace=[];n=0
+    if type(initial_limit) is not int or initial_limit<1:raise ValueError('initial proposal budget')
+    selected={ids[w] for w in order[:initial_limit]} if order else {root[0]};trace=[];n=0;syntheses=0
     def result(status,policy=None,replay=None):
-        return dict(status=status,policy=policy,replay=replay,full_support=list(support),selected=[game.worlds[i].name for i in sorted(selected)],explicit_replays=n,iterations=trace,formal_sc=False,scope='EXACT_DECLARED_SAFE_WAIT_PUBLIC_GAME_NOT_CONTINUOUS_SC')
+        return dict(status=status,policy=policy,replay=replay,full_support=list(support),selected=[game.worlds[i].name for i in sorted(selected)],explicit_replays=n,subset_syntheses=syntheses,initial_limit=initial_limit,iterations=trace,formal_sc=False,scope='EXACT_DECLARED_SAFE_WAIT_PUBLIC_GAME_NOT_CONTINUOUS_SC')
     for _ in root:
-        sub=game.solve(tuple(sorted(selected)))
+        sub=game.solve(tuple(sorted(selected)));syntheses+=1
         if not sub['viable']:
             # Exact finite class and unchanged full event grid are essential.
             # Independently check full solve, not a failed heuristic search.
+            syntheses+=1
             if game.solve()['viable']:raise AssertionError('support monotonicity')
             return result('INFEASIBLE_FINITE')
         p=sub['policies'];row=dict(selected=[game.worlds[i].name for i in sorted(selected)],checks=[]);trace.append(row)
