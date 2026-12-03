@@ -1,0 +1,91 @@
+{
+  "scope": "EVIDENCE_CATALOG_ONLY_NOT_TRAINING_AUTHORIZATION",
+  "sources": [
+    {
+      "kind": "sumo",
+      "summary_sha256": "2219f665dd26bac39381b80320171a26117da35e35988bbe676348faa7500d88",
+      "rows_sha256": "9067624977f8d43ebe1a80f952a9a95cb040d8766966d0aff7beeef195dbfd6a",
+      "counts": {
+        "rows": 3,
+        "joint": 3,
+        "event": 0,
+        "occupancy": 3,
+        "observation": 0,
+        "viability": 0,
+        "margin": 0,
+        "deadline": 0,
+        "causal": 3
+      },
+      "families": 0,
+      "available_scoped_targets": {
+        "joint": "simulator sampled longitudinal trajectory",
+        "occupancy": "declared lane interval sampled proxy",
+        "causal": "paired ego release intervention in simulator"
+      },
+      "training_allowed": false,
+      "formal_sc": false
+    },
+    {
+      "kind": "temporal",
+      "summary_sha256": "90d6dde4da9a1a6da79e3144e9b786466db67e63cd188296d9a02d5606fd9959",
+      "rows_sha256": "32f96f1cd8f7df1f82666d990500791616fb4d584d3a519b54f2a818669205a4",
+      "counts": {
+        "rows": 4964,
+        "viability": 4964,
+        "deadline": 2287,
+        "critical_role_queries": 15539,
+        "training_rows": 3720,
+        "validation_rows": 1244
+      },
+      "families": 240,
+      "available_scoped_targets": {
+        "viability": "complete declared finite safe-wait/route class",
+        "deadline": "latest feasible forced-wait event-grid point, not general deferral"
+      },
+      "training_allowed": false,
+      "formal_sc": false
+    }
+  ],
+  "objectives": {
+    "joint": [
+      {
+        "kind": "sumo",
+        "scope": "simulator sampled longitudinal trajectory",
+        "count": 3
+      }
+    ],
+    "event": [],
+    "occupancy": [
+      {
+        "kind": "sumo",
+        "scope": "declared lane interval sampled proxy",
+        "count": 3
+      }
+    ],
+    "observation": [],
+    "viability": [
+      {
+        "kind": "temporal",
+        "scope": "complete declared finite safe-wait/route class",
+        "count": 4964
+      }
+    ],
+    "margin": [],
+    "deadline": [
+      {
+        "kind": "temporal",
+        "scope": "latest feasible forced-wait event-grid point, not general deferral",
+        "count": 2287
+      }
+    ],
+    "causal": [
+      {
+        "kind": "sumo",
+        "scope": "paired ego release intervention in simulator",
+        "count": 3
+      }
+    ]
+  },
+  "training_allowed": false,
+  "formal_sc": false
+}

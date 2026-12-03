@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Bind scoped evidence to source receipts; never promote to training authority."""
+import argparse,json,sys
+from pathlib import Path
+from collections import Counter
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'python'))
+from rampd_core.datasets.factual_dataset import file_sha
+from rampd_core.datasets.split_manifest import canonical_digest
+OBJECTIVES=('joint','event','occupancy','observation','viability','margin','deadline','causal')
+
+def register(d,kind):
+    s=json.loads((d/'summary.json').read_text())
+    if s.get('training_allowed') is not False or s.get('formal_sc') is not False:raise ValueError('review scope required')
+    if kind=='sumo':
+        p=d/'pair_evidence.jsonl';expected=s['labels_sha256'];schema='rampd.sumo_pair_evidence.v1'
+        targets={'joint':'simulator sampled longitudinal trajectory','occupancy':'declared lane interval sampled proxy','causal':'paired ego release intervention in simulator'}
+    elif kind=='temporal':
+        p=d/'cell_evidence.jsonl';expected=s['output_sha256'];schema='rampd.finite_cell_evidence.v1'
+        targets={'viability':'complete declared finite safe-wait/route class','deadline':'latest feasible forced-wait event-grid point, not general deferral'}
+    else:raise ValueError('unsupported source')
+    if file_sha(p)!=expected:raise ValueError('file digest mismatch')
+    counts=Counter();seen=set();families={}
+    with p.open() as f:
+        for line in f:
+            r=json.loads(line);digest=r.pop('digest')
+            if r['schema']!=schema or canonical_digest(r)!=digest or digest in seen or r.get('training_allowed') is not False or r.get('formal_sc') is not False:raise ValueError('row identity or scope')
+            seen.add(digest);counts['rows']+=1
+            if kind=='sumo':
+                mask=r['evidence_available']
+                if set(mask)!=set(OBJECTIVES) or set(k for k,v in mask.items() if v)!=set(targets):raise ValueError('unexpected availability')
+                for k,v in mask.items():counts[k]+=bool(v)
+            else:
+                t=r['targets'];sp=r['split'];family=r['family']
+                if sp not in ('training','validation') or families.setdefault(family,sp)!=sp or canonical_digest(r['inputs']['source'])!=r['source_digest']:raise ValueError('family provenance')
+                if t['viability'] not in (0,1) or t['physical_margin'] is not None or t['general_deferral'] is not None:raise ValueError('invalid finite target')
+                counts['viability']+=1;counts['deadline']+=t['latest_forced_wait_grid_point'] is not None;counts['critical_role_queries']+=len(t['critical_roles']['minimal_blocking_coalitions']);counts[sp+'_rows']+=1
+    if not counts['rows']:raise ValueError('empty evidence')
+    return dict(kind=kind,summary_sha256=file_sha(d/'summary.json'),rows_sha256=expected,counts=dict(counts),families=len(families),available_scoped_targets=targets,training_allowed=False,formal_sc=False)
+
+def main(a):
+    sources=[register(d,'sumo') for d in a.sumo]+[register(d,'temporal') for d in a.temporal]
+    if not sources or len({x['rows_sha256'] for x in sources})!=len(sources):raise ValueError('no sources or duplicate source')
+    out=dict(scope='EVIDENCE_CATALOG_ONLY_NOT_TRAINING_AUTHORIZATION',sources=sources,objectives={k:[dict(kind=x['kind'],scope=x['available_scoped_targets'][k],count=x['counts'].get(k,0)) for x in sources if k in x['available_scoped_targets']] for k in OBJECTIVES},training_allowed=False,formal_sc=False)
+    a.output.parent.mkdir(parents=True,exist_ok=True)
+    with a.output.open('x') as f:json.dump(out,f,indent=2,allow_nan=False)
+    return out
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--sumo',type=Path,nargs='*',default=[]);p.add_argument('--temporal',type=Path,nargs='*',default=[]);p.add_argument('--output',type=Path,required=True);print(main(p.parse_args()))

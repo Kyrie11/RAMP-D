@@ -1,0 +1,24 @@
+{
+  "scope": "REPLAYED_DECLARED_INFORMATION_CELLS_NOT_NATIVE",
+  "source_teacher_sha256": "cca92867bcb210556fcf56d95ee75bbf56a0dd79042f5c5344a6e68741a682e1",
+  "source_summary_sha256": "36a857b24cff2cf1121cdec6dac184ffbb0e1bd1b10bada6c90c3089c424a588",
+  "output_sha256": "32f96f1cd8f7df1f82666d990500791616fb4d584d3a519b54f2a818669205a4",
+  "counts": {
+    "training/families": 180,
+    "training/cells": 3720,
+    "training/positive": 1727,
+    "training/wait_deadline": 1727,
+    "training/blocked_action_queries": 11623,
+    "training/joint_blocking_witnesses": 340,
+    "validation/families": 60,
+    "validation/cells": 1244,
+    "validation/positive": 560,
+    "validation/wait_deadline": 560,
+    "validation/blocked_action_queries": 3916,
+    "validation/joint_blocking_witnesses": 93
+  },
+  "physical_margin_count": 0,
+  "general_deferral_count": 0,
+  "training_allowed": false,
+  "formal_sc": false
+}

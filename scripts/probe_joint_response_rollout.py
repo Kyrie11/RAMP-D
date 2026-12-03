@@ -35,7 +35,9 @@ def batches(rows,indices=None):
 
 
 def predict(model,b,kind):
-    return model(b['inputs'],b['candidate'],dynamic=kind!='history_adapter') if isinstance(model,JointResponseRollout) else model(b['inputs'],b['candidate'])
+    groups=('speed','gap','queue','conflict','age')
+    omit=kind.removeprefix('without_') if kind.startswith('without_') else None
+    return model(b['inputs'],b['candidate'],dynamic=kind!='history_adapter',feature_groups=tuple(g for g in groups if g!=omit) if omit else None) if isinstance(model,JointResponseRollout) else model(b['inputs'],b['candidate'])
 
 
 @torch.no_grad()
@@ -68,16 +70,17 @@ def run(args):
         base=FactualJointModel(settings['d'],settings['modes'],settings['neighbors'],**{k:settings.get(k,False) for k in ('motion_context','soft_gate','query_modes','local_history','anchor_cv','trajectory_modes')});base.load_state_dict(torch.load(w,map_location='cpu',weights_only=True));binding=file_sha(w)
         for k in sets:sets[k]=sorted(sets[k],key=lambda x:x['scenario_id'])[:args.limit]
     base.require_prefix_consistent_mode_prior();ref,p0,a0=evaluate(base,sets['validation'],'base',family);results=[]
-    for seed in (7,17,27):
-        for kind in ('history_adapter','geometry_joint','geometry_joint_response'):
+    for seed in args.seeds:
+        kinds=('history_adapter','geometry_joint','geometry_joint_response')+tuple('without_'+g for g in ('speed','gap','queue','conflict','age')) if args.ablate else ('history_adapter','geometry_joint','geometry_joint_response')
+        for kind in kinds:
             torch.manual_seed(seed);m=JointResponseRollout(copy.deepcopy(base));opt=torch.optim.AdamW((p for p in m.parameters() if p.requires_grad),lr=.002);rng=random.Random(seed);updates=0
             for _ in range(args.epochs):
                 ix=list(range(len(sets['training'])));rng.shuffle(ix)
                 for b in batches(sets['training'],ix):
-                    p=predict(m,b,kind);loss=joint_nll(p,b['target'],b['valid'],family=family);allowed,sel=response_allowed(b['inputs'],b['target'],b['valid']);aux=auxiliary_nll(smooth_first_hit(p['xy'],b['inputs']['history'][:,:,-1,:2],p['logits'].softmax(-1)),allowed,sel)
-                    if kind=='geometry_joint_response' and aux is not None:loss=loss+.15*aux
+                    p=predict(m,b,kind);loss=joint_nll(p,b['target'],b['valid'],family=family);allowed,sel=response_allowed(b['inputs'],b['target'],b['valid']);aux=auxiliary_nll(smooth_first_hit(p['xy'],b['inputs']['history'][:,:,-1,:2],p['logits'].softmax(-1),temperature=args.temperature,epsilon=args.epsilon),allowed,sel)
+                    if (kind=='geometry_joint_response' or kind.startswith('without_')) and aux is not None:loss=loss+args.aux*aux
                     opt.zero_grad();loss.backward();torch.nn.utils.clip_grad_norm_(m.parameters(),5,error_if_nonfinite=True);opt.step();updates+=1
             r,p,a=evaluate(m,sets['validation'],kind,family);assert np.array_equal(a,a0);r.update(kind=kind,seed=seed,updates=updates,paired=paired_brier_delta_bounds(p,p0,a));ck=args.output/f'{kind}_{seed}.pt';torch.save(m.state_dict(),ck);r['checkpoint_sha256']=file_sha(ck);results.append(r);print(kind,seed,r['ADE'],r['AP'],flush=True)
-    s=dict(scope='FIXTURE_ONLY' if args.fixture else 'BOUNDED_FACTUAL_LOGGED_EGO_QUERY_REUSED_DEV',base_binding=binding,cache_summary_sha256=None if args.fixture else file_sha(args.cache/'summary.json'),density_family=family,split_gate=split_gate,hard_probability_scope='REPRESENTATIVE_PATH_ATOMS_ONLY',real_world_residual=None,counts={k:len(v) for k,v in sets.items()},baseline=ref,results=results,formal_sc=False,online_allowed=False,training_allowed=False);(args.output/'summary.json').write_text(json.dumps(s,indent=2,allow_nan=False)+'\n')
+    s=dict(scope='FIXTURE_ONLY' if args.fixture else 'BOUNDED_FACTUAL_LOGGED_EGO_QUERY_REUSED_DEV',base_binding=binding,cache_summary_sha256=None if args.fixture else file_sha(args.cache/'summary.json'),density_family=family,split_gate=split_gate,hard_probability_scope='REPRESENTATIVE_PATH_ATOMS_ONLY',real_world_residual=None,counts={k:len(v) for k,v in sets.items()},auxiliary_settings=dict(weight=args.aux,temperature=args.temperature,epsilon=args.epsilon),baseline=ref,results=results,formal_sc=False,online_allowed=False,training_allowed=False);(args.output/'summary.json').write_text(json.dumps(s,indent=2,allow_nan=False)+'\n')
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--cache',type=Path);p.add_argument('--original-cache',type=Path);p.add_argument('--run',type=Path);p.add_argument('--output',type=Path,required=True);p.add_argument('--epochs',type=int,default=2);p.add_argument('--limit',type=int,default=50);p.add_argument('--fixture',action='store_true');a=p.parse_args();run(a)
+    p=argparse.ArgumentParser();p.add_argument('--cache',type=Path);p.add_argument('--original-cache',type=Path);p.add_argument('--run',type=Path);p.add_argument('--output',type=Path,required=True);p.add_argument('--epochs',type=int,default=2);p.add_argument('--limit',type=int,default=50);p.add_argument('--fixture',action='store_true');p.add_argument('--ablate',action='store_true');p.add_argument('--seeds',type=int,nargs='+',default=[7,17,27]);p.add_argument('--aux',type=float,default=.15);p.add_argument('--temperature',type=float,default=.12);p.add_argument('--epsilon',type=float,default=1e-5);a=p.parse_args();run(a)

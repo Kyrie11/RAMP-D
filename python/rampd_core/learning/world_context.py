@@ -17,11 +17,15 @@ class ClosureHypothesis:
     planned_off:float|None=None
     receipt_at:float|None=None
     delivery_enabled:bool=True
+    actor_receipts:tuple|None=None  # actor ID -> relative receipt time; None entry = no delivery; absent = unknown
     def __post_init__(self):
         if not self.world_id or not all(math.isfinite(x) for x in (self.effective,self.expires,self.receipt_delay)) or not 0<=self.effective<self.expires or self.receipt_delay<0:raise ValueError('declared closure clock')
         a=self.effective if self.planned_on is None else self.planned_on;b=self.expires if self.planned_off is None else self.planned_off
         if not math.isfinite(a) or not math.isfinite(b) or not 0<=a<b:raise ValueError('announced closure clock')
         if type(self.delivery_enabled) is not bool or (self.receipt_at is not None and (not math.isfinite(self.receipt_at) or self.receipt_at<0)):raise ValueError('receipt clock')
+        if self.actor_receipts is not None:
+            if not isinstance(self.actor_receipts,tuple) or any(not isinstance(p,tuple) or len(p)!=2 or not isinstance(p[0],str) or not p[0] or p[1] is not None and (not isinstance(p[1],(int,float)) or isinstance(p[1],bool) or not math.isfinite(p[1]) or p[1]<0) for p in self.actor_receipts) or len(dict(self.actor_receipts))!=len(self.actor_receipts):raise ValueError('actor-specific receipt roster')
+            if not self.delivery_enabled and any(t is not None for _,t in self.actor_receipts):raise ValueError('contradictory receipt assumptions')
 
 class RegionContext:
     """Six-channel semantic contract. No observed future labels accepted.
@@ -35,6 +39,7 @@ class RegionContext:
         self.scene_id=scene_id;self.ids=tuple(actor_ids);self.cutoff=float(cutoff);self.worlds=tuple(worlds);self.heading=heading;self.actor_mask=actor_mask;self.dimensions=dimensions
         self.poly=Polygon(polygon)
         if not self.poly.is_valid or self.poly.area<=0 or len(set(self.ids))!=len(self.ids) or len({w.world_id for w in worlds})!=len(worlds):raise ValueError('region identity')
+        if any(w.actor_receipts is not None and not set(dict(w.actor_receipts))<=set(self.ids) for w in self.worlds):raise ValueError('receipt actor not represented')
         self.audit=[]
     def __call__(self,req,p,v):
         from shapely.geometry import Polygon
@@ -52,6 +57,7 @@ class RegionContext:
         records=[]
         for l,w in enumerate(self.worlds):
             on,off,delay=map(lambda x:Q(str(x)),(w.effective,w.expires,w.receipt_delay));actual=on<=t<off;pa=Q(str(w.effective if w.planned_on is None else w.planned_on));pb=Q(str(w.expires if w.planned_off is None else w.planned_off));receipt=w.delivery_enabled and t>=(Q(str(w.receipt_at)) if w.receipt_at is not None else pa+delay);perceived=pa<=t<pb and receipt
+            per_actor={};receipt_map=None if w.actor_receipts is None else dict(w.actor_receipts)
             for i in range(A):
                 if not bool(self.actor_mask[0,i]):continue
                 x,y=map(float,p[0,l,i].detach());c,s=map(float,heading[0,i]);length,width=map(float,self.dimensions[0,i]);
@@ -59,9 +65,12 @@ class RegionContext:
                 box=Polygon([(x+c*a-s*b,y+s*a+c*b) for a,b in ((-length/2,-width/2),(length/2,-width/2),(length/2,width/2),(-length/2,width/2))]);contact=box.intersects(self.poly)
                 out[0,l,i,2]=float(contact);known[0,l,i,2]=True
                 # Region applicability is only a declared local approach proxy.
-                if box.distance(self.poly)<=25:
-                    out[0,l,i,0]=float(not perceived);out[0,l,i,4]=float(perceived);out[0,l,i,5]=float(receipt);known[0,l,i,0]=known[0,l,i,4]=known[0,l,i,5]=True
-            records.append(dict(world_id=w.world_id,actual_restriction=actual,receipt=receipt,perceived=perceived))
+                ar=receipt if receipt_map is None else (None if self.ids[i] not in receipt_map else receipt_map[self.ids[i]] is not None and t>=Q(str(receipt_map[self.ids[i]])))
+                ap=None if ar is None else pa<=t<pb and ar
+                per_actor[self.ids[i]]=dict(receipt=ar,message_only_restriction=ap)
+                if box.distance(self.poly)<=25 and ar is not None:
+                    out[0,l,i,0]=float(not ap);out[0,l,i,4]=float(ap);out[0,l,i,5]=float(ar);known[0,l,i,0]=known[0,l,i,4]=known[0,l,i,5]=True
+            records.append(dict(world_id=w.world_id,actual_restriction=actual,receipt=receipt if receipt_map is None else None,perceived=perceived if receipt_map is None else None,actor_message_context=per_actor))
         self.audit.append(dict(step=req['step'],time=str(t),worlds=records,known=int(known.sum())))
         return req,out,known
 

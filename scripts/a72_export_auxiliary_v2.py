@@ -6,10 +6,9 @@ uploaded record 961). Preserve these in quarantine, do not invent a type or
 promote report times to rule effective/receipt times. ROADWork input MUST be
 actual group-disjoint templates, not a file listing/roadwork_files.json.
 """
-import argparse,hashlib,json,os,sys,types
+import argparse,hashlib,json,os,sys
 from pathlib import Path
 root=Path(__file__).resolve().parents[1];sys.path.insert(0,str(root/'python'))
-pkg=types.ModuleType('rampd_core');pkg.__path__=[str(root/'python'/'rampd_core')];sys.modules['rampd_core']=pkg
 from rampd_core.a71_event_auxiliary import adapt_511ny_report,adapt_roadwork_scene
 
 

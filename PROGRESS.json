@@ -991,6 +991,19 @@
     "status": "BOUNDED_JOINT_FEEDBACK_AND_FINITE_SEARCH_REVIEW_ONLY",
     "temporal_training_runs": 6
   },
+  "phase7c_persistent_worlds": {
+    "formal_sc": false,
+    "fresh_native_build": false,
+    "full_label_production": false,
+    "learning_deselected": 5,
+    "learning_pass": 224,
+    "native_shard0_reused_binary_pass": 513,
+    "paper_edited": false,
+    "real_persistent_training": false,
+    "status": "BOUNDED_PROPOSAL_AND_EVIDENCE_REVIEW_NOT_FULL_REA_OR_SC",
+    "sumo_pairs_audited": 3,
+    "temporal_cells": 4964
+  },
   "release": "0.9.24",
   "requires_carla": false,
   "requires_dataset": false,

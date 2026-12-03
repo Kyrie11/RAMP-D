@@ -85,13 +85,32 @@ class JointResponseRollout(nn.Module):
         nn.init.zeros_(self.protocol.weight)
         nn.init.zeros_(self.delta.weight);nn.init.zeros_(self.delta.bias)
         for p in base.parameters():p.requires_grad_(False)
-    def forward(self,inputs,candidate,*,dynamic=True,context_step=None,context_identity=None):
-        z=self.base.encode_scene(inputs);out=self.base.decode_candidate(inputs,z,candidate);xy=out['xy'];B,K,A,H,_=xy.shape
+    def forward(self,inputs,candidate,*,dynamic=True,context_step=None,context_identity=None,feature_groups=None):
+        if feature_groups is not None and not set(feature_groups)<= {'speed','gap','queue','conflict','age'}:raise ValueError('dynamic feature groups')
+        z=self.base.encode_scene(inputs);out=self.base.decode_candidate(inputs,z,candidate)
+        result=self._rollout(inputs,candidate,z,out['xy'],self.base.mode,dynamic=dynamic,context_step=context_step,context_identity=context_identity,feature_groups=feature_groups)
+        return dict(result,logits=out['logits'])
+
+    def refine_worlds(self,inputs,candidate,proposal,*,context_step=None,context_identity=None,feature_groups=None):
+        """Refine already materialized finite latent atoms without changing weights.
+        Factorized training likelihood applies only BEFORE this coupled mapping.
+        Output has no logits: a sub-probability set must not be softmaxed.
+        """
+        if proposal.get('scope')!='FINITE_FACTORED_PROPOSAL_ONLY' or inputs['history'].shape[0]!=1 or not proposal['worlds']:raise ValueError('finite proposal contract')
+        rows=proposal['worlds'];ids=[r['scene_mode'] for r in rows];mass=[r['probability'] for r in rows];keys=[(r['scene_mode'],tuple(r['local_modes'])) for r in rows]
+        if len(set(keys))!=len(keys) or any(type(k) is not int or not 0<=k<self.base.modes for k in ids) or any(not math.isfinite(p) or p<0 for p in mass) or abs(math.fsum(mass)-proposal['represented_mass'])>2e-6 or abs(math.fsum(mass)+proposal['residual']-1)>2e-6:raise ValueError('finite proposal mass')
+        xy=torch.stack([r['xy'] for r in rows])[None];z=self.base.encode_scene(inputs)
+        result=self._rollout(inputs,candidate,z,xy,self.base.mode[ids],dynamic=True,context_step=context_step,context_identity=context_identity,feature_groups=feature_groups)
+        return dict(result,assignments=keys,probabilities=mass,represented_mass=proposal['represented_mass'],residual=proposal['residual'],scope='COUPLED_REFINEMENT_OF_FINITE_PROPOSAL_NOT_CALIBRATED_REA',real_world_residual=None)
+
+    def _rollout(self,inputs,candidate,z,xy,mode_embeddings,*,dynamic,context_step,context_identity,feature_groups):
+        B,K,A,H,_=xy.shape
+        if mode_embeddings.shape!=(K,self.base.mode.shape[-1]) or H!=candidate.shape[1] or A!=inputs['history'].shape[1] or not torch.isfinite(xy).all():raise ValueError('rollout roster')
         cur=inputs['history'][:,:,-1];dt=inputs['dt'];mask=inputs['actor_mask'];vehicles=inputs['category'][...,0]>.5
         if context_step is not None and (B!=1 or not isinstance(context_identity,dict) or set(context_identity)!= {'scene_id','actor_ids','world_ids','cutoff'} or len(context_identity['actor_ids'])!=A or len(set(context_identity['actor_ids']))!=A or len(context_identity['world_ids'])!=K or len(set(context_identity['world_ids']))!=K or not math.isfinite(context_identity['cutoff'])):raise ValueError('declared context identity')
         if (dt[:,0]<=0).any() or (dt[:,1:]<=dt[:,:-1]).any() or not torch.allclose(candidate[...,2],dt):raise ValueError('clock')
         prev=cur[:,None,:,:2].expand(B,K,A,2);vel=cur[:,None,:,4:6].expand_as(prev);heading=cur[:,None,:,[3,2]].expand_as(prev)
-        state=self.initial(torch.cat((z[:,None].expand(B,K,A,-1),self.base.mode[None,:,None].expand(B,K,A,-1)),-1)).reshape(B*K*A,-1)
+        state=self.initial(torch.cat((z[:,None].expand(B,K,A,-1),mode_embeddings[None,:,None].expand(B,K,A,-1)),-1)).reshape(B*K*A,-1)
         active=(mask&vehicles).clone();active[:,0]=False;knots=[];geo=[];context_known=[];ages=prev.new_zeros(B,K,A);last_gap=ages;last_id=torch.full_like(ages,-1,dtype=torch.long)
         for j in range(H):
             step=(dt[:,j]-(dt[:,j-1] if j else 0))[:,None,None,None]
@@ -99,7 +118,14 @@ class JointResponseRollout(nn.Module):
             # Known sampled positive gap-change span, not safety clearance or awareness.
             opened=(leader_id>=0)&(leader_id==last_id)&(gap-last_gap>.02);elapsed=(dt[:,j-1]-(dt[:,j-2] if j>1 else 0))[:,None,None] if j else 0.;ages=torch.where(opened,ages+elapsed,0.);last_gap=gap;last_id=leader_id
             base_prev=xy[...,j-1,:] if j else cur[:,None,:,:2];inc=xy[...,j,:]-base_prev
-            f=torch.cat((geom if dynamic else torch.zeros_like(geom),inc/step/15,(dt[:,j,None,None].expand(B,K,A)/3)[...,None],(ages/3 if dynamic else torch.zeros_like(ages))[...,None]),-1)
+            active_geom=geom if dynamic else torch.zeros_like(geom)
+            if feature_groups is not None:
+                mask_geom=torch.zeros_like(geom)
+                for name,cols in [('speed',(0,)),('gap',(1,2,3,4)),('queue',(5,6,7)),('conflict',(8,9,10))]:
+                    if name in feature_groups:mask_geom[...,list(cols)]=1.
+                active_geom=active_geom*mask_geom
+            active_age=ages/3 if dynamic and (feature_groups is None or 'age' in feature_groups) else torch.zeros_like(ages)
+            f=torch.cat((active_geom,inc/step/15,(dt[:,j,None,None].expand(B,K,A)/3)[...,None],active_age[...,None]),-1)
             if context_step is not None:
                 digest=hashlib.sha256(candidate[:,:j+1].detach().cpu().contiguous().numpy().tobytes()+dt[:,:j+1].detach().cpu().contiguous().numpy().tobytes()).hexdigest()
                 req=dict(context_identity,step=j,domain='DECLARED_HYPOTHESIS',candidate_digest=digest,interval_start_s=context_identity['cutoff']+(float(dt[0,j-1]) if j else 0.))
@@ -112,7 +138,7 @@ class JointResponseRollout(nn.Module):
             # Correct velocity increment; not an actuator or certified acceleration.
             nxt=prev+inc+step*corr;nxt=torch.cat((candidate[:,None,j:j+1,:2].expand(B,K,1,2),nxt[:,:,1:]),2)
             nxt=torch.where(mask[:,None,:,None],nxt,prev);vel=(nxt-prev)/step;speed=vel.norm(dim=-1,keepdim=True);heading=torch.where(speed>.2,vel/speed.clamp_min(1e-6),heading);prev=nxt;knots.append(nxt);geo.append(geom)
-        return dict(xy=torch.stack(knots,-2),logits=out['logits'],geometry=torch.stack(geo,-2),context_known=torch.stack(context_known,-2) if context_known else None,formal_sc=False)
+        return dict(xy=torch.stack(knots,-2),geometry=torch.stack(geo,-2),context_known=torch.stack(context_known,-2) if context_known else None,formal_sc=False)
 
 
 def response_outputs(pred,inputs):
