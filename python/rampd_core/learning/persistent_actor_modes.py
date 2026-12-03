@@ -15,7 +15,7 @@ class PersistentActorModes(nn.Module):
     def __init__(self,base,*,local_modes=5,hidden=32,motion_basis="legacy_additive"):
         super().__init__();base.require_prefix_consistent_mode_prior()
         if local_modes not in (1,5,9):raise ValueError('pilot mode count')
-        if motion_basis not in ('legacy_additive','delayed_replacement'):raise ValueError('motion basis')
+        if motion_basis not in ('legacy_additive','delayed_replacement','mixed_progress_restart'):raise ValueError('motion basis')
         self.motion_basis=motion_basis
         self.base=base;self.local_modes=local_modes;d=base.mode.shape[-1]
         base.requires_grad_(False)
@@ -43,7 +43,7 @@ class PersistentActorModes(nn.Module):
         t=dt[:,None,None,None,:];elapsed=(t-self.delay[None,None,None,:,None]).clamp_min(0)
         speed=(1.+.8*torch.tanh(self.local_delta(h)))[...,None];progress=.5*speed*elapsed.square().clamp(max=9.)*self.forward_mask[None,None,None,:,None]
         path=origin+disp*self.scale[None,None,None,:,None,None]+progress[...,None]*heading[:,:,:,None,None,:]
-        if self.motion_basis=='delayed_replacement':
+        if self.motion_basis in ('delayed_replacement','mixed_progress_restart'):
             # Preserve mode zero exactly. Other modes are alternative paths,
             # not added to an already moving baseline. Brake the observed
             # low-speed velocity before waiting, then accelerate along heading.
@@ -54,7 +54,14 @@ class PersistentActorModes(nn.Module):
             accel=speed;ta=torch.minimum(elapsed,4./accel)
             progress=(.5*accel*ta.square()+4.*(elapsed-ta))*self.forward_mask[None,None,None,:,None]
             alternative=origin+braking+progress[...,None]*heading[:,:,:,None,None,:]
-            path=torch.cat((xy[:,:,:,None],alternative[:,:,:,1:]),3)
+            replacement=torch.cat((xy[:,:,:,None],alternative[:,:,:,1:]),3)
+            if self.motion_basis=='delayed_replacement':path=replacement
+            else:
+                # Distinct alternatives, not a weighted average of coordinates.
+                # Keep progress augmentation for early modes; use brake/restart
+                # alternatives for hold and later modes. Existing weights need retraining.
+                use_replacement=(torch.arange(self.local_modes,device=xy.device)==1)|(torch.arange(self.local_modes,device=xy.device)>=max(3,self.local_modes//2+1))
+                path=torch.where(use_replacement[None,None,None,:,None,None],replacement,path)
         path=torch.where(active[:,None,:,None,None,None],path,xy[:,:,:,None].expand_as(path))
         path=torch.cat((candidate[:,None,None,None,:,:2].expand(B,K,1,self.local_modes,H,2),path[:,:,1:]),2)
         return dict(xy=path,scene_logits=pred['logits'],local_log_weights=lp,formal_sc=False,scope='FACTORED_PERSISTENT_PROPOSAL_NOT_INTERACTING_LATENT_ROLLOUT',motion_basis=self.motion_basis)

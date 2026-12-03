@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Bind scoped evidence to source receipts; never promote to training authority."""
-import argparse,json,sys
+import argparse,json,sys,math
 from pathlib import Path
 from collections import Counter
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'python'))
@@ -46,9 +46,12 @@ def register_native(source,audit_path):
         if key in seen or x.get('scope')!='FIXED_PREFIX_COMPLETE_FINITE_TAIL_CLASS' or x.get('training_allowed') is not False or x.get('formal_sc') is not False or x.get('general_deferral') is not None or x['certificate_sha256']!=r['certificate_sha256']:raise ValueError('Native row scope')
         seen.add(key);families.add(key[0]);counts['rows']+=1;v=x['candidate_verdict'];y=x['candidate_viability']
         if y!=(1 if v=='PASS' else 0 if v=='FAIL' else None) or v not in ('PASS','FAIL','UNKNOWN') or task_labels.setdefault(task,x['task_viability'])!=x['task_viability']:raise ValueError('Native label semantics')
-        counts['viability']+=y is not None;counts['margin']+=v=='PASS';counts['deadline']+=x['observation_clock'] is not None;counts['candidate_'+v]+=1
+        m=x.get('margin_component_lower')
+        if v=='PASS' and (not isinstance(m,dict) or set(m)!={'road','collision','friction'} or any(not isinstance(z,(int,float)) or isinstance(z,bool) or not math.isfinite(z) for z in m.values()) or m['road']<0 or m['collision']<=0 or m['friction']<0):raise ValueError('Native PASS margin semantics')
+        if v!='PASS' and m is not None:raise ValueError('unverified margin')
+        counts['viability']+=y is not None;counts['margin']+=v=='PASS';counts['observation_clock']+=x['observation_clock'] is not None;counts['general_deferral']+=0;counts['deadline']+=0;counts['candidate_'+v]+=1
     if counts['rows']!=r['policy_rows'] or {k:counts['candidate_'+k] for k in ('PASS','FAIL','UNKNOWN')}!={k:r['candidate_verdicts'].get(k,0) for k in ('PASS','FAIL','UNKNOWN')}:raise ValueError('Native counts')
-    return dict(kind='native_fixed_class',summary_sha256=file_sha(source/'summary.json'),rows_sha256=file_sha(p),audit_sha256=file_sha(audit_path),families=len(families),counts=dict(counts,task_labels_known=sum(v is not None for v in task_labels.values())),available_scoped_targets={'viability':'candidate-level finite public policy verdict; task label separately scoped','margin':'certified per-component lower bounds, PASS only','deadline':'declared observation clock only, NOT general deferral'},training_allowed=False,formal_sc=False)
+    return dict(kind='native_fixed_class',summary_sha256=file_sha(source/'summary.json'),rows_sha256=file_sha(p),audit_sha256=file_sha(audit_path),families=len(families),counts=dict(counts,task_labels_known=sum(v is not None for v in task_labels.values())),available_scoped_targets={'viability':'candidate-level finite public policy verdict; task label separately scoped','margin':'certified per-component lower bounds, PASS only','deadline':'general deferral unavailable; observation_clock separate deterministic evidence'},training_allowed=False,formal_sc=False)
 
 def main(a):
     sources=[register(d,'sumo') for d in a.sumo]+[register(d,'temporal') for d in a.temporal]+([register_native(*a.native)] if getattr(a,'native',None) else [])

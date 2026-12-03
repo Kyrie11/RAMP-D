@@ -1,0 +1,50 @@
+{
+  "scope": "FINITE_DECLARED_PUBLIC_PLANNER_NOT_LEARNED_REA_OR_CONTINUOUS_SC",
+  "tasks": 60,
+  "viable_tasks": 35,
+  "variants": {
+    "first_only": {
+      "agreement": 60,
+      "mean_explicit_replays": 7.683333333333334,
+      "mean_subset_syntheses": 3.3,
+      "mean_expansion_requests": 1.8833333333333333,
+      "budget1_unknown": 59,
+      "incomplete_proposal_acceptances": 35
+    },
+    "structure_only": {
+      "agreement": 60,
+      "mean_explicit_replays": 6.783333333333333,
+      "mean_subset_syntheses": 3.1,
+      "mean_expansion_requests": 1.6833333333333333,
+      "budget1_unknown": 56,
+      "incomplete_proposal_acceptances": 35
+    },
+    "reverse_only": {
+      "agreement": 60,
+      "mean_explicit_replays": 7.433333333333334,
+      "mean_subset_syntheses": 3.216666666666667,
+      "mean_expansion_requests": 1.8,
+      "budget1_unknown": 57,
+      "incomplete_proposal_acceptances": 35
+    },
+    "empty": {
+      "agreement": 60,
+      "mean_explicit_replays": 7.683333333333334,
+      "mean_subset_syntheses": 3.3,
+      "mean_expansion_requests": 1.8833333333333333,
+      "budget1_unknown": 59,
+      "incomplete_proposal_acceptances": 35
+    },
+    "structure_top2": {
+      "agreement": 60,
+      "mean_explicit_replays": 5.266666666666667,
+      "mean_subset_syntheses": 2.3,
+      "mean_expansion_requests": 0.8833333333333333,
+      "budget1_unknown": 51,
+      "incomplete_proposal_acceptances": 35
+    }
+  },
+  "formal_sc": false,
+  "online_allowed": false,
+  "training_allowed": false
+}

@@ -51,6 +51,7 @@ def choose_refined_pool(pred, inputs, candidate, adapter, actors, *, budget=16, 
     # Coverage is positive-mass proposal coverage; explicit zero-weight mandatory
     # atoms remain selected but do not pretend to contribute statistical support.
     live={q for q,m in roles.items() if any(v and mass[i]>0 for i,v in enumerate(m))}
+    structural_live={q for q,m in roles.items() if any(m)}
     chosen=[keys.index(z) for z in required];target=min(n,budget)
     likelihood_slots=min(target,max(len(chosen),math.ceil(budget*likelihood_fraction)))
     for i in sorted(range(n),key=lambda i:(-mass[i],keys[i])):
@@ -68,7 +69,7 @@ def choose_refined_pool(pred, inputs, candidate, adapter, actors, *, budget=16, 
     refined=dict(rr,xy=rr['xy'][:,chosen],assignments=subset(rr['assignments']),probabilities=subset(rr['probabilities']),represented_mass=total,residual=res)
     # Remove pool-indexed auxiliary tensors, not aligned with selected roster.
     refined={k:v for k,v in refined.items() if k in ('xy','assignments','probabilities','represented_mass','residual','scope','real_world_residual','formal_sc')}
-    return result,refined,dict(pool_worlds=n,pool_mass=pool['represented_mass'],focus_actors=focus,omitted_query_actors=len(actors)-len(focus),available_pool_roles=len(live),selected_pool_roles=len(covered()),uncovered_pool_roles=sorted(live-covered()),resource_role_count=sum(q.startswith('resource:') for q in live),scope='POST_FEEDBACK_TASK_PROXIMITY_HEURISTIC_NOT_VERIFICATION')
+    return result,refined,dict(pool_worlds=n,pool_mass=pool['represented_mass'],focus_actors=focus,omitted_query_actors=len(actors)-len(focus),available_pool_roles=len(live),selected_pool_roles=len(covered()),uncovered_pool_roles=sorted(live-covered()),resource_role_count=sum(q.startswith('resource:') for q in live),structural_available_pool_roles=len(structural_live),structural_selected_pool_roles=sum(any(roles[q][i] for i in chosen) for q in structural_live),scope='POST_FEEDBACK_TASK_PROXIMITY_HEURISTIC_NOT_VERIFICATION')
 
 
 def sampled_resource_roles(xy,inputs,polygons,actors):

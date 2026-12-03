@@ -1,0 +1,43 @@
+{
+  "policy_evidence_rows": 120,
+  "policy_evidence_sha256": "6e5620defb22c31f86e8e7b7be1ddff0fb3b598116ec2bea2b776a96e08715ae",
+  "scope": "FRESH_NATIVE_FINITE_CURVE_SEARCH_NOT_LEARNED_REA_OR_GENERAL_SC",
+  "tasks": 8,
+  "family_count": 4,
+  "native_certificate_generation_s": 0.22494294680655003,
+  "status_counts": {
+    "VERIFIED_FINITE_CANDIDATE_POLICY": 5,
+    "INFEASIBLE_FINITE": 0,
+    "UNKNOWN": 3
+  },
+  "variants": {
+    "fixed": {
+      "agreement": 8,
+      "mean_policy_cell_calls": 10,
+      "mean_native_tail_checks": 5.625,
+      "mean_elapsed_s": 0.4941092438530177
+    },
+    "proxy": {
+      "agreement": 8,
+      "mean_policy_cell_calls": 8.5,
+      "mean_native_tail_checks": 5,
+      "mean_elapsed_s": 0.4451663326472044
+    },
+    "reverse_proxy": {
+      "agreement": 8,
+      "mean_policy_cell_calls": 20.625,
+      "mean_native_tail_checks": 9.625,
+      "mean_elapsed_s": 0.8154456070624292
+    }
+  },
+  "mean_full_native_tail_checks": 10,
+  "sampled_execution_episodes": 10,
+  "candidate_evidence_rows": 80,
+  "rows_sha256": "ceaf1cbe33145d42ea93477a0a45fe028fd18e930fe1f38384f5f03a9d2897f7",
+  "labels_sha256": "e3930264a50c6328fef6140f432eb10cf3cebe43995188f06ee25d7ea12f55a5",
+  "certificate_sha256": "6338a4ef69be2f83fc44050daa32846f87ae0d95e50ce0d1efe11fdf2dd7220e",
+  "formal_sc": false,
+  "training_allowed": false,
+  "online_allowed": false,
+  "general_deferral_labels": 0
+}

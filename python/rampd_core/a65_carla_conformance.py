@@ -81,7 +81,7 @@ def audit_brake_conformance(document, *, discrepancy_factor=3.0):
                 if clearance<0:reasons.append('NEGATIVE_SAMPLED_LANE_CLEARANCE')
             # Near a complete stop speed magnitudes are non-differentiable
             # and not good evidence for a longitudinal derivative.
-            if sample['planar_speed_mps']>0.5 and sample['command_brake']>=0.3:
+            if sample['planar_speed_mps']>0.5 and sample['command_brake']>0.0:
                 max_sensor_decel=max(max_sensor_decel,-sample['signed_longitudinal_accel_mps2'])
             if preceding is not None and min(sample['planar_speed_mps'],preceding['planar_speed_mps'])>0.5:
                 dt=sample['sim_time_s']-preceding['sim_time_s']
@@ -89,7 +89,7 @@ def audit_brake_conformance(document, *, discrepancy_factor=3.0):
                     reasons.append('NONCONTIGUOUS_SPEED_DERIVATIVE')
                 else:
                     fd=(sample['planar_speed_mps']-preceding['planar_speed_mps'])/dt
-                    if sample['command_brake']>=0.3:
+                    if sample['command_brake']>0.0:
                         max_fd_decel=max(max_fd_decel,-fd)
                         diff_errors.append(abs(fd-sample['signed_longitudinal_accel_mps2']))
                         derived.append({'frame':sample['frame'], 'dv_dt_mps2':fd,

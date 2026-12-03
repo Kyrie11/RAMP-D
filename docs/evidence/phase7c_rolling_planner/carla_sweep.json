@@ -1,0 +1,273 @@
+{
+  "scope": "DESCRIPTIVE_BRAKE_INPUT_TIMESTEP_REVIEW_NOT_CALIBRATION",
+  "rows": [
+    {
+      "file": "carla_brake_0.025_0.15_1.json",
+      "sha256": "323c2645bc7f5ff7d774e86c616fc49e33301a21adfc8d0929c2906d05dd2356",
+      "dt": 0.025,
+      "brake": 0.15,
+      "trigger_speed": 4.837251665231314,
+      "final_speed": 1.63898257385028,
+      "max_sensor_decel": 2.295919106796554,
+      "max_fd_decel": 2.2959190725892764,
+      "reasons": [],
+      "stopped_displacement": null
+    },
+    {
+      "file": "carla_brake_0.025_0.15_2.json",
+      "sha256": "f89e7d616577fe80585af01c45e47ace84274c5d67bb7a44873c02a6c5d5a645",
+      "dt": 0.025,
+      "brake": 0.15,
+      "trigger_speed": 4.837251665231314,
+      "final_speed": 1.63898257385028,
+      "max_sensor_decel": 2.295919106796554,
+      "max_fd_decel": 2.2959190725892764,
+      "reasons": [],
+      "stopped_displacement": null
+    },
+    {
+      "file": "carla_brake_0.025_0.30_1.json",
+      "sha256": "5f2f442163ef03058c5130d2294cc4c598565e03d026a4963ac4fa210dbe832d",
+      "dt": 0.025,
+      "brake": 0.3,
+      "trigger_speed": 4.837251665231314,
+      "final_speed": 0.0001428380968229754,
+      "max_sensor_decel": 23.85146912068853,
+      "max_fd_decel": 23.851181687437165,
+      "reasons": [
+        "GROSS_TORQUE_ONLY_MODEL_DISCREPANCY"
+      ],
+      "stopped_displacement": 5.595288242823267
+    },
+    {
+      "file": "carla_brake_0.025_0.30_2.json",
+      "sha256": "8d273e63e72285d878033615d43fa7a1ef4b019255b07b3d1a9516821e4e8665",
+      "dt": 0.025,
+      "brake": 0.3,
+      "trigger_speed": 4.837251665231314,
+      "final_speed": 0.0001428380968229754,
+      "max_sensor_decel": 23.85146912068853,
+      "max_fd_decel": 23.851181687437165,
+      "reasons": [
+        "GROSS_TORQUE_ONLY_MODEL_DISCREPANCY"
+      ],
+      "stopped_displacement": 5.595288242823267
+    },
+    {
+      "file": "carla_brake_0.025_0.45_1.json",
+      "sha256": "f3328a166613cebcec64097591763b279eaf072cddaa9ba6c3ad551d8756929a",
+      "dt": 0.025,
+      "brake": 0.45,
+      "trigger_speed": 4.837251665231314,
+      "final_speed": 0.0,
+      "max_sensor_decel": 26.635999061142325,
+      "max_fd_decel": 26.63565206029054,
+      "reasons": [
+        "GROSS_TORQUE_ONLY_MODEL_DISCREPANCY"
+      ],
+      "stopped_displacement": 4.695841481080261
+    },
+    {
+      "file": "carla_brake_0.025_0.45_2.json",
+      "sha256": "d66dde5cfa4c9455eea859765d57edd098801db83b94cda2da636676bba5f020",
+      "dt": 0.025,
+      "brake": 0.45,
+      "trigger_speed": 4.837251665231314,
+      "final_speed": 0.0,
+      "max_sensor_decel": 26.635999061142325,
+      "max_fd_decel": 26.63565206029054,
+      "reasons": [
+        "GROSS_TORQUE_ONLY_MODEL_DISCREPANCY"
+      ],
+      "stopped_displacement": 4.695841481080261
+    },
+    {
+      "file": "carla_brake_0.05_0.15_1.json",
+      "sha256": "f65275baab7230879519a0395069624df608547008a3ef01327ff5ac989e14a4",
+      "dt": 0.05,
+      "brake": 0.15,
+      "trigger_speed": 4.892842413675867,
+      "final_speed": 0.0005926499324604304,
+      "max_sensor_decel": 16.848600303736113,
+      "max_fd_decel": 16.848599098989865,
+      "reasons": [
+        "GROSS_TORQUE_ONLY_MODEL_DISCREPANCY"
+      ],
+      "stopped_displacement": 6.597366682591702
+    },
+    {
+      "file": "carla_brake_0.05_0.15_2.json",
+      "sha256": "2a58b82a11ad2b1c240d43b657a0bf0219e7a77d999ec48a79fdd1c923bb3b8e",
+      "dt": 0.05,
+      "brake": 0.15,
+      "trigger_speed": 4.892842413675867,
+      "final_speed": 0.0005926499324604304,
+      "max_sensor_decel": 16.848600303736113,
+      "max_fd_decel": 16.848599098989865,
+      "reasons": [
+        "GROSS_TORQUE_ONLY_MODEL_DISCREPANCY"
+      ],
+      "stopped_displacement": 6.597366682591702
+    },
+    {
+      "file": "carla_brake_0.05_0.30_1.json",
+      "sha256": "db1945635d6977c96231861234256109d92d7a78a7e55432819afb3cac0eaa35",
+      "dt": 0.05,
+      "brake": 0.3,
+      "trigger_speed": 4.892842413675867,
+      "final_speed": 0.0,
+      "max_sensor_decel": 26.935860426120396,
+      "max_fd_decel": 26.935860024736023,
+      "reasons": [
+        "GROSS_TORQUE_ONLY_MODEL_DISCREPANCY"
+      ],
+      "stopped_displacement": 1.0414148103524317
+    },
+    {
+      "file": "carla_brake_0.05_0.30_2.json",
+      "sha256": "0c4a9887c1bf1028edf7c0c31ba04ff0350b1d6dbab16b2c1ee1e7713121239b",
+      "dt": 0.05,
+      "brake": 0.3,
+      "trigger_speed": 4.892842413675867,
+      "final_speed": 0.0,
+      "max_sensor_decel": 26.935860426120396,
+      "max_fd_decel": 26.935860024736023,
+      "reasons": [
+        "GROSS_TORQUE_ONLY_MODEL_DISCREPANCY"
+      ],
+      "stopped_displacement": 1.0414148103524317
+    },
+    {
+      "file": "carla_brake_0.05_0.45_1.json",
+      "sha256": "a70474119a0d42dd39318630c7f8103c99a0d6260f468d5f5cf6181b9aa86e24",
+      "dt": 0.05,
+      "brake": 0.45,
+      "trigger_speed": 4.892842413675867,
+      "final_speed": 0.0,
+      "max_sensor_decel": 26.93497351153285,
+      "max_fd_decel": 26.93497311015453,
+      "reasons": [
+        "GROSS_TORQUE_ONLY_MODEL_DISCREPANCY"
+      ],
+      "stopped_displacement": 1.0381799505722196
+    },
+    {
+      "file": "carla_brake_0.05_0.45_2.json",
+      "sha256": "b2fe9eb5ed1bb94bcf945065ebd2cfb0a3e4672c5a4e7ed9ba4ae11eb9577919",
+      "dt": 0.05,
+      "brake": 0.45,
+      "trigger_speed": 4.892842413675867,
+      "final_speed": 0.0,
+      "max_sensor_decel": 26.93497351153285,
+      "max_fd_decel": 26.93497311015453,
+      "reasons": [
+        "GROSS_TORQUE_ONLY_MODEL_DISCREPANCY"
+      ],
+      "stopped_displacement": 1.0381799505722196
+    }
+  ],
+  "groups": [
+    {
+      "dt": 0.025,
+      "brake": 0.15,
+      "repeats": 2,
+      "mean_peak_fd": 2.2959190725892764,
+      "mean_final_speed": 1.63898257385028,
+      "repeat_peak_spread": 0.0,
+      "mean_trigger_speed": 4.837251665231314,
+      "reason_sets": [
+        [],
+        []
+      ]
+    },
+    {
+      "dt": 0.025,
+      "brake": 0.3,
+      "repeats": 2,
+      "mean_peak_fd": 23.851181687437165,
+      "mean_final_speed": 0.0001428380968229754,
+      "repeat_peak_spread": 0.0,
+      "mean_trigger_speed": 4.837251665231314,
+      "reason_sets": [
+        [
+          "GROSS_TORQUE_ONLY_MODEL_DISCREPANCY"
+        ],
+        [
+          "GROSS_TORQUE_ONLY_MODEL_DISCREPANCY"
+        ]
+      ]
+    },
+    {
+      "dt": 0.025,
+      "brake": 0.45,
+      "repeats": 2,
+      "mean_peak_fd": 26.63565206029054,
+      "mean_final_speed": 0.0,
+      "repeat_peak_spread": 0.0,
+      "mean_trigger_speed": 4.837251665231314,
+      "reason_sets": [
+        [
+          "GROSS_TORQUE_ONLY_MODEL_DISCREPANCY"
+        ],
+        [
+          "GROSS_TORQUE_ONLY_MODEL_DISCREPANCY"
+        ]
+      ]
+    },
+    {
+      "dt": 0.05,
+      "brake": 0.15,
+      "repeats": 2,
+      "mean_peak_fd": 16.848599098989865,
+      "mean_final_speed": 0.0005926499324604304,
+      "repeat_peak_spread": 0.0,
+      "mean_trigger_speed": 4.892842413675867,
+      "reason_sets": [
+        [
+          "GROSS_TORQUE_ONLY_MODEL_DISCREPANCY"
+        ],
+        [
+          "GROSS_TORQUE_ONLY_MODEL_DISCREPANCY"
+        ]
+      ]
+    },
+    {
+      "dt": 0.05,
+      "brake": 0.3,
+      "repeats": 2,
+      "mean_peak_fd": 26.935860024736023,
+      "mean_final_speed": 0.0,
+      "repeat_peak_spread": 0.0,
+      "mean_trigger_speed": 4.892842413675867,
+      "reason_sets": [
+        [
+          "GROSS_TORQUE_ONLY_MODEL_DISCREPANCY"
+        ],
+        [
+          "GROSS_TORQUE_ONLY_MODEL_DISCREPANCY"
+        ]
+      ]
+    },
+    {
+      "dt": 0.05,
+      "brake": 0.45,
+      "repeats": 2,
+      "mean_peak_fd": 26.93497311015453,
+      "mean_final_speed": 0.0,
+      "repeat_peak_spread": 0.0,
+      "mean_trigger_speed": 4.892842413675867,
+      "reason_sets": [
+        [
+          "GROSS_TORQUE_ONLY_MODEL_DISCREPANCY"
+        ],
+        [
+          "GROSS_TORQUE_ONLY_MODEL_DISCREPANCY"
+        ]
+      ]
+    }
+  ],
+  "actuator_calibrated": false,
+  "formal_sc": false,
+  "training_allowed": false,
+  "online_allowed": false
+}

@@ -1047,5 +1047,27 @@
     "python": "3.10",
     "simulator_mode": "headless",
     "sumo": "1.20"
+  },
+  "phase7c_rolling_planner": {
+    "status": "REVIEW_ONLY_NOT_FULL_SC_OR_TRAINING_AUTHORIZATION",
+    "learning_passed": 242,
+    "native_dependent_deselected": 5,
+    "carla_specialized_passed_with_uploaded_native": 8,
+    "native_primitive_replayed": 80,
+    "native_policy_rows_replayed": 120,
+    "finite_rolling_tasks": 60,
+    "finite_rolling_episodes": 164,
+    "finite_cycles": 598,
+    "finite_objective_reference_checks": 60,
+    "scoped_review_rows": 825,
+    "actuated_world_ticks": 480,
+    "limitations": [
+      "declared safe WAIT route model only",
+      "no real continuous rolling optimizer or closed loop",
+      "no new real WOMD cache available",
+      "no running CARLA or SUMO",
+      "no general deferral or real sensor labels",
+      "no default weights or paper modified"
+    ]
   }
 }
