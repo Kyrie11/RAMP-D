@@ -1,0 +1,36 @@
+# Phase 7C — World integration / bounded evidence acceptance
+
+## Scope and source receipts
+The uploaded 881-file source manifest passed. Server reports contain 50 train/50 reused-dev scenes, seed 7; 18 checkpoints in persistent5, persistent9 and dynamic ablation match their report SHA-256, all 50 embedded base tensors identical. Raw WOMD cache and original training report/weight file are not in this upload; no local real-data retraining claimed. Manuscript read but unchanged.
+
+## P0 real results (server)
+|configuration|ADE|start ADE|AP|Brier|zero allowed mass (of 964 informative)|
+|---|---:|---:|---:|---:|---:|
+|base|.373730|.745304|.210348|.055547|48|
+|5 history|.364411|.873241|.265284|.042995|28|
+|5 geometry|.364411|.873241|.255519|.043164|27|
+|5 response|.373730|.745304|.265951|.040848|29|
+|9 history|.364411|.873241|.269886|.042762|26|
+|9 geometry|.364179|.873241|.253099|.043043|25|
+|9 response|.374016|.745026|.291215|.040795|22|
+9 response paired Brier delta at step 30 [-.0126855,-.0096493] (same allowed completions, NOT confidence interval). 6/6 configurations have negative upper bounds. 695 known, 33 positives, 972 total, 964 informative. NLL improved for factored pre-feedback likelihood; hard Support NLL undefined with zero mass. Independent-knot density review is severely miscalibrated (3s Brier range [.68107,.96605]). Three-mode dynamic ablation did not improve AP/Brier. 5-mode omission of conflict proxy raised AP .265951 to .285515; single seed, not causal evidence. Keep original 9 response as review baseline, not deployable weight.
+
+### New proposal basis (local, artificial)
+Legacy delayed modes add displacement to a moving base path. New opt-in `delayed_replacement` preserves mode zero and uses braking to rest, delay then bounded acceleration/capped speed on fixed heading. No certified continuous dynamics. Old checkpoints remain legacy unless metadata states otherwise. Three seeds x three configurations x two bases, 18 trainings, same 24/12 artificial scenes and 4 epochs. 9 response old/new: ADE .462169/.389900, start ADE .587556/.488493, AP .787664/.890038, Brier .162892/.165016, zero bins 12/10 of 24. Mixed results; no promotion. Original scene-level model frozen. No claim that new basis captures turning, physical interactions or true latent driver traits.
+
+## P1 simulator evidence
+Re-audited all 9 actual SUMO pairs including prehistories, raw SHA, A/AA, preintervention equality, clock, IDs and commands. 3 seed families. Requested gaps 2.6/3.5/5.5 m correspond to actual ego-B ~2.514/2.651/3.188 and B-C ~2.541/2.964/4.414 m. B first-hit delays mean 1/1/.0333 s, C 1/.2667/0 s. All 9 A arms have B sampled occupancy of declared [80,90] m interval; 0/9 delayed arms. No recorded collision samples; not continuous proof. New `audit_sumo_resource_effects.py` emits sampled occupation runs, anchor overlap, right censoring and counts; no true continuous dwell label.
+
+CARLA reports `carla_maps.json` and `carla_new_site.json` are identical SHA dccfbb51037f4770792d744a61cb5aee60eb218dbb120a21f0b13cf7b9e7de68 and both map Town10HD_Opt. Readiness also Town10HD_Opt/REVIEW, 95m best vs 110m required. User reports switching to Town06_Opt, but no evidence of new map in attachment. New --expected-map and canonical exact-short-name validation, lock and re-query after load. No remote simulator run here. Lock does not exclude arbitrary remote clients; keep dedicated isolated server. No relaxation of lane criteria.
+
+## P2 expansion and planner interface
+`world_witness_expansion`: given a single-actor event mask across scene/local modes, find maximum probability assignment analytically, reserve it within finite budget, then fill by likelihood. Report no positive witness vs budget/order miss. Full factorized weights normalized in float64 before subset selection; never renormalize selected masses. `refined_response` re-evaluates sampled hit events after coupled mapping, retaining finite proposal residual. Real-world residual unknown. No proof of support/role coverage across all policies.
+`audit_persistent_world_expansion.py` checks original and both embedded frozen base weight bindings before evaluating on server cache. Local fixture test: trained replacement seed7 and trained joint feedback seed7, 12 scenes, budgets 4/8/16. At 8 atoms likelihood/witness post-coverage 24/72 vs 72/72, represented mass .062318/.058128, zero represented allowed 16/11 (full pre factored zero 10); feedback changes 88/84 world-actor hit bins. At 16 atoms post-coverage 48/72 vs 72/72; mass .120388/.118018. These are artificial results, not calibrated real REA.
+`DeclaredAssignmentBridge` allows explicit task-defined hypothesis-to-proposal mapping and counterexample-triggered expansion/refinement; no automatic geometric identity; unmapped independent worlds stay in verifier. `search_public_game` independently owns full exact finite support, synthesizes a public policy on a subset, replays every full-support world on acceptance, requests failed world expansion, returns UNKNOWN on replay-budget exhaustion. Infeasibility only via exact full finite solve, not learned score. 60 new declared task families x 4 omission/ranking variants = 240 runs: all agree with full finite solve (35 feasible). Explicit replays first-only 7.683, structural 6.783, reverse 7.433, empty 7.683. These exclude synthesis/its replay cost, not wall-clock speedup. Budget 1 no false acceptance. Declared assignment end-to-end unit test checks requested second atom even with budget 1. Real protocol/physical mapping and continuous Master Planner not implemented.
+Replayed previous Native fixed curved certificate using uploaded shared library: receipt 1 verified restricted conditional policy, receipt 2 no common tail at fixed prefix; finite candidate table full replay gives verified vs finite infeasible, reversed world order same outcomes. Table built before search; not new continuous optimization or new Native build.
+
+## Verification
+Server old release CTest 3/3, native full shards 513/321/230/234 passed, learning 224 + 5 deselected. Local final learning 230 passed / 5 deselected, 6 new tests included. First fixture expansion failed because no_grad wrapped base pretraining; fixed with enable_grad during setup; first test used numpy conversion on grad tensor, fixed test extraction. No changes to C++ or default weights, no final full dataset training authorization. No new CARLA/SUMO execution (raw SUMO source replay only). No original real cache here. Native reused uploaded library only for restricted certificate replay.
+
+## Gates
+P0 real 9-response review improvement warrants P2 parallel integration, not final freeze. Test replacement and legacy on same original cache, 3 seeds, independent new dev later; require resource prediction and coupled post-expansion review. P1 obtain Town06_Opt site/readiness/smoke evidence, then observation and intervention. P2 explicit physical/protocol hypothesis mapping, role queries for resources and observations, full independent hard support, native coupled planner. P3 expand continuous V/M/D tasks and share validated evidence; existing 4964 finite cells (2287 feasible wait labels) not general deferral/margin. All eight production labels not yet authorized. No paper edit until final model and supervision semantics stable.

@@ -1,0 +1,113 @@
+{
+  "checkpoints": 18,
+  "base_tensors": 50,
+  "all_embedded_base_tensors_equal": true,
+  "checkpoints_sha_match": true,
+  "rows": [
+    {
+      "run": "persistent5_smoke",
+      "kind": "local_history",
+      "sha256": "cbebca39e275903c872db668e15349d822900f290f0fb08e41164363134b1aa0"
+    },
+    {
+      "run": "persistent5_smoke",
+      "kind": "local_geometry",
+      "sha256": "3bcf4fb069a47d4700ae8a2bd3e10a1c635c6b64f9b51a1c41d667e35a63f87c"
+    },
+    {
+      "run": "persistent5_smoke",
+      "kind": "local_response",
+      "sha256": "6510bf94c900630b27babbc6e700a9cda7c5663c0e57e2709eee8bfa8b790fdc"
+    },
+    {
+      "run": "persistent5_smoke",
+      "kind": "without_speed",
+      "sha256": "becdadf944424269755e73629c8f2ed7e02047e4413d2c67d0ad3a173fcd24bc"
+    },
+    {
+      "run": "persistent5_smoke",
+      "kind": "without_gap",
+      "sha256": "7a58bb8e998e6e607f99d6620373a4b29922386edc49992ae456eb3d645d76ed"
+    },
+    {
+      "run": "persistent5_smoke",
+      "kind": "without_queue",
+      "sha256": "a9a47c66a720e9c7f58c9b46ab82300f98b7ed748cc4067c471594829c3c5993"
+    },
+    {
+      "run": "persistent5_smoke",
+      "kind": "without_conflict",
+      "sha256": "1371c6316107a821892e2016a4525d897fe684fce85640c6dfc3283348c3d293"
+    },
+    {
+      "run": "persistent9_smoke",
+      "kind": "local_history",
+      "sha256": "f92cd720ee6519e5a531a276973d84a1feeb270dab33d5286b9e9b127bb17dc2"
+    },
+    {
+      "run": "persistent9_smoke",
+      "kind": "local_geometry",
+      "sha256": "a219c6a7fec9ef660f9b09f07c0a5012dc1cbf7402dd8efafc5d4aa8c7e15927"
+    },
+    {
+      "run": "persistent9_smoke",
+      "kind": "local_response",
+      "sha256": "44236bcc4b9bdda7ef39aeecadeebb056f271812fa83a3955536739668f089e3"
+    },
+    {
+      "run": "dynamic_ablation",
+      "kind": "history_adapter",
+      "sha256": "e287e528774b85c5fe6c7ea0c8518a0570725b102287e8fd6f170dba279703f1"
+    },
+    {
+      "run": "dynamic_ablation",
+      "kind": "geometry_joint",
+      "sha256": "675f7a8860dd10b29ba134f65fb1cbf8ac6da207a32200dae273eed43e6f0a31"
+    },
+    {
+      "run": "dynamic_ablation",
+      "kind": "geometry_joint_response",
+      "sha256": "d9d42b79e945fd2a4f2bfc3145269b9593873be210788368d17cda10dc2692a1"
+    },
+    {
+      "run": "dynamic_ablation",
+      "kind": "without_speed",
+      "sha256": "76fb1835d5d2a36b3bb6d54a229cac8f92e45cd1ef4d6e4d79a1f0f36275890a"
+    },
+    {
+      "run": "dynamic_ablation",
+      "kind": "without_gap",
+      "sha256": "61a162bc08aa7407d718cf688605c7f130cb2fb8737c0c15ff6d5e0640c012d7"
+    },
+    {
+      "run": "dynamic_ablation",
+      "kind": "without_queue",
+      "sha256": "bb5c73b3eea98ddce585fd9e62ed5c0d57f6ddf3a7f3ceb9642345694f399634"
+    },
+    {
+      "run": "dynamic_ablation",
+      "kind": "without_conflict",
+      "sha256": "9b8eb653fab27e164b0313b23043101ff597b20c63015a35881902a6c2fe27cb"
+    },
+    {
+      "run": "dynamic_ablation",
+      "kind": "without_age",
+      "sha256": "6692e01fac448c6b20a7ccec5b9dacfc54ff76b338bae885def3320f1943eb69"
+    }
+  ],
+  "carla": {
+    "carla_maps.json": {
+      "sha256": "dccfbb51037f4770792d744a61cb5aee60eb218dbb120a21f0b13cf7b9e7de68",
+      "map": "Carla/Maps/Town10HD_Opt"
+    },
+    "carla_new_site.json": {
+      "sha256": "dccfbb51037f4770792d744a61cb5aee60eb218dbb120a21f0b13cf7b9e7de68",
+      "map": "Carla/Maps/Town10HD_Opt"
+    },
+    "carla_readiness.json": {
+      "sha256": "e75b1c23ac319eba4a1f3ea50a3207cbbdd09fafb9dc0d2fd485d9b57659156a",
+      "map": "Carla/Maps/Town10HD_Opt"
+    }
+  },
+  "scope": "UPLOADED_CHECKPOINT_AND_REPORT_AUDIT_NOT_RAW_CACHE_REPLAY"
+}

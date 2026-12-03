@@ -12,9 +12,11 @@ from .joint_response_rollout import geometry_features, smooth_first_hit
 
 
 class PersistentActorModes(nn.Module):
-    def __init__(self,base,*,local_modes=5,hidden=32):
+    def __init__(self,base,*,local_modes=5,hidden=32,motion_basis="legacy_additive"):
         super().__init__();base.require_prefix_consistent_mode_prior()
         if local_modes not in (1,5,9):raise ValueError('pilot mode count')
+        if motion_basis not in ('legacy_additive','delayed_replacement'):raise ValueError('motion basis')
+        self.motion_basis=motion_basis
         self.base=base;self.local_modes=local_modes;d=base.mode.shape[-1]
         base.requires_grad_(False)
         self.context=nn.Sequential(nn.Linear(2*d+12,hidden),nn.SiLU(),nn.Linear(hidden,hidden),nn.SiLU())
@@ -41,9 +43,21 @@ class PersistentActorModes(nn.Module):
         t=dt[:,None,None,None,:];elapsed=(t-self.delay[None,None,None,:,None]).clamp_min(0)
         speed=(1.+.8*torch.tanh(self.local_delta(h)))[...,None];progress=.5*speed*elapsed.square().clamp(max=9.)*self.forward_mask[None,None,None,:,None]
         path=origin+disp*self.scale[None,None,None,:,None,None]+progress[...,None]*heading[:,:,:,None,None,:]
+        if self.motion_basis=='delayed_replacement':
+            # Preserve mode zero exactly. Other modes are alternative paths,
+            # not added to an already moving baseline. Brake the observed
+            # low-speed velocity before waiting, then accelerate along heading.
+            # This is a sampled kinematic proposal, not a validated dynamics tube.
+            s0=v.norm(dim=-1)[...,None,None];brake_t=torch.minimum(t,s0)
+            braking=(s0*brake_t-.5*brake_t.square())[...,None]*(v/v.norm(dim=-1,keepdim=True).clamp_min(1e-6))[:,:,:,None,None,:]
+            elapsed=(t-torch.maximum(self.delay[None,None,None,:,None],s0)).clamp_min(0)
+            accel=speed;ta=torch.minimum(elapsed,4./accel)
+            progress=(.5*accel*ta.square()+4.*(elapsed-ta))*self.forward_mask[None,None,None,:,None]
+            alternative=origin+braking+progress[...,None]*heading[:,:,:,None,None,:]
+            path=torch.cat((xy[:,:,:,None],alternative[:,:,:,1:]),3)
         path=torch.where(active[:,None,:,None,None,None],path,xy[:,:,:,None].expand_as(path))
         path=torch.cat((candidate[:,None,None,None,:,:2].expand(B,K,1,self.local_modes,H,2),path[:,:,1:]),2)
-        return dict(xy=path,scene_logits=pred['logits'],local_log_weights=lp,formal_sc=False,scope='FACTORED_PERSISTENT_PROPOSAL_NOT_INTERACTING_LATENT_ROLLOUT')
+        return dict(xy=path,scene_logits=pred['logits'],local_log_weights=lp,formal_sc=False,scope='FACTORED_PERSISTENT_PROPOSAL_NOT_INTERACTING_LATENT_ROLLOUT',motion_basis=self.motion_basis)
 
 
 def factored_nll(pred,target,valid,*,sigma=1.,family='radial_laplace'):
@@ -93,6 +107,8 @@ def materialize_top_worlds(pred, *, batch_index=0, budget=16, required=()):
     if type(budget) is not int or budget<1 or not 0<=batch_index<len(pred['xy']):raise ValueError('world budget/index')
     xy=pred['xy'][batch_index];prior=pred['scene_logits'][batch_index].double().log_softmax(-1);lp=pred['local_log_weights'][batch_index].double();K,A,L=lp.shape
     if xy.shape[:3]!=(K,A,L) or not torch.isfinite(prior).all() or torch.isnan(lp).any() or torch.isposinf(lp).any() or not torch.allclose(lp.logsumexp(-1),torch.zeros_like(lp[...,0]),atol=2e-6,rtol=0):raise ValueError('world mass roster')
+    # Recompute normalization in double over the FULL local roster (not selected atoms).
+    lp=lp-lp.logsumexp(-1,keepdim=True)
     # Stable local ranking for equal weights, drop only exact zero *proposal*
     # mass from top-probability heap. Explicitly required zero-weight atoms stay.
     ranks=[[sorted(range(L),key=lambda l:(-float(lp[k,a,l]),l)) for a in range(A)] for k in range(K)]

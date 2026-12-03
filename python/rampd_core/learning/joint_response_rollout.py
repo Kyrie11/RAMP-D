@@ -98,7 +98,7 @@ class JointResponseRollout(nn.Module):
         """
         if proposal.get('scope')!='FINITE_FACTORED_PROPOSAL_ONLY' or inputs['history'].shape[0]!=1 or not proposal['worlds']:raise ValueError('finite proposal contract')
         rows=proposal['worlds'];ids=[r['scene_mode'] for r in rows];mass=[r['probability'] for r in rows];keys=[(r['scene_mode'],tuple(r['local_modes'])) for r in rows]
-        if len(set(keys))!=len(keys) or any(type(k) is not int or not 0<=k<self.base.modes for k in ids) or any(not math.isfinite(p) or p<0 for p in mass) or abs(math.fsum(mass)-proposal['represented_mass'])>2e-6 or abs(math.fsum(mass)+proposal['residual']-1)>2e-6:raise ValueError('finite proposal mass')
+        if not all(math.isfinite(proposal[x]) and 0<=proposal[x]<=1+2e-6 for x in ('represented_mass','residual')) or len(set(keys))!=len(keys) or any(type(k) is not int or not 0<=k<self.base.modes for k in ids) or any(not math.isfinite(p) or p<0 for p in mass) or abs(math.fsum(mass)-proposal['represented_mass'])>2e-6 or abs(math.fsum(mass)+proposal['residual']-1)>2e-6:raise ValueError('finite proposal mass')
         xy=torch.stack([r['xy'] for r in rows])[None];z=self.base.encode_scene(inputs)
         result=self._rollout(inputs,candidate,z,xy,self.base.mode[ids],dynamic=True,context_step=context_step,context_identity=context_identity,feature_groups=feature_groups)
         return dict(result,assignments=keys,probabilities=mass,represented_mass=proposal['represented_mass'],residual=proposal['residual'],scope='COUPLED_REFINEMENT_OF_FINITE_PROPOSAL_NOT_CALIBRATED_REA',real_world_residual=None)

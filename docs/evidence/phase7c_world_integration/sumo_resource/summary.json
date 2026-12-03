@@ -1,0 +1,187 @@
+{
+  "scope": "SAMPLED_SUMO_RESOURCE_PROXY_NOT_CONTINUOUS_DURATION_OR_REAL_DRIVER",
+  "pairs": 9,
+  "seed_families": 3,
+  "groups": [
+    {
+      "requested_gap": 2.6,
+      "pairs": 3,
+      "actual_gaps": [
+        [
+          2.5134784798547187,
+          2.541167882895124
+        ],
+        [
+          2.513630638163086,
+          2.541367271518162
+        ],
+        [
+          2.5137030144607593,
+          2.540857607826524
+        ]
+      ],
+      "actors": {
+        "ego": {
+          "hit_delays": [
+            1.0,
+            1.0,
+            1.1
+          ],
+          "mean_hit_delay_s": 1.0333333333333334,
+          "mean_final_position_delta_m": -7.044403917742073,
+          "A_occupied": 3,
+          "B_occupied": 3,
+          "A_occupied_knots": 61,
+          "B_occupied_knots": 46
+        },
+        "B": {
+          "hit_delays": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_hit_delay_s": 1.0,
+          "mean_final_position_delta_m": -6.723533934459833,
+          "A_occupied": 3,
+          "B_occupied": 0,
+          "A_occupied_knots": 20,
+          "B_occupied_knots": 0
+        },
+        "C": {
+          "hit_delays": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_hit_delay_s": 1.0,
+          "mean_final_position_delta_m": -6.262736403095492,
+          "A_occupied": 0,
+          "B_occupied": 0,
+          "A_occupied_knots": 0,
+          "B_occupied_knots": 0
+        }
+      }
+    },
+    {
+      "requested_gap": 3.5,
+      "pairs": 3,
+      "actual_gaps": [
+        [
+          2.649377398436684,
+          2.964569582783163
+        ],
+        [
+          2.6512528750749027,
+          2.9668747501836066
+        ],
+        [
+          2.652106632630577,
+          2.9610740742668966
+        ]
+      ],
+      "actors": {
+        "ego": {
+          "hit_delays": [
+            1.0,
+            1.0,
+            1.1
+          ],
+          "mean_hit_delay_s": 1.0333333333333334,
+          "mean_final_position_delta_m": -7.044403917742073,
+          "A_occupied": 3,
+          "B_occupied": 3,
+          "A_occupied_knots": 61,
+          "B_occupied_knots": 46
+        },
+        "B": {
+          "hit_delays": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_hit_delay_s": 1.0,
+          "mean_final_position_delta_m": -6.722877830147131,
+          "A_occupied": 3,
+          "B_occupied": 0,
+          "A_occupied_knots": 20,
+          "B_occupied_knots": 0
+        },
+        "C": {
+          "hit_delays": [
+            0.2,
+            0.30000000000000004,
+            0.30000000000000004
+          ],
+          "mean_hit_delay_s": 0.2666666666666667,
+          "mean_final_position_delta_m": -6.260787773053363,
+          "A_occupied": 0,
+          "B_occupied": 0,
+          "A_occupied_knots": 0,
+          "B_occupied_knots": 0
+        }
+      }
+    },
+    {
+      "requested_gap": 5.5,
+      "pairs": 3,
+      "actual_gaps": [
+        [
+          3.179403333443112,
+          4.435032567752472
+        ],
+        [
+          3.19526550095231,
+          4.419414817958383
+        ],
+        [
+          3.190379665237586,
+          4.388914743242317
+        ]
+      ],
+      "actors": {
+        "ego": {
+          "hit_delays": [
+            1.0,
+            1.0,
+            1.1
+          ],
+          "mean_hit_delay_s": 1.0333333333333334,
+          "mean_final_position_delta_m": -7.044403917742073,
+          "A_occupied": 3,
+          "B_occupied": 3,
+          "A_occupied_knots": 61,
+          "B_occupied_knots": 46
+        },
+        "B": {
+          "hit_delays": [
+            0.1,
+            0.0,
+            0.0
+          ],
+          "mean_hit_delay_s": 0.03333333333333333,
+          "mean_final_position_delta_m": -6.720250604135842,
+          "A_occupied": 3,
+          "B_occupied": 0,
+          "A_occupied_knots": 20,
+          "B_occupied_knots": 0
+        },
+        "C": {
+          "hit_delays": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean_hit_delay_s": 0.0,
+          "mean_final_position_delta_m": -6.251490332667655,
+          "A_occupied": 0,
+          "B_occupied": 0,
+          "A_occupied_knots": 0,
+          "B_occupied_knots": 0
+        }
+      }
+    }
+  ],
+  "rows_sha256": "ab5c820722333d6b360e4f4a7f00023dde9acc418db060685fe63378cd33157f",
+  "formal_sc": false,
+  "training_allowed": false
+}

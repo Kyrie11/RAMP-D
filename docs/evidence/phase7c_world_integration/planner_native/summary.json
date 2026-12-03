@@ -1,0 +1,202 @@
+{
+  "scope": "FINITE_DECLARED_PUBLIC_PLANNER_NOT_LEARNED_REA_OR_CONTINUOUS_SC",
+  "tasks": 60,
+  "viable_tasks": 35,
+  "variants": {
+    "first_only": {
+      "agreement": 60,
+      "mean_explicit_replays": 7.683333333333334,
+      "mean_expansion_requests": 1.8833333333333333,
+      "budget1_unknown": 59,
+      "incomplete_proposal_acceptances": 35
+    },
+    "structure_only": {
+      "agreement": 60,
+      "mean_explicit_replays": 6.783333333333333,
+      "mean_expansion_requests": 1.6833333333333333,
+      "budget1_unknown": 56,
+      "incomplete_proposal_acceptances": 35
+    },
+    "reverse_only": {
+      "agreement": 60,
+      "mean_explicit_replays": 7.433333333333334,
+      "mean_expansion_requests": 1.8,
+      "budget1_unknown": 57,
+      "incomplete_proposal_acceptances": 35
+    },
+    "empty": {
+      "agreement": 60,
+      "mean_explicit_replays": 7.683333333333334,
+      "mean_expansion_requests": 1.8833333333333333,
+      "budget1_unknown": 59,
+      "incomplete_proposal_acceptances": 35
+    }
+  },
+  "native": {
+    "certificates_sha256": "db1f4664bdcc31fa499e5913ef318ad8437e2de3772c639e86b07e7c37b03261",
+    "scope": "REPLAY_EXISTING_RESTRICTED_NATIVE_TABLE_NOT_NEW_ONLINE_OPTIMIZATION",
+    "receipts": {
+      "1": {
+        "native_status": "VERIFIED_RESTRICTED_CURVED_CONDITIONAL_POLICY",
+        "results": [
+          {
+            "status": "VERIFIED_FINITE_CANDIDATE_POLICY",
+            "policy": "upper=upper,lower=lower",
+            "checks": 4,
+            "full_cell_count": 8,
+            "trace": [
+              {
+                "world": "upper",
+                "policy": "upper=upper,lower=upper",
+                "verdict": "PASS"
+              },
+              {
+                "world": "lower",
+                "policy": "upper=upper,lower=upper",
+                "verdict": "FAIL"
+              },
+              {
+                "world": "lower",
+                "policy": "upper=upper,lower=lower",
+                "verdict": "PASS"
+              },
+              {
+                "world": "upper",
+                "policy": "upper=upper,lower=lower",
+                "verdict": "PASS"
+              }
+            ],
+            "proven_rejected": [
+              "upper=upper,lower=upper"
+            ],
+            "unresolved": [],
+            "full_support": [
+              "upper",
+              "lower"
+            ],
+            "formal_sc": false,
+            "certified_component_minima": {
+              "minimum": 0.06545981266635947
+            },
+            "worst_completion": 4
+          },
+          {
+            "status": "VERIFIED_FINITE_CANDIDATE_POLICY",
+            "policy": "upper=upper,lower=lower",
+            "checks": 3,
+            "full_cell_count": 8,
+            "trace": [
+              {
+                "world": "lower",
+                "policy": "upper=upper,lower=upper",
+                "verdict": "FAIL"
+              },
+              {
+                "world": "lower",
+                "policy": "upper=upper,lower=lower",
+                "verdict": "PASS"
+              },
+              {
+                "world": "upper",
+                "policy": "upper=upper,lower=lower",
+                "verdict": "PASS"
+              }
+            ],
+            "proven_rejected": [
+              "upper=upper,lower=upper"
+            ],
+            "unresolved": [],
+            "full_support": [
+              "lower",
+              "upper"
+            ],
+            "formal_sc": false,
+            "certified_component_minima": {
+              "minimum": 0.06545981266635947
+            },
+            "worst_completion": 4
+          }
+        ]
+      },
+      "2": {
+        "native_status": "NO_COMMON_TAIL_AT_FIXED_PREFIX",
+        "results": [
+          {
+            "status": "INFEASIBLE_FINITE",
+            "policy": null,
+            "checks": 4,
+            "full_cell_count": 4,
+            "trace": [
+              {
+                "world": "upper",
+                "policy": "SILENCE=upper",
+                "verdict": "PASS"
+              },
+              {
+                "world": "lower",
+                "policy": "SILENCE=upper",
+                "verdict": "FAIL"
+              },
+              {
+                "world": "lower",
+                "policy": "SILENCE=lower",
+                "verdict": "PASS"
+              },
+              {
+                "world": "upper",
+                "policy": "SILENCE=lower",
+                "verdict": "FAIL"
+              }
+            ],
+            "proven_rejected": [
+              "SILENCE=upper",
+              "SILENCE=lower"
+            ],
+            "unresolved": [],
+            "full_support": [
+              "upper",
+              "lower"
+            ],
+            "formal_sc": false
+          },
+          {
+            "status": "INFEASIBLE_FINITE",
+            "policy": null,
+            "checks": 3,
+            "full_cell_count": 4,
+            "trace": [
+              {
+                "world": "lower",
+                "policy": "SILENCE=upper",
+                "verdict": "FAIL"
+              },
+              {
+                "world": "lower",
+                "policy": "SILENCE=lower",
+                "verdict": "PASS"
+              },
+              {
+                "world": "upper",
+                "policy": "SILENCE=lower",
+                "verdict": "FAIL"
+              }
+            ],
+            "proven_rejected": [
+              "SILENCE=upper",
+              "SILENCE=lower"
+            ],
+            "unresolved": [],
+            "full_support": [
+              "lower",
+              "upper"
+            ],
+            "formal_sc": false
+          }
+        ]
+      }
+    }
+  },
+  "formal_sc": false,
+  "online_allowed": false,
+  "training_allowed": false
+}

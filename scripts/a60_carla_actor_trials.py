@@ -523,7 +523,7 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument('--mode',choices=('inventory','site-audit','capture','readiness','smoke','trials'),default='inventory')
     p.add_argument('--host',default='127.0.0.1');p.add_argument('--port',type=int,default=2000)
-    p.add_argument('--blueprint',default='vehicle.tesla.model3')
+    p.add_argument('--blueprint',default='vehicle.tesla.model3');p.add_argument('--expected-map',help='fail closed if current CARLA map differs')
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--confirm-isolated-world',action='store_true')
     p.add_argument('--confirm-exclusive-tick',action='store_true')
@@ -581,7 +581,11 @@ def main():
     try:
         with lock.open('a+') as fd:
             fcntl.flock(fd.fileno(),fcntl.LOCK_EX | fcntl.LOCK_NB)
-            dynamic=[x for x in world.get_actors() if x.type_id.startswith(('vehicle.','walker.','sensor.'))]
+            from rampd_core.carla_map_identity import require_map
+            require_map(client.get_world().get_map().name,world.get_map().name)
+            require_map(world.get_map().name,a.expected_map)
+            result['expected_map']=a.expected_map
+            dynamic=[x for x in world.get_actors() if x.type_id.startswith(('vehicle.','walker.','sensor.','controller.'))]
             result['existing_dynamic_actors']=[{'id':int(x.id),'type':x.type_id} for x in dynamic]
             if a.mode=='inventory':
                 result['status']='READ_ONLY_ACTOR_INVENTORY'

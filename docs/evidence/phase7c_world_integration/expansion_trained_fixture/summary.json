@@ -1,0 +1,93 @@
+{
+  "scope": "FIXTURE_EXPANSION_SOFTWARE_ONLY",
+  "hashes": {
+    "persistent": "054a46cce84dec16ee957d4c5b45f6b98874e89cfeea9955af424d6362654b27",
+    "feedback": "db67a1265054ec32e21a1d999c6fc8a4cc17ece13cdbd9a21b5d8d01c6016d84"
+  },
+  "base_binding": "DECLARED_FIXTURE",
+  "split_gate": null,
+  "summary": [
+    {
+      "budget": 4,
+      "kind": "likelihood",
+      "scenes": 12,
+      "mean_represented_mass": 0.03158889612860736,
+      "full_factored_zero": 10,
+      "pre_queries": 24,
+      "post_queries": 24,
+      "queries_available": 72,
+      "pre_zero": 17,
+      "post_zero": 16,
+      "changed_bins": 36
+    },
+    {
+      "budget": 4,
+      "kind": "witness",
+      "scenes": 12,
+      "mean_represented_mass": 0.02841677213872585,
+      "full_factored_zero": 10,
+      "pre_queries": 60,
+      "post_queries": 60,
+      "queries_available": 72,
+      "pre_zero": 17,
+      "post_zero": 16,
+      "changed_bins": 60
+    },
+    {
+      "budget": 8,
+      "kind": "likelihood",
+      "scenes": 12,
+      "mean_represented_mass": 0.06231788704867558,
+      "full_factored_zero": 10,
+      "pre_queries": 24,
+      "post_queries": 24,
+      "queries_available": 72,
+      "pre_zero": 17,
+      "post_zero": 16,
+      "changed_bins": 88
+    },
+    {
+      "budget": 8,
+      "kind": "witness",
+      "scenes": 12,
+      "mean_represented_mass": 0.05812846183762662,
+      "full_factored_zero": 10,
+      "pre_queries": 72,
+      "post_queries": 72,
+      "queries_available": 72,
+      "pre_zero": 12,
+      "post_zero": 11,
+      "changed_bins": 84
+    },
+    {
+      "budget": 16,
+      "kind": "likelihood",
+      "scenes": 12,
+      "mean_represented_mass": 0.1203876561865014,
+      "full_factored_zero": 10,
+      "pre_queries": 48,
+      "post_queries": 48,
+      "queries_available": 72,
+      "pre_zero": 16,
+      "post_zero": 14,
+      "changed_bins": 227
+    },
+    {
+      "budget": 16,
+      "kind": "witness",
+      "scenes": 12,
+      "mean_represented_mass": 0.11801779431274846,
+      "full_factored_zero": 10,
+      "pre_queries": 72,
+      "post_queries": 72,
+      "queries_available": 72,
+      "pre_zero": 12,
+      "post_zero": 10,
+      "changed_bins": 203
+    }
+  ],
+  "real_world_residual": null,
+  "formal_sc": false,
+  "training_allowed": false,
+  "online_allowed": false
+}

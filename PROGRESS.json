@@ -1004,6 +1004,22 @@
     "sumo_pairs_audited": 3,
     "temporal_cells": 4964
   },
+  "phase7c_world_integration": {
+    "carla_town06_verified": false,
+    "finite_tasks": 60,
+    "formal_sc": false,
+    "fresh_native_build": false,
+    "full_label_production": false,
+    "learning_deselected": 5,
+    "learning_pass": 230,
+    "native_restricted_replay_uploaded_binary": true,
+    "new_tests": 6,
+    "paper_edited": false,
+    "real_persistent_report_review": true,
+    "real_replacement_training": false,
+    "status": "BOUNDED_REAL_PROPOSAL_REVIEW_AND_FINITE_PLANNER_INTEGRATION_NOT_FULL_REA_SC",
+    "sumo_pairs_audited": 9
+  },
   "release": "0.9.24",
   "requires_carla": false,
   "requires_dataset": false,
