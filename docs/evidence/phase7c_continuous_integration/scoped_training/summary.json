@@ -1,0 +1,82 @@
+{
+  "scope": "DIAGNOSTIC_DECLARED_FINITE_TARGETS_ONLY",
+  "counts": {
+    "finite_viability": 222,
+    "finite_wait": 203,
+    "masked:finite_critical_roles": 222,
+    "masked:declared_event": 480,
+    "masked:sampled_occupancy_proxy": 480,
+    "masked:declared_message": 480,
+    "masked:known_observation_clock": 120,
+    "masked:fixed_candidate_verdict": 75,
+    "masked:verified_blocking_worlds": 51,
+    "masked:certified_component_lower": 24,
+    "masked:simulator_paired_trajectory": 3,
+    "masked:simulator_sampled_occupancy": 3,
+    "masked:simulator_paired_intervention": 3
+  },
+  "training_rows": 160,
+  "validation_rows": 62,
+  "training_families": 45,
+  "validation_families": 15,
+  "training_wait": 145,
+  "validation_wait": 58,
+  "results": [
+    {
+      "seed": 7,
+      "shared": true,
+      "AP": 0.9924737041954418,
+      "Brier": 0.052536286413669586,
+      "wait_MAE": 1.9735281467437744,
+      "wait_over": 27,
+      "wait_count": 58
+    },
+    {
+      "seed": 7,
+      "shared": false,
+      "AP": 0.9924968986405429,
+      "Brier": 0.0512014739215374,
+      "wait_MAE": 0.9100807309150696,
+      "wait_over": 28,
+      "wait_count": 58
+    },
+    {
+      "seed": 17,
+      "shared": true,
+      "AP": 0.9911884660871335,
+      "Brier": 0.05244296416640282,
+      "wait_MAE": 1.8770734071731567,
+      "wait_over": 29,
+      "wait_count": 58
+    },
+    {
+      "seed": 17,
+      "shared": false,
+      "AP": 0.9928159517409884,
+      "Brier": 0.051529642194509506,
+      "wait_MAE": 1.0113195180892944,
+      "wait_over": 31,
+      "wait_count": 58
+    },
+    {
+      "seed": 27,
+      "shared": true,
+      "AP": 0.9927987679079294,
+      "Brier": 0.05063853785395622,
+      "wait_MAE": 2.0736939907073975,
+      "wait_over": 28,
+      "wait_count": 58
+    },
+    {
+      "seed": 27,
+      "shared": false,
+      "AP": 0.99283496490153,
+      "Brier": 0.05178828537464142,
+      "wait_MAE": 1.0491968393325806,
+      "wait_over": 33,
+      "wait_count": 58
+    }
+  ],
+  "production_training_allowed": false,
+  "formal_sc": false
+}

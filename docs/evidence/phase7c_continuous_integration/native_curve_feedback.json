@@ -1,0 +1,204 @@
+{
+  "scope": "NATIVE_DECLARED_WARM_START_NOT_LEX_OPTIMIZER_OR_REAL_REA",
+  "replayed_root_rows": 112,
+  "replay_s": 8.51010835999989,
+  "train_families": [
+    "curve_family_0",
+    "curve_family_1"
+  ],
+  "validation_families": [
+    "curve_family_2",
+    "curve_family_3"
+  ],
+  "known_training": 36,
+  "known_validation": 40,
+  "unknown_root_rows": 36,
+  "results": [
+    {
+      "kind": "fixed",
+      "mean_native_checks": 2,
+      "mean_elapsed_s": 0.15500572075001173,
+      "agreement": 4,
+      "rows": [
+        {
+          "family": "curve_family_2",
+          "receipt": 1,
+          "accepted": true,
+          "native_checks": 2,
+          "elapsed_s": 0.1551920260000088
+        },
+        {
+          "family": "curve_family_2",
+          "receipt": 2,
+          "accepted": true,
+          "native_checks": 2,
+          "elapsed_s": 0.15068300400002954
+        },
+        {
+          "family": "curve_family_3",
+          "receipt": 1,
+          "accepted": true,
+          "native_checks": 2,
+          "elapsed_s": 0.1561959289999777
+        },
+        {
+          "family": "curve_family_3",
+          "receipt": 2,
+          "accepted": true,
+          "native_checks": 2,
+          "elapsed_s": 0.15795192400003089
+        }
+      ]
+    },
+    {
+      "kind": "structural",
+      "mean_native_checks": 2,
+      "mean_elapsed_s": 0.16930021075000923,
+      "agreement": 4,
+      "rows": [
+        {
+          "family": "curve_family_2",
+          "receipt": 1,
+          "accepted": true,
+          "native_checks": 2,
+          "elapsed_s": 0.1778651729999865
+        },
+        {
+          "family": "curve_family_2",
+          "receipt": 2,
+          "accepted": true,
+          "native_checks": 2,
+          "elapsed_s": 0.15134453200005282
+        },
+        {
+          "family": "curve_family_3",
+          "receipt": 1,
+          "accepted": true,
+          "native_checks": 2,
+          "elapsed_s": 0.18327508300001227
+        },
+        {
+          "family": "curve_family_3",
+          "receipt": 2,
+          "accepted": true,
+          "native_checks": 2,
+          "elapsed_s": 0.16471605499998532
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "kind": "learned",
+      "mean_native_checks": 2,
+      "mean_elapsed_s": 0.21341226699999538,
+      "agreement": 4,
+      "rows": [
+        {
+          "family": "curve_family_2",
+          "receipt": 1,
+          "accepted": true,
+          "native_checks": 2,
+          "elapsed_s": 0.36340989400002854
+        },
+        {
+          "family": "curve_family_2",
+          "receipt": 2,
+          "accepted": true,
+          "native_checks": 2,
+          "elapsed_s": 0.1525161559999333
+        },
+        {
+          "family": "curve_family_3",
+          "receipt": 1,
+          "accepted": true,
+          "native_checks": 2,
+          "elapsed_s": 0.17904170500003147
+        },
+        {
+          "family": "curve_family_3",
+          "receipt": 2,
+          "accepted": true,
+          "native_checks": 2,
+          "elapsed_s": 0.15868131299998822
+        }
+      ]
+    },
+    {
+      "seed": 17,
+      "kind": "learned",
+      "mean_native_checks": 2,
+      "mean_elapsed_s": 0.17021483775002366,
+      "agreement": 4,
+      "rows": [
+        {
+          "family": "curve_family_2",
+          "receipt": 1,
+          "accepted": true,
+          "native_checks": 2,
+          "elapsed_s": 0.1766712749999897
+        },
+        {
+          "family": "curve_family_2",
+          "receipt": 2,
+          "accepted": true,
+          "native_checks": 2,
+          "elapsed_s": 0.15328982100004396
+        },
+        {
+          "family": "curve_family_3",
+          "receipt": 1,
+          "accepted": true,
+          "native_checks": 2,
+          "elapsed_s": 0.18939065500001107
+        },
+        {
+          "family": "curve_family_3",
+          "receipt": 2,
+          "accepted": true,
+          "native_checks": 2,
+          "elapsed_s": 0.16150760000004993
+        }
+      ]
+    },
+    {
+      "seed": 27,
+      "kind": "learned",
+      "mean_native_checks": 2,
+      "mean_elapsed_s": 0.16905130000000668,
+      "agreement": 4,
+      "rows": [
+        {
+          "family": "curve_family_2",
+          "receipt": 1,
+          "accepted": true,
+          "native_checks": 2,
+          "elapsed_s": 0.17658886000003804
+        },
+        {
+          "family": "curve_family_2",
+          "receipt": 2,
+          "accepted": true,
+          "native_checks": 2,
+          "elapsed_s": 0.1522589590000507
+        },
+        {
+          "family": "curve_family_3",
+          "receipt": 1,
+          "accepted": true,
+          "native_checks": 2,
+          "elapsed_s": 0.18413235399998484
+        },
+        {
+          "family": "curve_family_3",
+          "receipt": 2,
+          "accepted": true,
+          "native_checks": 2,
+          "elapsed_s": 0.16322502699995312
+        }
+      ]
+    }
+  ],
+  "formal_sc": false,
+  "training_allowed": false,
+  "online_allowed": false
+}

@@ -20,7 +20,7 @@ def sample_joint_assignments(pred,*,draws=64,seed=7):
 
 @torch.no_grad()
 def empirical_response(xy,anchor,sample,*,alpha=.05,assignments=None):
-    if assignments is not None and list(assignments)!=sample.get('assignments'):raise ValueError('empirical atom identity/order mismatch')
+    if assignments is None or list(assignments)!=sample.get('assignments'):raise ValueError('empirical atom identity/order mismatch')
     if not 0<alpha<1 or type(sample['draws']) is not int or sample['draws']<1 or len(sample['counts'])!=xy.shape[1] or any(type(n) is not int or n<=0 for n in sample['counts']) or sum(sample['counts'])!=sample['draws']:raise ValueError('empirical draw roster')
     w=torch.tensor([[x/sample['draws'] for x in sample['counts']]],device=xy.device,dtype=torch.float64)
     d=trajectory_first_hit_mass(xy.double(),anchor.double(),w,torch.zeros(1,device=xy.device,dtype=torch.float64));cdf=d['mass'][...,1:].cumsum(-1)

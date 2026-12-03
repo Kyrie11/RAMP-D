@@ -1,0 +1,25 @@
+{
+  "scope": "DECLARED_SAFE_WAIT_ROLLING_FINITE_ONLY",
+  "tasks": 60,
+  "root_comparisons": 240,
+  "objective_reference_checks": 60,
+  "improved_over_first_feasible": 2,
+  "episodes": 164,
+  "viable_tasks": 41,
+  "cycles": 598,
+  "unique_cells": 222,
+  "positive_cells": 203,
+  "negative_cells": 19,
+  "zero_prior_cycles": 84,
+  "general_deferral_labels": 0,
+  "physical_margin_labels": 0,
+  "hashes": {
+    "episodes.jsonl": "e0ff809dc0c5c6ed02d0abee010c242f618855a6d0242884b8def5a6dea1fd91",
+    "root_comparisons.jsonl": "178898d2237b82af9f9bc0b7edc99f3cc588fa4376dc4c292bf42482af34962f",
+    "cell_evidence.jsonl": "ee514c9c2c592ce67a0b7585c62e182ccaa6c04f28eb99db0bbf32f98cb9b69a",
+    "objective_reference.jsonl": "5b51b53f7f1f6a0cdb5841f8df05792a9347268a06e78a17ab5d27addb3e0a2e"
+  },
+  "formal_sc": false,
+  "training_allowed": false,
+  "online_allowed": false
+}

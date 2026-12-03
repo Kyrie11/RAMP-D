@@ -1,0 +1,44 @@
+{
+  "scope": "HETEROGENEOUS_SMOKE_REVIEW_NOT_PRODUCTION_OR_TRAINING",
+  "rows": 825,
+  "target_counts": {
+    "finite_task_viability": 222,
+    "finite_critical_roles": 222,
+    "finite_forced_wait_grid_point": 203,
+    "declared_event": 480,
+    "sampled_occupancy_proxy": 480,
+    "declared_message": 480,
+    "known_observation_clock": 120,
+    "fixed_candidate_verdict": 75,
+    "verified_blocking_worlds": 51,
+    "certified_component_lower": 24,
+    "simulator_paired_trajectory": 3,
+    "simulator_sampled_occupancy": 3,
+    "simulator_paired_intervention": 3
+  },
+  "objective_record_counts": {
+    "viability": 297,
+    "sc_critical": 273,
+    "deadline": 203,
+    "event": 480,
+    "occupancy": 483,
+    "observation": 480,
+    "observation_clock": 120,
+    "margin": 24,
+    "joint": 3,
+    "causal": 3
+  },
+  "source_hashes": {
+    "cell_evidence.jsonl@ee514c9c2c59": "ee514c9c2c592ce67a0b7585c62e182ccaa6c04f28eb99db0bbf32f98cb9b69a",
+    "actuated.json@f0667979fecc": "f0667979fecc5a7b73eeba9f1711e7eabeda1c0c8b06131fdbbe54f752c26065",
+    "policy_evidence.jsonl@6e5620defb22": "6e5620defb22c31f86e8e7b7be1ddff0fb3b598116ec2bea2b776a96e08715ae",
+    "sumo_pair_evidence.jsonl@9067624977f8": "9067624977f8d43ebe1a80f952a9a95cb040d8766966d0aff7beeef195dbfd6a"
+  },
+  "output_sha256": "24efd06d5bb9e00e25d740fc630c631268da3c52c03b52e46836d5ffa8a470d3",
+  "general_deferral_labels": 0,
+  "real_sensor_observation_labels": 0,
+  "full_sc_task_labels": 0,
+  "formal_sc": false,
+  "training_allowed": false,
+  "online_allowed": false
+}

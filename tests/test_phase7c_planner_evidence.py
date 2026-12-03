@@ -37,7 +37,7 @@ def test_partial_mass_bounds_do_not_condition_on_selected():
 
 
 def test_empirical_sample_weights_distinct_from_atom_mass():
-    xy=torch.zeros(1,1,1,2,2,2);xy[:,:,:,1,:,0]=1.;p=dict(xy=xy,scene_logits=torch.zeros(1,1),local_log_weights=torch.log(torch.tensor([[[[.8,.2]]]])));q,s=sample_joint_assignments(p,draws=256,seed=7);q2,s2=sample_joint_assignments(p,draws=256,seed=7);assert s==s2 and sum(s['counts'])==256;rr=torch.stack([x['xy'] for x in q['worlds']])[None];d=empirical_response(rr,torch.zeros(1,1,2),s);assert d['mass'].sum()==pytest.approx(1.) and d['cdf_lower'][0,0,0]<=.2<=d['cdf_upper'][0,0,0];assert abs(d['cdf'][0,0,0].item()-.2)<.12;assert sum(s['empirical_weights'])==pytest.approx(1.) and q['represented_mass']+q['residual']==pytest.approx(1.)
+    xy=torch.zeros(1,1,1,2,2,2);xy[:,:,:,1,:,0]=1.;p=dict(xy=xy,scene_logits=torch.zeros(1,1),local_log_weights=torch.log(torch.tensor([[[[.8,.2]]]])));q,s=sample_joint_assignments(p,draws=256,seed=7);q2,s2=sample_joint_assignments(p,draws=256,seed=7);assert s==s2 and sum(s['counts'])==256;rr=torch.stack([x['xy'] for x in q['worlds']])[None];d=empirical_response(rr,torch.zeros(1,1,2),s,assignments=s['assignments']);assert d['mass'].sum()==pytest.approx(1.) and d['cdf_lower'][0,0,0]<=.2<=d['cdf_upper'][0,0,0];assert abs(d['cdf'][0,0,0].item()-.2)<.12;assert sum(s['empirical_weights'])==pytest.approx(1.) and q['represented_mass']+q['residual']==pytest.approx(1.)
 
 
 def test_declared_protocol_joint_marks_unknown_not_silence():

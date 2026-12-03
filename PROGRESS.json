@@ -991,6 +991,23 @@
     "status": "BOUNDED_JOINT_FEEDBACK_AND_FINITE_SEARCH_REVIEW_ONLY",
     "temporal_training_runs": 6
   },
+  "phase7c_continuous_integration": {
+    "finite_training_rows": 222,
+    "formal_sc": false,
+    "independent_world_slab_checks": 54,
+    "inherited_cycles": 10,
+    "learning_deselected": 6,
+    "learning_passed": 247,
+    "native_library_scope": "UPLOADED_SERVER_NATIVE_NOT_RECOMPILED",
+    "online_allowed": false,
+    "paper_changed": false,
+    "production_training_allowed": false,
+    "rolling_cycles": 40,
+    "status": "RESTRICTED_CONTINUOUS_ROLLING_REVIEW_PASS_NOT_FULL_SC",
+    "targeted_passed": 18,
+    "unknown_tasks": 3,
+    "verified_tasks": 5
+  },
   "phase7c_persistent_worlds": {
     "formal_sc": false,
     "fresh_native_build": false,
@@ -1022,6 +1039,28 @@
     "status": "LOCAL_PYTHON_AND_DECLARED_NATIVE_EVIDENCE_PASS_REAL_INTEGRATION_PENDING",
     "training_allowed": false
   },
+  "phase7c_rolling_planner": {
+    "actuated_world_ticks": 480,
+    "carla_specialized_passed_with_uploaded_native": 8,
+    "finite_cycles": 598,
+    "finite_objective_reference_checks": 60,
+    "finite_rolling_episodes": 164,
+    "finite_rolling_tasks": 60,
+    "learning_passed": 242,
+    "limitations": [
+      "declared safe WAIT route model only",
+      "no real continuous rolling optimizer or closed loop",
+      "no new real WOMD cache available",
+      "no running CARLA or SUMO",
+      "no general deferral or real sensor labels",
+      "no default weights or paper modified"
+    ],
+    "native_dependent_deselected": 5,
+    "native_policy_rows_replayed": 120,
+    "native_primitive_replayed": 80,
+    "scoped_review_rows": 825,
+    "status": "REVIEW_ONLY_NOT_FULL_SC_OR_TRAINING_AUTHORIZATION"
+  },
   "phase7c_world_integration": {
     "carla_town06_verified": false,
     "finite_tasks": 60,
@@ -1047,27 +1086,5 @@
     "python": "3.10",
     "simulator_mode": "headless",
     "sumo": "1.20"
-  },
-  "phase7c_rolling_planner": {
-    "status": "REVIEW_ONLY_NOT_FULL_SC_OR_TRAINING_AUTHORIZATION",
-    "learning_passed": 242,
-    "native_dependent_deselected": 5,
-    "carla_specialized_passed_with_uploaded_native": 8,
-    "native_primitive_replayed": 80,
-    "native_policy_rows_replayed": 120,
-    "finite_rolling_tasks": 60,
-    "finite_rolling_episodes": 164,
-    "finite_cycles": 598,
-    "finite_objective_reference_checks": 60,
-    "scoped_review_rows": 825,
-    "actuated_world_ticks": 480,
-    "limitations": [
-      "declared safe WAIT route model only",
-      "no real continuous rolling optimizer or closed loop",
-      "no new real WOMD cache available",
-      "no running CARLA or SUMO",
-      "no general deferral or real sensor labels",
-      "no default weights or paper modified"
-    ]
   }
 }
