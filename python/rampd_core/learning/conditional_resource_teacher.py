@@ -10,6 +10,8 @@ from itertools import combinations
 def solve_resource_game(worlds, horizon, *, selected=None, start=0):
     W=tuple(worlds); names=tuple(w['id'] for w in W)
     if not W or len(set(names))!=len(W) or type(horizon)!=int or not 1<=horizon<=24:raise ValueError('roster/horizon')
+    if type(start)!=int or not 0<=start<=horizon:raise ValueError('absolute start outside declared grid')
+    if isinstance(selected,(str,bytes)):raise ValueError('selected support must be a roster')
     if any(len(w['observations'])!=horizon+1 or not all(isinstance(o,str) for o in w['observations']) for w in W):raise ValueError('observation traces')
     routes=tuple(sorted({a for w in W for a in w['routes']}))
     if 'WAIT' in routes or any(not isinstance(n,str) or not n for n in names+routes):raise ValueError('route/world identity')

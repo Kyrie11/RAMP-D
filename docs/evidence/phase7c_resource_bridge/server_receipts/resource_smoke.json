@@ -1,0 +1,27 @@
+{
+  "scope": "DECLARED_MULTI_RESOURCE_GRID_SMOKE",
+  "families": 96,
+  "grid_queries": 1248,
+  "counts": {
+    "validation_viable_1": 16,
+    "training_viable_0": 35,
+    "training_viable_1": 37,
+    "validation_viable_0": 8
+  },
+  "deferral_histogram": {
+    "4": 12,
+    "5": 12,
+    "3": 17,
+    "7": 1,
+    "2": 7,
+    "6": 3,
+    "1": 1
+  },
+  "single_world_optimistic_tasks": 89,
+  "sha256": "1133189f18d78158c2d90793254e9bad4c14f2e6ddb838f97e841777c79481b3",
+  "general_continuous_deferral_labels": 0,
+  "full_sc_labels": 0,
+  "training_allowed": false,
+  "online_allowed": false,
+  "formal_sc": false
+}

@@ -1,0 +1,26 @@
+{
+  "raw_artifacts": {
+    "resource_smoke/rows.jsonl": {
+      "sha256": "1133189f18d78158c2d90793254e9bad4c14f2e6ddb838f97e841777c79481b3",
+      "identical_to_previous_embedded": true
+    },
+    "resource_loop/episodes.jsonl": {
+      "sha256": "e0d46e852ac3510b0e430099558bfd631b1fc01df394bf3401964769af7db03a",
+      "identical_to_previous_embedded": true
+    },
+    "resource_search/search.jsonl": {
+      "sha256": "26e4ffd722ff3a89c5d88ba45d781817480347459710bc7e9139c9754805f098",
+      "identical_to_previous_embedded": true
+    },
+    "protocol_smoke/rows.jsonl": {
+      "sha256": "c8734e51d1d56ff81d27b353ba5dd37c3d18be12d7f7b3496ead6758e34d4cf2",
+      "identical_to_previous_embedded": true
+    },
+    "semantic_audit/rows.jsonl": {
+      "sha256": "bbe741478c1f35523d1ab2862f882f3dd9600fb34e2a1890a8316d1a77475104",
+      "identical_to_previous_embedded": true
+    }
+  },
+  "native_library_sha256": "8bae0fd58b76acc81f5e0d04366680fafd9d775a1542c6fb6084564518c2c649",
+  "native_library_source": "prior user-uploaded phase7c_typed_integration.zip; no new compilation"
+}

@@ -28,9 +28,11 @@ def trace(seed):
     return rows
 
 def verify(rows):
-    i=rows[0]['inputs'];ctl=SharedResourceController({'a':'A','b':'B'},clearance_ticks=i['clearance'],green_ticks=i['green']);history=[];msgs={'a':None,'b':None}
+    i=rows[0]['inputs'];ctl=SharedResourceController({'a':'A','b':'B'},clearance_ticks=i['clearance'],green_ticks=i['green']);history=[];msgs={'a':None,'b':None};settings=(i['clearance'],i['green'],dict(i['delay']))
     for j,r in enumerate(rows):
-        i,t=r['inputs'],r['targets'];prev=ctl.command;ack=SignalCommand(**i['ack']) if i['ack'] is not None else None
+        i,t=r['inputs'],r['targets'];
+        if (i['clearance'],i['green'],i['delay'])!=settings:raise ValueError('protocol settings changed within family')
+        prev=ctl.command;ack=SignalCommand(**i['ack']) if i['ack'] is not None else None
         if i['step']!=j or i['controller']!=dict(version=prev.version,direction=prev.direction,confirmed=ctl.confirmed,empty=ctl.empty,age=ctl.age,target=ctl.target) or i['previous_messages']!=msgs or i['prior_ack_history']!=[dict(tick=k,version=c.version,direction=c.direction) for k,c in history]:raise ValueError('history replay')
         if ack:history.append((j,ack))
         got=ctl.step(j,i['occupancy'],prior_swept_empty=i['prior_swept_empty'],ack=ack);new={}

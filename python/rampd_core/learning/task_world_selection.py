@@ -125,8 +125,13 @@ def resource_event_mass(events,weights,residual):
     if not w or any(not math.isfinite(x) or x<0 for x in w) or not math.isfinite(residual) or residual<0 or abs(math.fsum(w)+residual-1)>2e-6:raise ValueError('resource mass')
     out={}
     for key,r in events.items():
-        n=len(r['sampled_occupancy']);H=len(r['sampled_occupancy'][0])-1
-        if n!=len(w) or any(len(v)!=H+1 for v in r['sampled_occupancy']):raise ValueError('resource roster')
+        n=len(r['sampled_occupancy'])
+        if n==0:raise ValueError('resource roster')
+        H=len(r['sampled_occupancy'][0])-1
+        if n!=len(w) or H<1 or any(len(v)!=H+1 or any(type(b)!=bool for b in v) for v in r['sampled_occupancy']):raise ValueError('resource roster')
+        seq=r['sampled_occupancy']
+        expected=dict(initial_occupied=[v[0] for v in seq],occupied_end=[v[-1] for v in seq],never_occupied=[not any(v) for v in seq],first_enter_bin=[next((j for j,(a,b) in enumerate(zip(v,v[1:]),1) if not a and b),0) for v in seq],first_release_bin=[next((j for j,(a,b) in enumerate(zip(v,v[1:]),1) if a and not b),0) for v in seq])
+        if any(r.get(k)!=v for k,v in expected.items()):raise ValueError('resource event/occupancy mismatch')
         def bounds(mask):
             if len(mask)!=n:raise ValueError('resource mass roster')
             lo=math.fsum(a for a,b in zip(w,mask) if b);return [lo,min(1.,lo+residual)]

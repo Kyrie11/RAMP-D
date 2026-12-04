@@ -11,7 +11,7 @@ from .curved_branch_reference import INITIAL, PREFIX, WORLDS, generate, verify_p
 
 def public_support(worlds, receipt, time, observation, previous):
     """Declared exact message relation. Silence after receipt is inconsistent."""
-    if not previous or not set(previous)<=set(worlds):raise ValueError('support roster')
+    if isinstance(previous,(str,bytes)) or not previous or len(set(previous))!=len(previous) or not set(previous)<=set(worlds):raise ValueError('support roster')
     if time<receipt:
         if observation!='SILENCE':raise ValueError('premature observation')
         return tuple(previous)
@@ -25,35 +25,42 @@ def margins(report):
     return min(min(r['road_lower']/1.0,r['collision_lower']/1.0,1-r['friction_upper']) for r in rows)
 
 
-def select_verified(initial,worlds,support,time,receipt,paths,*,priority=(),cell_order=None,epsilon=.01,max_checks=None):
+def select_verified(initial,worlds,support,time,receipt,paths,*,priority=(),cell_order=None,cell_ranker=None,epsilon=.01,max_checks=None,max_integrations=None):
     """Enumerate declared suffix candidates, independent full support checks.
     Optimize certified component proxy then worst steering effort within tolerance.
     UNKNOWN cells are not negative labels. Unchecked candidates preclude a claim
     of optimality even in the finite family. No action from a partial policy.
     """
-    if time not in range(4) or receipt not in (1,2) or not support or len(set(support))!=len(support) or not set(support)<=set(worlds) or epsilon<0 or not math.isfinite(epsilon):raise ValueError('planner contract')
-    if max_checks is not None and (type(max_checks)!=int or max_checks<0):raise ValueError('budget')
+    if type(time)!=int or time not in range(4) or type(receipt)!=int or receipt not in (1,2) or isinstance(support,(str,bytes)) or not support or len(set(support))!=len(support) or not set(support)<=set(worlds) or epsilon<0 or not math.isfinite(epsilon):raise ValueError('planner contract')
+    from .continuous_resource_contract import check_roster
+    check_roster(worlds,ROAD)
+    if cell_order is not None and cell_ranker is not None:raise ValueError('one cell ordering source')
+    if any(v is not None and (type(v)!=int or v<0) for v in (max_checks,max_integrations)):raise ValueError('budget')
     paths=tuple(dict.fromkeys(tuple(tuple(float(v) for v in u) for u in p) for p in paths))
     if time>=receipt and len(support)!=1:raise ValueError('public observation must partition support')
     if not paths:return dict(status='UNKNOWN',calls=0,integration_calls=0,records=[],exhausted=False,policy=None)
     if any(len(p)!=4-time or any(len(u)!=2 or not all(math.isfinite(v) for v in u) for u in p) for p in paths):raise ValueError('suffix family')
+    if (max_checks is not None and max_checks<=len(support)) or max_integrations==0:return dict(status='UNKNOWN',calls=0,integration_calls=0,records=[],exhausted=True,policy=None)
     order=tuple(dict.fromkeys([w for w in priority if w in support]+list(support)))
     # A ranker may permute cells, never remove an allowed world or candidate.
     default=[(w,p) for p in paths for w in order]
+    if cell_ranker is not None:cell_order=cell_ranker(deepcopy(default),deepcopy(worlds))
     cells=default if cell_order is None else [(w,tuple(tuple(u) for u in p)) for w,p in cell_order]
     if len(cells)!=len(default) or set(cells)!=set(default):raise ValueError('cell order must be a complete permutation')
-    if max_checks is not None and max_checks<=len(support):return dict(status='UNKNOWN',calls=0,integration_calls=0,records=[],exhausted=True,policy=None)
     records=[];checked={};calls=0;generated={};exhausted=False;integration_calls=0
     common=max(0,receipt-time)
     prefix_cache={():[]}
+    integration_exhausted=False
     def get_path(path):
-        nonlocal integration_calls
+        nonlocal integration_calls,integration_exhausted
         if path in generated:return generated[path]
         for j in range(1,len(path)+1):
             key=path[:j]
             if key in prefix_cache:continue
             prior=prefix_cache[key[:-1]]
             if prior is None:prefix_cache[key]=None;continue
+            if max_integrations is not None and integration_calls>=max_integrations:
+                integration_exhausted=True;return None
             integration_calls+=1
             try:prefix_cache[key]=prior+generate(prior[-1]['endpoint'] if prior else initial,[key[-1]])
             except ValueError:prefix_cache[key]=None
@@ -62,6 +69,7 @@ def select_verified(initial,worlds,support,time,receipt,paths,*,priority=(),cell
     for w,path in cells:
         if max_checks is not None and calls>=max_checks-len(support):exhausted=True;break
         certs=get_path(path)
+        if integration_exhausted:exhausted=True;break
         if certs is None:continue
         r=verify_path(initial,certs,path,w,Q(time),True,world_override=worlds[w]);calls+=1
         checked[w,path]=r
@@ -94,7 +102,9 @@ class RollingCurve:
     A point observation checks containment, never shrinks uncertainty by fiat.
     """
     def __init__(self,worlds,receipt,initial_point):
-        if set(worlds)!=set(WORLDS) or receipt not in (1,2) or not box(INITIAL).contains(initial_point):raise ValueError('initial contract')
+        if set(worlds)!=set(WORLDS) or type(receipt)!=int or receipt not in (1,2) or not box(INITIAL).contains(initial_point):raise ValueError('initial contract')
+        from .continuous_resource_contract import check_roster
+        check_roster(worlds,ROAD)
         self.worlds=deepcopy(worlds);self.receipt=receipt;self.support=tuple(worlds);self.time=0;self.enclosure=deepcopy(INITIAL);self.current=tuple(initial_point);self._pending=None;self.failed=False;self._inherited=None;self.context=context_identity(worlds,receipt)
     @property
     def pending(self):return deepcopy(self._pending)

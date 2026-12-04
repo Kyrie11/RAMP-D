@@ -64,6 +64,13 @@ def verify_path(initial,certs,controls,world,offset=Q(0),terminal=False,*,world_
     if world not in WORLDS or Q(deadline)<=0 or Q(w['opens'])<0:raise ValueError('declared task clock')
     import math
     if len(w['obstacle'])!=2 or any(len(r)!=2 or not all(math.isfinite(x) for x in r) or r[0]>=r[1] for r in w['obstacle']):raise ValueError('declared obstacle')
+    from .continuous_resource_contract import resource_specs,slab_resource_checks,possible_intervals
+    specs=resource_specs(w,ROAD)
+    if Q(offset)<0:raise ValueError("negative absolute offset")
+    # A full mission starts before the first strip; suffixes inherit the prefix.
+    if specs is not None and offset==0:
+        f0=SweptFootprint(box(initial),GEOM,Q(0),Q(0)).aabb
+        if f0.x.hi>=specs[0][1][0][0]:raise ValueError("initial resource not cleared before entry")
     prev=initial;rows=[];bad=[]
     for i,(z,u) in enumerate(zip(certs,controls)):
         if (not replay_certificate(z).ok or z['initial']!=prev or z['control']!=[[v,v] for v in u] or z['derivative_disturbance']!=DIST or z['params']!=PARAMS.__dict__ or Q(float.fromhex(z['horizon_hex']))!=STEP):raise ValueError('Native witness linkage')
@@ -71,19 +78,30 @@ def verify_path(initial,certs,controls,world,offset=Q(0),terminal=False,*,world_
             a,b=(offset+i+Q(*map(int,seg[k])) for k in ('start_time_exact','end_time_exact'));s=box(seg['tube']);f=SweptFootprint(s,GEOM,a,b).aabb;xy=((f.x.lo,f.x.hi),(f.y.lo,f.y.hi))
             road=min(min((Interval.point(x[0])-Interval.point(r[0])).lo,(Interval.point(r[1])-Interval.point(x[1])).lo) for x,r in zip(xy,ROAD))
             obstacle=obstacle_box(w,a,b);sep=max(gap(x,r) for x,r in zip(xy,obstacle));touch=max(gap(x,r) for x,r in zip(xy,RESOURCE))<=0;permission=not touch or a>=Q(w['opens']);clear=max(gap(x,r) for x,r in zip(obstacle,RESOURCE))>0
+            resources=None
+            if specs is not None:
+                resources=slab_resource_checks(specs,xy,obstacle,a,b)
+                permission=all(x['window_ok'] for x in resources);clear=all(x['capacity_ok'] for x in resources)
             fr=friction_value_enclosure(s,PARAMS).hi;limits=s.v.lo>=0 and s.v.hi<=4 and s.a.lo>=-2 and s.a.hi<=2 and max(abs(s.delta.lo),abs(s.delta.hi))<=.2 and abs(u[0])<=1 and abs(u[1])<=.1
             row=dict(start=str(a),end=str(b),road_lower=road,collision_lower=sep,friction_upper=fr,permission=permission,other_clear=clear,limits=limits)
+            if resources is not None:row['resources']=resources
             rows.append(row)
             if not (road>=0 and sep>0 and fr<=1 and limits and permission and clear):bad.append(row)
         prev=z['endpoint']
     t=offset+len(certs);end=box(prev);accepted=not terminal or (box(GOAL).contains(end) and SweptFootprint(end,GEOM,t,t).aabb.x.lo>RESOURCE[0][1] and t<=Q(deadline))
+    if specs is not None and terminal:
+        # Full clearance beyond the final strip, together with continuous
+        # motion starting before the first, implies ordered strip traversal.
+        accepted=box(GOAL).contains(end) and SweptFootprint(end,GEOM,t,t).aabb.x.lo>specs[-1][1][0][1] and t<=Q(deadline)
     # A fixed body point inside the obstacle for ALL endpoint states is a
     # sufficient collision witness (not merely overlap of outer footprints).
     px,py,psi,*_=end.as_tuple();corner_y=1. if world=='lower' else -1.
     qx=px+Interval.point(3.)*cos(psi)-Interval.point(corner_y)*sin(psi)
     qy=py+Interval.point(3.)*sin(psi)+Interval.point(corner_y)*cos(psi)
     inner=obstacle_box(w,t,t,inner=True);collision=inner is not None and all(Interval(*r).contains(x) for r,x in zip(inner,(qx,qy)))
-    return dict(ok=not bad and accepted,endpoint=prev,rows=rows,failed_slabs=len(bad),accepted=accepted,endpoint_collision_proved=collision,body_point_box=[[qx.lo,qx.hi],[qy.lo,qy.hi]])
+    result=dict(ok=not bad and accepted,endpoint=prev,rows=rows,failed_slabs=len(bad),accepted=accepted,endpoint_collision_proved=collision,body_point_box=[[qx.lo,qx.hi],[qy.lo,qy.hi]])
+    if specs is not None:result['possible_resource_intervals']=possible_intervals(rows)
+    return result
 
 def solve(certs,receipt=Q(1),*,return_kernel=False,worlds_override=None):
     worlds=WORLDS if worlds_override is None else worlds_override

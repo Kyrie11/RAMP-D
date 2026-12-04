@@ -1,0 +1,41 @@
+{
+  "rows": 1872,
+  "families": 48,
+  "stats": {
+    "training": {
+      "event": {
+        "NONE": 1162,
+        "A": 102,
+        "RED": 114,
+        "B": 26
+      },
+      "message": {
+        "NONE": 2464,
+        "RED": 190,
+        "A": 126,
+        "B": 28
+      },
+      "family": 36
+    },
+    "validation": {
+      "event": {
+        "NONE": 390,
+        "A": 33,
+        "RED": 36,
+        "B": 9
+      },
+      "message": {
+        "NONE": 840,
+        "RED": 54,
+        "A": 33,
+        "B": 9
+      },
+      "family": 12
+    }
+  },
+  "sha256": "c8734e51d1d56ff81d27b353ba5dd37c3d18be12d7f7b3496ead6758e34d4cf2",
+  "scope": "DECLARED_PROTOCOL_DIVERSITY_REVIEW",
+  "training_allowed": false,
+  "formal_sc": false,
+  "online_allowed": false
+}

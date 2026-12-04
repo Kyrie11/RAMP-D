@@ -1039,6 +1039,22 @@
     "status": "LOCAL_PYTHON_AND_DECLARED_NATIVE_EVIDENCE_PASS_REAL_INTEGRATION_PENDING",
     "training_allowed": false
   },
+  "phase7c_resource_bridge": {
+    "formal_training_allowed": false,
+    "general_continuous_deferral": false,
+    "general_sc": false,
+    "local_bridge_tasks": 8,
+    "local_exact_grid_queries": 2080,
+    "local_exact_grid_tasks": 160,
+    "local_execution_cycles": 48,
+    "local_full_suffix_replays": 54,
+    "local_unknown_tasks": 2,
+    "local_verified_tasks": 6,
+    "online_allowed": false,
+    "real_resource_audit_executed": false,
+    "server_prior_learning": 258,
+    "status": "DECLARED_CONTINUOUS_MULTI_RESOURCE_AND_SCOPED_GRID_PRETRAINING_REVIEW"
+  },
   "phase7c_resource_training": {
     "formal_sc": false,
     "full_sc_labels": 0,

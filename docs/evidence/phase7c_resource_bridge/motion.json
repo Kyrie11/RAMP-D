@@ -1,0 +1,383 @@
+{
+  "scope": "STRAIGHT_NONREVERSING_SUMO_DIAGNOSTIC_NOT_REAL_TRAJECTORY_MODEL",
+  "training_seed_families": 2,
+  "validation_seed_families": 1,
+  "steps": 25,
+  "results": [
+    {
+      "seed": 7,
+      "mode": "direct",
+      "before": {
+        "ADE_m": 9.270865440368652,
+        "occupancy_errors": 114,
+        "backward_progress_steps": 720,
+        "duration_MAE_s": 0.6333333849906921,
+        "events": {
+          "enter": {
+            "trajectories_with_true_transition": 9,
+            "trajectories_with_predicted_transition": 0,
+            "TP": 0,
+            "FP": 0,
+            "FN": 9,
+            "true_transition_count": 9,
+            "predicted_transition_count": 0,
+            "first_transition_time_MAE_s": null
+          },
+          "exit": {
+            "trajectories_with_true_transition": 0,
+            "trajectories_with_predicted_transition": 0,
+            "TP": 0,
+            "FP": 0,
+            "FN": 0,
+            "true_transition_count": 0,
+            "predicted_transition_count": 0,
+            "first_transition_time_MAE_s": null
+          }
+        }
+      },
+      "after": {
+        "ADE_m": 2.0147321224212646,
+        "occupancy_errors": 90,
+        "backward_progress_steps": 624,
+        "duration_MAE_s": 0.24444447457790375,
+        "events": {
+          "enter": {
+            "trajectories_with_true_transition": 9,
+            "trajectories_with_predicted_transition": 12,
+            "TP": 9,
+            "FP": 3,
+            "FN": 0,
+            "true_transition_count": 9,
+            "predicted_transition_count": 45,
+            "first_transition_time_MAE_s": 0.5999999642372131
+          },
+          "exit": {
+            "trajectories_with_true_transition": 0,
+            "trajectories_with_predicted_transition": 12,
+            "TP": 0,
+            "FP": 12,
+            "FN": 0,
+            "true_transition_count": 0,
+            "predicted_transition_count": 41,
+            "first_transition_time_MAE_s": null
+          }
+        }
+      },
+      "max_preclip": 5.437915325164795,
+      "clipped": 9
+    },
+    {
+      "seed": 7,
+      "mode": "forward_progress",
+      "before": {
+        "ADE_m": 6.496936798095703,
+        "occupancy_errors": 114,
+        "backward_progress_steps": 0,
+        "duration_MAE_s": 0.6333333849906921,
+        "events": {
+          "enter": {
+            "trajectories_with_true_transition": 9,
+            "trajectories_with_predicted_transition": 0,
+            "TP": 0,
+            "FP": 0,
+            "FN": 9,
+            "true_transition_count": 9,
+            "predicted_transition_count": 0,
+            "first_transition_time_MAE_s": null
+          },
+          "exit": {
+            "trajectories_with_true_transition": 0,
+            "trajectories_with_predicted_transition": 0,
+            "TP": 0,
+            "FP": 0,
+            "FN": 0,
+            "true_transition_count": 0,
+            "predicted_transition_count": 0,
+            "first_transition_time_MAE_s": null
+          }
+        }
+      },
+      "after": {
+        "ADE_m": 2.2950236797332764,
+        "occupancy_errors": 41,
+        "backward_progress_steps": 0,
+        "duration_MAE_s": 0.15000000596046448,
+        "events": {
+          "enter": {
+            "trajectories_with_true_transition": 9,
+            "trajectories_with_predicted_transition": 7,
+            "TP": 7,
+            "FP": 0,
+            "FN": 2,
+            "true_transition_count": 9,
+            "predicted_transition_count": 7,
+            "first_transition_time_MAE_s": 0.32857146859169006
+          },
+          "exit": {
+            "trajectories_with_true_transition": 0,
+            "trajectories_with_predicted_transition": 3,
+            "TP": 0,
+            "FP": 3,
+            "FN": 0,
+            "true_transition_count": 0,
+            "predicted_transition_count": 3,
+            "first_transition_time_MAE_s": null
+          }
+        }
+      },
+      "max_preclip": 21.5808162689209,
+      "clipped": 13
+    },
+    {
+      "seed": 17,
+      "mode": "direct",
+      "before": {
+        "ADE_m": 9.251171112060547,
+        "occupancy_errors": 114,
+        "backward_progress_steps": 691,
+        "duration_MAE_s": 0.6333333849906921,
+        "events": {
+          "enter": {
+            "trajectories_with_true_transition": 9,
+            "trajectories_with_predicted_transition": 0,
+            "TP": 0,
+            "FP": 0,
+            "FN": 9,
+            "true_transition_count": 9,
+            "predicted_transition_count": 0,
+            "first_transition_time_MAE_s": null
+          },
+          "exit": {
+            "trajectories_with_true_transition": 0,
+            "trajectories_with_predicted_transition": 0,
+            "TP": 0,
+            "FP": 0,
+            "FN": 0,
+            "true_transition_count": 0,
+            "predicted_transition_count": 0,
+            "first_transition_time_MAE_s": null
+          }
+        }
+      },
+      "after": {
+        "ADE_m": 2.2319822311401367,
+        "occupancy_errors": 87,
+        "backward_progress_steps": 648,
+        "duration_MAE_s": 0.28333333134651184,
+        "events": {
+          "enter": {
+            "trajectories_with_true_transition": 9,
+            "trajectories_with_predicted_transition": 12,
+            "TP": 9,
+            "FP": 3,
+            "FN": 0,
+            "true_transition_count": 9,
+            "predicted_transition_count": 50,
+            "first_transition_time_MAE_s": 0.5555555820465088
+          },
+          "exit": {
+            "trajectories_with_true_transition": 0,
+            "trajectories_with_predicted_transition": 12,
+            "TP": 0,
+            "FP": 12,
+            "FN": 0,
+            "true_transition_count": 0,
+            "predicted_transition_count": 38,
+            "first_transition_time_MAE_s": null
+          }
+        }
+      },
+      "max_preclip": 4.598422527313232,
+      "clipped": 0
+    },
+    {
+      "seed": 17,
+      "mode": "forward_progress",
+      "before": {
+        "ADE_m": 6.4798102378845215,
+        "occupancy_errors": 114,
+        "backward_progress_steps": 0,
+        "duration_MAE_s": 0.6333333849906921,
+        "events": {
+          "enter": {
+            "trajectories_with_true_transition": 9,
+            "trajectories_with_predicted_transition": 0,
+            "TP": 0,
+            "FP": 0,
+            "FN": 9,
+            "true_transition_count": 9,
+            "predicted_transition_count": 0,
+            "first_transition_time_MAE_s": null
+          },
+          "exit": {
+            "trajectories_with_true_transition": 0,
+            "trajectories_with_predicted_transition": 0,
+            "TP": 0,
+            "FP": 0,
+            "FN": 0,
+            "true_transition_count": 0,
+            "predicted_transition_count": 0,
+            "first_transition_time_MAE_s": null
+          }
+        }
+      },
+      "after": {
+        "ADE_m": 2.6605746746063232,
+        "occupancy_errors": 113,
+        "backward_progress_steps": 0,
+        "duration_MAE_s": 0.37222224473953247,
+        "events": {
+          "enter": {
+            "trajectories_with_true_transition": 9,
+            "trajectories_with_predicted_transition": 10,
+            "TP": 9,
+            "FP": 1,
+            "FN": 0,
+            "true_transition_count": 9,
+            "predicted_transition_count": 10,
+            "first_transition_time_MAE_s": 0.6666667461395264
+          },
+          "exit": {
+            "trajectories_with_true_transition": 0,
+            "trajectories_with_predicted_transition": 4,
+            "TP": 0,
+            "FP": 4,
+            "FN": 0,
+            "true_transition_count": 0,
+            "predicted_transition_count": 4,
+            "first_transition_time_MAE_s": null
+          }
+        }
+      },
+      "max_preclip": 20.00929832458496,
+      "clipped": 12
+    },
+    {
+      "seed": 27,
+      "mode": "direct",
+      "before": {
+        "ADE_m": 9.444220542907715,
+        "occupancy_errors": 114,
+        "backward_progress_steps": 734,
+        "duration_MAE_s": 0.6333333849906921,
+        "events": {
+          "enter": {
+            "trajectories_with_true_transition": 9,
+            "trajectories_with_predicted_transition": 0,
+            "TP": 0,
+            "FP": 0,
+            "FN": 9,
+            "true_transition_count": 9,
+            "predicted_transition_count": 0,
+            "first_transition_time_MAE_s": null
+          },
+          "exit": {
+            "trajectories_with_true_transition": 0,
+            "trajectories_with_predicted_transition": 0,
+            "TP": 0,
+            "FP": 0,
+            "FN": 0,
+            "true_transition_count": 0,
+            "predicted_transition_count": 0,
+            "first_transition_time_MAE_s": null
+          }
+        }
+      },
+      "after": {
+        "ADE_m": 2.2832257747650146,
+        "occupancy_errors": 85,
+        "backward_progress_steps": 651,
+        "duration_MAE_s": 0.17222222685813904,
+        "events": {
+          "enter": {
+            "trajectories_with_true_transition": 9,
+            "trajectories_with_predicted_transition": 10,
+            "TP": 9,
+            "FP": 1,
+            "FN": 0,
+            "true_transition_count": 9,
+            "predicted_transition_count": 41,
+            "first_transition_time_MAE_s": 0.5222222208976746
+          },
+          "exit": {
+            "trajectories_with_true_transition": 0,
+            "trajectories_with_predicted_transition": 10,
+            "TP": 0,
+            "FP": 10,
+            "FN": 0,
+            "true_transition_count": 0,
+            "predicted_transition_count": 35,
+            "first_transition_time_MAE_s": null
+          }
+        }
+      },
+      "max_preclip": 5.564602375030518,
+      "clipped": 10
+    },
+    {
+      "seed": 27,
+      "mode": "forward_progress",
+      "before": {
+        "ADE_m": 6.461535453796387,
+        "occupancy_errors": 114,
+        "backward_progress_steps": 0,
+        "duration_MAE_s": 0.6333333849906921,
+        "events": {
+          "enter": {
+            "trajectories_with_true_transition": 9,
+            "trajectories_with_predicted_transition": 0,
+            "TP": 0,
+            "FP": 0,
+            "FN": 9,
+            "true_transition_count": 9,
+            "predicted_transition_count": 0,
+            "first_transition_time_MAE_s": null
+          },
+          "exit": {
+            "trajectories_with_true_transition": 0,
+            "trajectories_with_predicted_transition": 0,
+            "TP": 0,
+            "FP": 0,
+            "FN": 0,
+            "true_transition_count": 0,
+            "predicted_transition_count": 0,
+            "first_transition_time_MAE_s": null
+          }
+        }
+      },
+      "after": {
+        "ADE_m": 2.768409490585327,
+        "occupancy_errors": 76,
+        "backward_progress_steps": 0,
+        "duration_MAE_s": 0.2777777910232544,
+        "events": {
+          "enter": {
+            "trajectories_with_true_transition": 9,
+            "trajectories_with_predicted_transition": 8,
+            "TP": 7,
+            "FP": 1,
+            "FN": 2,
+            "true_transition_count": 9,
+            "predicted_transition_count": 8,
+            "first_transition_time_MAE_s": 0.5428571701049805
+          },
+          "exit": {
+            "trajectories_with_true_transition": 0,
+            "trajectories_with_predicted_transition": 3,
+            "TP": 0,
+            "FP": 3,
+            "FN": 0,
+            "true_transition_count": 0,
+            "predicted_transition_count": 3,
+            "first_transition_time_MAE_s": null
+          }
+        }
+      },
+      "max_preclip": 13.216241836547852,
+      "clipped": 15
+    }
+  ],
+  "formal_sc": false,
+  "training_allowed": false,
+  "online_allowed": false
+}

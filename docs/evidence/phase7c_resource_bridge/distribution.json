@@ -1,0 +1,156 @@
+{
+  "scope": "DECLARED_EXACT_GRID_PRETRAINING_DIAGNOSTIC_NOT_CONTINUOUS_DEADLINE",
+  "families": 160,
+  "validation_families": 32,
+  "validation_viable": 18,
+  "baseline": {
+    "AP": 0.5625,
+    "Brier": 0.25640869140625,
+    "D_MAE_ticks": 1.1111111640930176,
+    "D_overestimate": 0,
+    "D_max_overestimate": 0.0,
+    "grid_Brier": 0.11615929007530212,
+    "monotonic_violations": 0
+  },
+  "results": [
+    {
+      "seed": 7,
+      "mode": "independent",
+      "metric": {
+        "AP": 0.9392848972015639,
+        "Brier": 0.13567106425762177,
+        "D_MAE_ticks": 0.9223575592041016,
+        "D_overestimate": 6,
+        "D_max_overestimate": 1.6310858726501465,
+        "grid_Brier": 0.08901487290859222,
+        "monotonic_violations": 0
+      },
+      "max_preclip": 0.2910158932209015,
+      "clipped": 0
+    },
+    {
+      "seed": 7,
+      "mode": "distribution",
+      "metric": {
+        "AP": 0.9650445007062655,
+        "Brier": 0.10748784989118576,
+        "D_MAE_ticks": 0.8888888955116272,
+        "D_overestimate": 2,
+        "D_max_overestimate": 1.0,
+        "grid_Brier": 0.06364203989505768,
+        "monotonic_violations": 0
+      },
+      "max_preclip": 1.305803894996643,
+      "clipped": 0
+    },
+    {
+      "seed": 7,
+      "mode": "distribution_cdf",
+      "metric": {
+        "AP": 0.9650445007062655,
+        "Brier": 0.11155566573143005,
+        "D_MAE_ticks": 0.8888888955116272,
+        "D_overestimate": 2,
+        "D_max_overestimate": 1.0,
+        "grid_Brier": 0.06526370346546173,
+        "monotonic_violations": 0
+      },
+      "max_preclip": 1.4297574758529663,
+      "clipped": 0
+    },
+    {
+      "seed": 17,
+      "mode": "independent",
+      "metric": {
+        "AP": 0.9425917755084422,
+        "Brier": 0.14637717604637146,
+        "D_MAE_ticks": 0.8845250010490417,
+        "D_overestimate": 6,
+        "D_max_overestimate": 1.8154411315917969,
+        "grid_Brier": 0.08941926062107086,
+        "monotonic_violations": 0
+      },
+      "max_preclip": 0.31112805008888245,
+      "clipped": 0
+    },
+    {
+      "seed": 17,
+      "mode": "distribution",
+      "metric": {
+        "AP": 0.9785331725282707,
+        "Brier": 0.08903247863054276,
+        "D_MAE_ticks": 1.0,
+        "D_overestimate": 2,
+        "D_max_overestimate": 1.0,
+        "grid_Brier": 0.058479681611061096,
+        "monotonic_violations": 0
+      },
+      "max_preclip": 1.2606552839279175,
+      "clipped": 0
+    },
+    {
+      "seed": 17,
+      "mode": "distribution_cdf",
+      "metric": {
+        "AP": 0.9785331725282707,
+        "Brier": 0.0900522768497467,
+        "D_MAE_ticks": 1.0,
+        "D_overestimate": 2,
+        "D_max_overestimate": 1.0,
+        "grid_Brier": 0.0587831474840641,
+        "monotonic_violations": 0
+      },
+      "max_preclip": 1.431754231452942,
+      "clipped": 0
+    },
+    {
+      "seed": 27,
+      "mode": "independent",
+      "metric": {
+        "AP": 0.9399926851900537,
+        "Brier": 0.14870595932006836,
+        "D_MAE_ticks": 0.9056322574615479,
+        "D_overestimate": 4,
+        "D_max_overestimate": 1.1215534210205078,
+        "grid_Brier": 0.09615133702754974,
+        "monotonic_violations": 0
+      },
+      "max_preclip": 0.2828127145767212,
+      "clipped": 0
+    },
+    {
+      "seed": 27,
+      "mode": "distribution",
+      "metric": {
+        "AP": 0.9621396350563017,
+        "Brier": 0.11095120757818222,
+        "D_MAE_ticks": 1.0555555820465088,
+        "D_overestimate": 3,
+        "D_max_overestimate": 1.0,
+        "grid_Brier": 0.06509394943714142,
+        "monotonic_violations": 0
+      },
+      "max_preclip": 1.4132390022277832,
+      "clipped": 0
+    },
+    {
+      "seed": 27,
+      "mode": "distribution_cdf",
+      "metric": {
+        "AP": 0.9650445007062655,
+        "Brier": 0.10662007331848145,
+        "D_MAE_ticks": 0.9444444179534912,
+        "D_overestimate": 2,
+        "D_max_overestimate": 1.0,
+        "grid_Brier": 0.06366235017776489,
+        "monotonic_violations": 0
+      },
+      "max_preclip": 1.5468435287475586,
+      "clipped": 0
+    }
+  ],
+  "steps": 100,
+  "training_allowed": false,
+  "online_allowed": false,
+  "formal_sc": false
+}

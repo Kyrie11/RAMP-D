@@ -9,8 +9,12 @@ def audited_step(net,optimizer,terms,*,shared,routing='sum',clip=5.):
     if routing not in ('sum','protect_primary') or not math.isfinite(clip) or clip<=0:raise ValueError('routing')
     params=[p for p in net.parameters() if p.requires_grad];shared=list(shared);ids={id(p) for p in params}
     if len({id(p) for p in shared})!=len(shared) or any(id(p) not in ids for p in shared):raise ValueError('shared parameter roster')
+    opt_params=[p for g in optimizer.param_groups for p in g['params']]
+    opt_ids=[id(p) for p in opt_params]
+    if len(set(opt_ids))!=len(opt_ids) or set(opt_ids)!=ids:raise ValueError('optimizer must own exactly trainable network parameters')
     active=[(k,t.value) for k,t in terms.items() if t.value is not None];optimizer.zero_grad(set_to_none=True)
-    if not active or any(v.ndim or not torch.isfinite(v) for k,v in active):raise ValueError('invalid active loss')
+    if not active:return dict(pre_clip_norm=0.,clipped=False,shared_norms={},cosines={},active=[],primary=None,routing=routing,skipped_no_supervision=True)
+    if any(v.ndim or not torch.isfinite(v) or not v.requires_grad or terms[k].denominator<=0 for k,v in active):raise ValueError('invalid active loss')
     vec={};norm={}
     for k,l in active:
         g=torch.autograd.grad(l,shared,retain_graph=True,allow_unused=True) if shared else []

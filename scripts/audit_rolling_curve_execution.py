@@ -14,8 +14,12 @@ from replay_curved_execution import plant
 
 def run(a):
     s=json.loads((a.source/'summary.json').read_text());paths={p.name:p for p in a.source.glob('*.jsonl')}
-    if s['scope']!='DECLARED_CONTINUOUS_NUMERICAL_ROLLING_NOT_GENERAL_SC' or set(paths)!=set(s['hashes']) or any(hashlib.sha256(paths[k].read_bytes()).hexdigest()!=v for k,v in s['hashes'].items()):raise ValueError('rolling source binding')
-    defs={(fam,receipt):worlds for fam,receipt,worlds in scenarios(s['tasks'])}
+    if s['scope'] not in ('DECLARED_CONTINUOUS_NUMERICAL_ROLLING_NOT_GENERAL_SC','DECLARED_MULTI_RESOURCE_CONTINUOUS_ROLLING_NOT_GENERAL_SC') or set(paths)!=set(s['hashes']) or any(hashlib.sha256(paths[k].read_bytes()).hexdigest()!=v for k,v in s['hashes'].items()):raise ValueError('rolling source binding')
+    if s['scope']=='DECLARED_MULTI_RESOURCE_CONTINUOUS_ROLLING_NOT_GENERAL_SC':
+        from probe_continuous_resource_bridge import resource_scenarios
+        fixtures=resource_scenarios(s['tasks'])
+    else:fixtures=scenarios(s['tasks'])
+    defs={(fam,receipt):worlds for fam,receipt,worlds in fixtures}
     rootrows=list(map(json.loads,paths['roots.jsonl'].read_text().splitlines()));roots={(r['family'],r['receipt']):r for r in rootrows}
     if len(rootrows)!=len(roots) or set(roots)!=set(defs) or any(r['status'] not in ('UNKNOWN','CERTIFIED_RESTRICTED_SUFFIX') for r in roots.values()):raise ValueError('root roster')
     if sum(r['status']=='CERTIFIED_RESTRICTED_SUFFIX' for r in roots.values())!=s['verified'] or len(roots)-s['verified']!=s['unknown']:raise ValueError('root counts')

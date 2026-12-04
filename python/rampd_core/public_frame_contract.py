@@ -22,6 +22,7 @@ def update_declared_observation_support(support,relation,observation,*,channel_o
     label outside all hypotheses also leaves prior support for diagnostics;
     neither result authorizes any task policy.
     """
+    if isinstance(support,(str,bytes)):raise ValueError("support must be a roster")
     B=tuple(support)
     if not B or len(set(B))!=len(B) or set(relation)!=set(B) or any(not isinstance(labels,(set,frozenset,list,tuple)) or not labels for labels in relation.values()):raise ValueError('observation relation roster')
     if type(channel_observed)!=bool:raise ValueError('channel flag')
