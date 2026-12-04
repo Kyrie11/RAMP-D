@@ -1,0 +1,502 @@
+{
+  "reports": [
+    {
+      "seed": 17,
+      "initial_gaps_m": [
+        2.5134784798547187,
+        2.541167882895124
+      ],
+      "min_gap_m": 2.5,
+      "history_present": true,
+      "effect": {
+        "ego": {
+          "A_hit_bin": 16,
+          "B_hit_bin": 26,
+          "hit_delay_s": 1.0,
+          "hit_before_A_release": false,
+          "A_displacement_before_release_m": 0.0,
+          "B_minus_A_final_m": -7.510893082927254,
+          "max_abs_position_effect_m": 7.510893082927254,
+          "mean_abs_speed_effect_mps": 0.9272707509786723,
+          "A_entry_bin": 54,
+          "B_entry_bin": 64
+        },
+        "B": {
+          "A_hit_bin": 21,
+          "B_hit_bin": 31,
+          "hit_delay_s": 1.0,
+          "hit_before_A_release": false,
+          "A_displacement_before_release_m": 0.008007178985288022,
+          "B_minus_A_final_m": -7.217689006269069,
+          "max_abs_position_effect_m": 7.217689006269069,
+          "mean_abs_speed_effect_mps": 0.8910727168233382,
+          "A_entry_bin": 72,
+          "B_entry_bin": null
+        },
+        "C": {
+          "A_hit_bin": 26,
+          "B_hit_bin": 36,
+          "hit_delay_s": 1.0,
+          "hit_before_A_release": false,
+          "A_displacement_before_release_m": 0.02882089230060103,
+          "B_minus_A_final_m": -6.72458076579278,
+          "max_abs_position_effect_m": 6.72458076579278,
+          "mean_abs_speed_effect_mps": 0.8301951562707185,
+          "A_entry_bin": null,
+          "B_entry_bin": null
+        }
+      },
+      "collision_samples": {
+        "A": 0,
+        "AA": 0,
+        "B": 0
+      },
+      "scope": "SAMPLED_SIMULATOR_PAIR_REVIEW_ONLY",
+      "formal_sc": false,
+      "training_allowed": false
+    },
+    {
+      "seed": 27,
+      "initial_gaps_m": [
+        2.513630638163086,
+        2.541367271518162
+      ],
+      "min_gap_m": 2.5,
+      "history_present": true,
+      "effect": {
+        "ego": {
+          "A_hit_bin": 16,
+          "B_hit_bin": 26,
+          "hit_delay_s": 1.0,
+          "hit_before_A_release": false,
+          "A_displacement_before_release_m": 0.0,
+          "B_minus_A_final_m": -5.972547327709947,
+          "max_abs_position_effect_m": 5.972547327709947,
+          "mean_abs_speed_effect_mps": 0.7373515219394946,
+          "A_entry_bin": 58,
+          "B_entry_bin": 68
+        },
+        "B": {
+          "A_hit_bin": 21,
+          "B_hit_bin": 31,
+          "hit_delay_s": 1.0,
+          "hit_before_A_release": false,
+          "A_displacement_before_release_m": 0.0081158572204032,
+          "B_minus_A_final_m": -5.745854609605416,
+          "max_abs_position_effect_m": 5.745854609605416,
+          "mean_abs_speed_effect_mps": 0.7093647666179599,
+          "A_entry_bin": 79,
+          "B_entry_bin": null
+        },
+        "C": {
+          "A_hit_bin": 26,
+          "B_hit_bin": 36,
+          "hit_delay_s": 1.0,
+          "hit_before_A_release": false,
+          "A_displacement_before_release_m": 0.028989079875934465,
+          "B_minus_A_final_m": -5.398996494942466,
+          "max_abs_position_effect_m": 5.398996494942466,
+          "mean_abs_speed_effect_mps": 0.6665427771533953,
+          "A_entry_bin": null,
+          "B_entry_bin": null
+        }
+      },
+      "collision_samples": {
+        "A": 0,
+        "AA": 0,
+        "B": 0
+      },
+      "scope": "SAMPLED_SIMULATOR_PAIR_REVIEW_ONLY",
+      "formal_sc": false,
+      "training_allowed": false
+    },
+    {
+      "seed": 7,
+      "initial_gaps_m": [
+        2.5137030144607593,
+        2.540857607826524
+      ],
+      "min_gap_m": 2.5,
+      "history_present": true,
+      "effect": {
+        "ego": {
+          "A_hit_bin": 16,
+          "B_hit_bin": 27,
+          "hit_delay_s": 1.1,
+          "hit_before_A_release": false,
+          "A_displacement_before_release_m": 0.0,
+          "B_minus_A_final_m": -7.64977134258902,
+          "max_abs_position_effect_m": 7.64977134258902,
+          "mean_abs_speed_effect_mps": 0.9444162151344463,
+          "A_entry_bin": 55,
+          "B_entry_bin": 65
+        },
+        "B": {
+          "A_hit_bin": 21,
+          "B_hit_bin": 31,
+          "hit_delay_s": 1.0,
+          "hit_before_A_release": false,
+          "A_displacement_before_release_m": 0.008155494794351625,
+          "B_minus_A_final_m": -7.207058187505012,
+          "max_abs_position_effect_m": 7.207058187505012,
+          "mean_abs_speed_effect_mps": 0.889760270062356,
+          "A_entry_bin": 72,
+          "B_entry_bin": null
+        },
+        "C": {
+          "A_hit_bin": 26,
+          "B_hit_bin": 36,
+          "hit_delay_s": 1.0,
+          "hit_before_A_release": false,
+          "A_displacement_before_release_m": 0.02886983859868053,
+          "B_minus_A_final_m": -6.664631948551232,
+          "max_abs_position_effect_m": 6.664631948551232,
+          "mean_abs_speed_effect_mps": 0.822794067722372,
+          "A_entry_bin": null,
+          "B_entry_bin": null
+        }
+      },
+      "collision_samples": {
+        "A": 0,
+        "AA": 0,
+        "B": 0
+      },
+      "scope": "SAMPLED_SIMULATOR_PAIR_REVIEW_ONLY",
+      "formal_sc": false,
+      "training_allowed": false
+    },
+    {
+      "seed": 17,
+      "initial_gaps_m": [
+        2.649377398436684,
+        2.964569582783163
+      ],
+      "min_gap_m": 2.5,
+      "history_present": true,
+      "effect": {
+        "ego": {
+          "A_hit_bin": 16,
+          "B_hit_bin": 26,
+          "hit_delay_s": 1.0,
+          "hit_before_A_release": false,
+          "A_displacement_before_release_m": 0.0,
+          "B_minus_A_final_m": -7.510893082927254,
+          "max_abs_position_effect_m": 7.510893082927254,
+          "mean_abs_speed_effect_mps": 0.9272707509786723,
+          "A_entry_bin": 54,
+          "B_entry_bin": 64
+        },
+        "B": {
+          "A_hit_bin": 20,
+          "B_hit_bin": 30,
+          "hit_delay_s": 1.0,
+          "hit_before_A_release": false,
+          "A_displacement_before_release_m": 0.09521066672268574,
+          "B_minus_A_final_m": -7.216287468440086,
+          "max_abs_position_effect_m": 7.216287468440086,
+          "mean_abs_speed_effect_mps": 0.8908996874617432,
+          "A_entry_bin": 72,
+          "B_entry_bin": null
+        },
+        "C": {
+          "A_hit_bin": 19,
+          "B_hit_bin": 21,
+          "hit_delay_s": 0.2,
+          "hit_before_A_release": false,
+          "A_displacement_before_release_m": 0.333675051401201,
+          "B_minus_A_final_m": -6.720863836720241,
+          "max_abs_position_effect_m": 6.720863836720241,
+          "mean_abs_speed_effect_mps": 0.8297362761383014,
+          "A_entry_bin": null,
+          "B_entry_bin": null
+        }
+      },
+      "collision_samples": {
+        "A": 0,
+        "AA": 0,
+        "B": 0
+      },
+      "scope": "SAMPLED_SIMULATOR_PAIR_REVIEW_ONLY",
+      "formal_sc": false,
+      "training_allowed": false
+    },
+    {
+      "seed": 27,
+      "initial_gaps_m": [
+        2.6512528750749027,
+        2.9668747501836066
+      ],
+      "min_gap_m": 2.5,
+      "history_present": true,
+      "effect": {
+        "ego": {
+          "A_hit_bin": 16,
+          "B_hit_bin": 26,
+          "hit_delay_s": 1.0,
+          "hit_before_A_release": false,
+          "A_displacement_before_release_m": 0.0,
+          "B_minus_A_final_m": -5.972547327709947,
+          "max_abs_position_effect_m": 5.972547327709947,
+          "mean_abs_speed_effect_mps": 0.7373515219394946,
+          "A_entry_bin": 58,
+          "B_entry_bin": 68
+        },
+        "B": {
+          "A_hit_bin": 20,
+          "B_hit_bin": 30,
+          "hit_delay_s": 1.0,
+          "hit_before_A_release": false,
+          "A_displacement_before_release_m": 0.09654546867054847,
+          "B_minus_A_final_m": -5.745717427375823,
+          "max_abs_position_effect_m": 5.745717427375823,
+          "mean_abs_speed_effect_mps": 0.7093478305402207,
+          "A_entry_bin": 79,
+          "B_entry_bin": null
+        },
+        "C": {
+          "A_hit_bin": 18,
+          "B_hit_bin": 21,
+          "hit_delay_s": 0.30000000000000004,
+          "hit_before_A_release": false,
+          "A_displacement_before_release_m": 0.33564335772567233,
+          "B_minus_A_final_m": -5.397620316386828,
+          "max_abs_position_effect_m": 5.397620316386828,
+          "mean_abs_speed_effect_mps": 0.666372878566268,
+          "A_entry_bin": null,
+          "B_entry_bin": null
+        }
+      },
+      "collision_samples": {
+        "A": 0,
+        "AA": 0,
+        "B": 0
+      },
+      "scope": "SAMPLED_SIMULATOR_PAIR_REVIEW_ONLY",
+      "formal_sc": false,
+      "training_allowed": false
+    },
+    {
+      "seed": 7,
+      "initial_gaps_m": [
+        2.652106632630577,
+        2.9610740742668966
+      ],
+      "min_gap_m": 2.5,
+      "history_present": true,
+      "effect": {
+        "ego": {
+          "A_hit_bin": 16,
+          "B_hit_bin": 27,
+          "hit_delay_s": 1.1,
+          "hit_before_A_release": false,
+          "A_displacement_before_release_m": 0.0,
+          "B_minus_A_final_m": -7.64977134258902,
+          "max_abs_position_effect_m": 7.64977134258902,
+          "mean_abs_speed_effect_mps": 0.9444162151344463,
+          "A_entry_bin": 55,
+          "B_entry_bin": 65
+        },
+        "B": {
+          "A_hit_bin": 20,
+          "B_hit_bin": 30,
+          "hit_delay_s": 1.0,
+          "hit_before_A_release": false,
+          "A_displacement_before_release_m": 0.09701235558049603,
+          "B_minus_A_final_m": -7.206628594625485,
+          "max_abs_position_effect_m": 7.206628594625485,
+          "mean_abs_speed_effect_mps": 0.8897072339043776,
+          "A_entry_bin": 72,
+          "B_entry_bin": null
+        },
+        "C": {
+          "A_hit_bin": 18,
+          "B_hit_bin": 21,
+          "hit_delay_s": 0.30000000000000004,
+          "hit_before_A_release": false,
+          "A_displacement_before_release_m": 0.3343505224224401,
+          "B_minus_A_final_m": -6.663879166053022,
+          "max_abs_position_effect_m": 6.663879166053022,
+          "mean_abs_speed_effect_mps": 0.8227011316114877,
+          "A_entry_bin": null,
+          "B_entry_bin": null
+        }
+      },
+      "collision_samples": {
+        "A": 0,
+        "AA": 0,
+        "B": 0
+      },
+      "scope": "SAMPLED_SIMULATOR_PAIR_REVIEW_ONLY",
+      "formal_sc": false,
+      "training_allowed": false
+    },
+    {
+      "seed": 17,
+      "initial_gaps_m": [
+        3.179403333443112,
+        4.435032567752472
+      ],
+      "min_gap_m": 2.5,
+      "history_present": true,
+      "effect": {
+        "ego": {
+          "A_hit_bin": 16,
+          "B_hit_bin": 26,
+          "hit_delay_s": 1.0,
+          "hit_before_A_release": false,
+          "A_displacement_before_release_m": 0.0,
+          "B_minus_A_final_m": -7.510893082927254,
+          "max_abs_position_effect_m": 7.510893082927254,
+          "mean_abs_speed_effect_mps": 0.9272707509786723,
+          "A_entry_bin": 54,
+          "B_entry_bin": 64
+        },
+        "B": {
+          "A_hit_bin": 13,
+          "B_hit_bin": 14,
+          "hit_delay_s": 0.1,
+          "hit_before_A_release": false,
+          "A_displacement_before_release_m": 0.43314165467471355,
+          "B_minus_A_final_m": -7.2106830562102004,
+          "max_abs_position_effect_m": 7.2106830562102004,
+          "mean_abs_speed_effect_mps": 0.8902077847172984,
+          "A_entry_bin": 72,
+          "B_entry_bin": null
+        },
+        "C": {
+          "A_hit_bin": 4,
+          "B_hit_bin": 4,
+          "hit_delay_s": 0.0,
+          "hit_before_A_release": true,
+          "A_displacement_before_release_m": 1.3236064075420515,
+          "B_minus_A_final_m": -6.704704232700593,
+          "max_abs_position_effect_m": 6.704704232700593,
+          "mean_abs_speed_effect_mps": 0.8277412632963681,
+          "A_entry_bin": null,
+          "B_entry_bin": null
+        }
+      },
+      "collision_samples": {
+        "A": 0,
+        "AA": 0,
+        "B": 0
+      },
+      "scope": "SAMPLED_SIMULATOR_PAIR_REVIEW_ONLY",
+      "formal_sc": false,
+      "training_allowed": false
+    },
+    {
+      "seed": 27,
+      "initial_gaps_m": [
+        3.19526550095231,
+        4.419414817958383
+      ],
+      "min_gap_m": 2.5,
+      "history_present": true,
+      "effect": {
+        "ego": {
+          "A_hit_bin": 16,
+          "B_hit_bin": 26,
+          "hit_delay_s": 1.0,
+          "hit_before_A_release": false,
+          "A_displacement_before_release_m": 0.0,
+          "B_minus_A_final_m": -5.972547327709947,
+          "max_abs_position_effect_m": 5.972547327709947,
+          "mean_abs_speed_effect_mps": 0.7373515219394946,
+          "A_entry_bin": 58,
+          "B_entry_bin": 68
+        },
+        "B": {
+          "A_hit_bin": 13,
+          "B_hit_bin": 13,
+          "hit_delay_s": 0.0,
+          "hit_before_A_release": false,
+          "A_displacement_before_release_m": 0.44364857086130627,
+          "B_minus_A_final_m": -5.745142628416247,
+          "max_abs_position_effect_m": 5.745142628416247,
+          "mean_abs_speed_effect_mps": 0.7092768677057059,
+          "A_entry_bin": 79,
+          "B_entry_bin": null
+        },
+        "C": {
+          "A_hit_bin": 4,
+          "B_hit_bin": 4,
+          "hit_delay_s": 0.0,
+          "hit_before_A_release": true,
+          "A_displacement_before_release_m": 1.3184891378466617,
+          "B_minus_A_final_m": -5.391543940079039,
+          "max_abs_position_effect_m": 5.391543940079039,
+          "mean_abs_speed_effect_mps": 0.6656227086517285,
+          "A_entry_bin": null,
+          "B_entry_bin": null
+        }
+      },
+      "collision_samples": {
+        "A": 0,
+        "AA": 0,
+        "B": 0
+      },
+      "scope": "SAMPLED_SIMULATOR_PAIR_REVIEW_ONLY",
+      "formal_sc": false,
+      "training_allowed": false
+    },
+    {
+      "seed": 7,
+      "initial_gaps_m": [
+        3.190379665237586,
+        4.388914743242317
+      ],
+      "min_gap_m": 2.5,
+      "history_present": true,
+      "effect": {
+        "ego": {
+          "A_hit_bin": 16,
+          "B_hit_bin": 27,
+          "hit_delay_s": 1.1,
+          "hit_before_A_release": false,
+          "A_displacement_before_release_m": 0.0,
+          "B_minus_A_final_m": -7.64977134258902,
+          "max_abs_position_effect_m": 7.64977134258902,
+          "mean_abs_speed_effect_mps": 0.9444162151344463,
+          "A_entry_bin": 55,
+          "B_entry_bin": 65
+        },
+        "B": {
+          "A_hit_bin": 13,
+          "B_hit_bin": 13,
+          "hit_delay_s": 0.0,
+          "hit_before_A_release": false,
+          "A_displacement_before_release_m": 0.44022237109724927,
+          "B_minus_A_final_m": -7.2049261277810785,
+          "max_abs_position_effect_m": 7.2049261277810785,
+          "mean_abs_speed_effect_mps": 0.8894970528124727,
+          "A_entry_bin": 72,
+          "B_entry_bin": null
+        },
+        "C": {
+          "A_hit_bin": 4,
+          "B_hit_bin": 4,
+          "hit_delay_s": 0.0,
+          "hit_before_A_release": true,
+          "A_displacement_before_release_m": 1.3098567827610808,
+          "B_minus_A_final_m": -6.6582228252233335,
+          "max_abs_position_effect_m": 6.6582228252233335,
+          "mean_abs_speed_effect_mps": 0.822002817928803,
+          "A_entry_bin": null,
+          "B_entry_bin": null
+        }
+      },
+      "collision_samples": {
+        "A": 0,
+        "AA": 0,
+        "B": 0
+      },
+      "scope": "SAMPLED_SIMULATOR_PAIR_REVIEW_ONLY",
+      "formal_sc": false,
+      "training_allowed": false
+    }
+  ],
+  "labels_sha256": "b2c642290bf63cbd9d67de9de1255785f42f515cad96f5107c998309e5cb1f96",
+  "training_allowed": false,
+  "formal_sc": false
+}

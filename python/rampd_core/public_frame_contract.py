@@ -28,3 +28,22 @@ def update_declared_observation_support(support,relation,observation,*,channel_o
     if not channel_observed:return dict(status='UNKNOWN_CHANNEL',support=B)
     child=tuple(w for w in B if observation in relation[w])
     return dict(status='UPDATED_DECLARED_RELATION' if child else 'UNKNOWN_OUTSIDE_SUPPORT',support=child or B)
+
+
+def semantic_ray_hits(*,expected_frame,expected_time,frame,timestamp,raw,actor_ids,clock_tolerance=1e-5):
+    """CARLA 0.9.16 semantic ray-cast teacher: positive *sampled ray hit* only.
+    Raw format: 4 float32 + 2 uint32. Actor ids are offline teacher metadata.
+    No hit is not an occlusion, detector negative, or free-space certificate.
+    """
+    ids=tuple(actor_ids)
+    if not ids or len(set(ids))!=len(ids) or any(type(i)!=int or i<=0 or i>=2**32 for i in ids):raise ValueError('teacher actor roster')
+    if type(expected_frame)!=int or expected_frame<0 or not math.isfinite(expected_time) or not math.isfinite(clock_tolerance) or clock_tolerance<0:raise ValueError('teacher clock')
+    out=dict(frame=expected_frame,time_s=expected_time,measured_frame=frame,measured_timestamp_s=timestamp,scope='SIMULATOR_SAMPLED_RAY_HIT_POSITIVE_ONLY',detection=None,free_space=None,occlusion=None)
+    unknown={str(i):None for i in ids}
+    if raw is None or type(frame)!=int or frame!=expected_frame or not isinstance(timestamp,(int,float)) or not math.isfinite(timestamp) or abs(timestamp-expected_time)>clock_tolerance:return dict(out,status='UNKNOWN_FRAME',ray_hit=unknown,hit_counts=unknown,sha256=None)
+    dt=np.dtype([('x','<f4'),('y','<f4'),('z','<f4'),('cos','<f4'),('id','<u4'),('tag','<u4')])
+    if not isinstance(raw,bytes) or len(raw)%dt.itemsize:raise ValueError('semantic LiDAR format')
+    a=np.frombuffer(raw,dtype=dt)
+    if not all(np.isfinite(a[k]).all() for k in ('x','y','z','cos')):raise ValueError('nonfinite semantic measurement')
+    counts={str(i):int((a['id']==i).sum()) for i in ids}
+    return dict(out,status='ALIGNED_SEMANTIC_RAYS',ray_hit={i:True if v else None for i,v in counts.items()},hit_counts=counts,sha256=hashlib.sha256(raw).hexdigest())

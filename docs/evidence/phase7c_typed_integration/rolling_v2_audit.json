@@ -1,0 +1,19 @@
+{
+  "scope": "REPLAYED_EXECUTED_CONTINUOUS_SLABS_DECLARED_SUPPORT_ONLY",
+  "episodes": 10,
+  "cycles": 40,
+  "independent_world_slab_checks": 54,
+  "public_history_cells": 33,
+  "inherited_cycles": 10,
+  "source_hashes": {
+    "episodes.jsonl": "80e1e395fd9283a66147b9474a022688150e2f1098214a8ca1c1eea65fd40d5e",
+    "roots.jsonl": "5f6d1e98e072b4c46e2164aebbe751cd5f9ffd96196e2c1e179932ffc1d81a86",
+    "path_evidence.jsonl": "c637efd84fb65fed936d42d0af25f182f616d8f6e6e47202d39c213ecfbb6398"
+  },
+  "numeric_plant_replayed_cycles": 40,
+  "full_suffix_replays": 44,
+  "inheritance_identity_verified": true,
+  "formal_sc": false,
+  "online_allowed": false,
+  "training_allowed": false
+}

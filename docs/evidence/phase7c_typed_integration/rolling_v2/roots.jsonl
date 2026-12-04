@@ -1,0 +1,8 @@
+{"family": "curve_family_0", "receipt": 1, "status": "UNKNOWN", "margin": null, "cost": null, "calls": 14, "candidate_count": 7, "reverse_agreement": true}
+{"family": "curve_family_0", "receipt": 2, "status": "UNKNOWN", "margin": null, "cost": null, "calls": 14, "candidate_count": 7, "reverse_agreement": true}
+{"family": "curve_family_1", "receipt": 1, "status": "CERTIFIED_RESTRICTED_SUFFIX", "margin": 0.04032166312574614, "cost": 0.0128, "calls": 16, "candidate_count": 7, "reverse_agreement": true}
+{"family": "curve_family_1", "receipt": 2, "status": "UNKNOWN", "margin": null, "cost": null, "calls": 14, "candidate_count": 7, "reverse_agreement": true}
+{"family": "curve_family_2", "receipt": 1, "status": "CERTIFIED_RESTRICTED_SUFFIX", "margin": 0.15424593070903558, "cost": 0.0072, "calls": 16, "candidate_count": 7, "reverse_agreement": true}
+{"family": "curve_family_2", "receipt": 2, "status": "CERTIFIED_RESTRICTED_SUFFIX", "margin": 0.11193407744165129, "cost": 0.0, "calls": 16, "candidate_count": 7, "reverse_agreement": true}
+{"family": "curve_family_3", "receipt": 1, "status": "CERTIFIED_RESTRICTED_SUFFIX", "margin": 0.22697576550986032, "cost": 0.0072, "calls": 16, "candidate_count": 7, "reverse_agreement": true}
+{"family": "curve_family_3", "receipt": 2, "status": "CERTIFIED_RESTRICTED_SUFFIX", "margin": 0.17193407744165112, "cost": 0.0, "calls": 16, "candidate_count": 7, "reverse_agreement": true}

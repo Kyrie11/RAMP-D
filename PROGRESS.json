@@ -1061,6 +1061,20 @@
     "scoped_review_rows": 825,
     "status": "REVIEW_ONLY_NOT_FULL_SC_OR_TRAINING_AUTHORIZATION"
   },
+  "phase7c_typed_integration": {
+    "formal_sc": false,
+    "full_suffix_replays": 44,
+    "general_deferral_labels": 0,
+    "inherited_cycles": 10,
+    "native_prefix_bounds": 5,
+    "new_execution_identity_verified": true,
+    "numeric_cycles": 40,
+    "online_allowed": false,
+    "production_training_allowed": false,
+    "sensor_detection_labels": 0,
+    "status": "SCOPED_EIGHT_LOSS_SMOKE_AND_RESTRICTED_CONTINUOUS_REPLAY_NOT_PRODUCTION",
+    "typed_review_rows": 845
+  },
   "phase7c_world_integration": {
     "carla_town06_verified": false,
     "finite_tasks": 60,

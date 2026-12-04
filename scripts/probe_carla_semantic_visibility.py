@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Bounded static CARLA A/AA/B ray-hit teacher, NOT detector or free-space labels.
+No planner controls or real-world calibration. Actor truth is offline only.
+"""
+import argparse,fcntl,json,queue,sys,time
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'python'))
+from rampd_core.carla_map_identity import require_map
+from rampd_core.public_frame_contract import semantic_ray_hits
+from a60_carla_actor_trials import survey_sites,world_provenance
+
+def run(a):
+    if not a.confirm_isolated_world or not a.confirm_exclusive_tick or not 2<=a.steps<=20:raise ValueError('exclusive idle world required')
+    import carla
+    client=carla.Client(a.host,a.port);client.set_timeout(20.);world=client.get_world();require_map(world.get_map().name,a.expected_map)
+    if not client.get_server_version().startswith('0.9.16') or world.get_settings().synchronous_mode or any(x.type_id.startswith(('vehicle.','walker.','sensor.','controller.')) for x in world.get_actors()):raise RuntimeError('requires empty asynchronous CARLA 0.9.16')
+    pose,site=survey_sites(world,carla,exhaustive=False,require_start_identity=True)
+    if pose is None:raise RuntimeError('no eligible lane')
+    w=world.get_map().get_waypoint(pose.location);positions=[]
+    for d in (9.,18.):
+        nxt=w.next(d)
+        if len(nxt)!=1 or nxt[0].is_junction or nxt[0].road_id!=w.road_id or nxt[0].lane_id!=w.lane_id:raise RuntimeError('no unique straight target pose')
+        p=nxt[0].transform;p.location.z+=.3;positions.append(p)
+    a.output.mkdir(parents=True,exist_ok=False);original=world.get_settings();source=world_provenance(world);actors=[];sensor=None;cleanup=[];rows=[];status='INCOMPLETE'
+    def pose_json(t):return dict(x=t.location.x,y=t.location.y,z=t.location.z,pitch=t.rotation.pitch,yaw=t.rotation.yaw,roll=t.rotation.roll)
+    def spawn(bp,p):
+        x=world.try_spawn_actor(world.get_blueprint_library().find(bp),p)
+        if x is None:raise RuntimeError('spawn failed '+bp)
+        actors.append(x);x.set_simulate_physics(False);return x
+    q=queue.Queue();buf={}
+    try:
+        settings=world.get_settings();settings.synchronous_mode=True;settings.fixed_delta_seconds=.05;world.apply_settings(settings)
+        ego=spawn('vehicle.tesla.model3',pose);target=spawn('vehicle.tesla.model3',positions[1]);bp=world.get_blueprint_library().find('sensor.lidar.ray_cast_semantic')
+        for key,value in dict(sensor_tick='0.0',rotation_frequency='20',channels='32',range='40',points_per_second='64000').items():bp.set_attribute(key,value)
+        sensor=world.spawn_actor(bp,carla.Transform(carla.Location(z=2.2)),attach_to=ego);actors.append(sensor)
+        sensor.listen(lambda m:q.put((int(m.frame),float(m.timestamp),bytes(m.raw_data),pose_json(m.transform))))
+        for arm in ('A','AA','B'):
+            # B adds a stationary intervening actor; target/ego stay identical.
+            blocker=spawn('vehicle.carlamotors.carlacola',positions[0]) if arm=='B' else None
+            # One transition tick is not labelled; all captured ticks use current arm.
+            world.tick()
+            for j in range(a.steps):
+                tick=world.tick();snap=world.get_snapshot()
+                if tick!=snap.frame:raise RuntimeError('foreign tick')
+                item=buf.pop(tick,None);until=time.monotonic()+3
+                while item is None and time.monotonic()<until:
+                    try:x=q.get(timeout=max(.001,until-time.monotonic()))
+                    except queue.Empty:break
+                    if x[0]<tick:continue
+                    if x[0]>tick:buf[x[0]]=x;continue
+                    item=x
+                f,t,raw,transform=item if item is not None else (None,None,None,None)
+                r=semantic_ray_hits(expected_frame=tick,expected_time=snap.timestamp.elapsed_seconds,frame=f,timestamp=t,raw=raw,actor_ids=[target.id]+([blocker.id] if blocker else []));r.update(arm=arm,step=j,sensor_transform=transform)
+                if r['status']=='ALIGNED_SEMANTIC_RAYS':r['file']=f'semantic_{tick}.bin';(a.output/r['file']).write_bytes(raw)
+                # Target identity/pose is stored as offline teacher metadata, not public measurement features.
+                rows.append(dict(semantic_teacher_measurement=r,offline_teacher=dict(target_id=target.id,target_pose=pose_json(target.get_transform()),occluder_id=None if blocker is None else blocker.id,ego_pose=pose_json(ego.get_transform()))))
+        status='ALIGNED_STATIC_RAY_HIT_TEACHER' if all(r['semantic_teacher_measurement']['status']=='ALIGNED_SEMANTIC_RAYS' for r in rows) else 'UNKNOWN_FRAME'
+    finally:
+        if sensor is not None:
+            try:sensor.stop()
+            except Exception as e:cleanup.append(str(e))
+        for actor in reversed(actors):
+            try:
+                if not actor.destroy():cleanup.append('actor destroy returned false')
+            except Exception as e:cleanup.append(str(e))
+        try:world.apply_settings(original)
+        except Exception as e:cleanup.append(str(e))
+        # Semantic IDs and hit targets themselves are offline teacher outputs.
+        (a.output/'summary.json').write_text(json.dumps(dict(scope='STATIC_SEMANTIC_RAY_TEACHER_NOT_DETECTION',status=status,map=world.get_map().name,source=source,site=site,rows=rows,cleanup_errors=cleanup,formal_sc=False,training_allowed=False,online_allowed=False),indent=2,allow_nan=False))
+    if cleanup or status!='ALIGNED_STATIC_RAY_HIT_TEACHER':raise SystemExit(4)
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('--host',default='127.0.0.1');p.add_argument('--port',type=int,default=2000);p.add_argument('--expected-map',default='Town06_Opt');p.add_argument('--steps',type=int,default=8);p.add_argument('--confirm-isolated-world',action='store_true');p.add_argument('--confirm-exclusive-tick',action='store_true');p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+ with Path('/tmp/rampd_carla_a59_1_port_'+str(a.port)+'.lock').open('a+') as fd:
+    fcntl.flock(fd.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB);run(a)

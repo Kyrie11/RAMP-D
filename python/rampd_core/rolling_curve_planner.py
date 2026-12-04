@@ -25,7 +25,7 @@ def margins(report):
     return min(min(r['road_lower']/1.0,r['collision_lower']/1.0,1-r['friction_upper']) for r in rows)
 
 
-def select_verified(initial,worlds,support,time,receipt,paths,*,priority=(),epsilon=.01,max_checks=None):
+def select_verified(initial,worlds,support,time,receipt,paths,*,priority=(),cell_order=None,epsilon=.01,max_checks=None):
     """Enumerate declared suffix candidates, independent full support checks.
     Optimize certified component proxy then worst steering effort within tolerance.
     UNKNOWN cells are not negative labels. Unchecked candidates preclude a claim
@@ -35,49 +35,53 @@ def select_verified(initial,worlds,support,time,receipt,paths,*,priority=(),epsi
     if max_checks is not None and (type(max_checks)!=int or max_checks<0):raise ValueError('budget')
     paths=tuple(dict.fromkeys(tuple(tuple(float(v) for v in u) for u in p) for p in paths))
     if time>=receipt and len(support)!=1:raise ValueError('public observation must partition support')
-    if not paths:return dict(status='UNKNOWN',calls=0,records=[],exhausted=False,policy=None)
+    if not paths:return dict(status='UNKNOWN',calls=0,integration_calls=0,records=[],exhausted=False,policy=None)
     if any(len(p)!=4-time or any(len(u)!=2 or not all(math.isfinite(v) for v in u) for u in p) for p in paths):raise ValueError('suffix family')
     order=tuple(dict.fromkeys([w for w in priority if w in support]+list(support)))
-    if max_checks is not None and max_checks<=len(support):return dict(status='UNKNOWN',calls=0,records=[],exhausted=True,policy=None)
-    records=[];checked={};calls=0;generated={};exhausted=False
-    # Each policy assigns one sequence to each world; equality before the
-    # declared observation guarantees nonanticipativity, including all silence.
+    # A ranker may permute cells, never remove an allowed world or candidate.
+    default=[(w,p) for p in paths for w in order]
+    cells=default if cell_order is None else [(w,tuple(tuple(u) for u in p)) for w,p in cell_order]
+    if len(cells)!=len(default) or set(cells)!=set(default):raise ValueError('cell order must be a complete permutation')
+    if max_checks is not None and max_checks<=len(support):return dict(status='UNKNOWN',calls=0,integration_calls=0,records=[],exhausted=True,policy=None)
+    records=[];checked={};calls=0;generated={};exhausted=False;integration_calls=0
     common=max(0,receipt-time)
-    # Share each public prefix witness, including its exact byte identity.
     prefix_cache={():[]}
-    for path in paths:
+    def get_path(path):
+        nonlocal integration_calls
+        if path in generated:return generated[path]
         for j in range(1,len(path)+1):
             key=path[:j]
             if key in prefix_cache:continue
             prior=prefix_cache[key[:-1]]
             if prior is None:prefix_cache[key]=None;continue
+            integration_calls+=1
             try:prefix_cache[key]=prior+generate(prior[-1]['endpoint'] if prior else initial,[key[-1]])
             except ValueError:prefix_cache[key]=None
         generated[path]=prefix_cache[path]
-    for path in paths:
-        if generated[path] is None:continue
-        for w in order:
-            if max_checks is not None and calls>=max_checks-len(support):exhausted=True;break
-            r=verify_path(initial,generated[path],path,w,Q(time),True,world_override=worlds[w]);calls+=1
-            checked[w,path]=r
-            records.append(dict(world=w,path=path,initial=deepcopy(initial),world_definition=deepcopy(worlds[w]),allowed_support=list(support),verdict='PASS' if r['ok'] else 'FAIL' if r['endpoint_collision_proved'] else 'UNKNOWN',margin=margins(r) if r['ok'] else None,component_lower=dict(road=min(z['road_lower'] for z in r['rows']),collision=min(z['collision_lower'] for z in r['rows']),friction=1-max(z['friction_upper'] for z in r['rows'])) if r['ok'] else None))
-        if exhausted:break
+        return generated[path]
+    for w,path in cells:
+        if max_checks is not None and calls>=max_checks-len(support):exhausted=True;break
+        certs=get_path(path)
+        if certs is None:continue
+        r=verify_path(initial,certs,path,w,Q(time),True,world_override=worlds[w]);calls+=1
+        checked[w,path]=r
+        records.append(dict(world=w,path=path,initial=deepcopy(initial),world_definition=deepcopy(worlds[w]),allowed_support=list(support),verdict='PASS' if r['ok'] else 'FAIL' if r['endpoint_collision_proved'] else 'UNKNOWN',margin=margins(r) if r['ok'] else None,component_lower=dict(road=min(z['road_lower'] for z in r['rows']),collision=min(z['collision_lower'] for z in r['rows']),friction=1-max(z['friction_upper'] for z in r['rows'])) if r['ok'] else None))
     by_world={w:[p for p in paths if (w,p) in checked and checked[w,p]['ok']] for w in support}
     feasible=[]
     for ps in product(*(by_world[w] for w in support)):
         if any(p[:common]!=ps[0][:common] for p in ps):continue
         m=min(margins(checked[w,p]) for w,p in zip(support,ps));cost=max(sum(u[1]**2+u[0]**2 for u in p) for p in ps)
         feasible.append((m,cost,ps))
-    if not feasible:return dict(status='UNKNOWN',calls=calls,records=records,exhausted=exhausted,policy=None)
+    if not feasible:return dict(status='UNKNOWN',calls=calls,integration_calls=integration_calls,records=records,exhausted=exhausted,policy=None)
     best=max(m for m,_,_ in feasible);m,cost,ps=min((x for x in feasible if x[0]>=best-epsilon),key=lambda x:(x[1],-x[0],x[2]))
     # Replay against independent full roster; reserve budget for this separately.
-    if max_checks is not None and calls+len(support)>max_checks:return dict(status='UNKNOWN',calls=calls,records=records,exhausted=True,policy=None)
+    if max_checks is not None and calls+len(support)>max_checks:return dict(status='UNKNOWN',calls=calls,integration_calls=integration_calls,records=records,exhausted=True,policy=None)
     policy={};replay=[]
     for w,p in zip(support,ps):
         r=verify_path(initial,generated[p],p,w,Q(time),True,world_override=worlds[w]);calls+=1
         if not r['ok']:raise AssertionError('independent replay mismatch')
         replay.append(digest(r));policy[w]=dict(path=p,certificates=deepcopy(generated[p]))
-    return dict(status='CERTIFIED_RESTRICTED_SUFFIX',policy=policy,calls=calls,records=records,exhausted=exhausted,margin=m,best_certified_margin=best,cost=cost,scope='LEXICOGRAPHIC_CERTIFIED_CANDIDATE_PROXY_NOT_GLOBAL_OPTIMUM',replay=replay)
+    return dict(status='CERTIFIED_RESTRICTED_SUFFIX',policy=policy,calls=calls,integration_calls=integration_calls,records=records,exhausted=exhausted,margin=m,best_certified_margin=best,cost=cost,scope='LEXICOGRAPHIC_CERTIFIED_CANDIDATE_PROXY_NOT_GLOBAL_OPTIMUM',replay=replay)
 
 
 def context_identity(worlds,receipt):

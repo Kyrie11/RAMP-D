@@ -15,7 +15,7 @@ def _run(a):
     if any(x.type_id.startswith(('vehicle.','walker.','sensor.','controller.')) for x in world.get_actors()):raise RuntimeError('world not empty')
     pose,site=survey_sites(world,carla,exhaustive=False,require_start_identity=True)
     if pose is None:raise RuntimeError('no eligible site')
-    a.output.mkdir(parents=True,exist_ok=False);original=world.get_settings();before=world_provenance(world);actors=[];sensor=None;rows=[];q=queue.Queue();status='INCOMPLETE';cleanup=[]
+    a.output.mkdir(parents=True,exist_ok=False);original=world.get_settings();before=world_provenance(world);actors=[];sensor=None;rows=[];q=queue.Queue();buffer={};status='INCOMPLETE';cleanup=[]
     try:
         settings=world.get_settings();settings.synchronous_mode=True;settings.fixed_delta_seconds=.05;world.apply_settings(settings)
         ego=world.try_spawn_actor(world.get_blueprint_library().find('vehicle.tesla.model3'),pose)
@@ -27,12 +27,17 @@ def _run(a):
             tick=world.tick();snap=world.get_snapshot()
             if int(snap.frame)!=int(tick):raise RuntimeError('foreign tick or stale snapshot')
             frame=None;stamp=None;raw=None;until=time.monotonic()+3
-            while time.monotonic()<until:
+            if tick in buffer:frame,stamp,raw=buffer.pop(tick)
+            while raw is None and time.monotonic()<until:
                 try:f,t,b=q.get(timeout=max(.001,until-time.monotonic()))
                 except queue.Empty:break
                 if f<tick:continue
+                if f>tick:
+                    if f in buffer:raise RuntimeError('duplicate future frame')
+                    buffer[f]=(f,t,b);continue
                 frame,stamp,raw=f,t,b;break
             r=lidar_public_frame(expected_frame=int(tick),expected_time=float(snap.timestamp.elapsed_seconds),frame=frame,timestamp=stamp,raw=raw)
+            r.update(measured_frame=frame,measured_timestamp_s=stamp)
             if r['status']=='ALIGNED_RAW_MEASUREMENT':
                 name=f'lidar_{tick}.bin';(a.output/name).write_bytes(raw);r['file']=name
             rows.append(r)
@@ -47,7 +52,7 @@ def _run(a):
             except Exception as e:cleanup.append(str(e))
         try:world.apply_settings(original)
         except Exception as e:cleanup.append(str(e))
-        r=dict(scope='STATIONARY_CARLA_RAW_LIDAR_NO_DETECTION_OR_REAL_WORLD_CALIBRATION',status=status,map=world.get_map().name,source=before,site=site,rows=rows,cleanup_errors=cleanup,observation_detection_labels=0,formal_sc=False,training_allowed=False,online_allowed=False)
+        r=dict(scope='STATIONARY_CARLA_RAW_LIDAR_NO_DETECTION_OR_REAL_WORLD_CALIBRATION',status=status,map=world.get_map().name,source=before,site=site,sensor_contract=dict(relative_mount_xyz_m=[0.,0.,2.2],channels=16,range_m=40,rotation_hz=20,points_per_second=32000,fixed_delta_s=.05),rows=rows,cleanup_errors=cleanup,observation_detection_labels=0,formal_sc=False,training_allowed=False,online_allowed=False)
         (a.output/'summary.json').write_text(json.dumps(r,indent=2,allow_nan=False));print(status,len(rows),cleanup)
     if cleanup or status!='RAW_SENSOR_CLOCK_SMOKE_PASS':raise SystemExit(4)
 def run(a):
