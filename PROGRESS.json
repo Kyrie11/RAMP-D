@@ -1039,6 +1039,20 @@
     "status": "LOCAL_PYTHON_AND_DECLARED_NATIVE_EVIDENCE_PASS_REAL_INTEGRATION_PENDING",
     "training_allowed": false
   },
+  "phase7c_resource_training": {
+    "formal_sc": false,
+    "full_sc_labels": 0,
+    "general_continuous_deferral_labels": 0,
+    "gradient_runs": 6,
+    "native_recompiled": false,
+    "online_allowed": false,
+    "production_training_allowed": false,
+    "protocol_families": 48,
+    "resource_episodes": 212,
+    "resource_families": 96,
+    "semantic_frames": 24,
+    "status": "SCOPED_MULTI_RESOURCE_GRID_AND_GRADIENT_REVIEW"
+  },
   "phase7c_rolling_planner": {
     "actuated_world_ticks": 480,
     "carla_specialized_passed_with_uploaded_native": 8,

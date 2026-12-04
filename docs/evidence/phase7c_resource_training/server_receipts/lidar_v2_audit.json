@@ -1,0 +1,16 @@
+{
+  "scope": "RAW_SENSOR_BYTE_AND_RECORDED_CLOCK_AUDIT_NOT_DETECTION",
+  "frames": 12,
+  "aligned_bytes": 12,
+  "independently_checkable_measured_clock_frames": 12,
+  "legacy_expected_clock_only": 0,
+  "points": 9230,
+  "min_points": 747,
+  "max_points": 791,
+  "detection_labels": 0,
+  "free_space_labels": 0,
+  "summary_sha256": "86940fe83596fb9405e01f5ea41b5ee4587557a70bfd1abfc947fa93bb7d49d3",
+  "formal_sc": false,
+  "training_allowed": false,
+  "online_allowed": false
+}

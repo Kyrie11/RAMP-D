@@ -1,0 +1,2467 @@
+{
+  "scope": "ALL_EIGHT_SCOPED_LOSS_PLUMBING_NOT_PRODUCTION_REA",
+  "source_sha256": "f320e9acca428ef0fffbe151eff99f9966cfa7e2a7b0a2e006f4a45050f4c020",
+  "results": {
+    "simulator_shared_motion": {
+      "before": {
+        "joint": {
+          "loss": 11.880120277404785,
+          "denominator": 2880,
+          "semantic": "SHARED_WORLD_TRAJECTORY_DENSITY"
+        },
+        "occupancy": {
+          "loss": 1.8125054836273193,
+          "denominator": 2880,
+          "semantic": "SAMPLED_ACTOR_CONTACT_ONLY"
+        },
+        "causal": {
+          "loss": 3.4528391361236572,
+          "denominator": 960,
+          "semantic": "MATCHED_RESPONSE_DELTA_ONLY"
+        }
+      },
+      "after": {
+        "joint": {
+          "loss": 4.0284953117370605,
+          "denominator": 2880,
+          "semantic": "SHARED_WORLD_TRAJECTORY_DENSITY"
+        },
+        "occupancy": {
+          "loss": 0.20191819965839386,
+          "denominator": 2880,
+          "semantic": "SAMPLED_ACTOR_CONTACT_ONLY"
+        },
+        "causal": {
+          "loss": 1.9118702411651611,
+          "denominator": 960,
+          "semantic": "MATCHED_RESPONSE_DELTA_ONLY"
+        }
+      },
+      "updates": 25,
+      "gradient_norm_first": 2.9139292240142822,
+      "gradient_norm_last": 4.622158527374268,
+      "gradient_norm_max": 4.72145414352417,
+      "clipped_updates": 0,
+      "nonzero_gradient_updates": 25,
+      "shared_gradient_pairs": {
+        "joint|occupancy": {
+          "samples": 25,
+          "negative": 3,
+          "mean": 0.22831902370322496
+        },
+        "joint|causal": {
+          "samples": 25,
+          "negative": 14,
+          "mean": -0.008564365771599114
+        },
+        "occupancy|causal": {
+          "samples": 25,
+          "negative": 7,
+          "mean": 0.012086020708084106
+        }
+      },
+      "routing": "protect_primary",
+      "gradient_trace": [
+        {
+          "pre_clip_norm": 2.9139292240142822,
+          "clipped": false,
+          "shared_norms": {
+            "joint": 2.4026505947113037,
+            "occupancy": 0.6210541129112244,
+            "causal": 1.124363660812378
+          },
+          "cosines": {
+            "joint|occupancy": 0.43409597873687744,
+            "joint|causal": -0.04268921539187431,
+            "occupancy|causal": -0.1795080155134201
+          },
+          "active": [
+            "joint",
+            "occupancy",
+            "causal"
+          ],
+          "primary": "joint",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 2.4054079055786133,
+          "clipped": false,
+          "shared_norms": {
+            "joint": 1.9042552709579468,
+            "occupancy": 0.6121519804000854,
+            "causal": 1.012987494468689
+          },
+          "cosines": {
+            "joint|occupancy": 0.40192335844039917,
+            "joint|causal": -0.0999288484454155,
+            "occupancy|causal": -0.17552916705608368
+          },
+          "active": [
+            "joint",
+            "occupancy",
+            "causal"
+          ],
+          "primary": "joint",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 2.3416354656219482,
+          "clipped": false,
+          "shared_norms": {
+            "joint": 1.82789945602417,
+            "occupancy": 0.6610458493232727,
+            "causal": 0.9382279515266418
+          },
+          "cosines": {
+            "joint|occupancy": 0.39777055382728577,
+            "joint|causal": -0.07579180598258972,
+            "occupancy|causal": -0.13609306514263153
+          },
+          "active": [
+            "joint",
+            "occupancy",
+            "causal"
+          ],
+          "primary": "joint",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 2.5614986419677734,
+          "clipped": false,
+          "shared_norms": {
+            "joint": 1.991852045059204,
+            "occupancy": 0.7421777248382568,
+            "causal": 0.9361410737037659
+          },
+          "cosines": {
+            "joint|occupancy": 0.42248696088790894,
+            "joint|causal": -0.04463423416018486,
+            "occupancy|causal": -0.07698839157819748
+          },
+          "active": [
+            "joint",
+            "occupancy",
+            "causal"
+          ],
+          "primary": "joint",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 2.7636194229125977,
+          "clipped": false,
+          "shared_norms": {
+            "joint": 2.0795063972473145,
+            "occupancy": 0.8427183032035828,
+            "causal": 1.007027268409729
+          },
+          "cosines": {
+            "joint|occupancy": 0.47174257040023804,
+            "joint|causal": -0.025082994252443314,
+            "occupancy|causal": -0.04941908270120621
+          },
+          "active": [
+            "joint",
+            "occupancy",
+            "causal"
+          ],
+          "primary": "joint",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 2.938849925994873,
+          "clipped": false,
+          "shared_norms": {
+            "joint": 2.323075294494629,
+            "occupancy": 0.9556687474250793,
+            "causal": 0.9516922235488892
+          },
+          "cosines": {
+            "joint|occupancy": 0.31613749265670776,
+            "joint|causal": 0.002498453017324209,
+            "occupancy|causal": 0.003489237278699875
+          },
+          "active": [
+            "joint",
+            "occupancy",
+            "causal"
+          ],
+          "primary": "joint",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 3.3839728832244873,
+          "clipped": false,
+          "shared_norms": {
+            "joint": 2.6911797523498535,
+            "occupancy": 1.0660994052886963,
+            "causal": 0.8782963156700134
+          },
+          "cosines": {
+            "joint|occupancy": 0.3935411274433136,
+            "joint|causal": -0.0024542512837797403,
+            "occupancy|causal": 0.021843329071998596
+          },
+          "active": [
+            "joint",
+            "occupancy",
+            "causal"
+          ],
+          "primary": "joint",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 3.4589970111846924,
+          "clipped": false,
+          "shared_norms": {
+            "joint": 2.728635311126709,
+            "occupancy": 1.165656566619873,
+            "causal": 0.849364697933197
+          },
+          "cosines": {
+            "joint|occupancy": 0.3733866810798645,
+            "joint|causal": -0.004535246640443802,
+            "occupancy|causal": 0.030539268627762794
+          },
+          "active": [
+            "joint",
+            "occupancy",
+            "causal"
+          ],
+          "primary": "joint",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 3.578436851501465,
+          "clipped": false,
+          "shared_norms": {
+            "joint": 2.9516501426696777,
+            "occupancy": 1.2228598594665527,
+            "causal": 0.9326146245002747
+          },
+          "cosines": {
+            "joint|occupancy": 0.22714810073375702,
+            "joint|causal": -0.023712150752544403,
+            "occupancy|causal": 0.03343184292316437
+          },
+          "active": [
+            "joint",
+            "occupancy",
+            "causal"
+          ],
+          "primary": "joint",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 3.8535685539245605,
+          "clipped": false,
+          "shared_norms": {
+            "joint": 3.3545377254486084,
+            "occupancy": 1.244593620300293,
+            "causal": 0.9277046322822571
+          },
+          "cosines": {
+            "joint|occupancy": 0.13426029682159424,
+            "joint|causal": -0.010462031699717045,
+            "occupancy|causal": 0.027360940352082253
+          },
+          "active": [
+            "joint",
+            "occupancy",
+            "causal"
+          ],
+          "primary": "joint",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 4.128814220428467,
+          "clipped": false,
+          "shared_norms": {
+            "joint": 3.8065290451049805,
+            "occupancy": 1.2740932703018188,
+            "causal": 0.934623122215271
+          },
+          "cosines": {
+            "joint|occupancy": -0.03596274182200432,
+            "joint|causal": -0.02568475529551506,
+            "occupancy|causal": 0.027491826564073563
+          },
+          "active": [
+            "joint",
+            "occupancy",
+            "causal"
+          ],
+          "primary": "joint",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 4.413119316101074,
+          "clipped": false,
+          "shared_norms": {
+            "joint": 4.078783988952637,
+            "occupancy": 1.3283778429031372,
+            "causal": 0.9799296855926514
+          },
+          "cosines": {
+            "joint|occupancy": -0.059320688247680664,
+            "joint|causal": -0.03936201333999634,
+            "occupancy|causal": 0.04920006915926933
+          },
+          "active": [
+            "joint",
+            "occupancy",
+            "causal"
+          ],
+          "primary": "joint",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 4.462754249572754,
+          "clipped": false,
+          "shared_norms": {
+            "joint": 4.109337329864502,
+            "occupancy": 1.3520970344543457,
+            "causal": 1.0245797634124756
+          },
+          "cosines": {
+            "joint|occupancy": -0.007146887946873903,
+            "joint|causal": -0.01477094367146492,
+            "occupancy|causal": 0.05494404211640358
+          },
+          "active": [
+            "joint",
+            "occupancy",
+            "causal"
+          ],
+          "primary": "joint",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 4.52940559387207,
+          "clipped": false,
+          "shared_norms": {
+            "joint": 4.18065071105957,
+            "occupancy": 1.311427116394043,
+            "causal": 1.056427240371704
+          },
+          "cosines": {
+            "joint|occupancy": 0.0008960167178884149,
+            "joint|causal": -0.016565416008234024,
+            "occupancy|causal": 0.0693713128566742
+          },
+          "active": [
+            "joint",
+            "occupancy",
+            "causal"
+          ],
+          "primary": "joint",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 4.56443452835083,
+          "clipped": false,
+          "shared_norms": {
+            "joint": 4.161718845367432,
+            "occupancy": 1.2629828453063965,
+            "causal": 1.1741807460784912
+          },
+          "cosines": {
+            "joint|occupancy": 0.030765468254685402,
+            "joint|causal": 0.0012221985962241888,
+            "occupancy|causal": 0.06911494582891464
+          },
+          "active": [
+            "joint",
+            "occupancy",
+            "causal"
+          ],
+          "primary": "joint",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 4.72145414352417,
+          "clipped": false,
+          "shared_norms": {
+            "joint": 4.2727789878845215,
+            "occupancy": 1.200109601020813,
+            "causal": 1.2811895608901978
+          },
+          "cosines": {
+            "joint|occupancy": 0.038422469049692154,
+            "joint|causal": 0.02900591678917408,
+            "occupancy|causal": 0.07874754071235657
+          },
+          "active": [
+            "joint",
+            "occupancy",
+            "causal"
+          ],
+          "primary": "joint",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 4.367532730102539,
+          "clipped": false,
+          "shared_norms": {
+            "joint": 3.8111636638641357,
+            "occupancy": 1.1617205142974854,
+            "causal": 1.3351936340332031
+          },
+          "cosines": {
+            "joint|occupancy": 0.10599718242883682,
+            "joint|causal": 0.020085742697119713,
+            "occupancy|causal": 0.08865098655223846
+          },
+          "active": [
+            "joint",
+            "occupancy",
+            "causal"
+          ],
+          "primary": "joint",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 4.350346565246582,
+          "clipped": false,
+          "shared_norms": {
+            "joint": 3.6303014755249023,
+            "occupancy": 1.1397035121917725,
+            "causal": 1.4093135595321655
+          },
+          "cosines": {
+            "joint|occupancy": 0.22391164302825928,
+            "joint|causal": 0.02779475413262844,
+            "occupancy|causal": 0.1008799746632576
+          },
+          "active": [
+            "joint",
+            "occupancy",
+            "causal"
+          ],
+          "primary": "joint",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 4.561286449432373,
+          "clipped": false,
+          "shared_norms": {
+            "joint": 3.644038677215576,
+            "occupancy": 1.1048226356506348,
+            "causal": 1.5497430562973022
+          },
+          "cosines": {
+            "joint|occupancy": 0.4171186685562134,
+            "joint|causal": 0.014275619760155678,
+            "occupancy|causal": 0.11216247081756592
+          },
+          "active": [
+            "joint",
+            "occupancy",
+            "causal"
+          ],
+          "primary": "joint",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 4.66154146194458,
+          "clipped": false,
+          "shared_norms": {
+            "joint": 3.7589926719665527,
+            "occupancy": 1.0360605716705322,
+            "causal": 1.6710394620895386
+          },
+          "cosines": {
+            "joint|occupancy": 0.43068116903305054,
+            "joint|causal": -0.008989216759800911,
+            "occupancy|causal": 0.10579854249954224
+          },
+          "active": [
+            "joint",
+            "occupancy",
+            "causal"
+          ],
+          "primary": "joint",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 4.439335823059082,
+          "clipped": false,
+          "shared_norms": {
+            "joint": 3.600982666015625,
+            "occupancy": 0.9339904189109802,
+            "causal": 1.7980327606201172
+          },
+          "cosines": {
+            "joint|occupancy": 0.3457053005695343,
+            "joint|causal": 0.0009275299962610006,
+            "occupancy|causal": 0.08871020376682281
+          },
+          "active": [
+            "joint",
+            "occupancy",
+            "causal"
+          ],
+          "primary": "joint",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 4.383566379547119,
+          "clipped": false,
+          "shared_norms": {
+            "joint": 3.62284779548645,
+            "occupancy": 0.8350570797920227,
+            "causal": 1.9307620525360107
+          },
+          "cosines": {
+            "joint|occupancy": 0.21340344846248627,
+            "joint|causal": 0.014369127340614796,
+            "occupancy|causal": 0.05372423306107521
+          },
+          "active": [
+            "joint",
+            "occupancy",
+            "causal"
+          ],
+          "primary": "joint",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 4.542636871337891,
+          "clipped": false,
+          "shared_norms": {
+            "joint": 3.7906317710876465,
+            "occupancy": 0.7802327871322632,
+            "causal": 2.130199432373047
+          },
+          "cosines": {
+            "joint|occupancy": 0.18154801428318024,
+            "joint|causal": 0.0011522324057295918,
+            "occupancy|causal": 0.00832129642367363
+          },
+          "active": [
+            "joint",
+            "occupancy",
+            "causal"
+          ],
+          "primary": "joint",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 4.660939693450928,
+          "clipped": false,
+          "shared_norms": {
+            "joint": 3.7457103729248047,
+            "occupancy": 0.7556295990943909,
+            "causal": 2.289597511291504
+          },
+          "cosines": {
+            "joint|occupancy": 0.1382083147764206,
+            "joint|causal": 0.07150036841630936,
+            "occupancy|causal": -0.03698725625872612
+          },
+          "active": [
+            "joint",
+            "occupancy",
+            "causal"
+          ],
+          "primary": "joint",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 4.622158527374268,
+          "clipped": false,
+          "shared_norms": {
+            "joint": 3.716919183731079,
+            "occupancy": 0.7376160025596619,
+            "causal": 2.439699411392212
+          },
+          "cosines": {
+            "joint|occupancy": 0.11125509440898895,
+            "joint|causal": 0.037722036242485046,
+            "occupancy|causal": -0.06710656732320786
+          },
+          "active": [
+            "joint",
+            "occupancy",
+            "causal"
+          ],
+          "primary": "joint",
+          "routing": "protect_primary"
+        }
+      ],
+      "heldout": {
+        "joint": {
+          "loss": 4.05023717880249,
+          "denominator": 1440,
+          "semantic": "SHARED_WORLD_TRAJECTORY_DENSITY"
+        },
+        "occupancy": {
+          "loss": 0.2700226604938507,
+          "denominator": 1440,
+          "semantic": "SAMPLED_ACTOR_CONTACT_ONLY"
+        },
+        "causal": {
+          "loss": 1.5229604244232178,
+          "denominator": 480,
+          "semantic": "MATCHED_RESPONSE_DELTA_ONLY"
+        }
+      },
+      "resource_before": {
+        "ADE_m": 9.251171112060547,
+        "sampled_contact_errors": 114,
+        "sampled_contact_known": 1440,
+        "events": {
+          "enter": {
+            "known_complete": 18,
+            "true_events": 9,
+            "pred_events": 0,
+            "TP": 0,
+            "FP": 0,
+            "FN": 9,
+            "matched_time_MAE_s": null
+          },
+          "exit": {
+            "known_complete": 18,
+            "true_events": 0,
+            "pred_events": 0,
+            "TP": 0,
+            "FP": 0,
+            "FN": 0,
+            "matched_time_MAE_s": null
+          }
+        }
+      },
+      "resource_after": {
+        "ADE_m": 2.212360143661499,
+        "sampled_contact_errors": 89,
+        "sampled_contact_known": 1440,
+        "events": {
+          "enter": {
+            "known_complete": 18,
+            "true_events": 9,
+            "pred_events": 12,
+            "TP": 9,
+            "FP": 3,
+            "FN": 0,
+            "matched_time_MAE_s": 0.5333333611488342
+          },
+          "exit": {
+            "known_complete": 18,
+            "true_events": 0,
+            "pred_events": 11,
+            "TP": 0,
+            "FP": 11,
+            "FN": 0,
+            "matched_time_MAE_s": null
+          }
+        }
+      },
+      "families": {
+        "train": 2,
+        "validation": 1
+      },
+      "note": "one-mode diagnostic only, not FactualJointModel or real drivers"
+    },
+    "declared_protocol": {
+      "before": {
+        "event": {
+          "loss": 1.4587453603744507,
+          "denominator": 464,
+          "semantic": "FIRST_SAMPLED_MARK_OR_SURVIVAL"
+        },
+        "observation": {
+          "loss": 1.4678068161010742,
+          "denominator": 1856,
+          "semantic": "FIRST_SAMPLED_MARK_OR_SURVIVAL"
+        }
+      },
+      "after": {
+        "event": {
+          "loss": 0.4223242402076721,
+          "denominator": 464,
+          "semantic": "FIRST_SAMPLED_MARK_OR_SURVIVAL"
+        },
+        "observation": {
+          "loss": 0.6290569305419922,
+          "denominator": 1856,
+          "semantic": "FIRST_SAMPLED_MARK_OR_SURVIVAL"
+        }
+      },
+      "updates": 25,
+      "gradient_norm_first": 1.4976836442947388,
+      "gradient_norm_last": 0.6449968814849854,
+      "gradient_norm_max": 1.4976836442947388,
+      "clipped_updates": 0,
+      "nonzero_gradient_updates": 25,
+      "shared_gradient_pairs": {
+        "event|observation": {
+          "samples": 25,
+          "negative": 0,
+          "mean": 0.5786997091770172
+        }
+      },
+      "routing": "protect_primary",
+      "gradient_trace": [
+        {
+          "pre_clip_norm": 1.4976836442947388,
+          "clipped": false,
+          "shared_norms": {
+            "event": 0.7974929213523865,
+            "observation": 0.382293701171875
+          },
+          "cosines": {
+            "event|observation": 0.3484356701374054
+          },
+          "active": [
+            "event",
+            "observation"
+          ],
+          "primary": "event",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 1.4665464162826538,
+          "clipped": false,
+          "shared_norms": {
+            "event": 0.7849913239479065,
+            "observation": 0.3754563331604004
+          },
+          "cosines": {
+            "event|observation": 0.3541899025440216
+          },
+          "active": [
+            "event",
+            "observation"
+          ],
+          "primary": "event",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 1.4450503587722778,
+          "clipped": false,
+          "shared_norms": {
+            "event": 0.7747449278831482,
+            "observation": 0.37163037061691284
+          },
+          "cosines": {
+            "event|observation": 0.36547932028770447
+          },
+          "active": [
+            "event",
+            "observation"
+          ],
+          "primary": "event",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 1.4312283992767334,
+          "clipped": false,
+          "shared_norms": {
+            "event": 0.7659500241279602,
+            "observation": 0.370436429977417
+          },
+          "cosines": {
+            "event|observation": 0.38189181685447693
+          },
+          "active": [
+            "event",
+            "observation"
+          ],
+          "primary": "event",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 1.4232538938522339,
+          "clipped": false,
+          "shared_norms": {
+            "event": 0.7579583525657654,
+            "observation": 0.371480792760849
+          },
+          "cosines": {
+            "event|observation": 0.4022234082221985
+          },
+          "active": [
+            "event",
+            "observation"
+          ],
+          "primary": "event",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 1.4193257093429565,
+          "clipped": false,
+          "shared_norms": {
+            "event": 0.7501348257064819,
+            "observation": 0.37444671988487244
+          },
+          "cosines": {
+            "event|observation": 0.42528846859931946
+          },
+          "active": [
+            "event",
+            "observation"
+          ],
+          "primary": "event",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 1.4177037477493286,
+          "clipped": false,
+          "shared_norms": {
+            "event": 0.7418382167816162,
+            "observation": 0.3790087401866913
+          },
+          "cosines": {
+            "event|observation": 0.4501437246799469
+          },
+          "active": [
+            "event",
+            "observation"
+          ],
+          "primary": "event",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 1.4166902303695679,
+          "clipped": false,
+          "shared_norms": {
+            "event": 0.7324303984642029,
+            "observation": 0.3847939074039459
+          },
+          "cosines": {
+            "event|observation": 0.4760763943195343
+          },
+          "active": [
+            "event",
+            "observation"
+          ],
+          "primary": "event",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 1.414648175239563,
+          "clipped": false,
+          "shared_norms": {
+            "event": 0.721275269985199,
+            "observation": 0.3914026618003845
+          },
+          "cosines": {
+            "event|observation": 0.5025275945663452
+          },
+          "active": [
+            "event",
+            "observation"
+          ],
+          "primary": "event",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 1.4100615978240967,
+          "clipped": false,
+          "shared_norms": {
+            "event": 0.7077739238739014,
+            "observation": 0.3984310030937195
+          },
+          "cosines": {
+            "event|observation": 0.5290369391441345
+          },
+          "active": [
+            "event",
+            "observation"
+          ],
+          "primary": "event",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 1.4015858173370361,
+          "clipped": false,
+          "shared_norms": {
+            "event": 0.6914100050926208,
+            "observation": 0.405475914478302
+          },
+          "cosines": {
+            "event|observation": 0.5552297234535217
+          },
+          "active": [
+            "event",
+            "observation"
+          ],
+          "primary": "event",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 1.3880717754364014,
+          "clipped": false,
+          "shared_norms": {
+            "event": 0.6717807650566101,
+            "observation": 0.41213035583496094
+          },
+          "cosines": {
+            "event|observation": 0.5808206796646118
+          },
+          "active": [
+            "event",
+            "observation"
+          ],
+          "primary": "event",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 1.3685719966888428,
+          "clipped": false,
+          "shared_norms": {
+            "event": 0.648611843585968,
+            "observation": 0.41798314452171326
+          },
+          "cosines": {
+            "event|observation": 0.6055940985679626
+          },
+          "active": [
+            "event",
+            "observation"
+          ],
+          "primary": "event",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 1.3423506021499634,
+          "clipped": false,
+          "shared_norms": {
+            "event": 0.6217657327651978,
+            "observation": 0.42262905836105347
+          },
+          "cosines": {
+            "event|observation": 0.6293660998344421
+          },
+          "active": [
+            "event",
+            "observation"
+          ],
+          "primary": "event",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 1.3088977336883545,
+          "clipped": false,
+          "shared_norms": {
+            "event": 0.5912503004074097,
+            "observation": 0.42567935585975647
+          },
+          "cosines": {
+            "event|observation": 0.651947021484375
+          },
+          "active": [
+            "event",
+            "observation"
+          ],
+          "primary": "event",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 1.2679499387741089,
+          "clipped": false,
+          "shared_norms": {
+            "event": 0.55722975730896,
+            "observation": 0.426768958568573
+          },
+          "cosines": {
+            "event|observation": 0.6731180548667908
+          },
+          "active": [
+            "event",
+            "observation"
+          ],
+          "primary": "event",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 1.2195087671279907,
+          "clipped": false,
+          "shared_norms": {
+            "event": 0.5200351476669312,
+            "observation": 0.4255627393722534
+          },
+          "cosines": {
+            "event|observation": 0.6926172971725464
+          },
+          "active": [
+            "event",
+            "observation"
+          ],
+          "primary": "event",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 1.1638472080230713,
+          "clipped": false,
+          "shared_norms": {
+            "event": 0.4801675081253052,
+            "observation": 0.42176002264022827
+          },
+          "cosines": {
+            "event|observation": 0.7101213335990906
+          },
+          "active": [
+            "event",
+            "observation"
+          ],
+          "primary": "event",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 1.1015077829360962,
+          "clipped": false,
+          "shared_norms": {
+            "event": 0.4382915794849396,
+            "observation": 0.4151047468185425
+          },
+          "cosines": {
+            "event|observation": 0.7252163290977478
+          },
+          "active": [
+            "event",
+            "observation"
+          ],
+          "primary": "event",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 1.033282995223999,
+          "clipped": false,
+          "shared_norms": {
+            "event": 0.3952159285545349,
+            "observation": 0.40540066361427307
+          },
+          "cosines": {
+            "event|observation": 0.7373359799385071
+          },
+          "active": [
+            "event",
+            "observation"
+          ],
+          "primary": "event",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.9601841568946838,
+          "clipped": false,
+          "shared_norms": {
+            "event": 0.3518633544445038,
+            "observation": 0.3925301134586334
+          },
+          "cosines": {
+            "event|observation": 0.7456516027450562
+          },
+          "active": [
+            "event",
+            "observation"
+          ],
+          "primary": "event",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.8834061026573181,
+          "clipped": false,
+          "shared_norms": {
+            "event": 0.309237539768219,
+            "observation": 0.37647581100463867
+          },
+          "cosines": {
+            "event|observation": 0.7488823533058167
+          },
+          "active": [
+            "event",
+            "observation"
+          ],
+          "primary": "event",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.8042912483215332,
+          "clipped": false,
+          "shared_norms": {
+            "event": 0.26839345693588257,
+            "observation": 0.3573409914970398
+          },
+          "cosines": {
+            "event|observation": 0.7449795603752136
+          },
+          "active": [
+            "event",
+            "observation"
+          ],
+          "primary": "event",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.7243009805679321,
+          "clipped": false,
+          "shared_norms": {
+            "event": 0.23042087256908417,
+            "observation": 0.33536237478256226
+          },
+          "cosines": {
+            "event|observation": 0.7306380867958069
+          },
+          "active": [
+            "event",
+            "observation"
+          ],
+          "primary": "event",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.6449968814849854,
+          "clipped": false,
+          "shared_norms": {
+            "event": 0.19643959403038025,
+            "observation": 0.3109157085418701
+          },
+          "cosines": {
+            "event|observation": 0.7006812691688538
+          },
+          "active": [
+            "event",
+            "observation"
+          ],
+          "primary": "event",
+          "routing": "protect_primary"
+        }
+      ],
+      "event_marks": {
+        "0": 424,
+        "2": 16,
+        "1": 16,
+        "3": 8
+      },
+      "message_marks": {
+        "0": 1632,
+        "1": 128,
+        "2": 64,
+        "3": 32
+      },
+      "note": "same deterministic fixture; no calibration or sensor detection"
+    },
+    "finite_task": {
+      "before": {
+        "viability": {
+          "loss": 0.6649599075317383,
+          "denominator": 160,
+          "semantic": "TRISTATE_SAME_DECLARED_POLICY_CLASS"
+        },
+        "deadline_restricted_wait": {
+          "loss": 10.641885757446289,
+          "denominator": 145,
+          "semantic": "SAME_PREFIX_FINITE_TIME_INTERVAL"
+        }
+      },
+      "after": {
+        "viability": {
+          "loss": 0.36774441599845886,
+          "denominator": 160,
+          "semantic": "TRISTATE_SAME_DECLARED_POLICY_CLASS"
+        },
+        "deadline_restricted_wait": {
+          "loss": 3.1517786979675293,
+          "denominator": 145,
+          "semantic": "SAME_PREFIX_FINITE_TIME_INTERVAL"
+        }
+      },
+      "updates": 25,
+      "gradient_norm_first": 4.45136833190918,
+      "gradient_norm_last": 6.673657417297363,
+      "gradient_norm_max": 9.06330394744873,
+      "clipped_updates": 22,
+      "nonzero_gradient_updates": 25,
+      "shared_gradient_pairs": {
+        "viability|deadline_restricted_wait": {
+          "samples": 25,
+          "negative": 0,
+          "mean": 0.4306450140476227
+        }
+      },
+      "routing": "protect_primary",
+      "gradient_trace": [
+        {
+          "pre_clip_norm": 4.45136833190918,
+          "clipped": false,
+          "shared_norms": {
+            "viability": 0.31357553601264954,
+            "deadline_restricted_wait": 2.35951828956604
+          },
+          "cosines": {
+            "viability|deadline_restricted_wait": 0.2813362181186676
+          },
+          "active": [
+            "viability",
+            "deadline_restricted_wait"
+          ],
+          "primary": "viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 4.65185546875,
+          "clipped": false,
+          "shared_norms": {
+            "viability": 0.31921273469924927,
+            "deadline_restricted_wait": 2.4926936626434326
+          },
+          "cosines": {
+            "viability|deadline_restricted_wait": 0.3045402765274048
+          },
+          "active": [
+            "viability",
+            "deadline_restricted_wait"
+          ],
+          "primary": "viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 4.875809669494629,
+          "clipped": false,
+          "shared_norms": {
+            "viability": 0.3247389793395996,
+            "deadline_restricted_wait": 2.6325690746307373
+          },
+          "cosines": {
+            "viability|deadline_restricted_wait": 0.3252706825733185
+          },
+          "active": [
+            "viability",
+            "deadline_restricted_wait"
+          ],
+          "primary": "viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 5.1234893798828125,
+          "clipped": true,
+          "shared_norms": {
+            "viability": 0.33007562160491943,
+            "deadline_restricted_wait": 2.77933406829834
+          },
+          "cosines": {
+            "viability|deadline_restricted_wait": 0.34377244114875793
+          },
+          "active": [
+            "viability",
+            "deadline_restricted_wait"
+          ],
+          "primary": "viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 5.393968105316162,
+          "clipped": true,
+          "shared_norms": {
+            "viability": 0.33508262038230896,
+            "deadline_restricted_wait": 2.9321231842041016
+          },
+          "cosines": {
+            "viability|deadline_restricted_wait": 0.3601684272289276
+          },
+          "active": [
+            "viability",
+            "deadline_restricted_wait"
+          ],
+          "primary": "viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 5.685539722442627,
+          "clipped": true,
+          "shared_norms": {
+            "viability": 0.33961886167526245,
+            "deadline_restricted_wait": 3.0898921489715576
+          },
+          "cosines": {
+            "viability|deadline_restricted_wait": 0.37471574544906616
+          },
+          "active": [
+            "viability",
+            "deadline_restricted_wait"
+          ],
+          "primary": "viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 5.9958648681640625,
+          "clipped": true,
+          "shared_norms": {
+            "viability": 0.3435423970222473,
+            "deadline_restricted_wait": 3.2514736652374268
+          },
+          "cosines": {
+            "viability|deadline_restricted_wait": 0.387681245803833
+          },
+          "active": [
+            "viability",
+            "deadline_restricted_wait"
+          ],
+          "primary": "viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 6.321824073791504,
+          "clipped": true,
+          "shared_norms": {
+            "viability": 0.3467200696468353,
+            "deadline_restricted_wait": 3.4153785705566406
+          },
+          "cosines": {
+            "viability|deadline_restricted_wait": 0.3993283212184906
+          },
+          "active": [
+            "viability",
+            "deadline_restricted_wait"
+          ],
+          "primary": "viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 6.659385681152344,
+          "clipped": true,
+          "shared_norms": {
+            "viability": 0.3490274250507355,
+            "deadline_restricted_wait": 3.5796539783477783
+          },
+          "cosines": {
+            "viability|deadline_restricted_wait": 0.40990397334098816
+          },
+          "active": [
+            "viability",
+            "deadline_restricted_wait"
+          ],
+          "primary": "viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 7.003550052642822,
+          "clipped": true,
+          "shared_norms": {
+            "viability": 0.35034218430519104,
+            "deadline_restricted_wait": 3.741887092590332
+          },
+          "cosines": {
+            "viability|deadline_restricted_wait": 0.4196205735206604
+          },
+          "active": [
+            "viability",
+            "deadline_restricted_wait"
+          ],
+          "primary": "viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 7.348327159881592,
+          "clipped": true,
+          "shared_norms": {
+            "viability": 0.3505399227142334,
+            "deadline_restricted_wait": 3.8992481231689453
+          },
+          "cosines": {
+            "viability|deadline_restricted_wait": 0.42864203453063965
+          },
+          "active": [
+            "viability",
+            "deadline_restricted_wait"
+          ],
+          "primary": "viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 7.686680316925049,
+          "clipped": true,
+          "shared_norms": {
+            "viability": 0.3494953215122223,
+            "deadline_restricted_wait": 4.048468589782715
+          },
+          "cosines": {
+            "viability|deadline_restricted_wait": 0.4370906352996826
+          },
+          "active": [
+            "viability",
+            "deadline_restricted_wait"
+          ],
+          "primary": "viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 8.010468482971191,
+          "clipped": true,
+          "shared_norms": {
+            "viability": 0.347087025642395,
+            "deadline_restricted_wait": 4.185798645019531
+          },
+          "cosines": {
+            "viability|deadline_restricted_wait": 0.4450618326663971
+          },
+          "active": [
+            "viability",
+            "deadline_restricted_wait"
+          ],
+          "primary": "viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 8.310436248779297,
+          "clipped": true,
+          "shared_norms": {
+            "viability": 0.3432037830352783,
+            "deadline_restricted_wait": 4.307002544403076
+          },
+          "cosines": {
+            "viability|deadline_restricted_wait": 0.452635258436203
+          },
+          "active": [
+            "viability",
+            "deadline_restricted_wait"
+          ],
+          "primary": "viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 8.576285362243652,
+          "clipped": true,
+          "shared_norms": {
+            "viability": 0.33775031566619873,
+            "deadline_restricted_wait": 4.407412052154541
+          },
+          "cosines": {
+            "viability|deadline_restricted_wait": 0.4598771035671234
+          },
+          "active": [
+            "viability",
+            "deadline_restricted_wait"
+          ],
+          "primary": "viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 8.796771049499512,
+          "clipped": true,
+          "shared_norms": {
+            "viability": 0.3306516706943512,
+            "deadline_restricted_wait": 4.482019901275635
+          },
+          "cosines": {
+            "viability|deadline_restricted_wait": 0.46683913469314575
+          },
+          "active": [
+            "viability",
+            "deadline_restricted_wait"
+          ],
+          "primary": "viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 8.959887504577637,
+          "clipped": true,
+          "shared_norms": {
+            "viability": 0.3218567371368408,
+            "deadline_restricted_wait": 4.5255913734436035
+          },
+          "cosines": {
+            "viability|deadline_restricted_wait": 0.4735570251941681
+          },
+          "active": [
+            "viability",
+            "deadline_restricted_wait"
+          ],
+          "primary": "viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 9.053044319152832,
+          "clipped": true,
+          "shared_norms": {
+            "viability": 0.31134113669395447,
+            "deadline_restricted_wait": 4.532792568206787
+          },
+          "cosines": {
+            "viability|deadline_restricted_wait": 0.48004987835884094
+          },
+          "active": [
+            "viability",
+            "deadline_restricted_wait"
+          ],
+          "primary": "viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 9.06330394744873,
+          "clipped": true,
+          "shared_norms": {
+            "viability": 0.2991090416908264,
+            "deadline_restricted_wait": 4.498309135437012
+          },
+          "cosines": {
+            "viability|deadline_restricted_wait": 0.4863191246986389
+          },
+          "active": [
+            "viability",
+            "deadline_restricted_wait"
+          ],
+          "primary": "viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 8.97760009765625,
+          "clipped": true,
+          "shared_norms": {
+            "viability": 0.2851943075656891,
+            "deadline_restricted_wait": 4.416971206665039
+          },
+          "cosines": {
+            "viability|deadline_restricted_wait": 0.4923466145992279
+          },
+          "active": [
+            "viability",
+            "deadline_restricted_wait"
+          ],
+          "primary": "viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 8.782990455627441,
+          "clipped": true,
+          "shared_norms": {
+            "viability": 0.26966145634651184,
+            "deadline_restricted_wait": 4.283871173858643
+          },
+          "cosines": {
+            "viability|deadline_restricted_wait": 0.4980882704257965
+          },
+          "active": [
+            "viability",
+            "deadline_restricted_wait"
+          ],
+          "primary": "viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 8.466875076293945,
+          "clipped": true,
+          "shared_norms": {
+            "viability": 0.2526058554649353,
+            "deadline_restricted_wait": 4.094473361968994
+          },
+          "cosines": {
+            "viability|deadline_restricted_wait": 0.5034605264663696
+          },
+          "active": [
+            "viability",
+            "deadline_restricted_wait"
+          ],
+          "primary": "viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 8.017241477966309,
+          "clipped": true,
+          "shared_norms": {
+            "viability": 0.23415356874465942,
+            "deadline_restricted_wait": 3.8447306156158447
+          },
+          "cosines": {
+            "viability|deadline_restricted_wait": 0.5083140730857849
+          },
+          "active": [
+            "viability",
+            "deadline_restricted_wait"
+          ],
+          "primary": "viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 7.422878265380859,
+          "clipped": true,
+          "shared_norms": {
+            "viability": 0.2144610434770584,
+            "deadline_restricted_wait": 3.531219005584717
+          },
+          "cosines": {
+            "viability|deadline_restricted_wait": 0.5123770236968994
+          },
+          "active": [
+            "viability",
+            "deadline_restricted_wait"
+          ],
+          "primary": "viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 6.673657417297363,
+          "clipped": true,
+          "shared_norms": {
+            "viability": 0.19371548295021057,
+            "deadline_restricted_wait": 3.1513473987579346
+          },
+          "cosines": {
+            "viability|deadline_restricted_wait": 0.5151289105415344
+          },
+          "active": [
+            "viability",
+            "deadline_restricted_wait"
+          ],
+          "primary": "viability",
+          "routing": "protect_primary"
+        }
+      ],
+      "heldout": {
+        "viability": {
+          "loss": 0.3340853452682495,
+          "denominator": 62,
+          "semantic": "TRISTATE_SAME_DECLARED_POLICY_CLASS"
+        },
+        "deadline_restricted_wait": {
+          "loss": 2.850053548812866,
+          "denominator": 58,
+          "semantic": "SAME_PREFIX_FINITE_TIME_INTERVAL"
+        }
+      }
+    },
+    "native_candidate": {
+      "before": {
+        "candidate_viability": {
+          "loss": 0.6575398445129395,
+          "denominator": 36,
+          "semantic": "TRISTATE_SAME_DECLARED_POLICY_CLASS"
+        },
+        "margin": {
+          "loss": 0.4980246126651764,
+          "denominator": 36,
+          "semantic": "SCOPED_CERTIFIED_BOUND_TARGET"
+        }
+      },
+      "after": {
+        "candidate_viability": {
+          "loss": 0.6355063319206238,
+          "denominator": 36,
+          "semantic": "TRISTATE_SAME_DECLARED_POLICY_CLASS"
+        },
+        "margin": {
+          "loss": 0.008623739704489708,
+          "denominator": 36,
+          "semantic": "SCOPED_CERTIFIED_BOUND_TARGET"
+        }
+      },
+      "updates": 25,
+      "gradient_norm_first": 1.1607704162597656,
+      "gradient_norm_last": 0.24228963255882263,
+      "gradient_norm_max": 1.1607704162597656,
+      "clipped_updates": 0,
+      "nonzero_gradient_updates": 25,
+      "shared_gradient_pairs": {
+        "candidate_viability|margin": {
+          "samples": 25,
+          "negative": 5,
+          "mean": 0.20167527586221695
+        }
+      },
+      "routing": "protect_primary",
+      "gradient_trace": [
+        {
+          "pre_clip_norm": 1.1607704162597656,
+          "clipped": false,
+          "shared_norms": {
+            "candidate_viability": 0.04774022102355957,
+            "margin": 0.45330625772476196
+          },
+          "cosines": {
+            "candidate_viability|margin": 0.23893599212169647
+          },
+          "active": [
+            "candidate_viability",
+            "margin"
+          ],
+          "primary": "candidate_viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 1.1307984590530396,
+          "clipped": false,
+          "shared_norms": {
+            "candidate_viability": 0.046061791479587555,
+            "margin": 0.44561296701431274
+          },
+          "cosines": {
+            "candidate_viability|margin": 0.2512025237083435
+          },
+          "active": [
+            "candidate_viability",
+            "margin"
+          ],
+          "primary": "candidate_viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 1.1008509397506714,
+          "clipped": false,
+          "shared_norms": {
+            "candidate_viability": 0.04432816430926323,
+            "margin": 0.43803226947784424
+          },
+          "cosines": {
+            "candidate_viability|margin": 0.2653907835483551
+          },
+          "active": [
+            "candidate_viability",
+            "margin"
+          ],
+          "primary": "candidate_viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 1.0709400177001953,
+          "clipped": false,
+          "shared_norms": {
+            "candidate_viability": 0.042504724115133286,
+            "margin": 0.43052002787590027
+          },
+          "cosines": {
+            "candidate_viability|margin": 0.28044915199279785
+          },
+          "active": [
+            "candidate_viability",
+            "margin"
+          ],
+          "primary": "candidate_viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 1.0409163236618042,
+          "clipped": false,
+          "shared_norms": {
+            "candidate_viability": 0.04059269651770592,
+            "margin": 0.4229574501514435
+          },
+          "cosines": {
+            "candidate_viability|margin": 0.29600512981414795
+          },
+          "active": [
+            "candidate_viability",
+            "margin"
+          ],
+          "primary": "candidate_viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 1.010595679283142,
+          "clipped": false,
+          "shared_norms": {
+            "candidate_viability": 0.03860383480787277,
+            "margin": 0.4152146577835083
+          },
+          "cosines": {
+            "candidate_viability|margin": 0.31176477670669556
+          },
+          "active": [
+            "candidate_viability",
+            "margin"
+          ],
+          "primary": "candidate_viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.9798149466514587,
+          "clipped": false,
+          "shared_norms": {
+            "candidate_viability": 0.0365411601960659,
+            "margin": 0.4071548581123352
+          },
+          "cosines": {
+            "candidate_viability|margin": 0.3274695873260498
+          },
+          "active": [
+            "candidate_viability",
+            "margin"
+          ],
+          "primary": "candidate_viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.9484210014343262,
+          "clipped": false,
+          "shared_norms": {
+            "candidate_viability": 0.03440384566783905,
+            "margin": 0.3986370265483856
+          },
+          "cosines": {
+            "candidate_viability|margin": 0.3428881764411926
+          },
+          "active": [
+            "candidate_viability",
+            "margin"
+          ],
+          "primary": "candidate_viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.916271448135376,
+          "clipped": false,
+          "shared_norms": {
+            "candidate_viability": 0.032191064208745956,
+            "margin": 0.3895344138145447
+          },
+          "cosines": {
+            "candidate_viability|margin": 0.35780519247055054
+          },
+          "active": [
+            "candidate_viability",
+            "margin"
+          ],
+          "primary": "candidate_viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.883236289024353,
+          "clipped": false,
+          "shared_norms": {
+            "candidate_viability": 0.02990383841097355,
+            "margin": 0.3797433078289032
+          },
+          "cosines": {
+            "candidate_viability|margin": 0.37198567390441895
+          },
+          "active": [
+            "candidate_viability",
+            "margin"
+          ],
+          "primary": "candidate_viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.8491954207420349,
+          "clipped": false,
+          "shared_norms": {
+            "candidate_viability": 0.027546238154172897,
+            "margin": 0.36918216943740845
+          },
+          "cosines": {
+            "candidate_viability|margin": 0.3851114809513092
+          },
+          "active": [
+            "candidate_viability",
+            "margin"
+          ],
+          "primary": "candidate_viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.8140383362770081,
+          "clipped": false,
+          "shared_norms": {
+            "candidate_viability": 0.02512681484222412,
+            "margin": 0.3577845096588135
+          },
+          "cosines": {
+            "candidate_viability|margin": 0.39669641852378845
+          },
+          "active": [
+            "candidate_viability",
+            "margin"
+          ],
+          "primary": "candidate_viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.7776641249656677,
+          "clipped": false,
+          "shared_norms": {
+            "candidate_viability": 0.022660573944449425,
+            "margin": 0.3454923927783966
+          },
+          "cosines": {
+            "candidate_viability|margin": 0.40596476197242737
+          },
+          "active": [
+            "candidate_viability",
+            "margin"
+          ],
+          "primary": "candidate_viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.739983320236206,
+          "clipped": false,
+          "shared_norms": {
+            "candidate_viability": 0.02017209306359291,
+            "margin": 0.3322540521621704
+          },
+          "cosines": {
+            "candidate_viability|margin": 0.41162043809890747
+          },
+          "active": [
+            "candidate_viability",
+            "margin"
+          ],
+          "primary": "candidate_viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.7009218335151672,
+          "clipped": false,
+          "shared_norms": {
+            "candidate_viability": 0.01770053058862686,
+            "margin": 0.31802454590797424
+          },
+          "cosines": {
+            "candidate_viability|margin": 0.4113903045654297
+          },
+          "active": [
+            "candidate_viability",
+            "margin"
+          ],
+          "primary": "candidate_viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.6604254245758057,
+          "clipped": false,
+          "shared_norms": {
+            "candidate_viability": 0.01530827209353447,
+            "margin": 0.30276671051979065
+          },
+          "cosines": {
+            "candidate_viability|margin": 0.40114715695381165
+          },
+          "active": [
+            "candidate_viability",
+            "margin"
+          ],
+          "primary": "candidate_viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.6184669733047485,
+          "clipped": false,
+          "shared_norms": {
+            "candidate_viability": 0.013095410540699959,
+            "margin": 0.28645336627960205
+          },
+          "cosines": {
+            "candidate_viability|margin": 0.37339675426483154
+          },
+          "active": [
+            "candidate_viability",
+            "margin"
+          ],
+          "primary": "candidate_viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.5750535130500793,
+          "clipped": false,
+          "shared_norms": {
+            "candidate_viability": 0.011220528744161129,
+            "margin": 0.2690696120262146
+          },
+          "cosines": {
+            "candidate_viability|margin": 0.3156907558441162
+          },
+          "active": [
+            "candidate_viability",
+            "margin"
+          ],
+          "primary": "candidate_viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.5302353501319885,
+          "clipped": false,
+          "shared_norms": {
+            "candidate_viability": 0.009911936707794666,
+            "margin": 0.2506166100502014
+          },
+          "cosines": {
+            "candidate_viability|margin": 0.21354113519191742
+          },
+          "active": [
+            "candidate_viability",
+            "margin"
+          ],
+          "primary": "candidate_viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.484114408493042,
+          "clipped": false,
+          "shared_norms": {
+            "candidate_viability": 0.009410601109266281,
+            "margin": 0.2311151921749115
+          },
+          "cosines": {
+            "candidate_viability|margin": 0.0676528811454773
+          },
+          "active": [
+            "candidate_viability",
+            "margin"
+          ],
+          "primary": "candidate_viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.43687528371810913,
+          "clipped": false,
+          "shared_norms": {
+            "candidate_viability": 0.00980206485837698,
+            "margin": 0.21061068773269653
+          },
+          "cosines": {
+            "candidate_viability|margin": -0.08859903365373611
+          },
+          "active": [
+            "candidate_viability",
+            "margin"
+          ],
+          "primary": "candidate_viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.3877488076686859,
+          "clipped": false,
+          "shared_norms": {
+            "candidate_viability": 0.010899854823946953,
+            "margin": 0.18921999633312225
+          },
+          "cosines": {
+            "candidate_viability|margin": -0.21659867465496063
+          },
+          "active": [
+            "candidate_viability",
+            "margin"
+          ],
+          "primary": "candidate_viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.33827611804008484,
+          "clipped": false,
+          "shared_norms": {
+            "candidate_viability": 0.012386055663228035,
+            "margin": 0.16711720824241638
+          },
+          "cosines": {
+            "candidate_viability|margin": -0.30640020966529846
+          },
+          "active": [
+            "candidate_viability",
+            "margin"
+          ],
+          "primary": "candidate_viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.28960639238357544,
+          "clipped": false,
+          "shared_norms": {
+            "candidate_viability": 0.013989690691232681,
+            "margin": 0.1444915533065796
+          },
+          "cosines": {
+            "candidate_viability|margin": -0.3663351833820343
+          },
+          "active": [
+            "candidate_viability",
+            "margin"
+          ],
+          "primary": "candidate_viability",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.24228963255882263,
+          "clipped": false,
+          "shared_norms": {
+            "candidate_viability": 0.015529068186879158,
+            "margin": 0.12155231088399887
+          },
+          "cosines": {
+            "candidate_viability|margin": -0.4062940776348114
+          },
+          "active": [
+            "candidate_viability",
+            "margin"
+          ],
+          "primary": "candidate_viability",
+          "routing": "protect_primary"
+        }
+      ],
+      "heldout": {
+        "candidate_viability": {
+          "loss": 0.9932567477226257,
+          "denominator": 40,
+          "semantic": "TRISTATE_SAME_DECLARED_POLICY_CLASS"
+        },
+        "margin": {
+          "loss": 0.0193625595420599,
+          "denominator": 96,
+          "semantic": "SCOPED_CERTIFIED_BOUND_TARGET"
+        }
+      },
+      "note": "component lower-bound regression only; not task viability or optimal continuation margin"
+    },
+    "native_prefix_grid": {
+      "before": {
+        "deadline_prefix_grid": {
+          "loss": 0.0,
+          "denominator": 1,
+          "semantic": "SAME_PREFIX_FINITE_TIME_INTERVAL"
+        }
+      },
+      "after": {
+        "deadline_prefix_grid": {
+          "loss": 0.0,
+          "denominator": 1,
+          "semantic": "SAME_PREFIX_FINITE_TIME_INTERVAL"
+        }
+      },
+      "updates": 25,
+      "gradient_norm_first": 0.0,
+      "gradient_norm_last": 0.0,
+      "gradient_norm_max": 0.0,
+      "clipped_updates": 0,
+      "nonzero_gradient_updates": 0,
+      "shared_gradient_pairs": {},
+      "routing": "protect_primary",
+      "gradient_trace": [
+        {
+          "pre_clip_norm": 0.0,
+          "clipped": false,
+          "shared_norms": {
+            "deadline_prefix_grid": 0.0
+          },
+          "cosines": {},
+          "active": [
+            "deadline_prefix_grid"
+          ],
+          "primary": "deadline_prefix_grid",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.0,
+          "clipped": false,
+          "shared_norms": {
+            "deadline_prefix_grid": 0.0
+          },
+          "cosines": {},
+          "active": [
+            "deadline_prefix_grid"
+          ],
+          "primary": "deadline_prefix_grid",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.0,
+          "clipped": false,
+          "shared_norms": {
+            "deadline_prefix_grid": 0.0
+          },
+          "cosines": {},
+          "active": [
+            "deadline_prefix_grid"
+          ],
+          "primary": "deadline_prefix_grid",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.0,
+          "clipped": false,
+          "shared_norms": {
+            "deadline_prefix_grid": 0.0
+          },
+          "cosines": {},
+          "active": [
+            "deadline_prefix_grid"
+          ],
+          "primary": "deadline_prefix_grid",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.0,
+          "clipped": false,
+          "shared_norms": {
+            "deadline_prefix_grid": 0.0
+          },
+          "cosines": {},
+          "active": [
+            "deadline_prefix_grid"
+          ],
+          "primary": "deadline_prefix_grid",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.0,
+          "clipped": false,
+          "shared_norms": {
+            "deadline_prefix_grid": 0.0
+          },
+          "cosines": {},
+          "active": [
+            "deadline_prefix_grid"
+          ],
+          "primary": "deadline_prefix_grid",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.0,
+          "clipped": false,
+          "shared_norms": {
+            "deadline_prefix_grid": 0.0
+          },
+          "cosines": {},
+          "active": [
+            "deadline_prefix_grid"
+          ],
+          "primary": "deadline_prefix_grid",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.0,
+          "clipped": false,
+          "shared_norms": {
+            "deadline_prefix_grid": 0.0
+          },
+          "cosines": {},
+          "active": [
+            "deadline_prefix_grid"
+          ],
+          "primary": "deadline_prefix_grid",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.0,
+          "clipped": false,
+          "shared_norms": {
+            "deadline_prefix_grid": 0.0
+          },
+          "cosines": {},
+          "active": [
+            "deadline_prefix_grid"
+          ],
+          "primary": "deadline_prefix_grid",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.0,
+          "clipped": false,
+          "shared_norms": {
+            "deadline_prefix_grid": 0.0
+          },
+          "cosines": {},
+          "active": [
+            "deadline_prefix_grid"
+          ],
+          "primary": "deadline_prefix_grid",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.0,
+          "clipped": false,
+          "shared_norms": {
+            "deadline_prefix_grid": 0.0
+          },
+          "cosines": {},
+          "active": [
+            "deadline_prefix_grid"
+          ],
+          "primary": "deadline_prefix_grid",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.0,
+          "clipped": false,
+          "shared_norms": {
+            "deadline_prefix_grid": 0.0
+          },
+          "cosines": {},
+          "active": [
+            "deadline_prefix_grid"
+          ],
+          "primary": "deadline_prefix_grid",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.0,
+          "clipped": false,
+          "shared_norms": {
+            "deadline_prefix_grid": 0.0
+          },
+          "cosines": {},
+          "active": [
+            "deadline_prefix_grid"
+          ],
+          "primary": "deadline_prefix_grid",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.0,
+          "clipped": false,
+          "shared_norms": {
+            "deadline_prefix_grid": 0.0
+          },
+          "cosines": {},
+          "active": [
+            "deadline_prefix_grid"
+          ],
+          "primary": "deadline_prefix_grid",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.0,
+          "clipped": false,
+          "shared_norms": {
+            "deadline_prefix_grid": 0.0
+          },
+          "cosines": {},
+          "active": [
+            "deadline_prefix_grid"
+          ],
+          "primary": "deadline_prefix_grid",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.0,
+          "clipped": false,
+          "shared_norms": {
+            "deadline_prefix_grid": 0.0
+          },
+          "cosines": {},
+          "active": [
+            "deadline_prefix_grid"
+          ],
+          "primary": "deadline_prefix_grid",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.0,
+          "clipped": false,
+          "shared_norms": {
+            "deadline_prefix_grid": 0.0
+          },
+          "cosines": {},
+          "active": [
+            "deadline_prefix_grid"
+          ],
+          "primary": "deadline_prefix_grid",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.0,
+          "clipped": false,
+          "shared_norms": {
+            "deadline_prefix_grid": 0.0
+          },
+          "cosines": {},
+          "active": [
+            "deadline_prefix_grid"
+          ],
+          "primary": "deadline_prefix_grid",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.0,
+          "clipped": false,
+          "shared_norms": {
+            "deadline_prefix_grid": 0.0
+          },
+          "cosines": {},
+          "active": [
+            "deadline_prefix_grid"
+          ],
+          "primary": "deadline_prefix_grid",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.0,
+          "clipped": false,
+          "shared_norms": {
+            "deadline_prefix_grid": 0.0
+          },
+          "cosines": {},
+          "active": [
+            "deadline_prefix_grid"
+          ],
+          "primary": "deadline_prefix_grid",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.0,
+          "clipped": false,
+          "shared_norms": {
+            "deadline_prefix_grid": 0.0
+          },
+          "cosines": {},
+          "active": [
+            "deadline_prefix_grid"
+          ],
+          "primary": "deadline_prefix_grid",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.0,
+          "clipped": false,
+          "shared_norms": {
+            "deadline_prefix_grid": 0.0
+          },
+          "cosines": {},
+          "active": [
+            "deadline_prefix_grid"
+          ],
+          "primary": "deadline_prefix_grid",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.0,
+          "clipped": false,
+          "shared_norms": {
+            "deadline_prefix_grid": 0.0
+          },
+          "cosines": {},
+          "active": [
+            "deadline_prefix_grid"
+          ],
+          "primary": "deadline_prefix_grid",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.0,
+          "clipped": false,
+          "shared_norms": {
+            "deadline_prefix_grid": 0.0
+          },
+          "cosines": {},
+          "active": [
+            "deadline_prefix_grid"
+          ],
+          "primary": "deadline_prefix_grid",
+          "routing": "protect_primary"
+        },
+        {
+          "pre_clip_norm": 0.0,
+          "clipped": false,
+          "shared_norms": {
+            "deadline_prefix_grid": 0.0
+          },
+          "cosines": {},
+          "active": [
+            "deadline_prefix_grid"
+          ],
+          "primary": "deadline_prefix_grid",
+          "routing": "protect_primary"
+        }
+      ],
+      "heldout": {
+        "deadline_prefix_grid": {
+          "loss": 3.0712811946868896,
+          "denominator": 4,
+          "semantic": "SAME_PREFIX_FINITE_TIME_INTERVAL"
+        }
+      }
+    }
+  },
+  "real_detection_loss_masked": true,
+  "general_deferral_loss_masked": true,
+  "production_training_allowed": false,
+  "formal_sc": false,
+  "online_allowed": false
+}

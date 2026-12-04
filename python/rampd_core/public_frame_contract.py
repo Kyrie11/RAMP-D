@@ -23,7 +23,7 @@ def update_declared_observation_support(support,relation,observation,*,channel_o
     neither result authorizes any task policy.
     """
     B=tuple(support)
-    if not B or len(set(B))!=len(B) or set(relation)!=set(B) or any(not labels for labels in relation.values()):raise ValueError('observation relation roster')
+    if not B or len(set(B))!=len(B) or set(relation)!=set(B) or any(not isinstance(labels,(set,frozenset,list,tuple)) or not labels for labels in relation.values()):raise ValueError('observation relation roster')
     if type(channel_observed)!=bool:raise ValueError('channel flag')
     if not channel_observed:return dict(status='UNKNOWN_CHANNEL',support=B)
     child=tuple(w for w in B if observation in relation[w])
