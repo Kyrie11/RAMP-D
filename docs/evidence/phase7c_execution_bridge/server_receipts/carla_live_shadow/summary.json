@@ -1,0 +1,10 @@
+{
+  "status": "SHADOW_ONLY",
+  "frames": 26,
+  "plans": 1,
+  "actuator_samples": 0,
+  "projected_failures": 0,
+  "cleanup_errors": [],
+  "sha256": "eebca33ab447b73b107feeb317d6ef85f9e74ab2b87ec7f0047fa24ce3d41461",
+  "physical_authorization": false
+}

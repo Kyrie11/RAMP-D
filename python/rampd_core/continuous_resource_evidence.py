@@ -54,12 +54,17 @@ def capacity_slabs(tubes, resources, groups, roster, start, end, *, roster_compl
             last=fp.end_time
             cuts.update(x for x in (fp.start_time,fp.end_time) if start<x<end)
     cuts=sorted(cuts); rows=[]
+    cursor={i:0 for i in roster}; cached={}
     for a,b in zip(cuts,cuts[1:]):
         known={};missing=[]
         for actor in roster:
-            fp=next((f for f in tubes.get(actor,()) if f.start_time<=a and b<=f.end_time),None)
-            if fp is None: missing.append(actor);continue
-            known[actor]={r for r,poly in resources.items() if polygon_possible(fp,poly)}
+            seq=tubes.get(actor,()); k=cursor[actor]
+            while k<len(seq) and seq[k].end_time<=a:k+=1
+            cursor[actor]=k
+            if k==len(seq) or not seq[k].start_time<=a<b<=seq[k].end_time:missing.append(actor);continue
+            key=(actor,k)
+            if key not in cached:cached[key]={r for r,poly in resources.items() if polygon_possible(seq[k],poly)}
+            known[actor]=cached[key]
         complete=roster_complete and not missing
         sets={r:sorted(i for i,z in known.items() if r in z) for r in resources}
         sets.update({g:sorted(i for i,z in known.items() if z.intersection(rs)) for g,rs in groups.items()})

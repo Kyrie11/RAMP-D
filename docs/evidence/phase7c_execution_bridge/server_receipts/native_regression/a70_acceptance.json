@@ -1,0 +1,54 @@
+{
+  "phase": "6C-A59/1b-0P",
+  "status": "CONDITIONAL_A70_THREE_TRACK_SOFTWARE_ACCEPTANCE",
+  "counts": {
+    "targeted": {
+      "tests": 31,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "full_0": {
+      "tests": 556,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "full_1": {
+      "tests": 323,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "full_2": {
+      "tests": 236,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "full_3": {
+      "tests": 245,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "native": {
+      "tests": 3,
+      "passed": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "names": [
+        "abi_cpp",
+        "interval_cpp",
+        "picard_cpp"
+      ]
+    }
+  },
+  "native_6d_mixed_clock_segments_replayed": 4,
+  "full_hybrid_resource_post": false,
+  "physical_brake_three_arm_timecourses": true,
+  "physical_error_enclosure_certified": false,
+  "full_sc": false,
+  "all_eight_formal_labels_certified": false
+}

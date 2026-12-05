@@ -37,8 +37,9 @@ def plan_scored_cycle(eng,bank,frames,maps,polygons,world_coordinates,cycle,mode
 
 def run(a):
     if a.max_scored_paths<1 or a.draws<1 or not math.isfinite(a.soft_seconds) or a.soft_seconds<0:raise ValueError('compute budget')
+    if a.experimental_actuator and a.experimental_ackermann:raise ValueError('choose one experimental controller')
     if not a.confirm_isolated_world or not a.confirm_exclusive_tick:raise ValueError('isolated exclusive simulation required')
-    if a.experimental_actuator and a.predict_mode!='fixed':raise ValueError('learned live mode is shadow only until actuator calibration')
+    if (a.experimental_actuator or a.experimental_ackermann) and a.predict_mode!='fixed':raise ValueError('learned live mode is shadow only until actuator calibration')
     import carla
     client=carla.Client(a.host,a.port);client.set_timeout(20.);world=client.get_world();require_map(world.get_map().name,a.expected_map)
     original=world.get_settings()
@@ -93,11 +94,16 @@ def run(a):
             k=eng.offset;r,work=plan_scored_cycle(eng,bank,frames[-11:],maps,polygons,world_coordinates,cycle,a.predict_mode,a.soft_seconds,a.max_scored_paths)
             plans.append(dict(offset=k,result=r,declared_proxy_receipt=receipt,feature_receipt=meta,absolute_mission_start_s=start_clock,weights=weight_receipt,**work))
             if r['policy'] is None:status='NO_DECLARED_PLAN';break
-            if not a.experimental_actuator:break
+            if not (a.experimental_actuator or a.experimental_ackermann):break
             cert=r['certificate'];u=r['control'];v0=eng.point[3];acc0=eng.point[4];bad=False
             for i in range(1,11):
                 tm=i/10;desired=v0+acc0*tm+.5*u[0]*tm*tm;err=desired-speed(frames[-1]);throttle=min(.35,max(0.,.12+.25*err)) if err>=-.10 else 0.;brake=min(.35,max(0.,-.3*err)) if err<-.10 else 0.
-                step(throttle,brake);p,yaw=projected();t=Q(i,10);segments=[z for z in cert['segments'] if Q(*map(int,z['start_time_exact']))<=t<=Q(*map(int,z['end_time_exact']))];
+                if a.experimental_ackermann:
+                    # CARLA desired setpoints, NOT direct jerk/acceleration actuation.
+                    cmd=dict(speed=max(0.,desired),acceleration=acc0+u[0]*tm,jerk=abs(u[0]),steer=0.,steer_speed=.1)
+                    target.apply_ackermann_control(carla.VehicleAckermannControl(**cmd));tick=world.tick();measure(tick,dict(ackermann=cmd));readback=target.get_control();snapshots[-1]['control_readback']={k:getattr(readback,k) for k in ('throttle','brake','steer','gear','reverse')}
+                else:step(throttle,brake)
+                p,yaw=projected();t=Q(i,10);segments=[z for z in cert['segments'] if Q(*map(int,z['start_time_exact']))<=t<=Q(*map(int,z['end_time_exact']))];
                 # This compares only the projected numerical model. It is not
                 # an actual yaw/steering/acceleration measurement certificate.
                 in_tube=bool(segments) and all(box(seg['tube']).contains(p) for seg in segments);clock_ok=abs(frames[-1]['time_s']-start_clock-(k+tm))<1e-5
@@ -118,6 +124,6 @@ def run(a):
         rec=dict(scope='ISOLATED_CARLA_SHADOW_OR_UNCERTIFIED_ACTUATOR_CONFORMANCE',status=status,source=source,site=site,frames=frames,snapshots=snapshots,plans=plans,trial=trial,cleanup_errors=cleanup,formal_sc=False,physical_authorization=False,online_allowed=False,training_allowed=False);p=a.output/'trace.json';p.write_text(json.dumps(rec,allow_nan=False));(a.output/'summary.json').write_text(json.dumps(dict(status=status,frames=len(frames),plans=len(plans),actuator_samples=len(trial),projected_failures=sum(not z['projected_inside_tube'] for z in trial),cleanup_errors=cleanup,sha256=hashlib.sha256(p.read_bytes()).hexdigest(),physical_authorization=False),indent=2))
     if cleanup:raise SystemExit(4)
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--host',default='127.0.0.1');p.add_argument('--port',type=int,default=2000);p.add_argument('--expected-map',default='Town06_Opt');p.add_argument('--soft-seconds',type=float,default=5.);p.add_argument('--predict-mode',choices=('fixed','base','feedback'),default='fixed');p.add_argument('--persistent-run',type=Path);p.add_argument('--feedback-run',type=Path);p.add_argument('--factual-run',type=Path);p.add_argument('--draws',type=int,default=8);p.add_argument('--max-scored-paths',type=int,default=2);p.add_argument('--experimental-actuator',action='store_true');p.add_argument('--confirm-isolated-world',action='store_true');p.add_argument('--confirm-exclusive-tick',action='store_true');p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--host',default='127.0.0.1');p.add_argument('--port',type=int,default=2000);p.add_argument('--expected-map',default='Town06_Opt');p.add_argument('--soft-seconds',type=float,default=5.);p.add_argument('--predict-mode',choices=('fixed','base','feedback'),default='fixed');p.add_argument('--persistent-run',type=Path);p.add_argument('--feedback-run',type=Path);p.add_argument('--factual-run',type=Path);p.add_argument('--draws',type=int,default=8);p.add_argument('--max-scored-paths',type=int,default=2);p.add_argument('--experimental-actuator',action='store_true');p.add_argument('--experimental-ackermann',action='store_true');p.add_argument('--confirm-isolated-world',action='store_true');p.add_argument('--confirm-exclusive-tick',action='store_true');p.add_argument('--output',type=Path,required=True);a=p.parse_args()
  with Path('/tmp/rampd_carla_a59_1_port_'+str(a.port)+'.lock').open('a+') as fd:
     fcntl.flock(fd.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB);run(a)

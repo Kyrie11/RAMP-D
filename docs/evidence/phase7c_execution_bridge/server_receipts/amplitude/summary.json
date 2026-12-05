@@ -1,0 +1,12 @@
+{
+  "scope": "STRAIGHT_ONE_PARAMETER_NOMINAL_PROPOSAL_NATIVE_REPLAY_NOT_GENERAL_OPTIMUM",
+  "tasks": 4,
+  "base_certified": 2,
+  "augmented_certified": 2,
+  "meaningful_margin_improved": 0,
+  "max_margin_change": 8.476556589975814e-08,
+  "mean_optimization_s": 0.027583160903304815,
+  "formal_sc": false,
+  "online_allowed": false,
+  "training_allowed": false
+}

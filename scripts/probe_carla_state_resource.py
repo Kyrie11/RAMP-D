@@ -11,7 +11,7 @@ from a60_carla_actor_trials import survey_sites,world_provenance
 
 
 def run(a):
- if not a.confirm_isolated_world or not a.confirm_exclusive_tick or not 30<=a.steps<=150:raise ValueError('isolated world and bounded run required')
+ if not a.confirm_isolated_world or not a.confirm_exclusive_tick or not 30<=a.steps<=240:raise ValueError('isolated world and bounded run required')
  import carla
  client=carla.Client(a.host,a.port);client.set_timeout(20.);world=client.get_world();require_map(world.get_map().name,a.expected_map)
  if not client.get_server_version().startswith('0.9.16') or world.get_settings().synchronous_mode or any(z.type_id.startswith(('vehicle.','walker.','sensor.','controller.')) for z in world.get_actors()):raise ValueError('empty asynchronous 0.9.16 world required')
@@ -45,12 +45,16 @@ def run(a):
   settings=world.get_settings();settings.synchronous_mode=True;settings.fixed_delta_seconds=.1;settings.substepping=True;settings.max_substep_delta_time=.01;settings.max_substeps=10;world.apply_settings(settings)
   ego=spawn(pose);ego.set_simulate_physics(False)
   arms=(('drive','brake_restart','slow','turn','reverse_reentry')+ (('multi_actor',) if a.scripted else ()) if a.extended else ('drive','brake_restart','slow'))
+  if getattr(a,'ackermann_matrix',False):
+   if a.scripted:raise ValueError('Ackermann needs physics')
+   arms+=('ack_speed','ack_brake','ack_turn')
   if a.calibration_matrix:
    if a.scripted:raise ValueError('physical calibration cannot use prescribed poses')
    arms+=('pulse_A','pulse_AA','pulse_B','combined')
   for arm in arms:
    q0=way[1].transform;p=carla.Transform(carla.Location(x=q0.location.x,y=q0.location.y,z=q0.location.z+.3),carla.Rotation(pitch=q0.rotation.pitch,yaw=q0.rotation.yaw,roll=q0.rotation.roll));target=spawn(p);target.set_simulate_physics(not a.scripted);frames=[];records=[];termination='REQUESTED_HORIZON'
    # Settle the spawn transient for the new physical matrix; not a training label.
+   reverse_phase='FORWARD'; stop_count=0
    settle_ticks=15 if (a.extended or a.calibration_matrix) and not a.scripted else 0
    for _ in range(settle_ticks):
     target.apply_control(carla.VehicleControl(throttle=0.,brake=.6));world.tick()
@@ -62,9 +66,14 @@ def run(a):
      steer=(.07 if phase==1 else -.07 if phase==3 else 0.) if arm=='combined' else 0.
     if arm=='turn':steer=.12 if 25<=j<40 else -.12 if 40<=j<55 else 0.;throttle=.20
     if arm=='reverse_reentry':
-     if 55<=j<75:throttle=0.;brake=.6
-     elif j>=75:
-      vv=target.get_velocity();reverse=True;throttle=.18 if j>75 and (vv.x*u[0]-vv.y*u[1])<.2 else 0.;brake=0. if throttle else .6
+     vv=target.get_velocity();speed=math.hypot(vv.x,vv.y);tr=target.get_transform();along_now=sum((xy(tr.location)[i]-origin[i])*u[i] for i in range(2))
+     if reverse_phase=='FORWARD' and along_now>=38.:reverse_phase='STOP'
+     if reverse_phase=='STOP':
+      throttle=0.;brake=.65;stop_count=stop_count+1 if speed<.05 else 0
+      if stop_count>=3:reverse_phase='REVERSE'
+     if reverse_phase=='REVERSE':
+      reverse=True;throttle=.35 if speed<1.5 else .12;brake=0.
+      if along_now<21.:throttle=0.;brake=.65
     if arm=='brake_restart' and a.steps//3<=j<2*a.steps//3:throttle=0.;brake=.25
     if a.scripted:
      # Only for resource geometry/clock smoke: do not treat these as dynamic
@@ -78,10 +87,23 @@ def run(a):
       q=point(18.+.35*j,1.3);ego.set_transform(carla.Transform(carla.Location(x=q[0],y=-q[1],z=p.location.z),carla.Rotation(yaw=wp.transform.rotation.yaw)))
       progress=18.+.35*j+5.
      q=point(progress,0.);target.set_transform(carla.Transform(carla.Location(x=q[0],y=-q[1],z=p.location.z),carla.Rotation(yaw=wp.transform.rotation.yaw+angle)))
-    else:target.apply_control(carla.VehicleControl(throttle=throttle,brake=brake,steer=steer,reverse=reverse))
+    else:
+     ack=None
+     if arm.startswith('ack_'):
+      desired=2.5 if arm!='ack_brake' or j<a.steps//3 or j>=2*a.steps//3 else 0.
+      ack=dict(speed=desired,acceleration=1. if desired else -1.,jerk=1.,steer=(.08 if 25<=j<40 else -.08 if 40<=j<55 else 0.) if arm=='ack_turn' else 0.,steer_speed=.1)
+      target.apply_ackermann_control(carla.VehicleAckermannControl(**ack))
+     else:target.apply_control(carla.VehicleControl(throttle=throttle,brake=brake,steer=steer,reverse=reverse,manual_gear_shift=reverse,gear=-1 if reverse else 0))
     tick=world.tick();snap=world.get_snapshot()
     if tick!=snap.frame:raise RuntimeError('foreign tick')
     e,et=actor_record(ego,snap,'ego');b,bt=actor_record(target,snap,'target');tm=float(snap.timestamp.elapsed_seconds);st=snap.find(target.id);aa=st.get_acceleration();av=st.get_angular_velocity();frames.append(dict(time_s=tm,actors=[e,b]));records.append(dict(frame=tick,time_s=tm,offline_geometry=[et,bt],target_acceleration_world=xy(aa),target_angular_velocity_raw=[float(av.x),float(av.y),float(av.z)],applied_target_command=dict(throttle=throttle,brake=brake,steer=steer,reverse=reverse) if not a.scripted else None))
+    if not a.scripted:
+     rc=target.get_control(); records[-1]['control_readback']={k:getattr(rc,k) for k in ('throttle','brake','steer','reverse','gear','manual_gear_shift')}
+     records[-1]['requested_ackermann']=ack
+     records[-1]['reverse_phase']=reverse_phase if arm=='reverse_reentry' else None
+     records[-1]['target_origin_world']=xy(st.get_transform().location)
+     records[-1]['front_wheel_steer_deg']=[float(target.get_wheel_steer_angle(getattr(carla.VehicleWheelLocation,k))) for k in ('FL_Wheel','FR_Wheel')]
+     if ack is not None:records[-1]['applied_target_command']=None
     along=sum((b['state'][i]-origin[i])*u[i] for i in range(2))
     lateral=sum((b['state'][i]-origin[i])*v[i] for i in range(2))
     if not 8.<along<90. or abs(lateral)>6.:termination='SPATIAL_LIMIT';break # isolated empirical experiment only
@@ -100,6 +122,6 @@ def run(a):
   p=a.output/'state_logs.json';p.write_text(json.dumps(dict(scope='CARLA_SCRIPTED_GEOMETRY_ORACLE' if a.scripted else 'CARLA_PHYSICS_ORACLE_STATE_NOT_PUBLIC_PERCEPTION',status=status,mode='ORACLE_STATE_BASELINE',map=world.get_map().name,source=source,site=site,step_s=.1,map_segments=mapseg,resource_polygons=polygons,episodes=episodes,cleanup_errors=cleanup,formal_sc=False,online_allowed=False),allow_nan=False));(a.output/'summary.json').write_text(json.dumps(dict(status=status,episodes=len(episodes),frames=sum(len(z['frames']) for z in episodes),sha256=hashlib.sha256(p.read_bytes()).hexdigest(),cleanup_errors=cleanup),indent=2))
  if cleanup or status!='CAPTURED_STATE_LOGS':raise SystemExit(4)
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--host',default='127.0.0.1');p.add_argument('--port',type=int,default=2000);p.add_argument('--expected-map',default='Town06_Opt');p.add_argument('--steps',type=int,default=100);p.add_argument('--scripted',action='store_true');p.add_argument('--extended',action='store_true');p.add_argument('--prefer-longest',action='store_true');p.add_argument('--calibration-matrix',action='store_true');p.add_argument('--confirm-isolated-world',action='store_true');p.add_argument('--confirm-exclusive-tick',action='store_true');p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--host',default='127.0.0.1');p.add_argument('--port',type=int,default=2000);p.add_argument('--expected-map',default='Town06_Opt');p.add_argument('--steps',type=int,default=100);p.add_argument('--scripted',action='store_true');p.add_argument('--extended',action='store_true');p.add_argument('--prefer-longest',action='store_true');p.add_argument('--calibration-matrix',action='store_true');p.add_argument('--ackermann-matrix',action='store_true');p.add_argument('--confirm-isolated-world',action='store_true');p.add_argument('--confirm-exclusive-tick',action='store_true');p.add_argument('--output',type=Path,required=True);a=p.parse_args()
  with Path('/tmp/rampd_carla_a59_1_port_'+str(a.port)+'.lock').open('a+') as fd:
   fcntl.flock(fd.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB);run(a)

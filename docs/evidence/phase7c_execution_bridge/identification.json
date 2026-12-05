@@ -1,0 +1,122 @@
+{
+  "scope": "HELD_OUT_COMMAND_PROFILE_ONE_STEP_EMPIRICAL_NOT_CONTINUOUS_BOUND",
+  "source_sha256": "efa0e52eedf47803867443eb3bbf9dc788dbf4139ffa5253b6e7f24d204ed28f",
+  "excluded": [
+    "pulse_AA",
+    "reverse_reentry"
+  ],
+  "rows": [
+    {
+      "arm": "drive",
+      "samples": 118,
+      "zero_acceleration_mae": 0.5540082383201551,
+      "static": {
+        "mae": 0.6793826030373151,
+        "p95_abs": 1.2604274042587198,
+        "max_abs": 10.203691537773345
+      },
+      "lagged": {
+        "mae": 0.5067849133933223,
+        "p95_abs": 1.0396774846939385,
+        "max_abs": 10.450513746347024
+      }
+    },
+    {
+      "arm": "brake_restart",
+      "samples": 118,
+      "zero_acceleration_mae": 0.9956226413894385,
+      "static": {
+        "mae": 0.7087505956376075,
+        "p95_abs": 1.3849830439339654,
+        "max_abs": 15.935489451523301
+      },
+      "lagged": {
+        "mae": 0.5987252941687928,
+        "p95_abs": 1.1998102593683952,
+        "max_abs": 15.946033391900386
+      }
+    },
+    {
+      "arm": "slow",
+      "samples": 118,
+      "zero_acceleration_mae": 0.256250577510396,
+      "static": {
+        "mae": 0.44774202896617,
+        "p95_abs": 0.7443447479985035,
+        "max_abs": 12.172590017704948
+      },
+      "lagged": {
+        "mae": 0.398367333580458,
+        "p95_abs": 0.5947949826973447,
+        "max_abs": 12.314894597329399
+      }
+    },
+    {
+      "arm": "turn",
+      "samples": 118,
+      "zero_acceleration_mae": 0.29925730687592195,
+      "static": {
+        "mae": 0.3803209980400932,
+        "p95_abs": 0.8803066901030366,
+        "max_abs": 10.440988749808085
+      },
+      "lagged": {
+        "mae": 0.34583241256724684,
+        "p95_abs": 0.7081138596228507,
+        "max_abs": 10.613181602469645
+      }
+    },
+    {
+      "arm": "pulse_A",
+      "samples": 118,
+      "zero_acceleration_mae": 0.8772387676314101,
+      "static": {
+        "mae": 0.7722769954772629,
+        "p95_abs": 2.259616884388709,
+        "max_abs": 13.037385624224928
+      },
+      "lagged": {
+        "mae": 0.6777034032067095,
+        "p95_abs": 1.9687411116882254,
+        "max_abs": 13.34214782999388
+      }
+    },
+    {
+      "arm": "pulse_B",
+      "samples": 118,
+      "zero_acceleration_mae": 0.9144376410109214,
+      "static": {
+        "mae": 0.7848414077326725,
+        "p95_abs": 1.2986211381001753,
+        "max_abs": 16.077403633903096
+      },
+      "lagged": {
+        "mae": 0.7153810315218091,
+        "p95_abs": 1.6027974908055502,
+        "max_abs": 16.003807319177792
+      }
+    },
+    {
+      "arm": "combined",
+      "samples": 118,
+      "zero_acceleration_mae": 0.9097677789291835,
+      "static": {
+        "mae": 0.7924356629914969,
+        "p95_abs": 1.857750317385981,
+        "max_abs": 12.759808516522579
+      },
+      "lagged": {
+        "mae": 0.677886796476036,
+        "p95_abs": 1.5073583766117478,
+        "max_abs": 12.708017550814535
+      }
+    }
+  ],
+  "mean_mae": {
+    "static": 0.6522500416975169,
+    "lagged": 0.560097312130625
+  },
+  "zero_mean_mae": 0.686654707381061,
+  "physical_authorization": false,
+  "training_allowed": false
+}

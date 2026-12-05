@@ -1,0 +1,30 @@
+{
+  "scope": "SIX_CONSTRUCTED_GEOMETRY_WINDOW_FAMILIES_SHARED_BANK_NOT_REAL_GENERALIZATION",
+  "families": 6,
+  "reference_certified": 4,
+  "teacher_rows": 240,
+  "positive_progress": 66,
+  "methods": {
+    "fixed": {
+      "certified": 3,
+      "mean_checks": 8.666666666666666,
+      "mean_integrations": 9.0,
+      "mean_seconds": 0.7384574658333349
+    },
+    "cheap": {
+      "certified": 4,
+      "mean_checks": 8.333333333333334,
+      "mean_integrations": 9.333333333333334,
+      "mean_seconds": 0.7421769616666628
+    },
+    "adaptive": {
+      "certified": 4,
+      "mean_checks": 8.333333333333334,
+      "mean_integrations": 12.0,
+      "mean_seconds": 0.7790611313333405
+    }
+  },
+  "training_allowed": false,
+  "online_allowed": false,
+  "formal_sc": false
+}

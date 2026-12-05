@@ -1,0 +1,116 @@
+{
+  "scope": "CARLA_ORACLE_LOG_CONDITIONAL_PREDICTION_REVIEW_NOT_POPULATION",
+  "models": {
+    "base": {
+      "rows": 72,
+      "initial_brier": 1.7119377283442096e-34,
+      "occupancy_brier": 0.11660641132131769,
+      "enter": {
+        "positive": 23,
+        "brier": 0.18154059777218237,
+        "cdf_brier": 0.0640059835648861,
+        "false_positive": 5,
+        "false_negative": 8
+      },
+      "release": {
+        "positive": 13,
+        "brier": 0.17024315597255202,
+        "cdf_brier": 0.05531288311775108,
+        "false_positive": 12,
+        "false_negative": 1
+      },
+      "release_timing": {
+        "NONE": 47,
+        "predicted_reentry_at_half": 0,
+        "true_reentry": 0,
+        "EARLY": 6,
+        "MATCHED": 5,
+        "UNOBSERVED": 12,
+        "MISSED": 1,
+        "LATE": 1
+      },
+      "clear_suffix_brier": 0.22891273009350455
+    },
+    "pre": {
+      "rows": 72,
+      "initial_brier": 0.0,
+      "occupancy_brier": 0.11756546585648148,
+      "enter": {
+        "positive": 23,
+        "brier": 0.18104383680555555,
+        "cdf_brier": 0.06368272569444444,
+        "false_positive": 5,
+        "false_negative": 8
+      },
+      "release": {
+        "positive": 13,
+        "brier": 0.17333984375,
+        "cdf_brier": 0.05579246238425926,
+        "false_positive": 12,
+        "false_negative": 1
+      },
+      "release_timing": {
+        "NONE": 47,
+        "predicted_reentry_at_half": 0,
+        "true_reentry": 0,
+        "EARLY": 6,
+        "MATCHED": 5,
+        "UNOBSERVED": 12,
+        "MISSED": 1,
+        "LATE": 1
+      },
+      "clear_suffix_brier": 0.23074176747311828
+    },
+    "post": {
+      "rows": 72,
+      "initial_brier": 0.0,
+      "occupancy_brier": 0.11630859375000001,
+      "enter": {
+        "positive": 23,
+        "brier": 0.18104383680555555,
+        "cdf_brier": 0.06298828125,
+        "false_positive": 5,
+        "false_negative": 8
+      },
+      "release": {
+        "positive": 13,
+        "brier": 0.17333984375,
+        "cdf_brier": 0.055230034722222224,
+        "false_positive": 12,
+        "false_negative": 1
+      },
+      "release_timing": {
+        "NONE": 47,
+        "predicted_reentry_at_half": 0,
+        "true_reentry": 0,
+        "EARLY": 6,
+        "MATCHED": 5,
+        "UNOBSERVED": 12,
+        "MISSED": 1,
+        "LATE": 1
+      },
+      "clear_suffix_brier": 0.2303497423835125
+    }
+  },
+  "weights": {
+    "base_binding": "48a9765d47be5f7dc39acbc54bbb052db28d7e2d8c7803a520be827368e5ec2a",
+    "persistent": "44236bcc4b9bdda7ef39aeecadeebb056f271812fa83a3955536739668f089e3",
+    "feedback": "d9d42b79e945fd2a4f2bfc3145269b9593873be210788368d17cda10dc2692a1",
+    "settings": {
+      "d": 64,
+      "modes": 3,
+      "neighbors": 16,
+      "motion_context": true,
+      "local_history": true,
+      "soft_gate": false,
+      "query_modes": false,
+      "anchor_cv": false,
+      "trajectory_modes": false
+    },
+    "original_file_verified": true,
+    "base_tensors": 50
+  },
+  "formal_sc": false,
+  "training_allowed": false,
+  "online_allowed": false
+}

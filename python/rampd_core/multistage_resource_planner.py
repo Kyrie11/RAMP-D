@@ -213,7 +213,9 @@ def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=
     if overrun and result['status']!='UNKNOWN':
         for key in ('selection','safety_control','safety_certificate','safety_horizon_s'):result.pop(key,None)
         result.update(status='UNKNOWN',policy=None,completion_certified=False,late_certificate_discarded=True)
-    result.update(checks=checks,integrations=integrations,cache_hits=hits,elapsed_s=time.perf_counter()-start,soft_budget_overrun=overrun,task_digest=digest(task))
+    # A certified policy is not a global optimum, even after exhausting the bank:
+    # UNKNOWN cells can hide better policies. Report the evaluated domain.
+    result.update(bank_exhausted=not remaining,all_cells_verified=not remaining and len(records)==len(paths)*len(support) and all('reason' not in r for r in records),unknown_cells=sum(r['status']=='UNKNOWN' for r in records),checks=checks,integrations=integrations,cache_hits=hits,elapsed_s=time.perf_counter()-start,soft_budget_overrun=overrun,task_digest=digest(task))
     return result
 
 

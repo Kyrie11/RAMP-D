@@ -30,7 +30,7 @@ def run(a):
         for fr in prefix:publish(fr)
         while eng.offset<task['horizon']:
             k=eng.offset;t=clock+k;reg.update(packets,t);tracks=reg.snapshot();public=delivered_track_frames(packets,t,ego_id='target');r,work=plan_scored_cycle(eng,bank,public,maps,polys,world,None if mode=='fixed' else cycle,mode.replace('_delayed',''),a.soft_seconds,2,input_mode='TRACKED_PUBLIC' if mode=='feedback_delayed' else 'ORACLE_STATE_BASELINE')
-            row=dict(offset=k,status=r['status'],tracks=tracks,work=work,checks=r['checks'],integrations=r['integrations'],policy=r['policy'],control=r.get('control'),initial=eng.initial)
+            row=dict(offset=k,status=r['status'],tracks=tracks,work=work,public_registry_scope='RECEIVED_TRACKS_NOT_COMPLETE_ALLOWABLE_SUPPORT',declared_support_scope='FIXED_NUMERIC_TASK_NOT_DERIVED_FROM_REGISTRY',checks=r['checks'],integrations=r['integrations'],policy=r['policy'],control=r.get('control'),initial=eng.initial)
             if r['policy'] is None:records.append(row);break
             for w,x in r['policy'].items():
                 if verify_candidate(task,eng.initial,x['path'],x['certificates'],w,k)['status']!='PASS':raise ValueError('fresh independent replay')

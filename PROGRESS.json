@@ -1026,6 +1026,20 @@
     "unknown_tasks": 3,
     "verified_tasks": 5
   },
+  "phase7c_execution_bridge": {
+    "actual_carla_new_run": false,
+    "formal_sc": false,
+    "full_joint_training_allowed": false,
+    "learning_deselected": 14,
+    "learning_passed": 279,
+    "new_certified_optimizer_improvements": 0,
+    "new_search_families": 6,
+    "physical_authorization": false,
+    "public_resource_sample_checks": 4752,
+    "public_resource_sample_misses": 0,
+    "status": "LOCAL_CONDITIONAL_BRIDGE_AND_RECEIPT_AUDIT",
+    "targeted_passed": 46
+  },
   "phase7c_persistent_worlds": {
     "formal_sc": false,
     "fresh_native_build": false,
