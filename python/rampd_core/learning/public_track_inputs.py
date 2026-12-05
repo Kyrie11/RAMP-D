@@ -109,3 +109,32 @@ def delivered_track_frames(packets,cutoff_time_s,*,ego_id,history_steps=11):
     if ego_id not in slots.get(0,{}) or abs(slot_times[0]-cutoff)>1e-6:raise ValueError('current ego localization unavailable')
     # Keep source time and actual missing slots. No fabricated Actor values.
     return [dict(time_s=slot_times[k],actors=[slots[k][i] for i in sorted(slots[k])]) for k in sorted(slots)]
+
+
+def build_estimated_anchor_inputs(frames,ego_id,map_segments,registry_tracks,*,cutoff_time_s,max_age_s=3.,**kwargs):
+    """Statistical-only CV anchor candidate, separate from measured history.
+    Actual history validity stays false at missing knots. No inferred state
+    may update the registry or independent support. Old models need scoped
+    validation before use; persistent/feedback paths do not yet accept this.
+    """
+    from copy import deepcopy
+    if not math.isfinite(max_age_s) or max_age_s<0:raise ValueError('anchor age')
+    t=cutoff_time_s
+    if not frames or abs(frames[-1]['time_s']-t)>1e-6:raise ValueError('anchor cutoff')
+    f=deepcopy(frames);now={a['id']:a for a in f[-1]['actors']};est={};seen=set();unavailable=[]
+    for r in registry_tracks:
+        i=r['id'];a=r['actor'];ts,tr=r['source_time_s'],r['received_time_s'];age=t-ts
+        if i in seen or a['id']!=i or not all(math.isfinite(v) for v in (ts,tr,t)) or not ts<=tr<=t:raise ValueError('registry anchor provenance')
+        seen.add(i)
+        if i in now:
+            if ts!=t or a!=now[i]:raise ValueError('registry current measurement mismatch')
+            continue
+        if i==ego_id or age<=0:raise ValueError('missing current/ego state')
+        if age>max_age_s:unavailable.append(i);continue
+        z=_numeric(a['state'],7);z[0]+=z[3]*age;z[1]+=z[4]*age
+        q=dict(id=i,category=a['category'],state=z);f[-1]['actors'].append(q);est[i]=age
+    x,m=build_track_inputs(f,ego_id,map_segments,cutoff_time_s=t,**kwargs)
+    anchor=x['history'][:,:,-1].clone();mask=torch.tensor([[i in est for i in m['actor_ids']]],dtype=torch.bool);ages=torch.tensor([[est.get(i,0.) for i in m['actor_ids']]],dtype=anchor.dtype)
+    anchor[...,9]=torch.where(mask,0.,anchor[...,9]);x['history'][:,:,-1]=torch.where(mask[...,None],0.,x['history'][:,:,-1]);x.update(anchor_state=anchor,anchor_is_estimate=mask,anchor_age_s=ages)
+    m.update(estimated_actor_ids=[i for i in m['actor_ids'] if i in est],unrepresented_stale_actor_ids=sorted(set(unavailable)| (set(est)-set(m['actor_ids']))),observed_current_actor_ids=sorted(now),anchor_scope='STATISTICAL_CV_NOT_MEASUREMENT_OR_SUPPORT')
+    return x,m

@@ -1,9 +1,0 @@
-{
-  "contexts": 20,
-  "labels": 240,
-  "old_dp_calls": 260,
-  "new_dp_calls": 20,
-  "old_seconds": 0.01968413800000235,
-  "new_seconds": 0.046594328999958634,
-  "scope": "OFFLINE_UNIT_CHECK_TEACHER_ONLY"
-}

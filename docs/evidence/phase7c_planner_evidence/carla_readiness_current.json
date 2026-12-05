@@ -1,8 +1,0 @@
-{
-  "status": "DESCRIPTIVE_PRETRIAL_EVIDENCE_COMPLETE_NOT_CERTIFIED",
-  "reasons": [],
-  "trial_count": 1,
-  "physical_certified": false,
-  "actuator_calibrated": false,
-  "scope": "Only per-frame sample and stable-height quality, not tire contact, continuous lane safety, or physical error bounds"
-}

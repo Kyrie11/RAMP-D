@@ -1,9 +1,0 @@
-# Integrated policy and supervision scope
-
-Keep the frozen factual base. `ResourceConditionedStartAdapter` is a candidate, not a trained replacement. Its context is a world-conditioned start-of-interval hypothesis, never a realized future. `protocol_marked_log_probs` requires an externally justified legal mask and uses class zero for survival within the window. `SoftWorldBelief` keeps a separate Boolean support even when posterior mass underflows. Exact signal compatibility is only valid under the declared noise-free signal assumption.
-
-`run_behavior_likelihood.py` learns a Gaussian motion-observation noise scale in a declared synthetic domain; the independent release grid separates ego and other release delays. It is not a model of actual driver cognition. `run_continuous_corridor.py` emits a stationary WAIT and an exact straight-line jerk-limited maneuver (zero steering, zero disturbance, fixed body rectangle and declared moving actor). Conservative continuous slabs check collision, resource permission and clearance, and the terminal state is rest at x=16 m. The scope is not arbitrary continuous control, not full SafeTube and not Native SC. Failure of candidate enumeration is UNKNOWN. `replay_continuous_corridor_native.py` is an optional ODE subgate, not a physical certificate. No formal supervision is opened.
-
-Uploaded map sidecars are internally hash checked, not raw-map rebound. `plot_map_hypotheses.py` plots historical standardized map candidates, not ground-truth lane assignment. Uploaded task critical weights are replayed with the exact finite tasks. `verified_policy_search` now counts only solved subsets when the search budget is exhausted.
-
-Run all new commands under `reports/phase7bc_integrated/`. Full Native build requires MPFR/GMP dev files, and real simulator/ground truth conformance remains separate.

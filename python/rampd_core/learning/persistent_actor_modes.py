@@ -28,6 +28,7 @@ class PersistentActorModes(nn.Module):
     def forward(self,inputs,candidate,*,feature_groups=('gap','queue','conflict','speed')):
         return self.decode_candidate(inputs,self.base.encode_scene(inputs),candidate,feature_groups=feature_groups)
     def decode_candidate(self,inputs,z,candidate,*,feature_groups=('gap','queue','conflict','speed')):
+        if 'anchor_is_estimate' in inputs and inputs['anchor_is_estimate'].any():raise ValueError('estimated anchor not validated for persistent modes')
         if not set(feature_groups)<= {'gap','queue','conflict','speed'}:raise ValueError('feature groups')
         pred=self.base.decode_candidate(inputs,z,candidate);xy=pred['xy'];B,K,A,H,_=xy.shape;cur=inputs['history'][:,:,-1];dt=inputs['dt'];mask=inputs['actor_mask'];veh=inputs['category'][...,0]>.5
         pos=cur[:,None,:,:2].expand(B,K,A,2);v=cur[:,None,:,4:6].expand_as(pos);heading=cur[:,None,:,[3,2]].expand_as(pos)

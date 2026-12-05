@@ -33,7 +33,13 @@ def run(source):
     viol={a: max(max(lo-x,x-hi,0.) for seg in z for lo,hi in [seg['tube'][j]]) for j,(a,x) in enumerate(zip(axes,pnt))}
     ref=box(c['initial']);v=(ref.v.lo+ref.v.hi)/2;acc=(ref.a.lo+ref.a.hi)/2;dt=float(t);target=v+acc*dt+.5*u[0]*dt*dt
     if abs(target-row['desired_speed'])>1e-8:raise ValueError('reference speed')
-    out.append(dict(offset=k,sample=i,covered_segments=len(z),projected_all_tubes=not any(viol.values()),violations=viol,desired_speed=target,actual_speed=pnt[3],speed_error=pnt[3]-target,average_acceleration=pnt[4],reference_instantaneous_acceleration=acc+u[0]*dt,measured_yaw_residual=row['measured_yaw_residual'],physical_authorization=False))
+    # Difference quotient measures average acceleration, not instantaneous state.
+    # Bound the reference average via all overlapping validated derivative tubes.
+    from rampd_core.interval import Interval
+    left=t-Q(1,10);averaged=[Interval(*seg['tube'][4])+Interval(*c['derivative_disturbance'][3]) for seg in c['segments'] if Q(*map(int,seg['start_time_exact']))<t and Q(*map(int,seg['end_time_exact']))>left]
+    if not averaged:raise ValueError('average reference interval absent')
+    alo,ahi=min(z.lo for z in averaged),max(z.hi for z in averaged)
+    out.append(dict(average_acceleration_outer=[alo,ahi],average_acceleration_violation=max(alo-pnt[4],pnt[4]-ahi,0.),reference_average_acceleration=acc+u[0]*(dt-.05),instantaneous_comparison_not_valid_for_fd=True,offset=k,sample=i,covered_segments=len(z),projected_all_tubes=not any(viol.values()),violations=viol,desired_speed=target,actual_speed=pnt[3],speed_error=pnt[3]-target,average_acceleration=pnt[4],reference_instantaneous_acceleration=acc+u[0]*dt,measured_yaw_residual=row['measured_yaw_residual'],physical_authorization=False))
  return dict(scope='PROJECTED_RECEIPT_REPLAY_NOT_CALIBRATION',samples=out,frames=len(fs),status=d['status'],physical_authorization=False)
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();a.output.write_text(json.dumps(run(a.source),indent=2))

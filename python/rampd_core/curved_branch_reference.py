@@ -21,10 +21,10 @@ WORLDS={'upper':{'obstacle':((9.,12.),(-2.5,-1.13)),'opens':'1/4'},'lower':{'obs
 PREFIX=(0.,0.); TAILS={'upper':[(0.,.08),(0.,-.08),(0.,0.)],'lower':[(0.,-.08),(0.,.08),(0.,0.)]}
 DEADLINE=Q(4); STEP=Q(1)
 def digest(x):return hashlib.sha256(json.dumps(x,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
-def generate(initial,controls):
+def generate(initial,controls,*,max_step_s=.03125):
     state=box(initial);out=[]
     for u in controls:
-        r=integrate(state,ControlBounds.point(*u),PARAMS,1.,PicardOptions(max_step_s=.03125),derivative_disturbance=tuple(Interval(*x) for x in DIST))
+        r=integrate(state,ControlBounds.point(*u),PARAMS,1.,PicardOptions(max_step_s=max_step_s),derivative_disturbance=tuple(Interval(*x) for x in DIST))
         if r.status!=TubeStatus.VALIDATED:raise ValueError('Native UNKNOWN: '+r.reason)
         out.append(to_dict(r));state=r.endpoint
     return out

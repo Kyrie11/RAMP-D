@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "/tmp/ramp_new/scripts/audit_rolling_curve_execution.py", line 64, in <module>
-    p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--output',type=Path,required=True);run(p.parse_args())
-                                                                                                                                      ~~~^^^^^^^^^^^^^^^^
-  File "/tmp/ramp_new/scripts/audit_rolling_curve_execution.py", line 39, in run
-    if pol!=prior:raise ValueError('not the exact previously certified suffix')
-                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: not the exact previously certified suffix

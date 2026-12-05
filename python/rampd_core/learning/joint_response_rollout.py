@@ -104,6 +104,7 @@ class JointResponseRollout(nn.Module):
         return dict(result,assignments=keys,probabilities=mass,represented_mass=proposal['represented_mass'],residual=proposal['residual'],scope='COUPLED_REFINEMENT_OF_FINITE_PROPOSAL_NOT_CALIBRATED_REA',real_world_residual=None)
 
     def _rollout(self,inputs,candidate,z,xy,mode_embeddings,*,dynamic,context_step,context_identity,feature_groups):
+        if 'anchor_is_estimate' in inputs and inputs['anchor_is_estimate'].any():raise ValueError('estimated anchor not validated for feedback rollout')
         B,K,A,H,_=xy.shape
         if mode_embeddings.shape!=(K,self.base.mode.shape[-1]) or H!=candidate.shape[1] or A!=inputs['history'].shape[1] or not torch.isfinite(xy).all():raise ValueError('rollout roster')
         cur=inputs['history'][:,:,-1];dt=inputs['dt'];mask=inputs['actor_mask'];vehicles=inputs['category'][...,0]>.5

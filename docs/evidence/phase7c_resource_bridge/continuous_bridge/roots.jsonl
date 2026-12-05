@@ -1,8 +1,0 @@
-{"family": "resource_curve_0", "receipt": 1, "status": "CERTIFIED_RESTRICTED_SUFFIX", "margin": 0.9475026303325826, "cost": 0.0, "calls": 16, "candidate_count": 7}
-{"family": "resource_curve_0", "receipt": 2, "status": "CERTIFIED_RESTRICTED_SUFFIX", "margin": 0.9475026303325826, "cost": 0.0, "calls": 16, "candidate_count": 7}
-{"family": "resource_curve_1", "receipt": 1, "status": "CERTIFIED_RESTRICTED_SUFFIX", "margin": 0.9475026303325826, "cost": 0.0, "calls": 16, "candidate_count": 7}
-{"family": "resource_curve_1", "receipt": 2, "status": "CERTIFIED_RESTRICTED_SUFFIX", "margin": 0.9475026303325826, "cost": 0.0, "calls": 16, "candidate_count": 7}
-{"family": "resource_curve_2", "receipt": 1, "status": "UNKNOWN", "margin": null, "cost": null, "calls": 14, "candidate_count": 7}
-{"family": "resource_curve_2", "receipt": 2, "status": "UNKNOWN", "margin": null, "cost": null, "calls": 14, "candidate_count": 7}
-{"family": "resource_curve_3", "receipt": 1, "status": "CERTIFIED_RESTRICTED_SUFFIX", "margin": 0.06545981266635947, "cost": 0.0128, "calls": 16, "candidate_count": 7}
-{"family": "resource_curve_3", "receipt": 2, "status": "CERTIFIED_RESTRICTED_SUFFIX", "margin": 0.011934077441651203, "cost": 0.0, "calls": 16, "candidate_count": 7}

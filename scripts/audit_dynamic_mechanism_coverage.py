@@ -5,6 +5,7 @@ from pathlib import Path
 
 def run(source,audit):
  p=source/'state_logs.json';d=json.loads(p.read_text());s=json.loads((source/'summary.json').read_text());g=json.loads(audit.read_text());assert hashlib.sha256(p.read_bytes()).hexdigest()==s['sha256'] and not d['cleanup_errors']
+ if g.get('source_sha256') not in (None,s['sha256']):raise ValueError('geometry audit source mismatch')
  rows=[]
  for e in d['episodes']:
   z=[next(a['state'] for a in f['actors'] if a['id']=='target') for f in e['frames']];v=[x[3]*math.cos(x[2])+x[4]*math.sin(x[2]) for x in z];yaw=sum(abs(math.atan2(math.sin(b[2]-a[2]),math.cos(b[2]-a[2]))) for a,b in zip(z,z[1:]));rr=[r for r in g['rows'] if r['arm']==e['arm'] and r['actor']=='target'];cs=[r['contact'] for r in rr];assert all(len(x)==len(z) for x in cs)

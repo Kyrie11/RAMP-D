@@ -69,3 +69,24 @@ def discovery_targets(task,support,verdicts,observed,offset=0):
         # iff that cell belongs to at least one original minimum-cost bundle.
         m=n-int(c in base[2]);out[c]=dict(remaining_before=n,remaining_after=m,discovery_progress=n-m,certificate_after=m==0,verifier_status=v)
     return n,out
+
+
+def cache_budget_selector(task,support,penalties,offset=0,*,integration_weight=1.):
+    """Heuristic cost-aware ordering; cached-prefix count is observed work state.
+    Bundle costs are additive proxies (shared future prefix work may be counted
+    twice). Never a global bound, nor a reduction of verification support.
+    """
+    if not math.isfinite(integration_weight) or integration_weight<0:raise ValueError('integration weight')
+    def choose(remaining,observed,new_integrations):
+        passed={(w,p) for w,p,s in observed if s=='PASS'};remaining=tuple(remaining)
+        costs={c:0. for c in passed}
+        for c in remaining:
+            n=new_integrations[c[1]]
+            if type(n)!=int or n<0 or not math.isfinite(penalties[c]):raise ValueError('cost input')
+            costs[c]=1.+integration_weight*n+max(0.,penalties[c])
+        result=minimum_bundle(task,support,costs,offset)
+        if result:
+            selected=[(w,p) for w,p in result[1].items() if (w,p) in remaining]
+            if selected:return min(selected,key=lambda c:(costs[c],remaining.index(c)))
+        return min(remaining,key=lambda c:(costs[c],remaining.index(c)))
+    return choose

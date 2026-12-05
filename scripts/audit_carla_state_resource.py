@@ -30,6 +30,6 @@ def run(source,out):
    z=sequence_receipt(b);rows.append(dict(arm=arms,actor=i,resource=r,contact=b,**z));stats['first_exit_events']+=int(z['first_exit_allowed'][0]>0);stats['end_occupied']+=int(b[-1]);stats['first_enter_events']+=int(any(not a and b for a,b in zip(b,b[1:])));stats['reentry_events']+=int(z['reentry_allowed'][0])
   stats['simultaneous_distinct_actors_in_same_resource_samples']+=sum(all(bits[i,r][j] for i in ('ego','target')) for j in range(len(fs)) for r in P)
   stats['group_two_distinct_actors_samples']+=sum(all(any(bits[i,r][j] for r in P) for i in ('ego','target')) for j in range(len(fs)))
- out.write_text(json.dumps(dict(scope='CARLA_SAMPLED_PROJECTED_BOX_ORACLE_REVIEW',source_scope=d['scope'],stats=dict(stats),rows=rows,formal_sc=False,online_allowed=False,training_allowed=False),indent=2));return stats
+ out.write_text(json.dumps(dict(scope='CARLA_SAMPLED_PROJECTED_BOX_ORACLE_REVIEW',source_scope=d['scope'],source_sha256=s['sha256'],stats=dict(stats),rows=rows,formal_sc=False,online_allowed=False,training_allowed=False),indent=2));return stats
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();print(run(a.source,a.output))

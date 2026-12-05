@@ -35,9 +35,11 @@ def test_semantic_teacher_positive_only_missing_and_clock():
     with pytest.raises(ValueError):semantic_ray_hits(**(q|{'raw':b'123'}))
 
 
-def test_replayed_declared_protocol_no_current_target_in_features():
+def test_replayed_declared_protocol_no_current_target_in_features(tmp_path):
     from export_typed_supervision_smoke import controller_targets
-    p=Path(__file__).resolve().parents[1]/'docs/evidence/phase7c_rolling_planner/actuated.json';d=json.loads(p.read_text());r=controller_targets(d);assert len(r)==464
+    from probe_actuated_joint_context import run
+    from types import SimpleNamespace
+    p=tmp_path/'actuated.json';run(SimpleNamespace(output=p));d=json.loads(p.read_text());r=controller_targets(d);assert len(r)==464
     assert all('event_mark' not in x['inputs'] and 'declared_message_delivery' not in x['inputs'] for x in r)
     bad=copy.deepcopy(d);bad['cases'][0]['rows'][1]['worlds'][0]['controller']['command']['version']=99
     with pytest.raises(ValueError):controller_targets(bad)

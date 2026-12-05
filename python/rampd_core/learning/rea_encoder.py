@@ -20,9 +20,21 @@ class NeighborAttention(nn.Module):
         w=score.softmax(-1)*mask; w=w/w.sum(-1,keepdim=True).clamp_min(1e-8)
         return self.norm(query+self.out((w[...,None]*vv).sum(-2)))*qmask[...,None]
 
-def motion_features(h, actor_mask):
+def current_anchor(inputs):
+    """Explicit statistical current anchor; never modifies measurement validity."""
+    h=inputs['history'];cur=h[:,:,-1]
+    if 'anchor_state' not in inputs:
+        if 'anchor_is_estimate' in inputs or 'anchor_age_s' in inputs:raise ValueError('incomplete anchor contract')
+        return cur
+    a=inputs['anchor_state'];m=inputs['anchor_is_estimate'];age=inputs['anchor_age_s']
+    if (a.shape!=cur.shape or m.shape!=cur.shape[:2] or age.shape!=m.shape or m.dtype!=torch.bool or not torch.isfinite(a).all() or not torch.isfinite(age).all() or (age<0).any() or m[:,0].any()):raise ValueError('invalid anchor contract')
+    if (m & ~inputs['actor_mask']).any() or (cur[...,9][m]!=0).any() or (a[...,9][m]!=0).any() or (age[m]<=0).any() or (age[~m]!=0).any() or not torch.equal(a[~m],cur[~m]):raise ValueError('anchor observation mismatch')
+    return a
+
+
+def motion_features(h, actor_mask, anchor=None):
     """History-only kinematics and geometric leader proxy, not true intent."""
-    valid=h[...,9]>0.5; cur=h[:,:,-1]; vel=h[...,4:6]; speed=vel.norm(dim=-1)
+    valid=h[...,9]>0.5; cur=h[:,:,-1] if anchor is None else anchor; vel=h[...,4:6]; speed=vel.norm(dim=-1)
     dt=h[:,:,1:,8]-h[:,:,:-1,8]; pair=valid[:,:,1:] & valid[:,:,:-1] & (dt>1e-4)
     acc=(vel[:,:,1:]-vel[:,:,:-1])/dt.clamp_min(1e-4)[...,None]
     acc=torch.where(pair[...,None],acc,0.).clamp(-8.,8.)
@@ -40,7 +52,7 @@ def motion_features(h, actor_mask):
     mean_speed=(speed*valid).sum(-1)/valid.sum(-1).clamp_min(1)
     suffix=(valid & (speed<.3)).flip(-1).int().cumprod(-1).sum(-1).float()
     disp=(h[...,:2]-cur[:,:,None,:2]).norm(dim=-1).masked_fill(~valid,0.).amax(-1)
-    feat=torch.stack((speed[:,:,-1]/15,mean_speed/15,slow,suffix/h.shape[-2],disp/10,
+    feat=torch.stack((cur[...,4:6].norm(dim=-1)/15,mean_speed/15,slow,suffix/h.shape[-2],disp/10,
         (mean_acc*f).sum(-1)/4,(mean_acc*left).sum(-1)/4,recent.any(-1).float(),
         found.float(),torch.where(found,gap_min.clamp(max=40)/40,0.),torch.where(found,closing/15,0.)), -1)
     return feat*actor_mask[...,None]
@@ -52,10 +64,10 @@ class FactualSceneEncoder(nn.Module):
         if local_history: self.pose=nn.Linear(4,d)
         if motion_context: self.motion=nn.Sequential(nn.Linear(11,d),nn.SiLU(),nn.Linear(d,d))
     def forward(self,inputs):
-        h=inputs['history']; mask=h[...,9:10]; x=h.clone(); x[...,:2]/=30.; x[...,4:6]/=15.; x[...,6:8]/=5.
+        h=inputs['history']; cur=current_anchor(inputs); mask=h[...,9:10]; x=h.clone(); x[...,:2]/=30.; x[...,4:6]/=15.; x[...,6:8]/=5.
         if self.local_history:
             # Current actor-centered history, retaining global pose through current token.
-            cur=h[:,:,-1]; delta=h[...,:2]-cur[:,:,None,:2]
+            delta=h[...,:2]-cur[:,:,None,:2]
             c=cur[...,3,None]; sn=cur[...,2,None]
             x[...,0]=(delta[...,0]*c+delta[...,1]*sn)/10
             x[...,1]=(-delta[...,0]*sn+delta[...,1]*c)/10
@@ -64,10 +76,10 @@ class FactualSceneEncoder(nn.Module):
             x[...,5]=(-h[...,4]*sn+h[...,5]*c)/15
         enc=self.hist(x)*mask; pooled=enc.sum(-2)/mask.sum(-2).clamp_min(1.)
         a=self.agent(torch.cat((pooled,enc[:,:,-1],inputs['category']),-1)); ego_marker=torch.zeros_like(a); ego_marker[:,0]=self.ego_type; a=a+ego_marker
-        if self.local_history: a=a+self.pose(torch.cat((h[:,:,-1,:2]/30,h[:,:,-1,2:4]),-1))
-        if self.motion_context: a=a+self.motion(motion_features(h,inputs['actor_mask']))
+        if self.local_history: a=a+self.pose(torch.cat((cur[...,:2]/30,cur[...,2:4]),-1))
+        if self.motion_context: a=a+self.motion(motion_features(h,inputs['actor_mask'],cur))
         m=inputs['map']; m_scaled=m.clone(); m_scaled[...,:6]/=30.; mp=self.map(m_scaled)
-        pos=h[:,:,-1,:2]; av=inputs['actor_mask']; mv=inputs['map_mask']
+        pos=cur[...,:2]; av=inputs['actor_mask']; mv=inputs['map_mask']
         a=self.aa(a,a,pos,pos,av,av); a=self.am(a,mp,pos,m[...,4:6],mv,av)
         return a
 

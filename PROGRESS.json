@@ -1216,5 +1216,13 @@
     "python": "3.10",
     "simulator_mode": "headless",
     "sumo": "1.20"
+  },
+  "phase7c_robust_bridge": {
+    "status": "CONDITIONAL_TUBE_REFINEMENT_AND_PUBLIC_SUPPORT_BRIDGE",
+    "physical_authorization": false,
+    "full_sc": false,
+    "full_joint_training_allowed": false,
+    "source_only_release": true,
+    "old_docs_excluded": true
   }
 }
