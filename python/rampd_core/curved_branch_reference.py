@@ -58,7 +58,23 @@ def obstacle_box(world,a,b,*,inner=False):
     return tuple(out)
 
 
+class CandidateReplayCache:
+    """Per-search exact-byte cache of *dynamics replay only*. World/time/goal
+    checks always execute. Final authorization uses the public fresh verifier.
+    """
+    def __init__(self):self._checked={};self.calls=0;self.hits=0
+    def _replay(self,z):
+        k=digest(z)
+        if k in self._checked:self.hits+=1;return self._checked[k]
+        self.calls+=1;v=replay_certificate(z).ok;self._checked[k]=v;return v
+    def verify(self,*args,**kwargs):return _verify_path(*args,**kwargs,replay=self._replay)
+
+
 def verify_path(initial,certs,controls,world,offset=Q(0),terminal=False,*,world_override=None,deadline=DEADLINE):
+    return _verify_path(initial,certs,controls,world,offset,terminal,world_override=world_override,deadline=deadline,replay=lambda z:replay_certificate(z).ok)
+
+
+def _verify_path(initial,certs,controls,world,offset=Q(0),terminal=False,*,world_override=None,deadline=DEADLINE,replay):
     if len(certs)!=len(controls) or not certs:raise ValueError('path shape')
     w=WORLDS[world] if world_override is None else world_override
     if world not in WORLDS or Q(deadline)<=0 or Q(w['opens'])<0:raise ValueError('declared task clock')
@@ -73,7 +89,7 @@ def verify_path(initial,certs,controls,world,offset=Q(0),terminal=False,*,world_
         if f0.x.hi>=specs[0][1][0][0]:raise ValueError("initial resource not cleared before entry")
     prev=initial;rows=[];bad=[]
     for i,(z,u) in enumerate(zip(certs,controls)):
-        if (not replay_certificate(z).ok or z['initial']!=prev or z['control']!=[[v,v] for v in u] or z['derivative_disturbance']!=DIST or z['params']!=PARAMS.__dict__ or Q(float.fromhex(z['horizon_hex']))!=STEP):raise ValueError('Native witness linkage')
+        if (not replay(z) or z['initial']!=prev or z['control']!=[[v,v] for v in u] or z['derivative_disturbance']!=DIST or z['params']!=PARAMS.__dict__ or Q(float.fromhex(z['horizon_hex']))!=STEP):raise ValueError('Native witness linkage')
         for seg in z['segments']:
             a,b=(offset+i+Q(*map(int,seg[k])) for k in ('start_time_exact','end_time_exact'));s=box(seg['tube']);f=SweptFootprint(s,GEOM,a,b).aabb;xy=((f.x.lo,f.x.hi),(f.y.lo,f.y.hi))
             road=min(min((Interval.point(x[0])-Interval.point(r[0])).lo,(Interval.point(r[1])-Interval.point(x[1])).lo) for x,r in zip(xy,ROAD))

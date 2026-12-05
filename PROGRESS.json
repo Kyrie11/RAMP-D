@@ -1039,6 +1039,25 @@
     "status": "LOCAL_PYTHON_AND_DECLARED_NATIVE_EVIDENCE_PASS_REAL_INTEGRATION_PENDING",
     "training_allowed": false
   },
+  "phase7c_prediction_planner": {
+    "carla_live_paired_run": false,
+    "cycles": 32,
+    "formal_sc": false,
+    "full_model_training": false,
+    "independent_queries": 33280,
+    "learning_deselected": 8,
+    "learning_pass": 268,
+    "new_native_compilation": false,
+    "online_allowed": false,
+    "paper_modified": false,
+    "raw_womd_rerun": false,
+    "rolling_episodes": 8,
+    "root_only_limited_rows": 40,
+    "root_rows": 40,
+    "scoped_families": 2560,
+    "status": "DECLARED_PREDICTION_GUIDED_NUMERIC_ROLLING_AND_SCOPED_PRETRAINING_PASS_NOT_FORMAL_SC",
+    "targeted_pass": 29
+  },
   "phase7c_resource_bridge": {
     "formal_training_allowed": false,
     "general_continuous_deferral": false,

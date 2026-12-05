@@ -1,0 +1,17 @@
+{
+  "scope": "DECLARED_GEOMETRY_BROAD_PHASE_EQUALITY",
+  "worlds": 16,
+  "actors": 8,
+  "knots": 31,
+  "resources": 6,
+  "old_elapsed_s": 0.3467501520000269,
+  "new_elapsed_s": 0.05384569599993938,
+  "old_polygon_constructions": 23808,
+  "work": {
+    "footprint_knots": 3968,
+    "polygon_constructions": 2923,
+    "exact_intersections": 3253,
+    "potential_pairs": 23808
+  },
+  "exact_equality": true
+}

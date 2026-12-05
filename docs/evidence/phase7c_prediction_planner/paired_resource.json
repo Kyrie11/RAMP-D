@@ -1,0 +1,124 @@
+{
+  "scope": "PAIRED_REUSED_DEV_COMPLETE_CASE_NOT_CAUSAL",
+  "rows": 435,
+  "scenes": 36,
+  "metrics": {
+    "base": {
+      "rows": 435,
+      "initial_brier": 2.550196891878271e-34,
+      "occupancy_brier": 0.008762120695754261,
+      "enter": {
+        "positive": 35,
+        "brier": 0.013966161941768706,
+        "cdf_brier": 0.004927006150439935,
+        "false_positive": 1,
+        "false_negative": 5
+      },
+      "release": {
+        "positive": 30,
+        "brier": 0.013766319845223215,
+        "cdf_brier": 0.005507421528032362,
+        "false_positive": 4,
+        "false_negative": 3
+      }
+    },
+    "sample_pre": {
+      "rows": 435,
+      "initial_brier": 0.0,
+      "occupancy_brier": 0.008743293148347701,
+      "enter": {
+        "positive": 35,
+        "brier": 0.01371747597880747,
+        "cdf_brier": 0.004897849130447797,
+        "false_positive": 1,
+        "false_negative": 5
+      },
+      "release": {
+        "positive": 30,
+        "brier": 0.013771776221264367,
+        "cdf_brier": 0.005516956080878831,
+        "false_positive": 4,
+        "false_negative": 3
+      }
+    },
+    "sample_post": {
+      "rows": 435,
+      "initial_brier": 0.0,
+      "occupancy_brier": 0.008683871565193966,
+      "enter": {
+        "positive": 35,
+        "brier": 0.01371747597880747,
+        "cdf_brier": 0.004905215442409004,
+        "false_positive": 1,
+        "false_negative": 5
+      },
+      "release": {
+        "positive": 30,
+        "brier": 0.013771776221264367,
+        "cdf_brier": 0.00418540749970067,
+        "false_positive": 4,
+        "false_negative": 3
+      }
+    },
+    "logged_xy_pose_proxy": {
+      "rows": 435,
+      "initial_brier": 0.0,
+      "occupancy_brier": 0.0005363984674329502,
+      "enter": {
+        "positive": 35,
+        "brier": 0.0022988505747126436,
+        "cdf_brier": 0.001992337164750958,
+        "false_positive": 0,
+        "false_negative": 1
+      },
+      "release": {
+        "positive": 30,
+        "brier": 0.0022988505747126436,
+        "cdf_brier": 0.0016091954022988506,
+        "false_positive": 0,
+        "false_negative": 1
+      }
+    }
+  },
+  "delta": {
+    "enter_cdf": {
+      "mean": 7.366311961206898e-06,
+      "changed_rows": 3,
+      "changed_scenes": 3,
+      "scene_bootstrap95": [
+        -2.10739536912785e-05,
+        4.154877087864463e-05
+      ]
+    },
+    "release_cdf": {
+      "mean": -0.0013315485811781608,
+      "changed_rows": 2,
+      "changed_scenes": 2,
+      "scene_bootstrap95": [
+        -0.004098642393048754,
+        0.0
+      ]
+    },
+    "occupancy": {
+      "mean": -5.9421583153735633e-05,
+      "changed_rows": 4,
+      "changed_scenes": 4,
+      "scene_bootstrap95": [
+        -0.00015261978604900304,
+        1.3442909023377983e-05
+      ]
+    }
+  },
+  "release_positive_delta": -0.019307454427083332,
+  "release_negative_delta": 0.0,
+  "source_sha256": "17eabf0be9d6bba210647c763c94d2e4a1904d2e4fea6cd07cd973b19d876f6e",
+  "counts": {
+    "query_actors": 526,
+    "dropped_actor_roster": 0,
+    "future_births_unmodelled": 427,
+    "incomplete_truth": 91,
+    "complete_truth": 435,
+    "resource_scenes": 36,
+    "no_crosswalk": 14
+  }
+}

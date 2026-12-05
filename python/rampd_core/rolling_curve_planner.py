@@ -4,9 +4,9 @@ from proposal probabilities. Every accepted path is independently replayed.
 """
 from copy import deepcopy
 from fractions import Fraction as Q
-from itertools import product
+from .public_prefix_selection import select_prefix_policy
 import math
-from .curved_branch_reference import INITIAL, PREFIX, WORLDS, generate, verify_path, box, digest, ROAD, RESOURCE, GOAL, PARAMS, DIST, GEOM
+from .curved_branch_reference import INITIAL, PREFIX, WORLDS, generate, verify_path, box, digest, ROAD, RESOURCE, GOAL, PARAMS, DIST, GEOM, CandidateReplayCache
 
 
 def public_support(worlds, receipt, time, observation, previous):
@@ -37,7 +37,7 @@ def select_verified(initial,worlds,support,time,receipt,paths,*,priority=(),cell
     if cell_order is not None and cell_ranker is not None:raise ValueError('one cell ordering source')
     if any(v is not None and (type(v)!=int or v<0) for v in (max_checks,max_integrations)):raise ValueError('budget')
     paths=tuple(dict.fromkeys(tuple(tuple(float(v) for v in u) for u in p) for p in paths))
-    if time>=receipt and len(support)!=1:raise ValueError('public observation must partition support')
+    if set(worlds)!=set(WORLDS) or (time<receipt and set(support)!=set(worlds)) or (time>=receipt and len(support)!=1):raise ValueError('public observation must partition full declared support')
     if not paths:return dict(status='UNKNOWN',calls=0,integration_calls=0,records=[],exhausted=False,policy=None)
     if any(len(p)!=4-time or any(len(u)!=2 or not all(math.isfinite(v) for v in u) for u in p) for p in paths):raise ValueError('suffix family')
     if (max_checks is not None and max_checks<=len(support)) or max_integrations==0:return dict(status='UNKNOWN',calls=0,integration_calls=0,records=[],exhausted=True,policy=None)
@@ -49,7 +49,7 @@ def select_verified(initial,worlds,support,time,receipt,paths,*,priority=(),cell
     if len(cells)!=len(default) or set(cells)!=set(default):raise ValueError('cell order must be a complete permutation')
     records=[];checked={};calls=0;generated={};exhausted=False;integration_calls=0
     common=max(0,receipt-time)
-    prefix_cache={():[]}
+    prefix_cache={():[]};replay_cache=CandidateReplayCache()
     integration_exhausted=False
     def get_path(path):
         nonlocal integration_calls,integration_exhausted
@@ -71,17 +71,13 @@ def select_verified(initial,worlds,support,time,receipt,paths,*,priority=(),cell
         certs=get_path(path)
         if integration_exhausted:exhausted=True;break
         if certs is None:continue
-        r=verify_path(initial,certs,path,w,Q(time),True,world_override=worlds[w]);calls+=1
+        r=replay_cache.verify(initial,certs,path,w,Q(time),True,world_override=worlds[w]);calls+=1
         checked[w,path]=r
         records.append(dict(world=w,path=path,initial=deepcopy(initial),world_definition=deepcopy(worlds[w]),allowed_support=list(support),verdict='PASS' if r['ok'] else 'FAIL' if r['endpoint_collision_proved'] else 'UNKNOWN',margin=margins(r) if r['ok'] else None,component_lower=dict(road=min(z['road_lower'] for z in r['rows']),collision=min(z['collision_lower'] for z in r['rows']),friction=1-max(z['friction_upper'] for z in r['rows'])) if r['ok'] else None))
-    by_world={w:[p for p in paths if (w,p) in checked and checked[w,p]['ok']] for w in support}
-    feasible=[]
-    for ps in product(*(by_world[w] for w in support)):
-        if any(p[:common]!=ps[0][:common] for p in ps):continue
-        m=min(margins(checked[w,p]) for w,p in zip(support,ps));cost=max(sum(u[1]**2+u[0]**2 for u in p) for p in ps)
-        feasible.append((m,cost,ps))
-    if not feasible:return dict(status='UNKNOWN',calls=calls,integration_calls=integration_calls,records=records,exhausted=exhausted,policy=None)
-    best=max(m for m,_,_ in feasible);m,cost,ps=min((x for x in feasible if x[0]>=best-epsilon),key=lambda x:(x[1],-x[0],x[2]))
+    chosen,selection_work=select_prefix_policy(support,[(w,p,margins(r),sum(u[1]**2+u[0]**2 for u in p)) for (w,p),r in checked.items() if r['ok']],common,epsilon)
+    selection_work.update(candidate_dynamics_replays=replay_cache.calls,candidate_dynamics_cache_hits=replay_cache.hits)
+    if chosen is None:return dict(status='UNKNOWN',calls=calls,integration_calls=integration_calls,records=records,exhausted=exhausted,policy=None,selection_work=selection_work)
+    m,cost,ps,best=chosen['margin'],chosen['cost'],chosen['paths'],chosen['best_certified_margin']
     # Replay against independent full roster; reserve budget for this separately.
     if max_checks is not None and calls+len(support)>max_checks:return dict(status='UNKNOWN',calls=calls,integration_calls=integration_calls,records=records,exhausted=True,policy=None)
     policy={};replay=[]
@@ -89,7 +85,7 @@ def select_verified(initial,worlds,support,time,receipt,paths,*,priority=(),cell
         r=verify_path(initial,generated[p],p,w,Q(time),True,world_override=worlds[w]);calls+=1
         if not r['ok']:raise AssertionError('independent replay mismatch')
         replay.append(digest(r));policy[w]=dict(path=p,certificates=deepcopy(generated[p]))
-    return dict(status='CERTIFIED_RESTRICTED_SUFFIX',policy=policy,calls=calls,integration_calls=integration_calls,records=records,exhausted=exhausted,margin=m,best_certified_margin=best,cost=cost,scope='LEXICOGRAPHIC_CERTIFIED_CANDIDATE_PROXY_NOT_GLOBAL_OPTIMUM',replay=replay)
+    return dict(status='CERTIFIED_RESTRICTED_SUFFIX',policy=policy,calls=calls,integration_calls=integration_calls,records=records,exhausted=exhausted,margin=m,best_certified_margin=best,cost=cost,scope='LEXICOGRAPHIC_CERTIFIED_CANDIDATE_PROXY_NOT_GLOBAL_OPTIMUM',replay=replay,selection_work=selection_work)
 
 
 def context_identity(worlds,receipt):

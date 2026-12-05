@@ -26,8 +26,10 @@ class PersistentActorModes(nn.Module):
         delays=[0.] if local_modes==1 else [0.,0.,.2,.9,1.6] if local_modes==5 else [0.,0.,0.,.3,.6,.9,1.2,1.5,1.8]
         self.register_buffer('delay',torch.tensor(delays));self.register_buffer('forward_mask',torch.tensor([0.,0.]+[1.]*(local_modes-2))[:local_modes]);self.register_buffer('scale',torch.tensor([1.,0.]+[1.]*(local_modes-2))[:local_modes])
     def forward(self,inputs,candidate,*,feature_groups=('gap','queue','conflict','speed')):
+        return self.decode_candidate(inputs,self.base.encode_scene(inputs),candidate,feature_groups=feature_groups)
+    def decode_candidate(self,inputs,z,candidate,*,feature_groups=('gap','queue','conflict','speed')):
         if not set(feature_groups)<= {'gap','queue','conflict','speed'}:raise ValueError('feature groups')
-        z=self.base.encode_scene(inputs);pred=self.base.decode_candidate(inputs,z,candidate);xy=pred['xy'];B,K,A,H,_=xy.shape;cur=inputs['history'][:,:,-1];dt=inputs['dt'];mask=inputs['actor_mask'];veh=inputs['category'][...,0]>.5
+        pred=self.base.decode_candidate(inputs,z,candidate);xy=pred['xy'];B,K,A,H,_=xy.shape;cur=inputs['history'][:,:,-1];dt=inputs['dt'];mask=inputs['actor_mask'];veh=inputs['category'][...,0]>.5
         pos=cur[:,None,:,:2].expand(B,K,A,2);v=cur[:,None,:,4:6].expand_as(pos);heading=cur[:,None,:,[3,2]].expand_as(pos)
         geom=geometry_features(pos,v,heading,cur[...,6:8],mask,veh);gm=torch.zeros_like(geom)
         for name,cols in [('speed',(0,)),('gap',(1,2,3,4)),('queue',(5,6,7)),('conflict',(8,9,10))]:

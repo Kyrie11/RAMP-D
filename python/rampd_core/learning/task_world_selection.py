@@ -75,13 +75,14 @@ def choose_refined_pool(pred, inputs, candidate, adapter, actors, *, budget=16, 
     return result,refined,dict(pool_worlds=n,pool_mass=pool['represented_mass'],focus_actors=focus,required_task_actors=requested,resource_heading_policy=resource_heading_policy,omitted_query_actors=len(actors)-len(focus),available_pool_roles=len(live),selected_pool_roles=len(covered()),uncovered_pool_roles=sorted(live-covered()),resource_role_count=sum(q.startswith('resource:') for q in live),structural_available_pool_roles=len(structural_live),structural_selected_pool_roles=sum(any(roles[q][i] for i in chosen) for q in structural_live),scope='POST_FEEDBACK_TASK_PROXIMITY_HEURISTIC_NOT_VERIFICATION')
 
 
-def sampled_resource_events(xy,inputs,polygons,actors,*,heading_policy='anchor'):
-    """Sampled occupied state and first *observed transition* bins.
-    Initial contact is separate; zero transition bin means no observed transition,
-    NOT never entering/releasing in continuous time. Velocity heading is a
-    declared pose proxy only, not known vehicle yaw or a swept certificate.
+def sampled_resource_events(xy,inputs,polygons,actors,*,heading_policy='anchor',work=None):
+    """One footprint per actor/world/knot, shared across all resources.
+    AABB rejection is only a broad phase. Exact sampled polygon intersection
+    follows for every candidate; boundary touch is still included. This is a
+    pose proxy, not a swept-footprint or capacity certificate.
     """
     from shapely.geometry import Polygon
+    from shapely.prepared import prep
     if heading_policy not in ('anchor','velocity_proxy'):raise ValueError('heading policy')
     if xy.ndim!=5 or xy.shape[0]!=1 or not torch.isfinite(xy).all():raise ValueError('resource paths')
     cur=inputs['history'][0,:,-1];out={};H=xy.shape[-2]
@@ -90,24 +91,37 @@ def sampled_resource_events(xy,inputs,polygons,actors,*,heading_policy='anchor')
         dt=inputs['dt'][0].detach().cpu().tolist()
         if len(dt)!=H or any(not math.isfinite(t) or t<=p for p,t in zip([0.]+dt,dt)):raise ValueError('resource clock')
     else:dt=None
+    regions={}
     for name,points in polygons.items():
         poly=Polygon(points)
         if not isinstance(name,str) or not name or not poly.is_valid or poly.area<=0:raise ValueError('task resource polygon')
-        for i in actors:
-            c0,s0,L,W=map(float,cur[i,[3,2,6,7]])
-            if not all(math.isfinite(v) for v in (c0,s0,L,W)) or min(L,W)<=0 or abs(c0*c0+s0*s0-1)>1e-3:raise ValueError('resource footprint')
-            series=[]
-            for path in xy[0,:,i].detach().cpu().tolist():
-                c,s=c0,s0;points=[cur[i,:2].tolist()]+path;row=[]
-                for j,(x,y) in enumerate(points):
-                    if j and dt is not None:
-                        dx,dy=x-points[j-1][0],y-points[j-1][1];dist=math.hypot(dx,dy);step=dt[j-1]-(dt[j-2] if j>1 else 0.)
-                        if dist/step>.2:c,s=dx/dist,dy/dist
-                    offsets=[(c*a-s*b,s*a+c*b) for a,b in ((-L/2,-W/2),(L/2,-W/2),(L/2,W/2),(-L/2,W/2))]
-                    row.append(bool(poly.intersects(Polygon([(x+dx,y+dy) for dx,dy in offsets]))))
-                series.append(row)
-            enter=[next((j for j,(a,b) in enumerate(zip(v,v[1:]),1) if not a and b),0) for v in series];release=[next((j for j,(a,b) in enumerate(zip(v,v[1:]),1) if a and not b),0) for v in series]
-            out[f'resource:{name}:{i}']=dict(sampled_occupancy=series,initial_occupied=[v[0] for v in series],first_enter_bin=enter,first_release_bin=release,occupied_end=[v[-1] for v in series],never_occupied=[not any(v) for v in series],heading_policy=heading_policy,scope='SAMPLED_POSE_PROXY_NOT_CONTINUOUS_RESOURCE_CERTIFICATE')
+        regions[name]=(prep(poly),poly.bounds)
+    nfoot=npoly=ntests=0
+    for i in actors:
+        c0,s0,L,W=map(float,cur[i,[3,2,6,7]])
+        if not all(math.isfinite(v) for v in (c0,s0,L,W)) or min(L,W)<=0 or abs(c0*c0+s0*s0-1)>1e-3:raise ValueError('resource footprint')
+        series={name:[] for name in regions};paths=xy[0,:,i].detach().cpu().tolist()
+        for path in paths:
+            c,s=c0,s0;points=[cur[i,:2].tolist()]+path;rows={name:[] for name in regions}
+            for j,(x,y) in enumerate(points):
+                if j and dt is not None:
+                    dx,dy=x-points[j-1][0],y-points[j-1][1];dist=math.hypot(dx,dy);step=dt[j-1]-(dt[j-2] if j>1 else 0.)
+                    if dist/step>.2:c,s=dx/dist,dy/dist
+                # Preserve original arithmetic association, including exact
+                # floating-point boundary contacts at sampled positions.
+                vertices=[(x+(c*a-s*b),y+(s*a+c*b)) for a,b in ((-L/2,-W/2),(L/2,-W/2),(L/2,W/2),(-L/2,W/2))]
+                xl,yl=min(v[0] for v in vertices),min(v[1] for v in vertices);xh,yh=max(v[0] for v in vertices),max(v[1] for v in vertices);nfoot+=1;foot=None
+                for name,(poly,(a,b,d,e)) in regions.items():
+                    if xh<a or d<xl or yh<b or e<yl:hit=False
+                    else:
+                        if foot is None:foot=Polygon(vertices);npoly+=1
+                        hit=bool(poly.intersects(foot));ntests+=1
+                    rows[name].append(hit)
+            for name in regions:series[name].append(rows[name])
+        for name,seq in series.items():
+            enter=[next((j for j,(a,b) in enumerate(zip(v,v[1:]),1) if not a and b),0) for v in seq];release=[next((j for j,(a,b) in enumerate(zip(v,v[1:]),1) if a and not b),0) for v in seq]
+            out[f'resource:{name}:{i}']=dict(sampled_occupancy=seq,initial_occupied=[v[0] for v in seq],first_enter_bin=enter,first_release_bin=release,occupied_end=[v[-1] for v in seq],never_occupied=[not any(v) for v in seq],heading_policy=heading_policy,scope='SAMPLED_POSE_PROXY_NOT_CONTINUOUS_RESOURCE_CERTIFICATE')
+    if work is not None:work.update(footprint_knots=nfoot,polygon_constructions=npoly,exact_intersections=ntests,potential_pairs=nfoot*len(regions))
     return out
 
 

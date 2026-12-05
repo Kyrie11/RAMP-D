@@ -1,0 +1,18 @@
+{
+  "scope": "REPLAYED_DECLARED_PREDICTION_GUIDED_AUTHORIZATION",
+  "root_rows": 40,
+  "root_world_replays": 44,
+  "episodes": 8,
+  "cycles": 32,
+  "world_slab_checks": 40,
+  "full_suffix_replays": 32,
+  "exact_inheritance": 8,
+  "public_history_cells": 28,
+  "source_hashes": {
+    "episodes.jsonl": "483e0e6546eb8342a6d8a98f268993404654694d05472277794ecd1707649f25",
+    "roots.jsonl": "0b179fd581b2efc4c278d2f3d8cb95db813d8edd128d8f306bf8e85270dcadd6"
+  },
+  "formal_sc": false,
+  "online_allowed": false,
+  "training_allowed": false
+}

@@ -1,0 +1,74 @@
+{
+  "scope": "REAL_CHECKPOINT_DECLARED_HYPOTHESIS_NUMERIC_PLANNER_NOT_REAL_SENSOR_OR_SC",
+  "weights": {
+    "base_binding": "48a9765d47be5f7dc39acbc54bbb052db28d7e2d8c7803a520be827368e5ec2a",
+    "persistent": "44236bcc4b9bdda7ef39aeecadeebb056f271812fa83a3955536739668f089e3",
+    "feedback": "d9d42b79e945fd2a4f2bfc3145269b9593873be210788368d17cda10dc2692a1",
+    "settings": {
+      "d": 64,
+      "modes": 3,
+      "neighbors": 16,
+      "motion_context": true,
+      "local_history": true
+    },
+    "original_file_verified": false,
+    "base_tensors": 50
+  },
+  "budget": 6,
+  "draws": 8,
+  "max_scored_paths": null,
+  "root_only": false,
+  "roots": 40,
+  "episodes": 8,
+  "accepted": 8,
+  "cycles": 32,
+  "root_metrics": {
+    "fixed": {
+      "certified": 6,
+      "mean_elapsed_s": 0.45494734875001086,
+      "mean_score_s": 0.0,
+      "mean_integrations": 7.0,
+      "encoder_calls": 0,
+      "proposal_worlds": 0
+    },
+    "A": {
+      "certified": 3,
+      "mean_elapsed_s": 0.45102008174998787,
+      "mean_score_s": 0.04729935512497718,
+      "mean_integrations": 7.0,
+      "encoder_calls": 16,
+      "proposal_worlds": 336
+    },
+    "B": {
+      "certified": 3,
+      "mean_elapsed_s": 0.7149146290000203,
+      "mean_score_s": 0.3384097106249584,
+      "mean_integrations": 7.0,
+      "encoder_calls": 16,
+      "proposal_worlds": 560
+    },
+    "C": {
+      "certified": 5,
+      "mean_elapsed_s": 0.4971337541250165,
+      "mean_score_s": 0.04576866512499578,
+      "mean_integrations": 10.0,
+      "encoder_calls": 16,
+      "proposal_worlds": 336
+    },
+    "D": {
+      "certified": 5,
+      "mean_elapsed_s": 0.8275948296250135,
+      "mean_score_s": 0.32426590587498083,
+      "mean_integrations": 10.0,
+      "encoder_calls": 16,
+      "proposal_worlds": 560
+    }
+  },
+  "hashes": {
+    "episodes.jsonl": "483e0e6546eb8342a6d8a98f268993404654694d05472277794ecd1707649f25",
+    "roots.jsonl": "0b179fd581b2efc4c278d2f3d8cb95db813d8edd128d8f306bf8e85270dcadd6"
+  },
+  "formal_sc": false,
+  "training_allowed": false,
+  "online_allowed": false
+}

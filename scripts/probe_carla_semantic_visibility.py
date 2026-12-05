@@ -6,7 +6,7 @@ import argparse,fcntl,json,queue,sys,time
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'python'))
 from rampd_core.carla_map_identity import require_map
-from rampd_core.public_frame_contract import semantic_ray_hits
+from rampd_core.public_frame_contract import semantic_ray_hits,lidar_public_frame
 from a60_carla_actor_trials import survey_sites,world_provenance
 
 def run(a):
@@ -21,19 +21,32 @@ def run(a):
         nxt=w.next(d)
         if len(nxt)!=1 or nxt[0].is_junction or nxt[0].road_id!=w.road_id or nxt[0].lane_id!=w.lane_id:raise RuntimeError('no unique straight target pose')
         p=nxt[0].transform;p.location.z+=.3;positions.append(p)
-    a.output.mkdir(parents=True,exist_ok=False);original=world.get_settings();source=world_provenance(world);actors=[];sensor=None;cleanup=[];rows=[];status='INCOMPLETE'
+    a.output.mkdir(parents=True,exist_ok=False);original=world.get_settings();source=world_provenance(world);actors=[];sensor=None;raw_sensor=None;cleanup=[];rows=[];status='INCOMPLETE'
     def pose_json(t):return dict(x=t.location.x,y=t.location.y,z=t.location.z,pitch=t.rotation.pitch,yaw=t.rotation.yaw,roll=t.rotation.roll)
     def spawn(bp,p):
         x=world.try_spawn_actor(world.get_blueprint_library().find(bp),p)
         if x is None:raise RuntimeError('spawn failed '+bp)
         actors.append(x);x.set_simulate_physics(False);return x
-    q=queue.Queue();buf={}
+    q=queue.Queue();buf={};raw_q=queue.Queue();raw_buf={}
+    def take(queue_,buffer,tick):
+        item=buffer.pop(tick,None);until=time.monotonic()+3
+        while item is None and time.monotonic()<until:
+            try:x=queue_.get(timeout=max(.001,until-time.monotonic()))
+            except queue.Empty:break
+            if x[0]<tick:continue
+            if x[0]>tick:buffer[x[0]]=x;continue
+            item=x
+        return item if item is not None else (None,None,None,None)
     try:
         settings=world.get_settings();settings.synchronous_mode=True;settings.fixed_delta_seconds=.05;world.apply_settings(settings)
         ego=spawn('vehicle.tesla.model3',pose);target=spawn('vehicle.tesla.model3',positions[1]);bp=world.get_blueprint_library().find('sensor.lidar.ray_cast_semantic')
         for key,value in dict(sensor_tick='0.0',rotation_frequency='20',channels='32',range='40',points_per_second='64000').items():bp.set_attribute(key,value)
         sensor=world.spawn_actor(bp,carla.Transform(carla.Location(z=2.2)),attach_to=ego);actors.append(sensor)
         sensor.listen(lambda m:q.put((int(m.frame),float(m.timestamp),bytes(m.raw_data),pose_json(m.transform))))
+        if a.paired_raw:
+            raw_bp=world.get_blueprint_library().find('sensor.lidar.ray_cast')
+            for key,value in dict(sensor_tick='0.0',rotation_frequency='20',channels='32',range='40',points_per_second='64000').items():raw_bp.set_attribute(key,value)
+            raw_sensor=world.spawn_actor(raw_bp,carla.Transform(carla.Location(z=2.2)),attach_to=ego);actors.append(raw_sensor);raw_sensor.listen(lambda m:raw_q.put((int(m.frame),float(m.timestamp),bytes(m.raw_data),pose_json(m.transform))))
         for arm in ('A','AA','B'):
             # B adds a stationary intervening actor; target/ego stay identical.
             blocker=spawn('vehicle.carlamotors.carlacola',positions[0]) if arm=='B' else None
@@ -42,22 +55,25 @@ def run(a):
             for j in range(a.steps):
                 tick=world.tick();snap=world.get_snapshot()
                 if tick!=snap.frame:raise RuntimeError('foreign tick')
-                item=buf.pop(tick,None);until=time.monotonic()+3
-                while item is None and time.monotonic()<until:
-                    try:x=q.get(timeout=max(.001,until-time.monotonic()))
-                    except queue.Empty:break
-                    if x[0]<tick:continue
-                    if x[0]>tick:buf[x[0]]=x;continue
-                    item=x
-                f,t,raw,transform=item if item is not None else (None,None,None,None)
+                f,t,raw,transform=take(q,buf,tick)
                 r=semantic_ray_hits(expected_frame=tick,expected_time=snap.timestamp.elapsed_seconds,frame=f,timestamp=t,raw=raw,actor_ids=[target.id]+([blocker.id] if blocker else []));r.update(arm=arm,step=j,sensor_transform=transform)
                 if r['status']=='ALIGNED_SEMANTIC_RAYS':r['file']=f'semantic_{tick}.bin';(a.output/r['file']).write_bytes(raw)
                 # Target identity/pose is stored as offline teacher metadata, not public measurement features.
-                rows.append(dict(semantic_teacher_measurement=r,offline_teacher=dict(target_id=target.id,target_pose=pose_json(target.get_transform()),occluder_id=None if blocker is None else blocker.id,ego_pose=pose_json(ego.get_transform()))))
+                record=dict(semantic_teacher_measurement=r,offline_teacher=dict(target_id=target.id,target_pose=pose_json(target.get_transform()),occluder_id=None if blocker is None else blocker.id,ego_pose=pose_json(ego.get_transform())))
+                if a.paired_raw:
+                    from rampd_core.public_lidar_clusters import lidar_cluster_frame
+                    rf,rt,rb,rpose=take(raw_q,raw_buf,tick);d=lidar_cluster_frame(rb,frame=rf,timestamp=rt,expected_frame=tick,expected_time=snap.timestamp.elapsed_seconds);d.update(measured_frame=rf,measured_timestamp_s=rt,sensor_transform=rpose)
+                    if d['status']=='ALIGNED_RAW_MEASUREMENT':d['file']=f'raw_{tick}.bin';(a.output/d['file']).write_bytes(rb)
+                    record['public_raw_measurement']=d
+                rows.append(record)
         status='ALIGNED_STATIC_RAY_HIT_TEACHER' if all(r['semantic_teacher_measurement']['status']=='ALIGNED_SEMANTIC_RAYS' for r in rows) else 'UNKNOWN_FRAME'
+        if a.paired_raw and any(z['public_raw_measurement']['status']!='ALIGNED_RAW_MEASUREMENT' for z in rows):status='UNKNOWN_FRAME'
     finally:
         if sensor is not None:
             try:sensor.stop()
+            except Exception as e:cleanup.append(str(e))
+        if raw_sensor is not None:
+            try:raw_sensor.stop()
             except Exception as e:cleanup.append(str(e))
         for actor in reversed(actors):
             try:
@@ -66,9 +82,9 @@ def run(a):
         try:world.apply_settings(original)
         except Exception as e:cleanup.append(str(e))
         # Semantic IDs and hit targets themselves are offline teacher outputs.
-        (a.output/'summary.json').write_text(json.dumps(dict(scope='STATIC_SEMANTIC_RAY_TEACHER_NOT_DETECTION',status=status,map=world.get_map().name,source=source,site=site,rows=rows,cleanup_errors=cleanup,formal_sc=False,training_allowed=False,online_allowed=False),indent=2,allow_nan=False))
+        (a.output/'summary.json').write_text(json.dumps(dict(scope='STATIC_SEMANTIC_RAY_TEACHER_NOT_DETECTION',status=status,map=world.get_map().name,source=source,site=site,rows=rows,paired_raw=a.paired_raw,cleanup_errors=cleanup,formal_sc=False,training_allowed=False,online_allowed=False),indent=2,allow_nan=False))
     if cleanup or status!='ALIGNED_STATIC_RAY_HIT_TEACHER':raise SystemExit(4)
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--host',default='127.0.0.1');p.add_argument('--port',type=int,default=2000);p.add_argument('--expected-map',default='Town06_Opt');p.add_argument('--steps',type=int,default=8);p.add_argument('--confirm-isolated-world',action='store_true');p.add_argument('--confirm-exclusive-tick',action='store_true');p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--host',default='127.0.0.1');p.add_argument('--port',type=int,default=2000);p.add_argument('--expected-map',default='Town06_Opt');p.add_argument('--steps',type=int,default=8);p.add_argument('--paired-raw',action='store_true');p.add_argument('--confirm-isolated-world',action='store_true');p.add_argument('--confirm-exclusive-tick',action='store_true');p.add_argument('--output',type=Path,required=True);a=p.parse_args()
  with Path('/tmp/rampd_carla_a59_1_port_'+str(a.port)+'.lock').open('a+') as fd:
     fcntl.flock(fd.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB);run(a)
