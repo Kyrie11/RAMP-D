@@ -1,0 +1,82 @@
+{
+  "scope": "REAL_CHECKPOINT_DECLARED_HYPOTHESIS_NUMERIC_PLANNER_NOT_REAL_SENSOR_OR_SC",
+  "weights": {
+    "base_binding": "48a9765d47be5f7dc39acbc54bbb052db28d7e2d8c7803a520be827368e5ec2a",
+    "persistent": "44236bcc4b9bdda7ef39aeecadeebb056f271812fa83a3955536739668f089e3",
+    "feedback": "d9d42b79e945fd2a4f2bfc3145269b9593873be210788368d17cda10dc2692a1",
+    "settings": {
+      "d": 64,
+      "modes": 3,
+      "neighbors": 16,
+      "motion_context": true,
+      "local_history": true
+    },
+    "original_file_verified": false,
+    "base_tensors": 50
+  },
+  "budget": 6,
+  "draws": 8,
+  "max_scored_paths": 2,
+  "root_only": false,
+  "roots": 48,
+  "episodes": 8,
+  "accepted": 8,
+  "cycles": 32,
+  "root_metrics": {
+    "fixed": {
+      "certified": 6,
+      "mean_elapsed_s": 0.441182407250011,
+      "mean_score_s": 0.0,
+      "mean_integrations": 7.0,
+      "encoder_calls": 0,
+      "proposal_worlds": 0
+    },
+    "cheap": {
+      "certified": 6,
+      "mean_elapsed_s": 0.49041992800000855,
+      "mean_score_s": 0.0,
+      "mean_integrations": 8.125,
+      "encoder_calls": 0,
+      "proposal_worlds": 0
+    },
+    "A": {
+      "certified": 6,
+      "mean_elapsed_s": 0.4903059007499877,
+      "mean_score_s": 0.019097569125008818,
+      "mean_integrations": 7.0,
+      "encoder_calls": 16,
+      "proposal_worlds": 96
+    },
+    "B": {
+      "certified": 6,
+      "mean_elapsed_s": 0.5512771331249979,
+      "mean_score_s": 0.09979218124999534,
+      "mean_integrations": 7.0,
+      "encoder_calls": 16,
+      "proposal_worlds": 160
+    },
+    "C": {
+      "certified": 6,
+      "mean_elapsed_s": 0.5128006680000254,
+      "mean_score_s": 0.015400827624972635,
+      "mean_integrations": 7.0,
+      "encoder_calls": 16,
+      "proposal_worlds": 96
+    },
+    "D": {
+      "certified": 6,
+      "mean_elapsed_s": 0.5946235793749963,
+      "mean_score_s": 0.1061301136250421,
+      "mean_integrations": 7.0,
+      "encoder_calls": 16,
+      "proposal_worlds": 160
+    }
+  },
+  "hashes": {
+    "roots.jsonl": "7e2896aaad598f33a223d22f02e38e88f6e2d348e6f2e5ed9a27f8ef0fdf3703",
+    "episodes.jsonl": "5b170e413410100ce765fbc73cef15404f266d311a3d9b708959daaabfeb94cd"
+  },
+  "formal_sc": false,
+  "training_allowed": false,
+  "online_allowed": false
+}

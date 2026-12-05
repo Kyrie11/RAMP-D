@@ -1,0 +1,106 @@
+{
+  "scope": "FACTUAL_SAMPLED_CROSSWALK_CONTACT_REUSED_DEV_NOT_PERMISSION_OR_CAUSAL",
+  "counts": {
+    "all_scene_dropped_actor_roster": 0,
+    "all_scene_future_births_unmodelled": 617,
+    "query_actors": 526,
+    "dropped_actor_roster": 0,
+    "future_births_unmodelled": 427,
+    "incomplete_truth": 91,
+    "complete_truth": 435,
+    "resource_scenes": 36,
+    "no_crosswalk": 14
+  },
+  "models": {
+    "base": {
+      "rows": 435,
+      "initial_brier": 2.550196891878271e-34,
+      "occupancy_brier": 0.008762120695754261,
+      "enter": {
+        "positive": 35,
+        "brier": 0.013966161941768706,
+        "cdf_brier": 0.004927006150439935,
+        "false_positive": 1,
+        "false_negative": 5
+      },
+      "release": {
+        "positive": 30,
+        "brier": 0.013766319845223215,
+        "cdf_brier": 0.005507421528032362,
+        "false_positive": 4,
+        "false_negative": 3
+      }
+    },
+    "sample_pre": {
+      "rows": 435,
+      "initial_brier": 0.0,
+      "occupancy_brier": 0.008743293148347701,
+      "enter": {
+        "positive": 35,
+        "brier": 0.01371747597880747,
+        "cdf_brier": 0.004897849130447797,
+        "false_positive": 1,
+        "false_negative": 5
+      },
+      "release": {
+        "positive": 30,
+        "brier": 0.013771776221264367,
+        "cdf_brier": 0.005516956080878831,
+        "false_positive": 4,
+        "false_negative": 3
+      }
+    },
+    "sample_post": {
+      "rows": 435,
+      "initial_brier": 0.0,
+      "occupancy_brier": 0.008683871565193966,
+      "enter": {
+        "positive": 35,
+        "brier": 0.01371747597880747,
+        "cdf_brier": 0.004905215442409004,
+        "false_positive": 1,
+        "false_negative": 5
+      },
+      "release": {
+        "positive": 30,
+        "brier": 0.013771776221264367,
+        "cdf_brier": 0.00418540749970067,
+        "false_positive": 4,
+        "false_negative": 3
+      }
+    },
+    "logged_xy_pose_proxy": {
+      "rows": 435,
+      "initial_brier": 0.0,
+      "occupancy_brier": 0.0005363984674329502,
+      "enter": {
+        "positive": 35,
+        "brier": 0.0022988505747126436,
+        "cdf_brier": 0.001992337164750958,
+        "false_positive": 0,
+        "false_negative": 1
+      },
+      "release": {
+        "positive": 30,
+        "brier": 0.0022988505747126436,
+        "cdf_brier": 0.0016091954022988506,
+        "false_positive": 0,
+        "false_negative": 1
+      }
+    }
+  },
+  "scenes": 50,
+  "draws": 128,
+  "heading_policy": "velocity_proxy",
+  "checkpoints": {
+    "base": "48a9765d47be5f7dc39acbc54bbb052db28d7e2d8c7803a520be827368e5ec2a",
+    "persistent": "44236bcc4b9bdda7ef39aeecadeebb056f271812fa83a3955536739668f089e3",
+    "feedback": "d9d42b79e945fd2a4f2bfc3145269b9593873be210788368d17cda10dc2692a1"
+  },
+  "actor_rows_sha256": "17eabf0be9d6bba210647c763c94d2e4a1904d2e4fea6cd07cd973b19d876f6e",
+  "partial_actor_rows_sha256": "fea8f1b1e6fdb0def385d5721a862da6ff5ab4a4e520a346898a696e983478da",
+  "partial_rows": 1578,
+  "training_allowed": false,
+  "online_allowed": false,
+  "formal_sc": false
+}

@@ -48,10 +48,19 @@ def possible_intervals(rows):
     """Union of conservative possible-occupancy slabs, not exact entry/exit."""
     by={}
     for row in rows:
+        a,b=Q(row['start']),Q(row['end'])
+        if a<0 or b<a:raise ValueError('invalid swept slab clock')
+        seen=set()
         for z in row['resources']:
-            intervals=by.setdefault(z['id'],[])
-            if not z['possible_occupied']:continue
-            a,b=Q(row['start']),Q(row['end'])
-            if intervals and a<=Q(intervals[-1][1]):intervals[-1][1]=str(max(Q(intervals[-1][1]),b))
-            else:intervals.append([str(a),str(b)])
-    return by
+            key=z['id']
+            if key in seen or type(z['possible_occupied'])!=bool:raise ValueError('invalid slab resource roster')
+            seen.add(key);intervals=by.setdefault(key,[])
+            if z['possible_occupied']:intervals.append((a,b))
+    out={}
+    for key,intervals in by.items():
+        merged=[]
+        for a,b in sorted(intervals):
+            if merged and a<=merged[-1][1]:merged[-1][1]=max(merged[-1][1],b)
+            else:merged.append([a,b])
+        out[key]=[[str(a),str(b)] for a,b in merged]
+    return out

@@ -148,8 +148,9 @@ def resource_event_mass(events,weights,residual):
         if any(r.get(k)!=v for k,v in expected.items()):raise ValueError('resource event/occupancy mismatch')
         def bounds(mask):
             if len(mask)!=n:raise ValueError('resource mass roster')
-            lo=math.fsum(a for a,b in zip(w,mask) if b);return [lo,min(1.,lo+residual)]
-        out[key]=dict(initial_occupied=bounds(r['initial_occupied']),sampled_occupied=[bounds([v[j] for v in r['sampled_occupancy']]) for j in range(H+1)],entered_by=[bounds([0<b<=j for b in r['first_enter_bin']]) for j in range(1,H+1)],released_by=[bounds([0<b<=j for b in r['first_release_bin']]) for j in range(1,H+1)],scope='FINITE_PROPOSAL_SAMPLED_EVENT_MASS_NOT_REAL_SUPPORT')
+            lo=min(1.,math.fsum(a for a,b in zip(w,mask) if b));return [lo,min(1.,lo+residual)]
+        last_occupied=[max((j for j,b in enumerate(v) if b),default=-1) for v in seq]
+        out[key]=dict(initial_occupied=bounds(r['initial_occupied']),sampled_occupied=[bounds([v[j] for v in r['sampled_occupancy']]) for j in range(H+1)],entered_by=[bounds([0<b<=j for b in r['first_enter_bin']]) for j in range(1,H+1)],released_by=[bounds([0<b<=j for b in r['first_release_bin']]) for j in range(1,H+1)],clear_sampled_suffix=[bounds([k<j for k in last_occupied]) for j in range(H+1)],reentry_after_release=bounds([any(0<k<j and not a and b for j,(a,b) in enumerate(zip(v,v[1:]),1)) for v,k in zip(seq,r['first_release_bin'])]),scope='FINITE_PROPOSAL_SAMPLED_EVENT_MASS_NOT_REAL_SUPPORT')
     return out
 
 

@@ -1110,6 +1110,22 @@
     "scoped_review_rows": 825,
     "status": "REVIEW_ONLY_NOT_FULL_SC_OR_TRAINING_AUTHORIZATION"
   },
+  "phase7c_state_search": {
+    "formal_sc": false,
+    "learning_local_deselected": 9,
+    "learning_local_pass": 272,
+    "new_full_production_authorized": false,
+    "online_allowed": false,
+    "paper_modified": false,
+    "real_resource_windows": 526,
+    "six_state_candidate_only": true,
+    "source_manifest_restored": 1235,
+    "status": "SCOPED_STATE_ADAPTER_SEARCH_VALUE_BOUNDARY_SMOKE",
+    "stratified_search_validation": 12,
+    "stress_families": 198,
+    "sumo_resource_windows": 144,
+    "targeted_local_pass": 34
+  },
   "phase7c_typed_integration": {
     "formal_sc": false,
     "full_suffix_replays": 44,

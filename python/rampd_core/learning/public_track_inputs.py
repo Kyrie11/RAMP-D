@@ -1,0 +1,79 @@
+"""Target-level state adapter for factual models, no future/teacher input.
+All positions are world-frame bounding-box centers (metres), yaw in radians,
+velocities world-frame m/s. This builds statistical inputs, NOT a safety support.
+"""
+import math
+import torch
+from ..datasets.feature_contract import CATEGORIES,MAP_KINDS
+
+MODES=('TRACKED_PUBLIC','ORACLE_STATE_BASELINE','DECLARED_HYPOTHESIS')
+
+def _numeric(x,n):
+    if not isinstance(x,(list,tuple)) or len(x)!=n or any(type(v) not in (int,float) or not math.isfinite(v) for v in x):raise ValueError('state/geometry numeric shape')
+    return list(map(float,x))
+
+def build_track_inputs(frames,ego_id,map_segments,*,horizon=30,history_steps=11,max_agents=128,max_map=256,mode,cutoff_time_s):
+    """Frames must already have correct public-channel permission.
+    Missing old tracks are masked; currently absent tracks do not enter the
+    model, but are NOT removed from independent verification support.
+    Frames with missing timestamps are not fabricated; grid slots remain masked.
+    map_segments: [{id,kind,start,end,successors,predecessors}].
+    """
+    if mode not in MODES or any(type(n)!=int or n<1 for n in (horizon,history_steps,max_agents,max_map)) or not frames:raise ValueError('track input contract')
+    if not isinstance(ego_id,str) or not ego_id:raise ValueError('ego identity')
+    times=[];by=[]
+    for f in frames:
+        if set(f)!= {'time_s','actors'} or type(f['time_s']) not in (int,float) or not math.isfinite(f['time_s']):raise ValueError('public frame fields/clock')
+        t=float(f['time_s']);times.append(t);d={}
+        for a in f['actors']:
+            if set(a)!= {'id','category','state'} or not isinstance(a['id'],str) or not a['id'] or a['id'] in d or a['category'] not in CATEGORIES:raise ValueError('track roster')
+            state=_numeric(a['state'],7)
+            if min(state[5:])<=0:raise ValueError('footprint dimensions')
+            d[a['id']]=(a['category'],state)
+        by.append(d)
+    if any(a>=b for a,b in zip(times,times[1:])):raise ValueError('frame order')
+    t=times[-1];now=by[-1]
+    if type(cutoff_time_s) not in (int,float) or not math.isfinite(cutoff_time_s) or abs(t-cutoff_time_s)>1e-6:raise ValueError('public cutoff mismatch')
+    if ego_id not in now:raise ValueError('no current ego state')
+    ex,ey,h,*_=now[ego_id][1];c,s=math.cos(h),math.sin(h)
+    def local(p):
+        x,y=_numeric(p,2);return [c*(x-ex)+s*(y-ey),-s*(x-ex)+c*(y-ey)]
+    slots={}
+    for i,tf in enumerate(times):
+        k=round((tf-t)*10)
+        if k>=-history_steps+1:
+            if k>0 or abs(tf-t-k/10)>.02 or k in slots:raise ValueError('10Hz clock alignment')
+            slots[k]=i
+    ids=[ego_id]+sorted((i for i in now if i!=ego_id),key=lambda i:(math.hypot(now[i][1][0]-ex,now[i][1][1]-ey),i))[:max_agents-1]
+    history=[];categories=[]
+    for i in ids:
+        cat=now[i][0];categories.append([float(x==cat) for x in CATEGORIES]);rows=[]
+        for k in range(1-history_steps,1):
+            if k not in slots or i not in by[slots[k]]:rows.append([0.]*10);continue
+            old,z=by[slots[k]][i]
+            if old!=cat:raise ValueError('track category identity changed')
+            x,y,yaw,vx,vy,l,w=z
+            rows.append(local([x,y])+[math.sin(yaw-h),math.cos(yaw-h),c*vx+s*vy,-s*vx+c*vy,l,w,times[slots[k]]-t,1.])
+        history.append(rows)
+    seg=[];seen=set()
+    for m in map_segments:
+        if set(m)!= {'id','kind','start','end','successors','predecessors'} or not isinstance(m['id'],str) or not m['id'] or m['id'] in seen or m['kind'] not in MAP_KINDS or any(type(m[k])!=int or m[k]<0 for k in ('successors','predecessors')):raise ValueError('map segment contract')
+        seen.add(m['id']);a,b=local(m['start']),local(m['end']);mid=[(a[0]+b[0])/2,(a[1]+b[1])/2];feat=a+b+mid+[m['successors'],m['predecessors']]+[float(k==m['kind']) for k in MAP_KINDS];seg.append((math.hypot(*mid),m['id'],feat))
+    seg.sort(key=lambda z:z[:2]);from collections import deque
+    qs=[deque(z for z in seg if z[2][8+j]) for j in range(len(MAP_KINDS))];maps=[]
+    while len(maps)<max_map and any(qs):
+        for q in qs:
+            if q and len(maps)<max_map:maps.append(q.popleft()[2])
+    if not maps:raise ValueError('no map geometry')
+    x=dict(history=torch.tensor([history],dtype=torch.float32),category=torch.tensor([categories],dtype=torch.float32),map=torch.tensor([maps],dtype=torch.float32),actor_mask=torch.ones(1,len(ids),dtype=torch.bool),map_mask=torch.ones(1,len(maps),dtype=torch.bool),dt=torch.arange(1,horizon+1,dtype=torch.float32)[None]/10)
+    return x,dict(mode=mode,actor_ids=ids,clock=t,origin=[ex,ey],yaw=h,actors_dropped=len(now)-len(ids),missing_history_slots=history_steps-len(slots),not_observed_in_current_frame=sorted(set().union(*(set(d) for d in by))-set(now)),support_update_allowed=False,formal_sc=False,online_allowed=False)
+
+def local_candidate(points,receipt,dt):
+    """Candidate world-frame bbox centers at the explicit model forecast knots."""
+    if len(points)!=dt.shape[1] or dt.shape[0]!=1:raise ValueError('candidate horizon')
+    ex,ey=receipt['origin'];h=receipt['yaw'];c,s=math.cos(h),math.sin(h);out=[]
+    for p,t in zip(points,dt[0].tolist()):
+        x,y,tm=_numeric(p,3)
+        if abs(tm-t)>1e-5:raise ValueError('candidate forecast clock')
+        out.append([c*(x-ex)+s*(y-ey),-s*(x-ex)+c*(y-ey),t])
+    return torch.tensor([out],dtype=dt.dtype,device=dt.device)

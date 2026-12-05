@@ -8,12 +8,21 @@ from rampd_core.curved_branch_reference import box,solve
 from rampd_core.safe_continuation import SCExecutionError
 import numpy as np
 
-def plant(x,u,d,cert):
+def plant(x,u,d,cert,*,public_samples=None):
     # Independent RK4 diagnostic (not the interval certificate generator).
     def f(z):
         px,py,psi,v,a,delta=z;return np.array([v*math.cos(psi)+d[0],v*math.sin(psi)+d[1],v/2.8*math.tan(delta),a,u[0],u[1]])
     x=np.array(x,dtype=float);initial=x.copy();dt=1/1024;points=[];j=0;segs=cert['segments']
     for i in range(1024):
+        if public_samples is not None:
+            # Exact 10Hz sampling of the numerical plant, not a sensor.
+            t0=Q(i,1024);t1=Q(i+1,1024);k=int(t0*10)+1;sample=Q(k,10)
+            if t0<sample<=t1:
+                step=float(sample-t0);p1=f(x);p2=f(x+step*p1/2);p3=f(x+step*p2/2);p4=f(x+step*p3);z=x+step*(p1+2*p2+2*p3+p4)/6;tf=float(sample);z[3]=initial[3]+initial[4]*tf+.5*u[0]*tf**2;z[4]=initial[4]+u[0]*tf;z[5]=initial[5]+u[1]*tf
+                jj=j
+                while sample>Q(*map(int,segs[jj]['end_time_exact'])):jj+=1
+                if not box(segs[jj]['tube']).contains(z):raise ValueError('10Hz numerical sample outside tube')
+                public_samples[float(sample)]=z.tolist()
         k1=f(x);k2=f(x+dt*k1/2);k3=f(x+dt*k2/2);k4=f(x+dt*k3);x=x+dt*(k1+2*k2+2*k3+k4)/6;t=Q(i+1,1024)
         # Exact constant-control polynomial for a, v, delta prevents RK4
         # accumulation in these analytically solvable state coordinates.

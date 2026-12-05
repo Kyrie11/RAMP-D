@@ -13,7 +13,7 @@ from replay_curved_execution import plant
 def run(source,out):
  s=json.loads((source/'summary.json').read_text());files={p.name:p for p in source.glob('*.jsonl')}
  if s['scope']!='REAL_CHECKPOINT_DECLARED_HYPOTHESIS_NUMERIC_PLANNER_NOT_REAL_SENSOR_OR_SC' or set(files)!=set(s['hashes']) or any(hashlib.sha256(files[k].read_bytes()).hexdigest()!=v for k,v in s['hashes'].items()):raise ValueError('receipt identity')
- defs={(f,t):w for f,t,w in resource_scenarios()};modes=('fixed','A','B','C','D');roots={};root_replays=0;cycles=checks=full=inherit=0;seen=set();hist={}
+ defs={(f,t):w for f,t,w in resource_scenarios()};modes=('fixed','cheap','A','B','C','D') if 'cheap' in s['root_metrics'] else ('fixed','A','B','C','D');roots={};root_replays=0;cycles=checks=full=inherit=0;seen=set();hist={}
  for r in map(json.loads,files['roots.jsonl'].open()):
     k=(r['family'],r['receipt'],r['mode']);W=defs[k[:2]]
     if k in roots or k[2] not in modes or r['checks']>s['budget']:raise ValueError('root roster/budget')
@@ -63,7 +63,7 @@ def run(source,out):
         B=public_support(W,key[1],k+1,obs,B);history+=(obs,);state=cert['endpoint'];prior={w:dict(path=pol[w]['path'][1:],certificates=pol[w]['certificates'][1:]) for w in B};post=r['post']
         if tuple(post['support'])!=B or post['time']!=k+1 or post['remaining_rank']!=3-k or post['done']!=(k==3):raise ValueError('posterior/rank')
         cycles+=1
- expected=set() if s['root_only'] else {('resource_curve_1',1,m,w) for m in modes[1:] for w in defs[('resource_curve_1',1)]}
+ expected=set() if s['root_only'] else {('resource_curve_1',1,m,w) for m in ('A','B','C','D') for w in defs[('resource_curve_1',1)]}
  if seen!=expected or cycles!=s['cycles'] or len(seen)!=s['episodes']:raise ValueError('episode coverage')
  report=dict(scope='REPLAYED_DECLARED_PREDICTION_GUIDED_AUTHORIZATION',root_rows=len(roots),root_world_replays=root_replays,episodes=len(seen),cycles=cycles,world_slab_checks=checks,full_suffix_replays=full,exact_inheritance=inherit,public_history_cells=len(hist),source_hashes=s['hashes'],formal_sc=False,online_allowed=False,training_allowed=False);out.write_text(json.dumps(report,indent=2));print(report)
 if __name__=='__main__':

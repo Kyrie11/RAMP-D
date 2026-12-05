@@ -1,0 +1,28 @@
+{
+  "scope": "PAIRED_STATIC_MEASUREMENT_REPLAY_NOT_DETECTION",
+  "counts": {
+    "A_frames": 8,
+    "A_raw_points": 12236,
+    "A_clusters": 81,
+    "A_target_hits": 32,
+    "AA_frames": 8,
+    "AA_raw_points": 12103,
+    "AA_clusters": 69,
+    "AA_target_hits": 32,
+    "B_frames": 8,
+    "B_raw_points": 12326,
+    "B_clusters": 81,
+    "B_target_hits": 0
+  },
+  "raw_unique_by_arm": {
+    "A": 8,
+    "AA": 8,
+    "B": 8
+  },
+  "raw_unique_all": 24,
+  "same_site_families": 1,
+  "detection_labels": 0,
+  "tracking_labels": 0,
+  "online_allowed": false,
+  "formal_sc": false
+}

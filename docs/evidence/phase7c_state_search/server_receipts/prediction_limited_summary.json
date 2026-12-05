@@ -1,0 +1,78 @@
+{
+  "scope": "REAL_CHECKPOINT_DECLARED_HYPOTHESIS_NUMERIC_PLANNER_NOT_REAL_SENSOR_OR_SC",
+  "weights": {
+    "base_binding": "48a9765d47be5f7dc39acbc54bbb052db28d7e2d8c7803a520be827368e5ec2a",
+    "persistent": "44236bcc4b9bdda7ef39aeecadeebb056f271812fa83a3955536739668f089e3",
+    "feedback": "d9d42b79e945fd2a4f2bfc3145269b9593873be210788368d17cda10dc2692a1",
+    "settings": {
+      "d": 64,
+      "modes": 3,
+      "neighbors": 16,
+      "motion_context": true,
+      "local_history": true,
+      "soft_gate": false,
+      "query_modes": false,
+      "anchor_cv": false,
+      "trajectory_modes": false
+    },
+    "original_file_verified": true,
+    "base_tensors": 50
+  },
+  "budget": 6,
+  "draws": 8,
+  "max_scored_paths": 2,
+  "root_only": true,
+  "roots": 40,
+  "episodes": 0,
+  "accepted": 0,
+  "cycles": 0,
+  "root_metrics": {
+    "fixed": {
+      "certified": 6,
+      "mean_elapsed_s": 0.7303757092449814,
+      "mean_score_s": 0.0,
+      "mean_integrations": 7.0,
+      "encoder_calls": 0,
+      "proposal_worlds": 0
+    },
+    "A": {
+      "certified": 6,
+      "mean_elapsed_s": 0.7915251580998302,
+      "mean_score_s": 0.03215839946642518,
+      "mean_integrations": 7.0,
+      "encoder_calls": 16,
+      "proposal_worlds": 96
+    },
+    "B": {
+      "certified": 6,
+      "mean_elapsed_s": 0.9522259836085141,
+      "mean_score_s": 0.20025028614327312,
+      "mean_integrations": 7.0,
+      "encoder_calls": 16,
+      "proposal_worlds": 192
+    },
+    "C": {
+      "certified": 6,
+      "mean_elapsed_s": 0.7744146646000445,
+      "mean_score_s": 0.029431652976199985,
+      "mean_integrations": 7.0,
+      "encoder_calls": 16,
+      "proposal_worlds": 96
+    },
+    "D": {
+      "certified": 6,
+      "mean_elapsed_s": 0.9394848591182381,
+      "mean_score_s": 0.19859555223956704,
+      "mean_integrations": 7.0,
+      "encoder_calls": 16,
+      "proposal_worlds": 192
+    }
+  },
+  "hashes": {
+    "roots.jsonl": "fbb57f8d70bf5baddc222f285ed9f75a84ee02de7314c2dbf34b39afdf3413a6",
+    "episodes.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "formal_sc": false,
+  "training_allowed": false,
+  "online_allowed": false
+}
