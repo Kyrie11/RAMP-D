@@ -66,7 +66,11 @@ def build_track_inputs(frames,ego_id,map_segments,*,horizon=30,history_steps=11,
             if q and len(maps)<max_map:maps.append(q.popleft()[2])
     if not maps:raise ValueError('no map geometry')
     x=dict(history=torch.tensor([history],dtype=torch.float32),category=torch.tensor([categories],dtype=torch.float32),map=torch.tensor([maps],dtype=torch.float32),actor_mask=torch.ones(1,len(ids),dtype=torch.bool),map_mask=torch.ones(1,len(maps),dtype=torch.bool),dt=torch.arange(1,horizon+1,dtype=torch.float32)[None]/10)
-    return x,dict(mode=mode,actor_ids=ids,clock=t,origin=[ex,ey],yaw=h,actors_dropped=len(now)-len(ids),missing_history_slots=history_steps-len(slots),not_observed_in_current_frame=sorted(set().union(*(set(d) for d in by))-set(now)),support_update_allowed=False,formal_sc=False,online_allowed=False)
+    stale=[]
+    for identity in sorted(set().union(*(set(by[i]) for i in slots.values()))-set(now)):
+        i=max(i for i in slots.values() if identity in by[i]);cat,state=by[i][identity]
+        stale.append(dict(id=identity,category=cat,last_source_time_s=times[i],age_s=t-times[i],last_state=state,anchor_estimate_available=False))
+    return x,dict(mode=mode,actor_ids=ids,clock=t,origin=[ex,ey],yaw=h,actors_dropped=len(now)-len(ids),missing_history_slots=history_steps-len(slots),not_observed_in_current_frame=sorted(set().union(*(set(d) for d in by))-set(now)),stale_tracks=stale,support_update_allowed=False,formal_sc=False,online_allowed=False)
 
 def local_candidate(points,receipt,dt):
     """Candidate world-frame bbox centers at the explicit model forecast knots."""
@@ -77,3 +81,31 @@ def local_candidate(points,receipt,dt):
         if abs(tm-t)>1e-5:raise ValueError('candidate forecast clock')
         out.append([c*(x-ex)+s*(y-ey),-s*(x-ex)+c*(y-ey),t])
     return torch.tensor([out],dtype=dt.dtype,device=dt.device)
+
+
+def delivered_track_frames(packets,cutoff_time_s,*,ego_id,history_steps=11):
+    """Build a history from *measurement packets*, not a truth actor roster.
+    A late packet may fill its historical source slot once received; it cannot
+    be used at an earlier cutoff. Absence is NOT a free-space observation.
+    Packet provenance is a declared channel, not a proof of real perception.
+    """
+    if not isinstance(ego_id,str) or not ego_id or not math.isfinite(cutoff_time_s) or type(history_steps)!=int or history_steps<1:raise ValueError('delivery contract')
+    slots={};seen={};slot_times={};cutoff=float(cutoff_time_s)
+    for p in packets:
+        if set(p)!={'source_time_s','received_time_s','actor','channel'} or p['channel'] not in ('TRACK_MEASUREMENT','EGO_LOCALIZATION','DECLARED_VISIBILITY'):raise ValueError('measurement provenance')
+        ts,tr=p['source_time_s'],p['received_time_s']
+        if any(type(t) not in (int,float) or not math.isfinite(t) for t in (ts,tr)) or tr<ts:raise ValueError('measurement time')
+        if tr>cutoff:continue
+        if ts>cutoff:raise ValueError('future source')
+        k=round((ts-cutoff)*10)
+        if k<1-history_steps:continue
+        if k>0 or abs(ts-cutoff-k/10)>.02:raise ValueError('measurement slot')
+        if k in slot_times and abs(ts-slot_times[k])>1e-6:raise ValueError('asynchronous source times need explicit alignment')
+        slot_times[k]=ts
+        a=p['actor'];identity=(k,a['id'])
+        if (a['id']==ego_id)!=(p['channel']=='EGO_LOCALIZATION'):raise ValueError('ego channel mismatch')
+        if identity in seen and seen[identity]!=a:raise ValueError('conflicting duplicate measurement')
+        seen[identity]=a;slots.setdefault(k,{})[a['id']]=a
+    if ego_id not in slots.get(0,{}) or abs(slot_times[0]-cutoff)>1e-6:raise ValueError('current ego localization unavailable')
+    # Keep source time and actual missing slots. No fabricated Actor values.
+    return [dict(time_s=slot_times[k],actors=[slots[k][i] for i in sorted(slots[k])]) for k in sorted(slots)]

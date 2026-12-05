@@ -1,0 +1,121 @@
+{
+  "scope": "ONE_DECLARED_TASK_BANK_DISCOVERY_NOT_GENERALIZATION",
+  "teacher_rows": 240,
+  "positive_progress": 56,
+  "candidate_records": 20,
+  "observation_grid": [
+    {
+      "receipt_grid": 1,
+      "certified": true,
+      "physical_task_status": "CERTIFIED_IN_BANK",
+      "scope": "FIXED_BANK_OBSERVATION_SCHEDULE_NOT_DDEFER"
+    },
+    {
+      "receipt_grid": 2,
+      "certified": true,
+      "physical_task_status": "CERTIFIED_IN_BANK",
+      "scope": "FIXED_BANK_OBSERVATION_SCHEDULE_NOT_DDEFER"
+    },
+    {
+      "receipt_grid": 3,
+      "certified": false,
+      "physical_task_status": "UNKNOWN",
+      "scope": "FIXED_BANK_OBSERVATION_SCHEDULE_NOT_DDEFER"
+    },
+    {
+      "receipt_grid": 4,
+      "certified": false,
+      "physical_task_status": "UNKNOWN",
+      "scope": "FIXED_BANK_OBSERVATION_SCHEDULE_NOT_DDEFER"
+    },
+    {
+      "receipt_grid": 5,
+      "certified": false,
+      "physical_task_status": "UNKNOWN",
+      "scope": "FIXED_BANK_OBSERVATION_SCHEDULE_NOT_DDEFER"
+    },
+    {
+      "receipt_grid": 6,
+      "certified": false,
+      "physical_task_status": "UNKNOWN",
+      "scope": "FIXED_BANK_OBSERVATION_SCHEDULE_NOT_DDEFER"
+    }
+  ],
+  "results": [
+    {
+      "seed": 0,
+      "mode": "fixed",
+      "status": "UNKNOWN",
+      "checks": 8,
+      "integrations": 12,
+      "seconds": 0.663119628000004
+    },
+    {
+      "seed": 0,
+      "mode": "cheap",
+      "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+      "checks": 12,
+      "integrations": 16,
+      "seconds": 1.0956759709999915
+    },
+    {
+      "seed": 0,
+      "mode": "adaptive",
+      "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+      "checks": 8,
+      "integrations": 10,
+      "seconds": 0.7695747879999999
+    },
+    {
+      "seed": 7,
+      "mode": "fixed",
+      "status": "UNKNOWN",
+      "checks": 8,
+      "integrations": 12,
+      "seconds": 0.6600941319998128
+    },
+    {
+      "seed": 7,
+      "mode": "cheap",
+      "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+      "checks": 10,
+      "integrations": 10,
+      "seconds": 0.850746645000072
+    },
+    {
+      "seed": 7,
+      "mode": "adaptive",
+      "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+      "checks": 8,
+      "integrations": 10,
+      "seconds": 0.8211703380000017
+    },
+    {
+      "seed": 17,
+      "mode": "fixed",
+      "status": "UNKNOWN",
+      "checks": 8,
+      "integrations": 12,
+      "seconds": 0.6663654550000047
+    },
+    {
+      "seed": 17,
+      "mode": "cheap",
+      "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+      "checks": 12,
+      "integrations": 16,
+      "seconds": 1.196513196000069
+    },
+    {
+      "seed": 17,
+      "mode": "adaptive",
+      "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+      "checks": 8,
+      "integrations": 10,
+      "seconds": 0.7697552449999421
+    }
+  ],
+  "formal_sc": false,
+  "training_allowed": false,
+  "online_allowed": false
+}

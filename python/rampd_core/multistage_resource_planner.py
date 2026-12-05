@@ -1,0 +1,260 @@
+"""Restricted multi-observation-tree, six-state continuous candidate planner.
+Independent declared support only; no real sensor or actuator authorization.
+Candidate path verification is separate from finite tree synthesis. Safety-only
+fallback is finite-horizon, NOT a task completion certificate or invariant set.
+"""
+from collections import defaultdict
+from fractions import Fraction as Q
+from copy import deepcopy
+from functools import lru_cache
+import math,time
+from .curved_branch_reference import generate,box,digest,obstacle_box,PARAMS,DIST,GEOM
+from .curved_tail_reference import gap
+from .certificate import replay_certificate
+from .footprint import SweptFootprint,VehicleGeometry
+from .interval import Interval
+from .model import friction_value_enclosure
+from .continuous_resource_contract import resource_specs,possible_intervals
+
+
+def geometry_for(task):
+    g=VehicleGeometry(**task['geometry']) if 'geometry' in task else GEOM
+    if task.get('center_reference_straight_only') and (g.center_offset_x_m!=0 or g.center_offset_y_m!=0):raise ValueError('center reference requires zero geometry offset')
+    return g
+
+
+def validate_task(task):
+    H=task['horizon'];worlds=task['worlds'];road=task['road'];goal=task['goal']
+    if type(H)!=int or not 1<=H<=12 or not worlds or task.get('declared_complete') is not True:raise ValueError('explicit finite support and horizon required')
+    box(goal);geometry_for(task)
+    if len(road)!=2 or any(len(r)!=2 or not all(math.isfinite(v) for v in r) or r[0]>=r[1] for r in road):raise ValueError('road')
+    ref=None
+    for w,z in worlds.items():
+        if not isinstance(w,str) or not w or not isinstance(z['observations'],list) or len(z['observations'])!=H or any(not isinstance(o,str) or not o for o in z['observations']):raise ValueError('public trace')
+        s=resource_specs(z,road)
+        if s is None:raise ValueError('resources required')
+        g=tuple((r,p) for r,p,_,_ in s)
+        if ref is not None and g!=ref:raise ValueError('resource graph mismatch')
+        ref=g
+        if not isinstance(z['obstacles'],list):raise ValueError('explicit obstacle roster')
+        for ob in z['obstacles']:obstacle_box(ob,Q(0),Q(H))
+    return H
+
+
+def verify_candidate(task,initial,path,certs,w,offset=0,*,terminal=True,replay=None):
+    H=validate_task(task);z=task['worlds'][w];road=task['road'];spec=resource_specs(z,road);geom=geometry_for(task)
+    if task.get('center_reference_straight_only') and (box(initial).psi.lo!=0 or box(initial).psi.hi!=0 or box(initial).delta.lo!=0 or box(initial).delta.hi!=0 or any(u[1]!=0 for u in path)):raise ValueError('straight center reference only')
+    if type(offset)!=int or offset<0 or not path or len(path)!=len(certs) or offset+len(path)>H or (terminal and offset+len(path)!=H):raise ValueError('absolute path clock')
+    prev=initial;rows=[];bad=0;minmargin=math.inf
+    for i,(u,c) in enumerate(zip(path,certs)):
+        if (c['initial']!=prev or c['control']!=[[v,v] for v in u] or c['params']!=PARAMS.__dict__ or c['derivative_disturbance']!=DIST or Q(float.fromhex(c['horizon_hex']))!=1 or not (replay(c) if replay else replay_certificate(c).ok)):raise ValueError('native witness linkage')
+        for seg in c['segments']:
+            a,b=(Q(offset+i)+Q(*map(int,seg[k])) for k in ('start_time_exact','end_time_exact'))
+            s=box(seg['tube']);f=SweptFootprint(s,geom,a,b).aabb;xy=((f.x.lo,f.x.hi),(f.y.lo,f.y.hi))
+            road_m=min(min((Interval.point(x[0])-Interval.point(r[0])).lo,(Interval.point(r[1])-Interval.point(x[1])).lo) for x,r in zip(xy,road))
+            obs=[obstacle_box(ob,a,b) for ob in z['obstacles']]
+            sep=min((max(gap(x,y) for x,y in zip(xy,ob)) for ob in obs),default=100.)
+            rr=[]
+            for key,r,opening,closing in spec:
+                touch=max(gap(x,y) for x,y in zip(xy,r))<=0
+                other=any(max(gap(x,y) for x,y in zip(ob,r))<=0 for ob in obs)
+                rr.append(dict(id=key,possible_occupied=touch,window_ok=not touch or opening<=a<=b<=closing,capacity_ok=not touch or not other))
+            fr=friction_value_enclosure(s,PARAMS).hi
+            limits=s.v.lo>=0 and s.v.hi<=4 and s.a.lo>=-2 and s.a.hi<=2 and max(abs(s.delta.lo),abs(s.delta.hi))<=.2 and abs(u[0])<=1 and abs(u[1])<=.1
+            ok=road_m>=0 and sep>0 and fr<=1 and limits and all(r['window_ok'] and r['capacity_ok'] for r in rr)
+            bad+=not ok;minmargin=min(minmargin,road_m,sep,1-fr)
+            rows.append(dict(start=str(a),end=str(b),road_lower=road_m,collision_lower=sep,friction_upper=fr,limits=limits,resources=rr,safe=ok))
+        prev=c['endpoint']
+    end=box(prev);tt=Q(offset+len(path));foot=SweptFootprint(end,geom,tt,tt).aabb
+    axes=[{'contained':g.contains(x),'disjoint':x.hi<g.lo or x.lo>g.hi} for g,x in zip(box(task['goal']).as_tuple(),end.as_tuple())]
+    accepted=all(x['contained'] for x in axes) and foot.x.lo>spec[-1][1][0][1]
+    # Disjoint terminal coordinate is an actual task failure witness only with
+    # valid dynamics; unproven physical slab never becomes collision FAIL.
+    status='PASS' if not bad and (accepted or not terminal) else 'FAIL' if terminal and not bad and any(x['disjoint'] for x in axes) else 'UNKNOWN'
+    return dict(status=status,physical_prefix_certified=not bad,terminal_accepted=accepted,terminal_axes=axes,endpoint=prev,failed_slabs=bad,margin=minmargin,possible_resource_intervals=possible_intervals(rows),rows=rows,scope='DECLARED_RECTANGULAR_RESOURCE_TUBE_NOT_GENERAL_SC')
+
+
+def synthesize(task,support,paths,offset=0,epsilon=.01):
+    """Exact DP on certified paths, arbitrary finite deterministic public traces.
+    paths: [(world, controls, margin, cost)]. No hidden-world-specific action
+    until public histories differ. First maximize bottleneck, then minimize
+    worst cost at GLOBAL margin threshold. No continuous optimality claim.
+    """
+    H=validate_task(task)
+    if not support or len(set(support))!=len(support) or not set(support)<=set(task['worlds']) or not math.isfinite(epsilon) or epsilon<0:raise ValueError('support/epsilon')
+    table=defaultdict(dict)
+    for w,p,m,c in paths:
+        p=tuple(tuple(u) for u in p)
+        if w not in support or len(p)!=H-offset or not math.isfinite(m) or not math.isfinite(c) or c<0:raise ValueError('path table')
+        if p in table[w]:raise ValueError('duplicate certified path')
+        table[w][p]=(m,c)
+    def solve(threshold=None):
+        index=defaultdict(set)
+        for w,entries in table.items():
+            for p,(m,c) in entries.items():
+                if threshold is None or m>=threshold:
+                    for j,u in enumerate(p):index[w,p[:j]].add(u)
+        @lru_cache(None)
+        def rec(group,prefix):
+            k=len(prefix)
+            if k==H-offset:
+                if any(prefix not in table[w] or (threshold is not None and table[w][prefix][0]<threshold) for w in group):return None
+                v=min(table[w][prefix][0] for w in group) if threshold is None else max(table[w][prefix][1] for w in group)
+                return v,{w:prefix for w in group}
+            actions=None
+            for w in group:
+                a=index[w,prefix]
+                actions=a if actions is None else actions&a
+            candidates=[]
+            for u in sorted(actions):
+                branches=defaultdict(list)
+                for w in group:branches[task['worlds'][w]['observations'][offset+k]].append(w)
+                child=[rec(tuple(ws),prefix+(u,)) for ws in branches.values()]
+                if any(v is None for v in child):continue
+                value=(min if threshold is None else max)(v[0] for v in child);pol={w:p for v in child for w,p in v[1].items()}
+                candidates.append((value,pol))
+            if not candidates:return None
+            return (max if threshold is None else min)(candidates,key=lambda z:z[0])
+        r=rec(tuple(support),());return r,rec.cache_info().currsize
+    a,n=solve()
+    if a is None:return None
+    b,k=solve(a[0]-epsilon)
+    return dict(paths=b[1],best_margin=a[0],margin=min(table[w][p][0] for w,p in b[1].items()),cost=b[0],dp_nodes=n+k)
+
+
+def check_public(task,support,policy,offset):
+    if set(policy)!=set(support):raise ValueError('missing policy world')
+    H=task['horizon']
+    if any(len(p)!=H-offset or any(len(u)!=2 or not all(math.isfinite(x) for x in u) for u in p) for p in policy.values()):raise ValueError('policy shape')
+    for i in range(H-offset):
+        cells={}
+        for w,p in policy.items():
+            key=tuple(task['worlds'][w]['observations'][offset:offset+i]);u=tuple(p[i]);old=cells.setdefault(key,u)
+            if old!=u:raise ValueError('nonpublic control')
+
+
+def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=None,first=True,soft_seconds=None,selector=None,allow_safety_only=False):
+    start=time.perf_counter();H=validate_task(task);support=tuple(support)
+    if type(offset)!=int or not 0<=offset<H or not support or len(set(support))!=len(support) or not set(support)<=set(task['worlds']):raise ValueError('current support')
+    # A root call cannot omit worlds. A later call must be issued from the
+    # bound execution manager, which verifies history (see run_episode).
+    if offset==0 and set(support)!=set(task['worlds']):raise ValueError('root support incomplete')
+    if any(v is not None and (type(v)!=int or v<0) for v in (max_checks,max_integrations)):raise ValueError('work budget')
+    if soft_seconds is not None and (not math.isfinite(soft_seconds) or soft_seconds<0):raise ValueError('time budget')
+    if offset==0:
+        f=SweptFootprint(box(initial),geometry_for(task),Q(0),Q(0)).aabb
+        if f.x.hi>=resource_specs(task['worlds'][support[0]],task['road'])[0][1][0][0]:raise ValueError('mission initial position already in resource')
+    paths=list(dict.fromkeys(tuple(tuple(float(v) for v in u) for u in p) for p in paths))
+    if any(len(p)!=H-offset or any(len(u)!=2 or not all(math.isfinite(v) for v in u) for u in p) for p in paths):raise ValueError('candidate shape')
+    checks=0;integrations=0;hits=0;records=[];passing=[];cache={():[]};replayed={};chosen=None;remaining=[(w,p) for p in paths for w in support]
+    def expired():return soft_seconds is not None and time.perf_counter()-start>=soft_seconds
+    def room(n):return not expired() and (max_checks is None or checks+n<=max_checks)
+    def get(p):
+        nonlocal integrations
+        for j in range(1,len(p)+1):
+            key=p[:j]
+            if key in cache:continue
+            if expired() or (max_integrations is not None and integrations>=max_integrations):return None
+            prior=cache[key[:-1]]
+            if prior is None:cache[key]=None;continue
+            integrations+=1
+            try:cache[key]=prior+generate(prior[-1]['endpoint'] if prior else initial,[key[-1]])
+            except ValueError:cache[key]=None
+        return cache[p]
+    def replay(c):
+        nonlocal hits
+        key=digest(c)
+        if key in replayed:hits+=1
+        else:replayed[key]=replay_certificate(c).ok
+        return replayed[key]
+    while remaining and room(1+len(support)):
+        cell=remaining[0] if selector is None else selector(tuple(remaining),tuple((r['world'],r['path'],r['status']) for r in records))
+        if cell not in remaining:raise ValueError('selector must return remaining cell')
+        remaining.remove(cell);w,p=cell;cert=get(p)
+        if cert is None:
+            records.append(dict(world=w,path=p,status='UNKNOWN',reason='INTEGRATION_OR_BUDGET'));continue
+        if not room(1+len(support)):
+            remaining.insert(0,cell);break
+        r=verify_candidate(task,initial,p,cert,w,offset,replay=replay);checks+=1
+        records.append(dict(world=w,path=p,status=r['status'],physical_prefix_certified=r['physical_prefix_certified'],terminal_accepted=r['terminal_accepted'],terminal_axes=r['terminal_axes'],margin=r['margin']))
+        if r['status']=='PASS':
+            passing.append((w,p,r['margin'],sum(u[0]**2+u[1]**2 for u in p)))
+            if first and set(w for w,_,_,_ in passing)==set(support):
+                chosen=synthesize(task,support,passing,offset)
+                if chosen:break
+    if not first:chosen=synthesize(task,support,passing,offset) if passing else None
+    result=dict(status='UNKNOWN',policy=None,records=records,checks=checks,integrations=integrations,cache_hits=hits,unchecked=len(remaining),completion_certified=False,formal_sc=False,online_allowed=False)
+    if chosen and room(len(support)):
+        check_public(task,support,chosen['paths'],offset);policy={}
+        for w,p in chosen['paths'].items():
+            cert=cache[p];r=verify_candidate(task,initial,p,cert,w,offset);checks+=1
+            if r['status']!='PASS':raise ValueError('fresh replay mismatch')
+            policy[w]=dict(path=p,certificates=cert)
+        result.update(status='CERTIFIED_DECLARED_TASK_SUFFIX',policy=policy,completion_certified=True,selection=chosen)
+    elif allow_safety_only:
+        # Only a freshly checked common finite prefix; no implicit relaxation of
+        # terminal task, no claim of a recoverable state after this segment.
+        for u in dict.fromkeys(p[0] for p in paths):
+            if not room(len(support)):break
+            cert=get((u,))
+            if cert is None or not room(len(support)):continue
+            ok=True
+            for w in support:
+                r=verify_candidate(task,initial,(u,),cert,w,offset,terminal=False);checks+=1;ok=ok and r['physical_prefix_certified']
+            if ok:
+                result.update(status='CERTIFIED_SAFETY_ONLY_1S',safety_control=u,safety_certificate=cert[0],safety_horizon_s=1,completion_certified=False);break
+    overrun=soft_seconds is not None and time.perf_counter()-start>soft_seconds
+    if overrun and result['status']!='UNKNOWN':
+        for key in ('selection','safety_control','safety_certificate','safety_horizon_s'):result.pop(key,None)
+        result.update(status='UNKNOWN',policy=None,completion_certified=False,late_certificate_discarded=True)
+    result.update(checks=checks,integrations=integrations,cache_hits=hits,elapsed_s=time.perf_counter()-start,soft_budget_overrun=overrun,task_digest=digest(task))
+    return result
+
+
+class ResourceExecution:
+    """One finite declared mission, with exact suffix inheritance."""
+    def __init__(self,task,initial,point):
+        validate_task(task)
+        if not box(initial).contains(point):raise ValueError('initial state outside support')
+        self.task=deepcopy(task);self.identity=digest(task);self.initial=deepcopy(initial);self.point=tuple(point);self.support=tuple(task['worlds']);self.offset=0;self.history=[];self._prior=None;self._pending=None;self.failed=False;self.task_preserved=True
+    @property
+    def pending(self):return deepcopy(self._pending)
+    @property
+    def prior(self):return deepcopy(self._prior)
+    def _check(self):
+        if self.failed or digest(self.task)!=self.identity or not box(self.initial).contains(self.point):raise ValueError('execution context/state invalid')
+        expected=tuple(w for w,z in self.task['worlds'].items() if z['observations'][:self.offset]==self.history)
+        if expected!=self.support:raise ValueError('public support/history mismatch')
+    def plan(self,paths,**kwargs):
+        self._check()
+        if self._pending is not None or self.offset>=self.task['horizon']:raise ValueError('execution not ready')
+        allow=kwargs.pop('allow_safety_only',False);old=self._prior
+        if old is not None:
+            if old['offset']!=self.offset or old['context']!=self.identity or old['initial']!=self.initial or old['digest']!=digest(old['policy']) or set(old['policy'])!=set(self.support):raise ValueError('invalid inherited suffix')
+            paths=list(paths)+[p['path'] for p in old['policy'].values()]
+        r=search(self.task,self.initial,self.support,self.offset,paths,allow_safety_only=allow and old is None,**kwargs)
+        if r['policy'] is None and old is not None:
+            r.update(status='INHERITED_DECLARED_TASK_SUFFIX',policy=deepcopy(old['policy']),completion_certified=True)
+        if r['policy'] is not None:
+            p=r['policy'];check_public(self.task,self.support,{w:x['path'] for w,x in p.items()},self.offset)
+            first=next(iter(p.values()));c=first['certificates'][0];u=first['path'][0]
+            if c['initial']!=self.initial or any(x['certificates'][0]!=c for x in p.values()):raise ValueError('inconsistent shared prefix')
+            self._pending=dict(policy=deepcopy(p),certificate=deepcopy(c),control=tuple(u),completion=True)
+        elif r['status']=='CERTIFIED_SAFETY_ONLY_1S':
+            self._pending=dict(policy=None,certificate=deepcopy(r['safety_certificate']),control=tuple(r['safety_control']),completion=False)
+        if self._pending:r.update(control=self._pending['control'],certificate=deepcopy(self._pending['certificate']))
+        return r
+    def observe(self,offset,point,observation):
+        try:
+            self._check()
+            if self._pending is None or type(offset)!=int or offset!=self.offset+1 or not box(self._pending['certificate']['endpoint']).contains(point):raise ValueError('post state/clock')
+            nextsupport=tuple(w for w in self.support if self.task['worlds'][w]['observations'][self.offset]==observation)
+            if not nextsupport:raise ValueError('unexpected public observation')
+            p=self._pending;self.offset=offset;self.history.append(observation);self.support=nextsupport;self.initial=deepcopy(p['certificate']['endpoint']);self.point=tuple(point);self._pending=None;self._prior=None
+            if not p['completion']:self.task_preserved=False
+            elif offset<self.task['horizon']:
+                tails={w:dict(path=p['policy'][w]['path'][1:],certificates=p['policy'][w]['certificates'][1:]) for w in nextsupport}
+                self._prior=dict(offset=offset,context=self.identity,initial=deepcopy(self.initial),policy=tails,digest=digest(tails))
+            return dict(offset=offset,support=list(nextsupport),remaining_steps=self.task['horizon']-offset,completion_certificate_preserved=p['completion'],task_completed=offset==self.task['horizon'] and p['completion'],prior_completion_interrupted=not self.task_preserved)
+        except Exception:
+            self.failed=True;raise

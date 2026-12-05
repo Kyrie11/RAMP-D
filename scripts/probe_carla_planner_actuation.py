@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""Isolated CARLA 0.9.16 experimental planner/actuator connection.
+This is NOT a safety-certified CARLA controller. The existing Native model
+is a declared straight proxy; the actual actuator map is not calibrated.
+Default is shadow only. Experimental mode tracks a reference with bounded
+throttle/brake, records conformance, and stops at first measured discrepancy.
+No certificate authorizes a real vehicle or an unisolated simulation.
+"""
+import argparse,fcntl,hashlib,json,math,sys,time
+from pathlib import Path
+from fractions import Fraction as Q
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'python'))
+from rampd_core.carla_map_identity import require_map
+from rampd_core.multistage_resource_planner import search,ResourceExecution
+from rampd_core.curved_branch_reference import box
+from rampd_core.learning.public_track_inputs import build_track_inputs
+from a60_carla_actor_trials import survey_sites,world_provenance
+from probe_logged_state_planner import construct
+
+
+def run(a):
+    if not a.confirm_isolated_world or not a.confirm_exclusive_tick:raise ValueError('isolated exclusive simulation required')
+    import carla
+    client=carla.Client(a.host,a.port);client.set_timeout(20.);world=client.get_world();require_map(world.get_map().name,a.expected_map)
+    original=world.get_settings()
+    if not client.get_server_version().startswith('0.9.16') or original.synchronous_mode or any(z.type_id.startswith(('vehicle.','walker.','sensor.','controller.')) for z in world.get_actors()):raise ValueError('empty asynchronous 0.9.16 world required')
+    pose,site=survey_sites(world,carla,exhaustive=False,require_start_identity=True)
+    if pose is None:raise RuntimeError('no straight site')
+    wp=world.get_map().get_waypoint(pose.location);qs=wp.next(18.)
+    if len(qs)!=1 or qs[0].is_junction or qs[0].road_id!=wp.road_id or qs[0].lane_id!=wp.lane_id:raise ValueError('straight site')
+    a.output.mkdir(parents=True,exist_ok=False);source=world_provenance(world);actors=[];frames=[];snapshots=[];plans=[];trial=[];cleanup=[];status='INCOMPLETE';eng=None
+    o=[float(wp.transform.location.x),-float(wp.transform.location.y)];h=-math.radians(wp.transform.rotation.yaw);c,s=math.cos(h),math.sin(h)
+    def xy(p):return [float(p.x),-float(p.y)]
+    def point(x,y):return [o[0]+c*x-s*y,o[1]+s*x+c*y]
+    def local(x,y):return [(x-o[0])*c+(y-o[1])*s,-(x-o[0])*s+(y-o[1])*c]
+    maps=[dict(id='lane',kind='lane',start=point(0,0),end=point(80,0),successors=0,predecessors=0),*[dict(id=f'edge{i}',kind='road_edge',start=point(0,y),end=point(80,y),successors=0,predecessors=0) for i,y in enumerate((-1.8,1.8))]]
+    polygons={r:[point(x,y) for x,y in [(lo,-1.8),(hi,-1.8),(hi,1.8),(lo,1.8)]] for r,lo,hi in [('r1',24.,27.),('r2',30.,34.)]}
+    def spawn(p):
+        obj=world.try_spawn_actor(world.get_blueprint_library().find('vehicle.tesla.model3'),p)
+        if obj is None:raise RuntimeError('spawn failed')
+        actors.append(obj);return obj
+    def measure(tick,command):
+        sn=world.get_snapshot()
+        if sn.frame!=tick:raise RuntimeError('foreign tick')
+        tm=float(sn.timestamp.elapsed_seconds);rr=[];offline=[]
+        for obj,ident in zip(actors,('ego','target')):
+            state=sn.find(obj.id)
+            if state is None:raise ValueError('missing snapshot actor')
+            tr=state.get_transform();vel=state.get_velocity();acc=state.get_acceleration();ang=state.get_angular_velocity();bb=obj.bounding_box;pts=[xy(p) for p in bb.get_world_vertices(tr)];center=[sum(z[i] for z in pts)/len(pts) for i in range(2)];yaw=-math.radians(tr.rotation.yaw+bb.rotation.yaw)
+            # Retain origin and raw velocities separately; origin velocity is
+            # a center-velocity proxy, not calibrated rotating-box kinematics.
+            rr.append(dict(id=ident,category='vehicle',state=center+[yaw,float(vel.x),-float(vel.y),2*float(bb.extent.x),2*float(bb.extent.y)]));offline.append(dict(id=ident,origin=xy(tr.location),projected_vertices=pts,acceleration_world=xy(acc),angular_velocity_raw=[float(ang.x),float(ang.y),float(ang.z)]))
+        frames.append(dict(time_s=tm,actors=rr));snapshots.append(dict(frame=tick,time_s=tm,command=command,offline_geometry=offline))
+    def step(throttle,brake):
+        target.apply_control(carla.VehicleControl(throttle=float(throttle),brake=float(brake),steer=0.));tick=world.tick();measure(tick,dict(throttle=throttle,brake=brake,steer=0.))
+    ldx,ldy=[maps[0]['end'][i]-maps[0]['start'][i] for i in range(2)];ln=math.hypot(ldx,ldy);ux,uy=ldx/ln,ldy/ln
+    def speed(f):
+        z=next(z['state'] for z in f['actors'] if z['id']=='target');return ux*z[3]+uy*z[4]
+    def projected():
+        z=next(z['state'] for z in frames[-1]['actors'] if z['id']=='target');x,y=(z[0]-o[0])*ux+(z[1]-o[1])*uy,-(z[0]-o[0])*uy+(z[1]-o[1])*ux;v=speed(frames[-1]);acc=(v-speed(frames[-2]))/(frames[-1]['time_s']-frames[-2]['time_s']);yaw=math.atan2(math.sin(z[2]-h),math.cos(z[2]-h));return [x,y,0.,v,acc,0.],yaw
+    try:
+        settings=world.get_settings();settings.synchronous_mode=True;settings.fixed_delta_seconds=.1;settings.substepping=True;settings.max_substep_delta_time=.01;settings.max_substeps=10;world.apply_settings(settings)
+        parked=spawn(pose);parked.set_simulate_physics(False);q=qs[0].transform;target=spawn(carla.Transform(carla.Location(x=q.location.x,y=q.location.y,z=q.location.z+.3),q.rotation))
+        for _ in range(26):step(.28,0.)
+        task,initial,bank,_,receipt=construct(frames[-11:],maps,polygons);pt,yaw=projected();eng=ResourceExecution(task,initial,[sum(v)/2 for v in initial])
+        # State-level feature path is built from actual prefix, no future truth.
+        X,meta=build_track_inputs(frames[-11:],'target',maps,mode='ORACLE_STATE_BASELINE',cutoff_time_s=frames[-1]['time_s']);start_clock=frames[-1]['time_s'];status='SHADOW_ONLY'
+        while eng.offset<task['horizon']:
+            k=eng.offset;r=eng.plan([p[k:] for p in bank],first=True,soft_seconds=a.soft_seconds);plans.append(dict(offset=k,result=r,declared_proxy_receipt=receipt,feature_receipt=meta,absolute_mission_start_s=start_clock))
+            if r['policy'] is None:status='NO_DECLARED_PLAN';break
+            if not a.experimental_actuator:break
+            cert=r['certificate'];u=r['control'];v0=eng.point[3];acc0=eng.point[4];bad=False
+            for i in range(1,11):
+                tm=i/10;desired=v0+acc0*tm+.5*u[0]*tm*tm;err=desired-speed(frames[-1]);throttle=min(.35,max(0.,.12+.25*err)) if err>=-.10 else 0.;brake=min(.35,max(0.,-.3*err)) if err<-.10 else 0.
+                step(throttle,brake);p,yaw=projected();t=Q(i,10);seg=next(z for z in cert['segments'] if Q(*map(int,z['start_time_exact']))<=t<=Q(*map(int,z['end_time_exact'])));
+                # This compares only the projected numerical model. It is not
+                # an actual yaw/steering/acceleration measurement certificate.
+                in_tube=box(seg['tube']).contains(p);clock_ok=abs(frames[-1]['time_s']-start_clock-(k+tm))<1e-5
+                trial.append(dict(offset=k,sample=i,desired_speed=desired,reference_control=list(u),observed_projected=p,measured_yaw_residual=yaw,projected_inside_tube=in_tube,clock_ok=clock_ok,physical_authorization=False))
+                if not in_tube or not clock_ok or abs(yaw)>.1:bad=True;status='PROJECTED_ACTUATOR_NONCONFORMANCE';break
+            if bad:break
+            try:eng.observe(k+1,p,'SILENCE')
+            except ValueError:status='PROJECTED_ENDPOINT_NONCONFORMANCE';break
+            X,meta=build_track_inputs(frames[-11:],'target',maps,mode='ORACLE_STATE_BASELINE',cutoff_time_s=frames[-1]['time_s']);status='PROJECTED_SAMPLES_CONFORMED_NOT_PHYSICAL_CERTIFICATE'
+        if not plans:status='NO_PLAN'
+    finally:
+        for obj in reversed(actors):
+            try:
+                if not obj.destroy():cleanup.append('destroy returned false')
+            except Exception as ex:cleanup.append(str(ex))
+        try:world.apply_settings(original)
+        except Exception as ex:cleanup.append(str(ex))
+        rec=dict(scope='ISOLATED_CARLA_SHADOW_OR_UNCERTIFIED_ACTUATOR_CONFORMANCE',status=status,source=source,site=site,frames=frames,snapshots=snapshots,plans=plans,trial=trial,cleanup_errors=cleanup,formal_sc=False,physical_authorization=False,online_allowed=False,training_allowed=False);p=a.output/'trace.json';p.write_text(json.dumps(rec,allow_nan=False));(a.output/'summary.json').write_text(json.dumps(dict(status=status,frames=len(frames),plans=len(plans),actuator_samples=len(trial),projected_failures=sum(not z['projected_inside_tube'] for z in trial),cleanup_errors=cleanup,sha256=hashlib.sha256(p.read_bytes()).hexdigest(),physical_authorization=False),indent=2))
+    if cleanup:raise SystemExit(4)
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('--host',default='127.0.0.1');p.add_argument('--port',type=int,default=2000);p.add_argument('--expected-map',default='Town06_Opt');p.add_argument('--soft-seconds',type=float,default=5.);p.add_argument('--experimental-actuator',action='store_true');p.add_argument('--confirm-isolated-world',action='store_true');p.add_argument('--confirm-exclusive-tick',action='store_true');p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+ with Path('/tmp/rampd_carla_a59_1_port_'+str(a.port)+'.lock').open('a+') as fd:
+    fcntl.flock(fd.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB);run(a)

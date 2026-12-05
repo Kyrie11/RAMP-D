@@ -1,0 +1,32 @@
+{
+  "scope": "REVIEW_INDEX_ONLY_SOURCE_AUDITS_REQUIRED_NO_PRODUCTION",
+  "rows": 1088,
+  "counts": {
+    "candidate": 20,
+    "search": 240,
+    "receipt_grid": 6,
+    "sampled_resource": 12,
+    "public_delivery": 810
+  },
+  "groups": {
+    "velocity4_one_family": 266,
+    "carla_one_site": 822
+  },
+  "source_sha256": {
+    "/tmp/velocity_smoke/summary.json": "25be79ec26f7d1df1f5462a570bce953fa8d3bf6430032fc7f9446bd635893d3",
+    "/tmp/velocity_smoke/task.json": "8b8f64e53e35663269fbb6a8ca6f326a1b758d7913926c9425f64fd8f09e60dd",
+    "/tmp/velocity_smoke/root.json": "7cee420ab8e6c0cb94fe1ef140695ef40540876faaa59920519b3d6edbf63f37",
+    "/tmp/velocity_audit.json": "fb96763786218d4eab5c335bc3859621913b90fbfc5e477d056d0b0b31452a65",
+    "/tmp/velocity_smoke/episodes.json": "4641a83f21bb5540bd8eef21331e4b498ba38fee75b79b6e9f41fe32877059b6",
+    "/tmp/multisearch/summary.json": "d941f6e233061164c0ca8905e2580801980543b77601f0c48e4978ad4ebc2165",
+    "/tmp/multisearch/teacher.jsonl": "6e39d319ec508b476d923a21c82041beab72dabf00d98f4bd47bdb902fb4dabd",
+    "/tmp/seq_smoke/summary.json": "71e3f397caf879aa802d55ed9bfaff1841a4c5b6e100378ae6087ac4190e999e",
+    "/tmp/seq_smoke/carla_sequence_rows.jsonl": "82e963eb83d054b5c7743bb8f90a93382695625da136725aee38060d0a1befbd",
+    "/tmp/public_delivery/summary.json": "687181d44ba1cc352dffc7b629b013f00b10b50bc0d43edb054c54a812e3f982",
+    "/tmp/public_delivery/rows.jsonl": "4c895102bccabeec59ab6019cb30a87082f70bd670b12fee7b6c0b16260895a8"
+  },
+  "rows_sha256": "431b473090525022fbb4c0e48d338296d6c9edaa318f6c99a400a12ff5506c85",
+  "training_allowed": false,
+  "formal_sc": false,
+  "online_allowed": false
+}

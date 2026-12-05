@@ -1,0 +1,27 @@
+{
+  "scope": "DECLARED_NUMERIC_NOT_CARLA_OR_GENERAL_SC",
+  "root": "CERTIFIED_DECLARED_TASK_SUFFIX",
+  "delayed": "UNKNOWN",
+  "safety_only": "CERTIFIED_SAFETY_ONLY_1S",
+  "worlds": 4,
+  "episodes": 4,
+  "completed": 4,
+  "cycles": 24,
+  "inherited": 4,
+  "nonzero_jerk_cycles": 16,
+  "root_checks": 24,
+  "root_integrations": 25,
+  "root_status_counts": {
+    "PASS": 4,
+    "FAIL": 2,
+    "UNKNOWN": 14
+  },
+  "hashes": {
+    "episodes.json": "4641a83f21bb5540bd8eef21331e4b498ba38fee75b79b6e9f41fe32877059b6",
+    "task.json": "8b8f64e53e35663269fbb6a8ca6f326a1b758d7913926c9425f64fd8f09e60dd",
+    "root.json": "7cee420ab8e6c0cb94fe1ef140695ef40540876faaa59920519b3d6edbf63f37"
+  },
+  "formal_sc": false,
+  "online_allowed": false,
+  "training_allowed": false
+}
