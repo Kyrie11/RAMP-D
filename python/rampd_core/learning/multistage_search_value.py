@@ -4,7 +4,7 @@ from functools import lru_cache
 import math
 
 
-def minimum_bundle(task,support,costs,offset=0):
+def minimum_bundle(task,support,costs,offset=0,*,all_minimizers=False):
     """Exact min SUM of nonnegative per-world/path costs over nonanticipative
     policies from this finite path table. Each checked cell occurs once.
     costs may represent unit future checks (offline) or heuristic estimated
@@ -22,16 +22,19 @@ def minimum_bundle(task,support,costs,offset=0):
         k=len(prefix)
         if k==H-offset:
             if any((w,prefix) not in table for w in group):return None
-            return sum(table[w,prefix] for w in group),{w:prefix for w in group}
+            return sum(table[w,prefix] for w in group),{w:prefix for w in group},frozenset((w,prefix) for w in group) if all_minimizers else frozenset()
         acts=set.intersection(*(index[w,prefix] for w in group));choices=[]
         branch=defaultdict(list)
         for w in group:branch[task['worlds'][w]['observations'][offset+k]].append(w)
         for u in sorted(acts):
             cs=[rec(tuple(ws),prefix+(u,)) for ws in branch.values()]
             if any(c is None for c in cs):continue
-            choices.append((sum(c[0] for c in cs),{w:p for c in cs for w,p in c[1].items()}))
-        return min(choices,key=lambda x:x[0]) if choices else None
-    r=rec(support,());return r
+            choices.append((sum(c[0] for c in cs),{w:p for c in cs for w,p in c[1].items()},frozenset().union(*(c[2] for c in cs)) if all_minimizers else frozenset()))
+        if not choices:return None
+        best=min(choices,key=lambda x:x[0])
+        if all_minimizers:best=(best[0],best[1],frozenset().union(*(c[2] for c in choices if c[0]==best[0])))
+        return best
+    r=rec(support,());return r if all_minimizers or r is None else r[:2]
 
 
 def budget_selector(task,support,penalties,offset=0):
@@ -57,12 +60,12 @@ def discovery_targets(task,support,verdicts,observed,offset=0):
     """
     passed={c for c in observed if verdicts[c]=='PASS'}
     good={c:(0. if c in passed else 1.) for c,v in verdicts.items() if v=='PASS'}
-    base=minimum_bundle(task,support,good,offset)
+    base=minimum_bundle(task,support,good,offset,all_minimizers=True)
     if base is None:return None,{}
     n=int(base[0]);out={}
     for c,v in verdicts.items():
         if c in observed:continue
-        costs=dict(good)
-        if v=='PASS':costs[c]=0.
-        q=minimum_bundle(task,support,costs,offset);m=int(q[0]);out[c]=dict(remaining_before=n,remaining_after=m,discovery_progress=n-m,certificate_after=m==0,verifier_status=v)
+        # Reducing a single unit-cost cell by one changes the integer optimum
+        # iff that cell belongs to at least one original minimum-cost bundle.
+        m=n-int(c in base[2]);out[c]=dict(remaining_before=n,remaining_after=m,discovery_progress=n-m,certificate_after=m==0,verifier_status=v)
     return n,out

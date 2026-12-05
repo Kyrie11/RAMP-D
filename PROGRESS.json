@@ -991,6 +991,24 @@
     "status": "BOUNDED_JOINT_FEEDBACK_AND_FINITE_SEARCH_REVIEW_ONLY",
     "temporal_training_runs": 6
   },
+  "phase7c_actuator_contract": {
+    "archived_sumo_path_rows": 432,
+    "declared_numeric_cycles": 36,
+    "formal_sc": false,
+    "full_policy_replays": 36,
+    "learning_local_deselected": 13,
+    "learning_local_pass": 278,
+    "new_carla_run": false,
+    "new_full_production_authorized": false,
+    "online_allowed": false,
+    "original_manifest_verified": 1322,
+    "paper_modified": false,
+    "real_carla_path_rows": 72,
+    "resource_pose_checks": 720,
+    "server_actuator_nonconformance": true,
+    "status": "STATE_CYCLE_AND_CONDITIONAL_RESOURCE_REPLAY_NOT_CARLA_PHYSICAL_AUTHORIZATION",
+    "targeted_local_pass": 44
+  },
   "phase7c_continuous_integration": {
     "finite_training_rows": 222,
     "formal_sc": false,
@@ -1175,7 +1193,7 @@
     "status": "BOUNDED_REAL_PROPOSAL_REVIEW_AND_FINITE_PLANNER_INTEGRATION_NOT_FULL_REA_SC",
     "sumo_pairs_audited": 9
   },
-  "release": "0.9.25",
+  "release": "0.9.26",
   "requires_carla": false,
   "requires_dataset": false,
   "requires_sumo": false,

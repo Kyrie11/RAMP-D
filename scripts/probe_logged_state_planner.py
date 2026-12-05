@@ -41,14 +41,14 @@ def construct(frames,map_segments,polygons,*,horizon=9):
     return task,initial,paths,world,dict(projected_x=x,projected_y=y,measured_longitudinal_speed=v,finite_difference_acceleration=acc,measured_yaw_residual=yaw,lateral_speed=-uy*a['target'][3]+ux*a['target'][4],scope='DECLARED_STRAIGHT_CENTER_PROXY_NOT_ACTUATOR_CALIBRATION')
 
 
-def predict_score(cycle,frames,maps,polys,initial,paths,world,improved):
-    x,meta=build_track_inputs(frames,'target',maps,mode='ORACLE_STATE_BASELINE',cutoff_time_s=frames[-1]['time_s'])
+def predict_score(cycle,frames,maps,polys,initial,paths,world,improved,*,input_mode="ORACLE_STATE_BASELINE"):
+    H=min(30,10*len(paths[0]));x,meta=build_track_inputs(frames,'target',maps,horizon=H,mode=input_mode,cutoff_time_s=frames[-1]['time_s'])
     ex,ey=meta['origin'];h=meta['yaw'];c,s=math.cos(h),math.sin(h)
     region={r:[[c*(p[0]-ex)+s*(p[1]-ey),-s*(p[0]-ex)+c*(p[1]-ey)] for p in z] for r,z in polys.items()}
     candidates={}
     for p in paths:
         pos=sum(initial[0])/2;y=sum(initial[1])/2;v=initial[3][0];a=initial[4][0];points=[]
-        for k in range(30):
+        for k in range(H):
             j=p[k//10][0];dt=.1;pos+=v*dt+.5*a*dt**2+j*dt**3/6;v+=a*dt+.5*j*dt**2;a+=j*dt;xx,yy=world(pos,y);points.append((xx,yy,(k+1)*dt))
         candidates[p]=local_candidate(points,meta,x['dt'])
     score,work=cycle.score(x,candidates,region,improved=improved);return score,work,meta

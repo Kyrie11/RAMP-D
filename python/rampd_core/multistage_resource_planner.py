@@ -43,7 +43,13 @@ def validate_task(task):
 
 def verify_candidate(task,initial,path,certs,w,offset=0,*,terminal=True,replay=None):
     H=validate_task(task);z=task['worlds'][w];road=task['road'];spec=resource_specs(z,road);geom=geometry_for(task)
-    if task.get('center_reference_straight_only') and (box(initial).psi.lo!=0 or box(initial).psi.hi!=0 or box(initial).delta.lo!=0 or box(initial).delta.hi!=0 or any(u[1]!=0 for u in path)):raise ValueError('straight center reference only')
+    if task.get('center_reference_straight_only'):
+        # The declared straight center-reference plant has exact zero yaw and
+        # steer; outward integrator padding can enlarge both intervals. Keep
+        # the full outer tube, not a narrowed replacement. Root requires exact
+        # zero; continuation is valid only with a linked execution history.
+        state=box(initial)
+        if any(u[1]!=0 for u in path) or (offset==0 and any(z.lo!=0 or z.hi!=0 for z in (state.psi,state.delta))) or (offset>0 and any(not z.contains(0.) for z in (state.psi,state.delta))):raise ValueError('straight center reference only')
     if type(offset)!=int or offset<0 or not path or len(path)!=len(certs) or offset+len(path)>H or (terminal and offset+len(path)!=H):raise ValueError('absolute path clock')
     prev=initial;rows=[];bad=0;minmargin=math.inf
     for i,(u,c) in enumerate(zip(path,certs)):
@@ -216,6 +222,7 @@ class ResourceExecution:
     def __init__(self,task,initial,point):
         validate_task(task)
         if not box(initial).contains(point):raise ValueError('initial state outside support')
+        if task.get('center_reference_straight_only') and (point[2]!=0 or point[5]!=0):raise ValueError('declared straight point invariant')
         self.task=deepcopy(task);self.identity=digest(task);self.initial=deepcopy(initial);self.point=tuple(point);self.support=tuple(task['worlds']);self.offset=0;self.history=[];self._prior=None;self._pending=None;self.failed=False;self.task_preserved=True
     @property
     def pending(self):return deepcopy(self._pending)
@@ -248,6 +255,7 @@ class ResourceExecution:
         try:
             self._check()
             if self._pending is None or type(offset)!=int or offset!=self.offset+1 or not box(self._pending['certificate']['endpoint']).contains(point):raise ValueError('post state/clock')
+            if self.task.get('center_reference_straight_only') and (point[2]!=0 or point[5]!=0):raise ValueError('declared straight point invariant')
             nextsupport=tuple(w for w in self.support if self.task['worlds'][w]['observations'][self.offset]==observation)
             if not nextsupport:raise ValueError('unexpected public observation')
             p=self._pending;self.offset=offset;self.history.append(observation);self.support=nextsupport;self.initial=deepcopy(p['certificate']['endpoint']);self.point=tuple(point);self._pending=None;self._prior=None

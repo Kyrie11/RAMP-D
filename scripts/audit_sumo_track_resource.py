@@ -10,7 +10,8 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'python'))
 import torch
 from rampd_core.learning.public_track_inputs import build_track_inputs,local_candidate
 from rampd_core.learning.sampled_joint_worlds import sample_joint_assignments
-from rampd_core.learning.task_world_selection import sampled_resource_events
+from rampd_core.learning.task_world_selection import sampled_resource_events,resource_event_mass
+from rampd_core.learning.resource_sequence_contract import sequence_receipt
 from rampd_core.learning.resource_partial_labels import sampled_exit_receipt
 from audit_sumo_pair_evidence import audit
 from audit_real_resource_joint import score_events,aggregate
@@ -41,7 +42,9 @@ def run(sources,persistent,feedback,factual,out,draws):
     pred={'base':(base_pred['xy'],base_pred['logits'][0].double().softmax(-1).tolist()),'pre':(pre,sample['empirical_weights']),'post':(f['xy'],sample['empirical_weights'])}
     for k,(xy,w) in pred.items():
      ev=sampled_resource_events(xy,x,polys,[1,2],heading_policy='velocity_proxy');rr=score_events(ev,w,truth)
-     for r in rr:r.update(pair=src.name,arm=arm,anchor=anchor,actor_ids=meta['actor_ids'])
+     mass=resource_event_mass(ev,w,0.)
+     for r in rr:
+      q=mass[r['key']];r.update(pair=src.name,arm=arm,anchor=anchor,actor_ids=meta['actor_ids'],world_occupancy=ev[r['key']]['sampled_occupancy'],weights=w,world_ids=list(range(len(w))) if k=='base' else sample['assignments'],clear_suffix_probability=[v[0] for v in q['clear_sampled_suffix']],clear_suffix_truth=sequence_receipt(truth[r['key']])['clear_suffix_lower'],reentry_probability=q['reentry_after_release'][0])
      rows[k].extend(rr)
     stats['queries']+=1;stats['complete_history_queries']+=int(meta['missing_history_slots']==0)
  out.mkdir(parents=True,exist_ok=False);(out/'rows.jsonl').write_text(''.join(json.dumps(dict(model=k,**r),allow_nan=False)+'\n' for k,rr in rows.items() for r in rr));report=dict(scope='HISTORICAL_SUMO_ORACLE_STATE_OFFLINE_LOGGED_EGO_QUERY_NOT_SENSOR_OR_CAUSAL_GENERALIZATION',stats=dict(stats),models={k:aggregate(v) for k,v in rows.items()},weights=identity,draws=draws,elapsed_s=time.perf_counter()-start,formal_sc=False,online_allowed=False,training_allowed=False);(out/'summary.json').write_text(json.dumps(report,indent=2));print(report)

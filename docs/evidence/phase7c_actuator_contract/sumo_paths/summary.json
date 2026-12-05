@@ -1,0 +1,89 @@
+{
+  "scope": "HISTORICAL_SUMO_ORACLE_STATE_OFFLINE_LOGGED_EGO_QUERY_NOT_SENSOR_OR_CAUSAL_GENERALIZATION",
+  "stats": {
+    "pairs": 9,
+    "actual_first_release": 51,
+    "actual_first_enter": 69,
+    "reentry_after_release": 0,
+    "queries": 36,
+    "complete_history_queries": 36
+  },
+  "models": {
+    "base": {
+      "rows": 144,
+      "initial_brier": 2.5679065925163143e-34,
+      "occupancy_brier": 0.08525972546722078,
+      "enter": {
+        "positive": 69,
+        "brier": 0.125,
+        "cdf_brier": 0.0588908231137324,
+        "false_positive": 0,
+        "false_negative": 18
+      },
+      "release": {
+        "positive": 51,
+        "brier": 0.14583333333333334,
+        "cdf_brier": 0.026368902353488405,
+        "false_positive": 0,
+        "false_negative": 21
+      }
+    },
+    "pre": {
+      "rows": 144,
+      "initial_brier": 0.0,
+      "occupancy_brier": 0.08530454282407407,
+      "enter": {
+        "positive": 69,
+        "brier": 0.125,
+        "cdf_brier": 0.05892740885416667,
+        "false_positive": 0,
+        "false_negative": 18
+      },
+      "release": {
+        "positive": 51,
+        "brier": 0.14583333333333334,
+        "cdf_brier": 0.02637713396990741,
+        "false_positive": 0,
+        "false_negative": 21
+      }
+    },
+    "post": {
+      "rows": 144,
+      "initial_brier": 0.0,
+      "occupancy_brier": 0.08611201533564815,
+      "enter": {
+        "positive": 69,
+        "brier": 0.125,
+        "cdf_brier": 0.05973488136574074,
+        "false_positive": 0,
+        "false_negative": 18
+      },
+      "release": {
+        "positive": 51,
+        "brier": 0.14583333333333334,
+        "cdf_brier": 0.02637713396990741,
+        "false_positive": 0,
+        "false_negative": 21
+      }
+    }
+  },
+  "weights": {
+    "base_binding": "48a9765d47be5f7dc39acbc54bbb052db28d7e2d8c7803a520be827368e5ec2a",
+    "persistent": "44236bcc4b9bdda7ef39aeecadeebb056f271812fa83a3955536739668f089e3",
+    "feedback": "d9d42b79e945fd2a4f2bfc3145269b9593873be210788368d17cda10dc2692a1",
+    "settings": {
+      "d": 64,
+      "modes": 3,
+      "neighbors": 16,
+      "motion_context": true,
+      "local_history": true
+    },
+    "original_file_verified": false,
+    "base_tensors": 50
+  },
+  "draws": 16,
+  "elapsed_s": 1.365868460999991,
+  "formal_sc": false,
+  "online_allowed": false,
+  "training_allowed": false
+}

@@ -1,0 +1,10 @@
+{
+  "status": "PROJECTED_ACTUATOR_NONCONFORMANCE",
+  "frames": 27,
+  "plans": 1,
+  "actuator_samples": 1,
+  "projected_failures": 1,
+  "cleanup_errors": [],
+  "sha256": "2614af08282fed0be9985477e618df03eebacfacc4c1bee9cd8fc9aa7d3923a8",
+  "physical_authorization": false
+}

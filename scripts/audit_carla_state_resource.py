@@ -7,7 +7,7 @@ from collections import Counter
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'python'))
 from shapely.geometry import Polygon,MultiPoint
 from rampd_core.learning.public_track_inputs import build_track_inputs
-from rampd_core.learning.resource_partial_labels import sampled_exit_receipt
+from rampd_core.learning.resource_sequence_contract import sequence_receipt
 
 def run(source,out):
  p=source/'state_logs.json';s=json.loads((source/'summary.json').read_text());d=json.loads(p.read_text())
@@ -27,7 +27,9 @@ def run(source,out):
     for r,poly in P.items():
      actual=bool(hull.intersects(poly));pred=bool(proxy.intersects(poly));bits[i,r].append(actual);stats['sampled_contacts']+=1;stats['planar_proxy_mismatch']+=int(actual!=pred)
   for (i,r),b in bits.items():
-   z=sampled_exit_receipt(b);rows.append(dict(arm=arms,actor=i,resource=r,contact=b,**z));stats['first_exit_events']+=int(z['first_exit_allowed'][0]>0);stats['end_occupied']+=int(b[-1]);stats['first_enter_events']+=int(any(not a and b for a,b in zip(b,b[1:])))
- out.write_text(json.dumps(dict(scope='CARLA_SAMPLED_PROJECTED_BOX_ORACLE_REVIEW',stats=dict(stats),rows=rows,formal_sc=False,online_allowed=False,training_allowed=False),indent=2));return stats
+   z=sequence_receipt(b);rows.append(dict(arm=arms,actor=i,resource=r,contact=b,**z));stats['first_exit_events']+=int(z['first_exit_allowed'][0]>0);stats['end_occupied']+=int(b[-1]);stats['first_enter_events']+=int(any(not a and b for a,b in zip(b,b[1:])));stats['reentry_events']+=int(z['reentry_allowed'][0])
+  stats['simultaneous_distinct_actors_in_same_resource_samples']+=sum(all(bits[i,r][j] for i in ('ego','target')) for j in range(len(fs)) for r in P)
+  stats['group_two_distinct_actors_samples']+=sum(all(any(bits[i,r][j] for r in P) for i in ('ego','target')) for j in range(len(fs)))
+ out.write_text(json.dumps(dict(scope='CARLA_SAMPLED_PROJECTED_BOX_ORACLE_REVIEW',source_scope=d['scope'],stats=dict(stats),rows=rows,formal_sc=False,online_allowed=False,training_allowed=False),indent=2));return stats
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();print(run(a.source,a.output))
