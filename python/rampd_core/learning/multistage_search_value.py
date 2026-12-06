@@ -90,36 +90,3 @@ def cache_budget_selector(task,support,penalties,offset=0,*,integration_weight=1
             if selected:return min(selected,key=lambda c:(costs[c],remaining.index(c)))
         return min(remaining,key=lambda c:(costs[c],remaining.index(c)))
     return choose
-
-
-def minimum_prefix_bundle(task,support,verdicts,*,observed=(),cached_prefixes=(),offset=0,integration_weight=1.,max_combinations=100000):
-    """Offline exact small-table teacher: minimum additional checks plus weighted
-    union of missing dynamics prefixes among *already known* PASS policies.
-    Not optimal adaptive search: future outcomes and full table are oracle-only.
-    Prefixes are scoped to one initial state, dynamics and integration resolution.
-    Return UNKNOWN rather than truncate enumeration when the combination cap binds.
-    """
-    from itertools import product
-    if not math.isfinite(integration_weight) or integration_weight<0 or type(max_combinations) is not int or max_combinations<1:raise ValueError('cost contract')
-    support=tuple(support);H=task['horizon']-offset
-    if not support or len(set(support))!=len(support) or not 0<H or not set(support)<=set(task['worlds']):raise ValueError('support')
-    v={(w,tuple(tuple(u) for u in p)):s for (w,p),s in verdicts.items()};observed=set((w,tuple(tuple(u) for u in p)) for w,p in observed);cache=set(tuple(tuple(u) for u in p) for p in cached_prefixes)
-    if not observed<=set(v) or any(w not in support or len(p)!=H or s not in ('PASS','FAIL','UNKNOWN') for (w,p),s in v.items()):raise ValueError('teacher table')
-    choices=[[p for (q,p),s in v.items() if q==w and s=='PASS'] for w in support];n=math.prod(map(len,choices))
-    if n>max_combinations:return dict(status='UNKNOWN_COMBINATION_BUDGET',combinations=n)
-    best=None;feasible=0
-    for paths in product(*choices):
-        valid=True
-        for i,w in enumerate(support):
-            for j in range(i):
-                q=support[j]
-                for k in range(H):
-                    if task['worlds'][w]['observations'][offset:offset+k]==task['worlds'][q]['observations'][offset:offset+k] and paths[i][k]!=paths[j][k]:valid=False;break
-                if not valid:break
-            if not valid:break
-        if not valid:continue
-        feasible+=1;checks=sum((w,p) not in observed for w,p in zip(support,paths));prefixes={p[:k] for p in paths for k in range(1,H+1)}-cache;cost=checks+integration_weight*len(prefixes)
-        key=(cost,checks,len(prefixes),paths)
-        if best is None or key<best:best=key
-    if best is None:return dict(status='NO_DISCOVERABLE_PASS_POLICY_IN_TABLE',combinations=n,feasible=0)
-    return dict(status='FINITE_ORACLE_MINIMUM',combinations=n,feasible=feasible,cost=best[0],additional_checks=best[1],missing_unique_prefixes=best[2],paths=dict(zip(support,best[3])),formal_sc=False,training_allowed=False)

@@ -32,5 +32,5 @@ class PublicTrackRegistry:
                 # outward arithmetic, no inferred speed bound or zero noise
                 dt=Interval.point(self._cutoff)-Interval.point(s);d=(dt*Interval.point(v)+Interval.point(e)).hi
                 bound=[[ (Interval.point(x)-Interval.point(d)).lo,(Interval.point(x)+Interval.point(d)).hi] for x in z[:2]]
-            out.append(dict(snapshot_cutoff_s=self._cutoff,id=i,actor=deepcopy(p['actor']),source_time_s=s,received_time_s=p['received_time_s'],age_s=age,observed_at_cutoff=age==0,position_outer=bound,scope='CONDITIONAL_ON_DECLARED_MEASUREMENT_AND_SPEED_BOUNDS' if bound else 'UNKNOWN_UNBOUNDED_POSITION'))
+            out.append(dict(id=i,actor=deepcopy(p['actor']),source_time_s=s,received_time_s=p['received_time_s'],age_s=age,observed_at_cutoff=age==0,position_outer=bound,scope='CONDITIONAL_ON_DECLARED_MEASUREMENT_AND_SPEED_BOUNDS' if bound else 'UNKNOWN_UNBOUNDED_POSITION'))
         return out

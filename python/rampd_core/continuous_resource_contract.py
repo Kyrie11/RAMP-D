@@ -46,19 +46,16 @@ def slab_resource_checks(specs,xy,obstacle,a,b):
 
 def possible_intervals(rows):
     """Union of conservative possible-occupancy slabs, not exact entry/exit."""
-    by={};roster=None;last=None
-    for row in sorted(rows,key=lambda r:Q(r['start'])):
+    by={}
+    for row in rows:
         a,b=Q(row['start']),Q(row['end'])
-        if a<0 or b<=a or (last is not None and a!=last):raise ValueError('invalid or incomplete swept slab clock')
-        last=b
+        if a<0 or b<a:raise ValueError('invalid swept slab clock')
         seen=set()
         for z in row['resources']:
             key=z['id']
             if key in seen or type(z['possible_occupied'])!=bool:raise ValueError('invalid slab resource roster')
             seen.add(key);intervals=by.setdefault(key,[])
             if z['possible_occupied']:intervals.append((a,b))
-        if roster is None:roster=seen
-        elif roster!=seen:raise ValueError('incomplete slab resource roster')
     out={}
     for key,intervals in by.items():
         merged=[]

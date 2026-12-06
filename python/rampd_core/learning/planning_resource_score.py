@@ -18,22 +18,16 @@ class ResourcePredictionCycle:
             if (model.encoder.aa.k,model.local_history,model.soft_gate,model.anchor_cv,model.encoder.motion_context)!=(base.encoder.aa.k,base.local_history,base.soft_gate,base.anchor_cv,base.encoder.motion_context):raise ValueError('base architecture identity')
         self.base=base.eval();self.persistent=persistent.eval();self.feedback=feedback.eval();self.draws=draws;self.seed=seed;self.groups=groups;self.feedback_groups=feedback_groups
     @torch.no_grad()
-    def score(self,inputs,candidates,polygons,*,improved,deadline=None):
+    def score(self,inputs,candidates,polygons,*,improved):
         """One scene hypothesis; all paths on the identical forecast clock.
         Return expected any-agent co-occupancy at sampled knots and temporal risk.
         Probability law is finite mean paths or empirical draws, not safety support.
         """
-        start=time.perf_counter();results={};unique_worlds=0;encoded=0
-        if deadline is not None and not math.isfinite(deadline):raise ValueError('score deadline')
-        def expired():return deadline is not None and time.perf_counter()>=deadline
-        if not candidates or expired():
-            return results,dict(encoder_calls=0,candidates=0,unique_worlds=0,elapsed_s=time.perf_counter()-start,budget_exhausted=expired(),scope='DECLARED_HYPOTHESIS_SAMPLED_PREDICTION_RANKING_ONLY')
-        x={k:v.detach().clone() for k,v in inputs.items()};z=self.base.encode_scene(x);encoded=1
+        start=time.perf_counter();x={k:v.detach().clone() for k,v in inputs.items()};z=self.base.encode_scene(x);results={};unique_worlds=0;encoded=1
         if x['history'].shape[0]!=1 or not x['actor_mask'][0,0] or not polygons:raise ValueError('scene/resource roster')
         actors=[i for i in range(1,x['history'].shape[1]) if bool(x['actor_mask'][0,i])]
         if not actors:raise ValueError('no queried actor')
         for key,c in candidates.items():
-            if expired():break
             if c.shape!=(*x['dt'].shape,3) or not torch.allclose(c[...,2],x['dt']) or not torch.isfinite(c).all():raise ValueError('candidate clock')
             if improved:
                 p=self.persistent.decode_candidate(x,z,c,feature_groups=self.groups);prop,sample=sample_joint_assignments(p,draws=self.draws,seed=self.seed);r=self.feedback.refine_worlds(x,c,prop,encoded=z,feature_groups=self.feedback_groups)
@@ -49,4 +43,4 @@ class ResourcePredictionCycle:
                 risk+=w*sum(bits)/H;event+=w*any(bits)
             # Time aligned sampled center distance proxy (not collision).
             dist=(xy[:,:,1:]-c[:,None,None,:,:2]).norm(dim=-1);mask=x['actor_mask'][0,1:];dist=dist[:,:,mask];d=dist.amin(dim=(-1,-2))[0].double();proximity=float((torch.exp(-d/3)*torch.tensor(weights,dtype=torch.double,device=d.device)).sum());results[key]=dict(cooccupancy_fraction=risk,any_cooccupancy=event,proximity=proximity,score=-risk-.25*event-.1*proximity)
-        return results,dict(encoder_calls=encoded,candidates=len(results),unique_worlds=unique_worlds,elapsed_s=time.perf_counter()-start,budget_exhausted=expired(),scope='DECLARED_HYPOTHESIS_SAMPLED_PREDICTION_RANKING_ONLY')
+        return results,dict(encoder_calls=encoded,candidates=len(candidates),unique_worlds=unique_worlds,elapsed_s=time.perf_counter()-start,scope='DECLARED_HYPOTHESIS_SAMPLED_PREDICTION_RANKING_ONLY')

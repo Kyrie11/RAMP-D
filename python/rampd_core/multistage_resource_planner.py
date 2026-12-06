@@ -27,6 +27,8 @@ def validate_task(task):
     H=task['horizon'];worlds=task['worlds'];road=task['road'];goal=task['goal']
     if type(H)!=int or not 1<=H<=12 or not worlds or task.get('declared_complete') is not True:raise ValueError('explicit finite support and horizon required')
     box(goal);geometry_for(task)
+    binding=task.get('public_support_binding')
+    if binding is not None and (type(binding.get('valid_from_offset'))!=int or not 0<=binding['valid_from_offset']<H):raise ValueError('support binding clock')
     if len(road)!=2 or any(len(r)!=2 or not all(math.isfinite(v) for v in r) or r[0]>=r[1] for r in road):raise ValueError('road')
     ref=None
     for w,z in worlds.items():
@@ -42,7 +44,9 @@ def validate_task(task):
 
 
 def verify_candidate(task,initial,path,certs,w,offset=0,*,terminal=True,replay=None):
-    H=validate_task(task);z=task['worlds'][w];road=task['road'];spec=resource_specs(z,road);geom=geometry_for(task)
+    H=validate_task(task);
+    if offset<task.get("public_support_binding",{}).get("valid_from_offset",0):raise ValueError("support not available at past offset")
+    z=task['worlds'][w];road=task['road'];spec=resource_specs(z,road);geom=geometry_for(task)
     if task.get('center_reference_straight_only'):
         # The declared straight center-reference plant has exact zero yaw and
         # steer; outward integrator padding can enlarge both intervals. Keep
@@ -77,7 +81,7 @@ def verify_candidate(task,initial,path,certs,w,offset=0,*,terminal=True,replay=N
     # Disjoint terminal coordinate is an actual task failure witness only with
     # valid dynamics; unproven physical slab never becomes collision FAIL.
     status='PASS' if not bad and (accepted or not terminal) else 'FAIL' if terminal and not bad and any(x['disjoint'] for x in axes) else 'UNKNOWN'
-    return dict(status=status,physical_prefix_certified=not bad,terminal_accepted=accepted,terminal_axes=axes,endpoint=prev,failed_slabs=bad,margin=minmargin,margin_scope='LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES',margin_components=dict(road_lower_m=min(r['road_lower'] for r in rows),collision_axis_lower_m=min(r['collision_lower'] for r in rows),friction_slack_lower=min(1-r['friction_upper'] for r in rows)),possible_resource_intervals=possible_intervals(rows),rows=rows,scope='DECLARED_RECTANGULAR_RESOURCE_TUBE_NOT_GENERAL_SC')
+    return dict(status=status,physical_prefix_certified=not bad,terminal_accepted=accepted,terminal_axes=axes,endpoint=prev,failed_slabs=bad,margin=minmargin,possible_resource_intervals=possible_intervals(rows),rows=rows,scope='DECLARED_RECTANGULAR_RESOURCE_TUBE_NOT_GENERAL_SC')
 
 
 def synthesize(task,support,paths,offset=0,epsilon=.01):
@@ -139,23 +143,26 @@ def check_public(task,support,policy,offset):
             if old!=u:raise ValueError('nonpublic control')
 
 
-def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=None,first=True,soft_seconds=None,selector=None,allow_safety_only=False,max_step_s=.03125,cache_aware_selector=None):
+def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=None,first=True,soft_seconds=None,selector=None,allow_safety_only=False,max_step_s=.03125,cache_aware_selector=None,deadline_monotonic=None):
     start=time.perf_counter();H=validate_task(task);support=tuple(support)
     if max_step_s not in (.03125,.015625,.0078125):raise ValueError("supported integration resolution")
     if selector is not None and cache_aware_selector is not None:raise ValueError("choose one selector")
     if type(offset)!=int or not 0<=offset<H or not support or len(set(support))!=len(support) or not set(support)<=set(task['worlds']):raise ValueError('current support')
     # A root call cannot omit worlds. A later call must be issued from the
     # bound execution manager, which verifies history (see run_episode).
+    if offset<task.get("public_support_binding",{}).get("valid_from_offset",0):raise ValueError("support not available at past offset")
     if offset==0 and set(support)!=set(task['worlds']):raise ValueError('root support incomplete')
     if any(v is not None and (type(v)!=int or v<0) for v in (max_checks,max_integrations)):raise ValueError('work budget')
     if soft_seconds is not None and (not math.isfinite(soft_seconds) or soft_seconds<0):raise ValueError('time budget')
+    if deadline_monotonic is not None and not math.isfinite(deadline_monotonic):raise ValueError("deadline")
+    deadline=min([x for x in (deadline_monotonic,None if soft_seconds is None else start+soft_seconds) if x is not None],default=None)
     if offset==0:
         f=SweptFootprint(box(initial),geometry_for(task),Q(0),Q(0)).aabb
         if f.x.hi>=resource_specs(task['worlds'][support[0]],task['road'])[0][1][0][0]:raise ValueError('mission initial position already in resource')
     paths=list(dict.fromkeys(tuple(tuple(float(v) for v in u) for u in p) for p in paths))
     if any(len(p)!=H-offset or any(len(u)!=2 or not all(math.isfinite(v) for v in u) for u in p) for p in paths):raise ValueError('candidate shape')
     checks=0;integrations=0;hits=0;records=[];passing=[];cache={():[]};replayed={};chosen=None;remaining=[(w,p) for p in paths for w in support]
-    def expired():return soft_seconds is not None and time.perf_counter()-start>=soft_seconds
+    def expired():return deadline is not None and time.perf_counter()>=deadline
     def room(n):return not expired() and (max_checks is None or checks+n<=max_checks)
     def get(p):
         nonlocal integrations
@@ -176,10 +183,6 @@ def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=
         else:replayed[key]=replay_certificate(c).ok
         return replayed[key]
     while remaining and room(1+len(support)):
-        if max_integrations is not None and integrations>=max_integrations:
-            # Cached full paths may still be independently verified. Do not
-            # dispatch every unintegrated path just to manufacture UNKNOWN rows.
-            if not any(p in cache and cache[p] is not None for _,p in remaining):break
         observed=tuple((r['world'],r['path'],r['status']) for r in records)
         if cache_aware_selector is not None:
             # Only exact generated prefixes, no verification labels or hidden state.
@@ -187,17 +190,13 @@ def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=
             cell=cache_aware_selector(tuple(remaining),observed,costs)
         else:cell=remaining[0] if selector is None else selector(tuple(remaining),observed)
         if cell not in remaining:raise ValueError('selector must return remaining cell')
-        if expired():break
-        if max_integrations is not None and integrations>=max_integrations and (cell[1] not in cache or cache[cell[1]] is None):
-            cell=next((c for c in remaining if c[1] in cache and cache[c[1]] is not None),None)
-            if cell is None:break
         remaining.remove(cell);w,p=cell;work_start=time.perf_counter();prior_integrations=integrations;cached_prefix=sum(p[:j] in cache and cache[p[:j]] is not None for j in range(1,len(p)+1));cert=get(p)
         if cert is None:
             records.append(dict(world=w,path=p,status='UNKNOWN',reason='INTEGRATION_OR_BUDGET',cached_prefix=cached_prefix,new_integrations=integrations-prior_integrations,cell_seconds=time.perf_counter()-work_start));continue
         if not room(1+len(support)):
             remaining.insert(0,cell);break
         r=verify_candidate(task,initial,p,cert,w,offset,replay=replay);checks+=1
-        records.append(dict(world=w,path=p,status=r['status'],physical_prefix_certified=r['physical_prefix_certified'],terminal_accepted=r['terminal_accepted'],terminal_axes=r['terminal_axes'],margin=r['margin'],margin_scope=r['margin_scope'],margin_components=r['margin_components'],cached_prefix=cached_prefix,new_integrations=integrations-prior_integrations,cell_seconds=time.perf_counter()-work_start))
+        records.append(dict(world=w,path=p,status=r['status'],physical_prefix_certified=r['physical_prefix_certified'],terminal_accepted=r['terminal_accepted'],terminal_axes=r['terminal_axes'],margin=r['margin'],cached_prefix=cached_prefix,new_integrations=integrations-prior_integrations,cell_seconds=time.perf_counter()-work_start))
         if r['status']=='PASS':
             passing.append((w,p,r['margin'],sum(u[0]**2+u[1]**2 for u in p)))
             if first and set(w for w,_,_,_ in passing)==set(support):
@@ -224,7 +223,7 @@ def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=
                 r=verify_candidate(task,initial,(u,),cert,w,offset,terminal=False);checks+=1;ok=ok and r['physical_prefix_certified']
             if ok:
                 result.update(status='CERTIFIED_SAFETY_ONLY_1S',safety_control=u,safety_certificate=cert[0],safety_horizon_s=1,completion_certified=False);break
-    overrun=soft_seconds is not None and time.perf_counter()-start>soft_seconds
+    overrun=deadline is not None and time.perf_counter()>deadline
     if overrun and result['status']!='UNKNOWN':
         for key in ('selection','safety_control','safety_certificate','safety_horizon_s'):result.pop(key,None)
         result.update(status='UNKNOWN',policy=None,completion_certified=False,late_certificate_discarded=True)
@@ -234,13 +233,55 @@ def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=
     return result
 
 
+def search_with_refinement(task,initial,support,offset,paths,*,resolutions=(.03125,.015625,.0078125),max_checks=None,max_integrations=None,soft_seconds=None,deadline_monotonic=None,first=True,allow_safety_only=False,**kwargs):
+    """Coarse-to-fine discovery under one soft deadline/work budget. New calls
+    do not reuse a different-resolution tube. Stop when a full certificate is
+    found; UNKNOWN is not infeasibility. No hard interruption of Native.
+    """
+    if not first:raise ValueError('refinement is first-certificate search, not global optimization')
+    if not resolutions or any(x not in (.03125,.015625,.0078125) for x in resolutions) or any(a<=b for a,b in zip(resolutions,resolutions[1:])):raise ValueError('refinement resolutions')
+    if any(v is not None and (type(v)!=int or v<0) for v in (max_checks,max_integrations)) or (soft_seconds is not None and (not math.isfinite(soft_seconds) or soft_seconds<0)) or (deadline_monotonic is not None and not math.isfinite(deadline_monotonic)):raise ValueError('shared budget')
+    start=time.perf_counter();deadline=min([x for x in (deadline_monotonic,None if soft_seconds is None else start+soft_seconds) if x is not None],default=None);paths=list(paths);checks=integrations=0;stages=[];result=None
+    for i,step in enumerate(resolutions):
+        if i and ((deadline is not None and time.perf_counter()>=deadline) or (max_checks is not None and checks>=max_checks) or (max_integrations is not None and integrations>=max_integrations)):break
+        result=search(task,initial,support,offset,paths,first=True,max_checks=None if max_checks is None else max_checks-checks,max_integrations=None if max_integrations is None else max_integrations-integrations,deadline_monotonic=deadline,max_step_s=step,allow_safety_only=allow_safety_only and i==len(resolutions)-1,**kwargs)
+        checks+=result['checks'];integrations+=result['integrations'];stages.append(dict(max_step_s=step,status=result['status'],checks=result['checks'],integrations=result['integrations'],elapsed_s=result['elapsed_s'],cache_hits=result['cache_hits'],unknown_cells=result['unknown_cells'],unchecked=result['unchecked']))
+        if result['status']!='UNKNOWN':break
+        # When every candidate has a definitive FAIL, finer replay need not
+        # retry the identical finite path bank. UNKNOWN can be improved.
+        if result['all_cells_verified'] and not result['unknown_cells'] and not allow_safety_only:break
+    result.update(refinement_stages=stages,checks=checks,integrations=integrations,cache_hits=sum(s['cache_hits'] for s in stages),elapsed_s=time.perf_counter()-start,soft_budget_overrun=deadline is not None and time.perf_counter()>deadline,refinement_scope='FIRST_CERTIFICATE_SHARED_SOFT_BUDGET')
+    if deadline is not None and time.perf_counter()>deadline and result['status']!='UNKNOWN':
+        for key in ('selection','safety_control','safety_certificate','safety_horizon_s'):result.pop(key,None)
+        result.update(status='UNKNOWN',policy=None,completion_certified=False,late_certificate_discarded=True,soft_budget_overrun=True)
+    return result
+
+
 class ResourceExecution:
     """One finite declared mission, with exact suffix inheritance."""
     def __init__(self,task,initial,point):
         validate_task(task)
         if not box(initial).contains(point):raise ValueError('initial state outside support')
         if task.get('center_reference_straight_only') and (point[2]!=0 or point[5]!=0):raise ValueError('declared straight point invariant')
-        self.task=deepcopy(task);self.identity=digest(task);self.initial=deepcopy(initial);self.point=tuple(point);self.support=tuple(task['worlds']);self.offset=0;self.history=[];self._prior=None;self._pending=None;self.failed=False;self.task_preserved=True
+        self.task=deepcopy(task);self._template=deepcopy(task);self._support_clock_origin=None;self._support_blocked=False;self.identity=digest(task);self.initial=deepcopy(initial);self.point=tuple(point);self.support=tuple(task['worlds']);self.offset=0;self.history=[];self._prior=None;self._pending=None;self.failed=False;self.task_preserved=True
+    def refresh_public_support(self,tracks,bounds,*,cutoff,mission_start,roster,roster_complete,ego_id,frame):
+        """At a numeric decision boundary only. Bind fresh observations in the
+        original mission frame/time. Never inherit an old certificate across a
+        support change. The caller owns independent ego/roster/bound validity.
+        """
+        self._check()
+        if self._pending is not None or self.offset>=self.task['horizon']:raise ValueError('support refresh outside decision boundary')
+        self._prior=None;self._support_blocked=True
+        start=Q(mission_start);now=Q(cutoff)
+        if abs(now-start-self.offset)>Q(1,1000000) or (self._support_clock_origin is not None and start!=self._support_clock_origin):raise ValueError('mission clock binding')
+        if 'public_support_binding' in self._template:raise ValueError('refresh requires original task template')
+        from .public_task_support import bind_public_task
+        result=bind_public_task(self._template,tracks,bounds,cutoff=cutoff,roster=roster,roster_complete=roster_complete,ego_id=ego_id,frame=frame,offset=self.offset)
+        self._support_clock_origin=start;self._prior=None
+        self._support_blocked=result['task'] is None
+        if not self._support_blocked:
+            self.task=deepcopy(result['task']);self.identity=digest(self.task)
+        return result
     @property
     def pending(self):return deepcopy(self._pending)
     @property
@@ -252,11 +293,14 @@ class ResourceExecution:
     def plan(self,paths,**kwargs):
         self._check()
         if self._pending is not None or self.offset>=self.task['horizon']:raise ValueError('execution not ready')
+        if self._support_blocked:return dict(status='UNKNOWN_PUBLIC_SUPPORT',policy=None,completion_certified=False,checks=0,integrations=0,formal_sc=False,online_allowed=False)
         allow=kwargs.pop('allow_safety_only',False);old=self._prior
         if old is not None:
             if old['offset']!=self.offset or old['context']!=self.identity or old['initial']!=self.initial or old['digest']!=digest(old['policy']) or set(old['policy'])!=set(self.support):raise ValueError('invalid inherited suffix')
             paths=list(paths)+[p['path'] for p in old['policy'].values()]
-        r=search(self.task,self.initial,self.support,self.offset,paths,allow_safety_only=allow and old is None,**kwargs)
+        resolutions=kwargs.pop("refine_resolutions",None)
+        if resolutions is None:r=search(self.task,self.initial,self.support,self.offset,paths,allow_safety_only=allow and old is None,**kwargs)
+        else:r=search_with_refinement(self.task,self.initial,self.support,self.offset,paths,resolutions=resolutions,allow_safety_only=allow and old is None,**kwargs)
         if r['policy'] is None and old is not None:
             r.update(status='INHERITED_DECLARED_TASK_SUFFIX',policy=deepcopy(old['policy']),completion_certified=True)
         if r['policy'] is not None:
