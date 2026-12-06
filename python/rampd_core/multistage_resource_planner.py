@@ -155,6 +155,7 @@ def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=
     paths=list(dict.fromkeys(tuple(tuple(float(v) for v in u) for u in p) for p in paths))
     if any(len(p)!=H-offset or any(len(u)!=2 or not all(math.isfinite(v) for v in u) for u in p) for p in paths):raise ValueError('candidate shape')
     checks=0;integrations=0;hits=0;records=[];passing=[];cache={():[]};replayed={};chosen=None;remaining=[(w,p) for p in paths for w in support]
+    timing=dict(preparation_s=time.perf_counter()-start,integration_s=0.,candidate_verify_s=0.,selector_s=0.,synthesis_s=0.,final_verify_s=0.,safety_verify_s=0.)
     def expired():return soft_seconds is not None and time.perf_counter()-start>=soft_seconds
     def room(n):return not expired() and (max_checks is None or checks+n<=max_checks)
     def get(p):
@@ -166,8 +167,10 @@ def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=
             prior=cache[key[:-1]]
             if prior is None:cache[key]=None;continue
             integrations+=1
+            t0=time.perf_counter()
             try:cache[key]=prior+generate(prior[-1]['endpoint'] if prior else initial,[key[-1]],max_step_s=max_step_s)
             except ValueError:cache[key]=None
+            finally:timing['integration_s']+=time.perf_counter()-t0
         return cache[p]
     def replay(c):
         nonlocal hits
@@ -181,11 +184,13 @@ def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=
             # dispatch every unintegrated path just to manufacture UNKNOWN rows.
             if not any(p in cache and cache[p] is not None for _,p in remaining):break
         observed=tuple((r['world'],r['path'],r['status']) for r in records)
+        t0=time.perf_counter()
         if cache_aware_selector is not None:
             # Only exact generated prefixes, no verification labels or hidden state.
             costs={p:sum(p[:j] not in cache for j in range(1,len(p)+1)) for _,p in remaining}
             cell=cache_aware_selector(tuple(remaining),observed,costs)
         else:cell=remaining[0] if selector is None else selector(tuple(remaining),observed)
+        timing['selector_s']+=time.perf_counter()-t0
         if cell not in remaining:raise ValueError('selector must return remaining cell')
         if expired():break
         if max_integrations is not None and integrations>=max_integrations and (cell[1] not in cache or cache[cell[1]] is None):
@@ -196,20 +201,21 @@ def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=
             records.append(dict(world=w,path=p,status='UNKNOWN',reason='INTEGRATION_OR_BUDGET',cached_prefix=cached_prefix,new_integrations=integrations-prior_integrations,cell_seconds=time.perf_counter()-work_start));continue
         if not room(1+len(support)):
             remaining.insert(0,cell);break
-        r=verify_candidate(task,initial,p,cert,w,offset,replay=replay);checks+=1
+        t0=time.perf_counter();r=verify_candidate(task,initial,p,cert,w,offset,replay=replay);checks+=1;timing['candidate_verify_s']+=time.perf_counter()-t0
         records.append(dict(world=w,path=p,status=r['status'],physical_prefix_certified=r['physical_prefix_certified'],terminal_accepted=r['terminal_accepted'],terminal_axes=r['terminal_axes'],margin=r['margin'],margin_scope=r['margin_scope'],margin_components=r['margin_components'],cached_prefix=cached_prefix,new_integrations=integrations-prior_integrations,cell_seconds=time.perf_counter()-work_start))
         if r['status']=='PASS':
             passing.append((w,p,r['margin'],sum(u[0]**2+u[1]**2 for u in p)))
             if first and set(w for w,_,_,_ in passing)==set(support):
-                chosen=synthesize(task,support,passing,offset)
+                t0=time.perf_counter();chosen=synthesize(task,support,passing,offset);timing['synthesis_s']+=time.perf_counter()-t0
                 if chosen:break
-    if not first:chosen=synthesize(task,support,passing,offset) if passing else None
+    if not first:
+        t0=time.perf_counter();chosen=synthesize(task,support,passing,offset) if passing else None;timing['synthesis_s']+=time.perf_counter()-t0
     result=dict(status='UNKNOWN',policy=None,records=records,checks=checks,integrations=integrations,cache_hits=hits,unchecked=len(remaining),completion_certified=False,formal_sc=False,online_allowed=False)
     if chosen and room(len(support)):
         check_public(task,support,chosen['paths'],offset);policy={}
         for w,p in chosen['paths'].items():
             if not room(1):break
-            cert=cache[p];r=verify_candidate(task,initial,p,cert,w,offset);checks+=1
+            t0=time.perf_counter();cert=cache[p];r=verify_candidate(task,initial,p,cert,w,offset);checks+=1;timing['final_verify_s']+=time.perf_counter()-t0
             if r['status']!='PASS':raise ValueError('fresh replay mismatch')
             policy[w]=dict(path=p,certificates=cert)
         if len(policy)==len(support) and not expired():
@@ -224,7 +230,7 @@ def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=
             ok=True
             for w in support:
                 if not room(1):ok=False;break
-                r=verify_candidate(task,initial,(u,),cert,w,offset,terminal=False);checks+=1;ok=ok and r['physical_prefix_certified']
+                t0=time.perf_counter();r=verify_candidate(task,initial,(u,),cert,w,offset,terminal=False);checks+=1;ok=ok and r['physical_prefix_certified'];timing['safety_verify_s']+=time.perf_counter()-t0
             if ok:
                 result.update(status='CERTIFIED_SAFETY_ONLY_1S',safety_control=u,safety_certificate=cert[0],safety_horizon_s=1,completion_certified=False);break
     overrun=soft_seconds is not None and time.perf_counter()-start>soft_seconds
@@ -234,6 +240,7 @@ def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=
     # A certified policy is not a global optimum, even after exhausting the bank:
     # UNKNOWN cells can hide better policies. Report the evaluated domain.
     result.update(bank_exhausted=not remaining,all_cells_verified=not remaining and len(records)==len(paths)*len(support) and all('reason' not in r for r in records),unknown_cells=sum(r['status']=='UNKNOWN' for r in records),checks=checks,integrations=integrations,cache_hits=hits,elapsed_s=time.perf_counter()-start,soft_budget_overrun=overrun,task_digest=digest(task))
+    timing['unattributed_s']=max(0.,result['elapsed_s']-sum(timing.values()));result['timing_breakdown']=timing
     return result
 
 
@@ -248,6 +255,12 @@ class ResourceExecution:
     def pending(self):return deepcopy(self._pending)
     @property
     def prior(self):return deepcopy(self._prior)
+    @property
+    def has_inherited(self):
+        """Presence only, NOT validity; plan() still checks the entire binding."""
+        return self._prior is not None
+    def inherited_paths(self):
+        return tuple(tuple(tuple(u) for u in x['path']) for x in self._prior['policy'].values()) if self._prior else ()
     def _check(self):
         if self.failed or digest(self.task)!=self.identity or not box(self.initial).contains(self.point):raise ValueError('execution context/state invalid')
         expected=tuple(w for w,z in self.task['worlds'].items() if z['observations'][:self.offset]==self.history)
@@ -259,7 +272,7 @@ class ResourceExecution:
         if type(prefer) is not bool:raise ValueError('inheritance preference')
         if old is not None:
             if old['offset']!=self.offset or old['context']!=self.identity or old['initial']!=self.initial or old['digest']!=digest(old['policy']) or set(old['policy'])!=set(self.support):raise ValueError('invalid inherited suffix')
-            paths=list(paths)+[p['path'] for p in old['policy'].values()]
+            if not prefer: paths=list(paths)+[p['path'] for p in old['policy'].values()]
         if prefer and old is not None:
             r=dict(status='INHERITED_DECLARED_TASK_SUFFIX',policy=deepcopy(old['policy']),completion_certified=True,checks=0,integrations=0,records=[],elapsed_s=0.,formal_sc=False,online_allowed=False,soft_budget_overrun=False,new_certificate=False,inheritance_only=True)
         else:

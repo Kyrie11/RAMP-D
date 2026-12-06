@@ -1,0 +1,7518 @@
+[
+  {
+    "family": "ordered_windows",
+    "task": {
+      "horizon": 6,
+      "worlds": {
+        "0": {
+          "observations": [
+            "SILENCE",
+            "late",
+            "leaf0",
+            "SILENCE",
+            "SILENCE",
+            "SILENCE"
+          ],
+          "obstacles": [],
+          "resource_windows": [
+            {
+              "id": "r1",
+              "x": [
+                5.2,
+                5.5
+              ],
+              "open": "19/16",
+              "close": "6"
+            },
+            {
+              "id": "r2",
+              "x": [
+                7.0,
+                7.4
+              ],
+              "open": "89/32",
+              "close": "6"
+            }
+          ]
+        },
+        "1": {
+          "observations": [
+            "SILENCE",
+            "late",
+            "leaf1",
+            "SILENCE",
+            "SILENCE",
+            "SILENCE"
+          ],
+          "obstacles": [],
+          "resource_windows": [
+            {
+              "id": "r1",
+              "x": [
+                5.2,
+                5.5
+              ],
+              "open": "19/16",
+              "close": "6"
+            },
+            {
+              "id": "r2",
+              "x": [
+                7.0,
+                7.4
+              ],
+              "open": "89/32",
+              "close": "6"
+            }
+          ]
+        },
+        "2": {
+          "observations": [
+            "SILENCE",
+            "early",
+            "leaf2",
+            "SILENCE",
+            "SILENCE",
+            "SILENCE"
+          ],
+          "obstacles": [],
+          "resource_windows": [
+            {
+              "id": "r1",
+              "x": [
+                5.2,
+                5.5
+              ],
+              "open": "19/16",
+              "close": "6"
+            },
+            {
+              "id": "r2",
+              "x": [
+                7.0,
+                7.4
+              ],
+              "open": "0",
+              "close": "11/2"
+            }
+          ]
+        },
+        "3": {
+          "observations": [
+            "SILENCE",
+            "early",
+            "leaf3",
+            "SILENCE",
+            "SILENCE",
+            "SILENCE"
+          ],
+          "obstacles": [],
+          "resource_windows": [
+            {
+              "id": "r1",
+              "x": [
+                5.2,
+                5.5
+              ],
+              "open": "19/16",
+              "close": "6"
+            },
+            {
+              "id": "r2",
+              "x": [
+                7.0,
+                7.4
+              ],
+              "open": "0",
+              "close": "11/2"
+            }
+          ]
+        }
+      },
+      "road": [
+        [
+          -2,
+          16
+        ],
+        [
+          -3,
+          3
+        ]
+      ],
+      "goal": [
+        [
+          7.9,
+          11.8
+        ],
+        [
+          -0.5,
+          0.5
+        ],
+        [
+          -0.1,
+          0.1
+        ],
+        [
+          1.8,
+          2.2
+        ],
+        [
+          -0.01,
+          0.01
+        ],
+        [
+          -0.01,
+          0.01
+        ]
+      ],
+      "declared_complete": true
+    },
+    "bank": [
+      [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          -0.5,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ],
+        [
+          -0.5,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    ],
+    "task_digest": "2723f1521a797c075ff4c3836e955a07bf4033830c3c9ca596515851d407ba69",
+    "reference_records": [
+      {
+        "world": "0",
+        "path": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9346791237195173,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9346791237195173,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 1.0
+        },
+        "cached_prefix": 0,
+        "new_integrations": 6,
+        "cell_seconds": 0.21647634999999354
+      },
+      {
+        "world": "1",
+        "path": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9346791237195173,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9346791237195173,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 1.0
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.06826471000005085
+      },
+      {
+        "world": "2",
+        "path": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9346791237195173,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9346791237195173,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 1.0
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.06418753799999877
+      },
+      {
+        "world": "3",
+        "path": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9346791237195173,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9346791237195173,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 1.0
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.06732190799999671
+      },
+      {
+        "world": "0",
+        "path": [
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9705859751184658,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9836256151083088
+        },
+        "cached_prefix": 0,
+        "new_integrations": 6,
+        "cell_seconds": 0.1505632129999981
+      },
+      {
+        "world": "1",
+        "path": [
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9705859751184658,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9836256151083088
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.06604869699998517
+      },
+      {
+        "world": "2",
+        "path": [
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9705859751184658,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9836256151083088
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.06464925000000221
+      },
+      {
+        "world": "3",
+        "path": [
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9705859751184658,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9836256151083088
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.06359501299999692
+      },
+      {
+        "world": "0",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "FAIL",
+        "physical_prefix_certified": true,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 0,
+        "new_integrations": 6,
+        "cell_seconds": 0.15955113500001517
+      },
+      {
+        "world": "1",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "FAIL",
+        "physical_prefix_certified": true,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.073779366999986
+      },
+      {
+        "world": "2",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.07654703499997595
+      },
+      {
+        "world": "3",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.06892722899999626
+      },
+      {
+        "world": "0",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "PASS",
+        "physical_prefix_certified": true,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 3,
+        "new_integrations": 3,
+        "cell_seconds": 0.12228623199996491
+      },
+      {
+        "world": "1",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "PASS",
+        "physical_prefix_certified": true,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.0775242990000038
+      },
+      {
+        "world": "2",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.07054985700000316
+      },
+      {
+        "world": "3",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.06513524700000062
+      },
+      {
+        "world": "0",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 2,
+        "new_integrations": 4,
+        "cell_seconds": 0.13494092500002353
+      },
+      {
+        "world": "1",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.06809296699998413
+      },
+      {
+        "world": "2",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "PASS",
+        "physical_prefix_certified": true,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.06976985900001864
+      },
+      {
+        "world": "3",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "PASS",
+        "physical_prefix_certified": true,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.06484443300001885
+      }
+    ],
+    "reference_certified": true,
+    "reference_timing": {
+      "preparation_s": 0.0013799879999965015,
+      "integration_s": 0.23344921199986857,
+      "candidate_verify_s": 1.5791323550000698,
+      "selector_s": 1.916000002211149e-05,
+      "synthesis_s": 0.00037296100003914034,
+      "final_verify_s": 0.4451427789999798,
+      "safety_verify_s": 0.0,
+      "unattributed_s": 0.0008779469999922185
+    },
+    "reference_seconds": 2.260374401999968,
+    "cheap": {
+      "completion_certified": true,
+      "checks": 12,
+      "integrations": 16,
+      "elapsed_s": 1.2497779310000396,
+      "timing_breakdown": {
+        "preparation_s": 0.0003209740000329475,
+        "integration_s": 0.10169872600010876,
+        "candidate_verify_s": 0.6786147819999542,
+        "selector_s": 0.0002295300000696443,
+        "synthesis_s": 0.0002456130000041412,
+        "final_verify_s": 0.4683785870000179,
+        "safety_verify_s": 0.0,
+        "unattributed_s": 0.0002897189998520844
+      }
+    },
+    "public_variants": [
+      {
+        "receipt_step": 1,
+        "discoverable": true,
+        "teacher": {
+          "status": "FINITE_ORACLE_MINIMUM",
+          "combinations": 1,
+          "feasible": 1,
+          "cost": 14.0,
+          "additional_checks": 4,
+          "missing_unique_prefixes": 10,
+          "paths": {
+            "0": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "1": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "2": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "3": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "formal_sc": false,
+          "training_allowed": false
+        },
+        "scope": "SAME_PHYSICAL_FAMILY_NEW_PUBLIC_PARTITION"
+      },
+      {
+        "receipt_step": 2,
+        "discoverable": true,
+        "teacher": {
+          "status": "FINITE_ORACLE_MINIMUM",
+          "combinations": 1,
+          "feasible": 1,
+          "cost": 14.0,
+          "additional_checks": 4,
+          "missing_unique_prefixes": 10,
+          "paths": {
+            "0": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "1": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "2": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "3": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "formal_sc": false,
+          "training_allowed": false
+        },
+        "scope": "SAME_PHYSICAL_FAMILY_NEW_PUBLIC_PARTITION"
+      },
+      {
+        "receipt_step": 3,
+        "discoverable": false,
+        "teacher": {
+          "status": "NO_DISCOVERABLE_PASS_POLICY_IN_TABLE",
+          "combinations": 1,
+          "feasible": 0
+        },
+        "scope": "SAME_PHYSICAL_FAMILY_NEW_PUBLIC_PARTITION"
+      },
+      {
+        "receipt_step": 4,
+        "discoverable": false,
+        "teacher": {
+          "status": "NO_DISCOVERABLE_PASS_POLICY_IN_TABLE",
+          "combinations": 1,
+          "feasible": 0
+        },
+        "scope": "SAME_PHYSICAL_FAMILY_NEW_PUBLIC_PARTITION"
+      }
+    ],
+    "training_allowed": false,
+    "formal_sc": false
+  },
+  {
+    "family": "third_resource",
+    "task": {
+      "horizon": 6,
+      "worlds": {
+        "0": {
+          "observations": [
+            "SILENCE",
+            "late",
+            "leaf0",
+            "SILENCE",
+            "SILENCE",
+            "SILENCE"
+          ],
+          "obstacles": [],
+          "resource_windows": [
+            {
+              "id": "r1",
+              "x": [
+                5.2,
+                5.5
+              ],
+              "open": "19/16",
+              "close": "6"
+            },
+            {
+              "id": "r2",
+              "x": [
+                7.0,
+                7.4
+              ],
+              "open": "89/32",
+              "close": "6"
+            },
+            {
+              "id": "r3",
+              "x": [
+                7.7,
+                8.0
+              ],
+              "open": "0",
+              "close": "6"
+            }
+          ]
+        },
+        "1": {
+          "observations": [
+            "SILENCE",
+            "late",
+            "leaf1",
+            "SILENCE",
+            "SILENCE",
+            "SILENCE"
+          ],
+          "obstacles": [],
+          "resource_windows": [
+            {
+              "id": "r1",
+              "x": [
+                5.2,
+                5.5
+              ],
+              "open": "19/16",
+              "close": "6"
+            },
+            {
+              "id": "r2",
+              "x": [
+                7.0,
+                7.4
+              ],
+              "open": "89/32",
+              "close": "6"
+            },
+            {
+              "id": "r3",
+              "x": [
+                7.7,
+                8.0
+              ],
+              "open": "0",
+              "close": "6"
+            }
+          ]
+        },
+        "2": {
+          "observations": [
+            "SILENCE",
+            "early",
+            "leaf2",
+            "SILENCE",
+            "SILENCE",
+            "SILENCE"
+          ],
+          "obstacles": [],
+          "resource_windows": [
+            {
+              "id": "r1",
+              "x": [
+                5.2,
+                5.5
+              ],
+              "open": "19/16",
+              "close": "6"
+            },
+            {
+              "id": "r2",
+              "x": [
+                7.0,
+                7.4
+              ],
+              "open": "0",
+              "close": "11/2"
+            },
+            {
+              "id": "r3",
+              "x": [
+                7.7,
+                8.0
+              ],
+              "open": "0",
+              "close": "6"
+            }
+          ]
+        },
+        "3": {
+          "observations": [
+            "SILENCE",
+            "early",
+            "leaf3",
+            "SILENCE",
+            "SILENCE",
+            "SILENCE"
+          ],
+          "obstacles": [],
+          "resource_windows": [
+            {
+              "id": "r1",
+              "x": [
+                5.2,
+                5.5
+              ],
+              "open": "19/16",
+              "close": "6"
+            },
+            {
+              "id": "r2",
+              "x": [
+                7.0,
+                7.4
+              ],
+              "open": "0",
+              "close": "11/2"
+            },
+            {
+              "id": "r3",
+              "x": [
+                7.7,
+                8.0
+              ],
+              "open": "0",
+              "close": "6"
+            }
+          ]
+        }
+      },
+      "road": [
+        [
+          -2,
+          16
+        ],
+        [
+          -3,
+          3
+        ]
+      ],
+      "goal": [
+        [
+          7.9,
+          11.8
+        ],
+        [
+          -0.5,
+          0.5
+        ],
+        [
+          -0.1,
+          0.1
+        ],
+        [
+          1.8,
+          2.2
+        ],
+        [
+          -0.01,
+          0.01
+        ],
+        [
+          -0.01,
+          0.01
+        ]
+      ],
+      "declared_complete": true
+    },
+    "bank": [
+      [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          -0.5,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ],
+        [
+          -0.5,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    ],
+    "task_digest": "6b031b3f80627f4068db9d445ef3d62e901afa5d9c3729233659fba8705ad391",
+    "reference_records": [
+      {
+        "world": "0",
+        "path": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9346791237195173,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9346791237195173,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 1.0
+        },
+        "cached_prefix": 0,
+        "new_integrations": 6,
+        "cell_seconds": 0.16833888399997932
+      },
+      {
+        "world": "1",
+        "path": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9346791237195173,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9346791237195173,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 1.0
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.07244409099996574
+      },
+      {
+        "world": "2",
+        "path": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9346791237195173,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9346791237195173,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 1.0
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.06726734199997964
+      },
+      {
+        "world": "3",
+        "path": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9346791237195173,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9346791237195173,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 1.0
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.07000737099997423
+      },
+      {
+        "world": "0",
+        "path": [
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9705859751184658,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9836256151083088
+        },
+        "cached_prefix": 0,
+        "new_integrations": 6,
+        "cell_seconds": 0.17705456900000627
+      },
+      {
+        "world": "1",
+        "path": [
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9705859751184658,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9836256151083088
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.07668345199999749
+      },
+      {
+        "world": "2",
+        "path": [
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9705859751184658,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9836256151083088
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.09305565900001511
+      },
+      {
+        "world": "3",
+        "path": [
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9705859751184658,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9836256151083088
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.07837581299997964
+      },
+      {
+        "world": "0",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "FAIL",
+        "physical_prefix_certified": true,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 0,
+        "new_integrations": 6,
+        "cell_seconds": 0.1616771730000437
+      },
+      {
+        "world": "1",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "FAIL",
+        "physical_prefix_certified": true,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.07132168199996158
+      },
+      {
+        "world": "2",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.07245579700003191
+      },
+      {
+        "world": "3",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.07380861699999741
+      },
+      {
+        "world": "0",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": true,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 3,
+        "new_integrations": 3,
+        "cell_seconds": 0.11188693799999783
+      },
+      {
+        "world": "1",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": true,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.0645990099999949
+      },
+      {
+        "world": "2",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.06438135900003772
+      },
+      {
+        "world": "3",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.06611546200002749
+      },
+      {
+        "world": "0",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 2,
+        "new_integrations": 4,
+        "cell_seconds": 0.11543436799996698
+      },
+      {
+        "world": "1",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.06304448499997761
+      },
+      {
+        "world": "2",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "PASS",
+        "physical_prefix_certified": true,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.06320411000001513
+      },
+      {
+        "world": "3",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "PASS",
+        "physical_prefix_certified": true,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.06194473900001185
+      }
+    ],
+    "reference_certified": false,
+    "reference_timing": {
+      "preparation_s": 0.0003779379999855337,
+      "integration_s": 0.1703645559999245,
+      "candidate_verify_s": 1.6224091820000126,
+      "selector_s": 1.7786000114483613e-05,
+      "synthesis_s": 0.0001535370000169678,
+      "final_verify_s": 0.0,
+      "safety_verify_s": 0.0,
+      "unattributed_s": 0.0006167619999359886
+    },
+    "reference_seconds": 1.79393976099999,
+    "cheap": {
+      "completion_certified": false,
+      "checks": 8,
+      "integrations": 16,
+      "elapsed_s": 0.8807301139999595,
+      "timing_breakdown": {
+        "preparation_s": 0.00034852400000318084,
+        "integration_s": 0.11628476199979332,
+        "candidate_verify_s": 0.7637165040000014,
+        "selector_s": 0.00013217500003293026,
+        "synthesis_s": 0.0,
+        "final_verify_s": 0.0,
+        "safety_verify_s": 0.0,
+        "unattributed_s": 0.00024814900012870567
+      }
+    },
+    "public_variants": [
+      {
+        "receipt_step": 1,
+        "discoverable": false,
+        "teacher": {
+          "status": "NO_DISCOVERABLE_PASS_POLICY_IN_TABLE",
+          "combinations": 0,
+          "feasible": 0
+        },
+        "scope": "SAME_PHYSICAL_FAMILY_NEW_PUBLIC_PARTITION"
+      },
+      {
+        "receipt_step": 2,
+        "discoverable": false,
+        "teacher": {
+          "status": "NO_DISCOVERABLE_PASS_POLICY_IN_TABLE",
+          "combinations": 0,
+          "feasible": 0
+        },
+        "scope": "SAME_PHYSICAL_FAMILY_NEW_PUBLIC_PARTITION"
+      },
+      {
+        "receipt_step": 3,
+        "discoverable": false,
+        "teacher": {
+          "status": "NO_DISCOVERABLE_PASS_POLICY_IN_TABLE",
+          "combinations": 0,
+          "feasible": 0
+        },
+        "scope": "SAME_PHYSICAL_FAMILY_NEW_PUBLIC_PARTITION"
+      },
+      {
+        "receipt_step": 4,
+        "discoverable": false,
+        "teacher": {
+          "status": "NO_DISCOVERABLE_PASS_POLICY_IN_TABLE",
+          "combinations": 0,
+          "feasible": 0
+        },
+        "scope": "SAME_PHYSICAL_FAMILY_NEW_PUBLIC_PARTITION"
+      }
+    ],
+    "training_allowed": false,
+    "formal_sc": false
+  },
+  {
+    "family": "moving_conflict",
+    "task": {
+      "horizon": 6,
+      "worlds": {
+        "0": {
+          "observations": [
+            "SILENCE",
+            "late",
+            "leaf0",
+            "SILENCE",
+            "SILENCE",
+            "SILENCE"
+          ],
+          "obstacles": [
+            {
+              "obstacle": [
+                [
+                  8.0,
+                  9.0
+                ],
+                [
+                  1.7,
+                  2.1
+                ]
+              ],
+              "obstacle_velocity": [
+                [
+                  -0.05,
+                  0.05
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ]
+            }
+          ],
+          "resource_windows": [
+            {
+              "id": "r1",
+              "x": [
+                5.2,
+                5.5
+              ],
+              "open": "19/16",
+              "close": "6"
+            },
+            {
+              "id": "r2",
+              "x": [
+                7.0,
+                7.4
+              ],
+              "open": "89/32",
+              "close": "6"
+            }
+          ]
+        },
+        "1": {
+          "observations": [
+            "SILENCE",
+            "late",
+            "leaf1",
+            "SILENCE",
+            "SILENCE",
+            "SILENCE"
+          ],
+          "obstacles": [
+            {
+              "obstacle": [
+                [
+                  8.0,
+                  9.0
+                ],
+                [
+                  1.7,
+                  2.1
+                ]
+              ],
+              "obstacle_velocity": [
+                [
+                  -0.05,
+                  0.05
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ]
+            }
+          ],
+          "resource_windows": [
+            {
+              "id": "r1",
+              "x": [
+                5.2,
+                5.5
+              ],
+              "open": "19/16",
+              "close": "6"
+            },
+            {
+              "id": "r2",
+              "x": [
+                7.0,
+                7.4
+              ],
+              "open": "89/32",
+              "close": "6"
+            }
+          ]
+        },
+        "2": {
+          "observations": [
+            "SILENCE",
+            "early",
+            "leaf2",
+            "SILENCE",
+            "SILENCE",
+            "SILENCE"
+          ],
+          "obstacles": [
+            {
+              "obstacle": [
+                [
+                  8.0,
+                  9.0
+                ],
+                [
+                  1.7,
+                  2.1
+                ]
+              ],
+              "obstacle_velocity": [
+                [
+                  -0.05,
+                  0.05
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ]
+            }
+          ],
+          "resource_windows": [
+            {
+              "id": "r1",
+              "x": [
+                5.2,
+                5.5
+              ],
+              "open": "19/16",
+              "close": "6"
+            },
+            {
+              "id": "r2",
+              "x": [
+                7.0,
+                7.4
+              ],
+              "open": "0",
+              "close": "11/2"
+            }
+          ]
+        },
+        "3": {
+          "observations": [
+            "SILENCE",
+            "early",
+            "leaf3",
+            "SILENCE",
+            "SILENCE",
+            "SILENCE"
+          ],
+          "obstacles": [
+            {
+              "obstacle": [
+                [
+                  8.0,
+                  9.0
+                ],
+                [
+                  1.7,
+                  2.1
+                ]
+              ],
+              "obstacle_velocity": [
+                [
+                  -0.05,
+                  0.05
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ]
+            }
+          ],
+          "resource_windows": [
+            {
+              "id": "r1",
+              "x": [
+                5.2,
+                5.5
+              ],
+              "open": "19/16",
+              "close": "6"
+            },
+            {
+              "id": "r2",
+              "x": [
+                7.0,
+                7.4
+              ],
+              "open": "0",
+              "close": "11/2"
+            }
+          ]
+        }
+      },
+      "road": [
+        [
+          -2,
+          16
+        ],
+        [
+          -3,
+          3
+        ]
+      ],
+      "goal": [
+        [
+          7.9,
+          11.8
+        ],
+        [
+          -0.5,
+          0.5
+        ],
+        [
+          -0.1,
+          0.1
+        ],
+        [
+          1.8,
+          2.2
+        ],
+        [
+          -0.01,
+          0.01
+        ],
+        [
+          -0.01,
+          0.01
+        ]
+      ],
+      "declared_complete": true
+    },
+    "bank": [
+      [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          -0.5,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ],
+        [
+          -0.5,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    ],
+    "task_digest": "5d02618f978c36e4841790e64b8f2da816aabfc943098e88766e692d618c4a31",
+    "reference_records": [
+      {
+        "world": "0",
+        "path": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.5498052975482675,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9346791237195173,
+          "collision_axis_lower_m": 0.5498052975482675,
+          "friction_slack_lower": 1.0
+        },
+        "cached_prefix": 0,
+        "new_integrations": 6,
+        "cell_seconds": 0.18240338100002873
+      },
+      {
+        "world": "1",
+        "path": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.5498052975482675,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9346791237195173,
+          "collision_axis_lower_m": 0.5498052975482675,
+          "friction_slack_lower": 1.0
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.08044115399997054
+      },
+      {
+        "world": "2",
+        "path": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.5498052975482675,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9346791237195173,
+          "collision_axis_lower_m": 0.5498052975482675,
+          "friction_slack_lower": 1.0
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.08066745799999353
+      },
+      {
+        "world": "3",
+        "path": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.5498052975482675,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9346791237195173,
+          "collision_axis_lower_m": 0.5498052975482675,
+          "friction_slack_lower": 1.0
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.07759684000001243
+      },
+      {
+        "world": "0",
+        "path": [
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.5484210237244351,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 0.5484210237244351,
+          "friction_slack_lower": 0.9836256151083088
+        },
+        "cached_prefix": 0,
+        "new_integrations": 6,
+        "cell_seconds": 0.15961049100002356
+      },
+      {
+        "world": "1",
+        "path": [
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.5484210237244351,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 0.5484210237244351,
+          "friction_slack_lower": 0.9836256151083088
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.0798190909999903
+      },
+      {
+        "world": "2",
+        "path": [
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.5484210237244351,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 0.5484210237244351,
+          "friction_slack_lower": 0.9836256151083088
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.0771048010000186
+      },
+      {
+        "world": "3",
+        "path": [
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.5484210237244351,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 0.5484210237244351,
+          "friction_slack_lower": 0.9836256151083088
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.07771367100002635
+      },
+      {
+        "world": "0",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "FAIL",
+        "physical_prefix_certified": true,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.5748962311773269,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 0.5748962311773269,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 0,
+        "new_integrations": 6,
+        "cell_seconds": 0.15524495099998603
+      },
+      {
+        "world": "1",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "FAIL",
+        "physical_prefix_certified": true,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.5748962311773269,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 0.5748962311773269,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.07703887299999224
+      },
+      {
+        "world": "2",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.5748962311773269,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 0.5748962311773269,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.08106574200002115
+      },
+      {
+        "world": "3",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.5748962311773269,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 0.5748962311773269,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.08660752899999125
+      },
+      {
+        "world": "0",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "PASS",
+        "physical_prefix_certified": true,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.5586577982985239,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 0.5586577982985239,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 3,
+        "new_integrations": 3,
+        "cell_seconds": 0.11743615000000318
+      },
+      {
+        "world": "1",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "PASS",
+        "physical_prefix_certified": true,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.5586577982985239,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 0.5586577982985239,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.07828457400000843
+      },
+      {
+        "world": "2",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.5586577982985239,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 0.5586577982985239,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.07842724400001089
+      },
+      {
+        "world": "3",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.5586577982985239,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 0.5586577982985239,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.07960682800000995
+      },
+      {
+        "world": "0",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.5504638734593634,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 0.5504638734593634,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 2,
+        "new_integrations": 4,
+        "cell_seconds": 0.13242413999995506
+      },
+      {
+        "world": "1",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.5504638734593634,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 0.5504638734593634,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.08498205699999062
+      },
+      {
+        "world": "2",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "PASS",
+        "physical_prefix_certified": true,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.5504638734593634,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 0.5504638734593634,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.07812769200000957
+      },
+      {
+        "world": "3",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "PASS",
+        "physical_prefix_certified": true,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.5504638734593634,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 0.5504638734593634,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.07873396799999455
+      }
+    ],
+    "reference_certified": true,
+    "reference_timing": {
+      "preparation_s": 0.0005450360000054388,
+      "integration_s": 0.1562183960001562,
+      "candidate_verify_s": 1.7867723669999123,
+      "selector_s": 1.6804999972919177e-05,
+      "synthesis_s": 0.0003735820000088097,
+      "final_verify_s": 0.4871917400000143,
+      "safety_verify_s": 0.0,
+      "unattributed_s": 0.0006723189999320311
+    },
+    "reference_seconds": 2.431790245000002,
+    "cheap": {
+      "completion_certified": true,
+      "checks": 12,
+      "integrations": 16,
+      "elapsed_s": 1.370014212000001,
+      "timing_breakdown": {
+        "preparation_s": 0.00044139200002746293,
+        "integration_s": 0.10521114800008036,
+        "candidate_verify_s": 0.7763158040000349,
+        "selector_s": 0.00012415399999099463,
+        "synthesis_s": 0.00036515899995492873,
+        "final_verify_s": 0.4872875590000376,
+        "safety_verify_s": 0.0,
+        "unattributed_s": 0.00026899599987473266
+      }
+    },
+    "public_variants": [
+      {
+        "receipt_step": 1,
+        "discoverable": true,
+        "teacher": {
+          "status": "FINITE_ORACLE_MINIMUM",
+          "combinations": 1,
+          "feasible": 1,
+          "cost": 14.0,
+          "additional_checks": 4,
+          "missing_unique_prefixes": 10,
+          "paths": {
+            "0": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "1": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "2": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "3": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "formal_sc": false,
+          "training_allowed": false
+        },
+        "scope": "SAME_PHYSICAL_FAMILY_NEW_PUBLIC_PARTITION"
+      },
+      {
+        "receipt_step": 2,
+        "discoverable": true,
+        "teacher": {
+          "status": "FINITE_ORACLE_MINIMUM",
+          "combinations": 1,
+          "feasible": 1,
+          "cost": 14.0,
+          "additional_checks": 4,
+          "missing_unique_prefixes": 10,
+          "paths": {
+            "0": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "1": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "2": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "3": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "formal_sc": false,
+          "training_allowed": false
+        },
+        "scope": "SAME_PHYSICAL_FAMILY_NEW_PUBLIC_PARTITION"
+      },
+      {
+        "receipt_step": 3,
+        "discoverable": false,
+        "teacher": {
+          "status": "NO_DISCOVERABLE_PASS_POLICY_IN_TABLE",
+          "combinations": 1,
+          "feasible": 0
+        },
+        "scope": "SAME_PHYSICAL_FAMILY_NEW_PUBLIC_PARTITION"
+      },
+      {
+        "receipt_step": 4,
+        "discoverable": false,
+        "teacher": {
+          "status": "NO_DISCOVERABLE_PASS_POLICY_IN_TABLE",
+          "combinations": 1,
+          "feasible": 0
+        },
+        "scope": "SAME_PHYSICAL_FAMILY_NEW_PUBLIC_PARTITION"
+      }
+    ],
+    "training_allowed": false,
+    "formal_sc": false
+  },
+  {
+    "family": "tight_goal",
+    "task": {
+      "horizon": 6,
+      "worlds": {
+        "0": {
+          "observations": [
+            "SILENCE",
+            "late",
+            "leaf0",
+            "SILENCE",
+            "SILENCE",
+            "SILENCE"
+          ],
+          "obstacles": [],
+          "resource_windows": [
+            {
+              "id": "r1",
+              "x": [
+                5.2,
+                5.5
+              ],
+              "open": "19/16",
+              "close": "6"
+            },
+            {
+              "id": "r2",
+              "x": [
+                7.0,
+                7.4
+              ],
+              "open": "89/32",
+              "close": "6"
+            }
+          ]
+        },
+        "1": {
+          "observations": [
+            "SILENCE",
+            "late",
+            "leaf1",
+            "SILENCE",
+            "SILENCE",
+            "SILENCE"
+          ],
+          "obstacles": [],
+          "resource_windows": [
+            {
+              "id": "r1",
+              "x": [
+                5.2,
+                5.5
+              ],
+              "open": "19/16",
+              "close": "6"
+            },
+            {
+              "id": "r2",
+              "x": [
+                7.0,
+                7.4
+              ],
+              "open": "89/32",
+              "close": "6"
+            }
+          ]
+        },
+        "2": {
+          "observations": [
+            "SILENCE",
+            "early",
+            "leaf2",
+            "SILENCE",
+            "SILENCE",
+            "SILENCE"
+          ],
+          "obstacles": [],
+          "resource_windows": [
+            {
+              "id": "r1",
+              "x": [
+                5.2,
+                5.5
+              ],
+              "open": "19/16",
+              "close": "6"
+            },
+            {
+              "id": "r2",
+              "x": [
+                7.0,
+                7.4
+              ],
+              "open": "0",
+              "close": "11/2"
+            }
+          ]
+        },
+        "3": {
+          "observations": [
+            "SILENCE",
+            "early",
+            "leaf3",
+            "SILENCE",
+            "SILENCE",
+            "SILENCE"
+          ],
+          "obstacles": [],
+          "resource_windows": [
+            {
+              "id": "r1",
+              "x": [
+                5.2,
+                5.5
+              ],
+              "open": "19/16",
+              "close": "6"
+            },
+            {
+              "id": "r2",
+              "x": [
+                7.0,
+                7.4
+              ],
+              "open": "0",
+              "close": "11/2"
+            }
+          ]
+        }
+      },
+      "road": [
+        [
+          -2,
+          16
+        ],
+        [
+          -3,
+          3
+        ]
+      ],
+      "goal": [
+        [
+          8.8,
+          9.2
+        ],
+        [
+          -0.5,
+          0.5
+        ],
+        [
+          -0.1,
+          0.1
+        ],
+        [
+          1.8,
+          2.2
+        ],
+        [
+          -0.01,
+          0.01
+        ],
+        [
+          -0.01,
+          0.01
+        ]
+      ],
+      "declared_complete": true
+    },
+    "bank": [
+      [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          -0.5,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ],
+        [
+          -0.5,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    ],
+    "task_digest": "ac3ce8468dd8fe7232c5aa72f13e36955fc438228d3c5b003a0f1ec266f4424c",
+    "reference_records": [
+      {
+        "world": "0",
+        "path": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9346791237195173,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9346791237195173,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 1.0
+        },
+        "cached_prefix": 0,
+        "new_integrations": 6,
+        "cell_seconds": 0.16076076799998873
+      },
+      {
+        "world": "1",
+        "path": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9346791237195173,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9346791237195173,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 1.0
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.06901563999997506
+      },
+      {
+        "world": "2",
+        "path": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9346791237195173,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9346791237195173,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 1.0
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.06668769200001634
+      },
+      {
+        "world": "3",
+        "path": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9346791237195173,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9346791237195173,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 1.0
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.07096770399999741
+      },
+      {
+        "world": "0",
+        "path": [
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9705859751184658,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9836256151083088
+        },
+        "cached_prefix": 0,
+        "new_integrations": 6,
+        "cell_seconds": 0.21263264499998513
+      },
+      {
+        "world": "1",
+        "path": [
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9705859751184658,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9836256151083088
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.06198595699999032
+      },
+      {
+        "world": "2",
+        "path": [
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9705859751184658,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9836256151083088
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.05966978499998277
+      },
+      {
+        "world": "3",
+        "path": [
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9705859751184658,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9836256151083088
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.0629841510000233
+      },
+      {
+        "world": "0",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "FAIL",
+        "physical_prefix_certified": true,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 0,
+        "new_integrations": 6,
+        "cell_seconds": 0.13747937699997692
+      },
+      {
+        "world": "1",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "FAIL",
+        "physical_prefix_certified": true,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.062257457000043814
+      },
+      {
+        "world": "2",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.06121815199998082
+      },
+      {
+        "world": "3",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.07069259799999372
+      },
+      {
+        "world": "0",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": true,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 3,
+        "new_integrations": 3,
+        "cell_seconds": 0.1164868760000104
+      },
+      {
+        "world": "1",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": true,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.07130796699999564
+      },
+      {
+        "world": "2",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.11770976299999347
+      },
+      {
+        "world": "3",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.072967478999999
+      },
+      {
+        "world": "0",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 2,
+        "new_integrations": 4,
+        "cell_seconds": 0.1289790289999928
+      },
+      {
+        "world": "1",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.060535173000005216
+      },
+      {
+        "world": "2",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "FAIL",
+        "physical_prefix_certified": true,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.05985899399996697
+      },
+      {
+        "world": "3",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "FAIL",
+        "physical_prefix_certified": true,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": null,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.06047599700002593
+      }
+    ],
+    "reference_certified": false,
+    "reference_timing": {
+      "preparation_s": 0.0003936319999979787,
+      "integration_s": 0.2247794630000044,
+      "candidate_verify_s": 1.5595612260001417,
+      "selector_s": 1.5903000132766465e-05,
+      "synthesis_s": 3.9000002516331733e-07,
+      "final_verify_s": 0.0,
+      "safety_verify_s": 0.0,
+      "unattributed_s": 0.0005927219996806343
+    },
+    "reference_seconds": 1.7853433359999826,
+    "cheap": {
+      "completion_certified": false,
+      "checks": 8,
+      "integrations": 10,
+      "elapsed_s": 0.6173667929999738,
+      "timing_breakdown": {
+        "preparation_s": 0.00038310599995838857,
+        "integration_s": 0.05804690899998377,
+        "candidate_verify_s": 0.5586147829999959,
+        "selector_s": 0.00012153899990607897,
+        "synthesis_s": 0.0,
+        "final_verify_s": 0.0,
+        "safety_verify_s": 0.0,
+        "unattributed_s": 0.00020045600012963405
+      }
+    },
+    "public_variants": [
+      {
+        "receipt_step": 1,
+        "discoverable": false,
+        "teacher": {
+          "status": "NO_DISCOVERABLE_PASS_POLICY_IN_TABLE",
+          "combinations": 0,
+          "feasible": 0
+        },
+        "scope": "SAME_PHYSICAL_FAMILY_NEW_PUBLIC_PARTITION"
+      },
+      {
+        "receipt_step": 2,
+        "discoverable": false,
+        "teacher": {
+          "status": "NO_DISCOVERABLE_PASS_POLICY_IN_TABLE",
+          "combinations": 0,
+          "feasible": 0
+        },
+        "scope": "SAME_PHYSICAL_FAMILY_NEW_PUBLIC_PARTITION"
+      },
+      {
+        "receipt_step": 3,
+        "discoverable": false,
+        "teacher": {
+          "status": "NO_DISCOVERABLE_PASS_POLICY_IN_TABLE",
+          "combinations": 0,
+          "feasible": 0
+        },
+        "scope": "SAME_PHYSICAL_FAMILY_NEW_PUBLIC_PARTITION"
+      },
+      {
+        "receipt_step": 4,
+        "discoverable": false,
+        "teacher": {
+          "status": "NO_DISCOVERABLE_PASS_POLICY_IN_TABLE",
+          "combinations": 0,
+          "feasible": 0
+        },
+        "scope": "SAME_PHYSICAL_FAMILY_NEW_PUBLIC_PARTITION"
+      }
+    ],
+    "training_allowed": false,
+    "formal_sc": false
+  }
+]

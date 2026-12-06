@@ -1,0 +1,10 @@
+{
+  "scope": "DECLARED_CONSTRAINT_MECHANISM_MATRIX_NOT_NATURAL_TASK_DISTRIBUTION",
+  "families": 4,
+  "physical_reference_certified": 2,
+  "cheap_certified": 2,
+  "public_variants": 16,
+  "public_variant_certified": 4,
+  "training_allowed": false,
+  "formal_sc": false
+}

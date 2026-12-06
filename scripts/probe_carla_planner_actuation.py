@@ -26,17 +26,19 @@ from probe_prediction_resource_planner import load_models
 def plan_scored_cycle(eng,bank,frames,maps,polygons,world_coordinates,cycle,mode,soft_seconds,max_scored_paths,*,input_mode="ORACLE_STATE_BASELINE",prefer_inherited=False):
     """Shared live/numeric shadow pipeline; no change to independent support."""
     begin=time.perf_counter();deadline=begin+soft_seconds;k=eng.offset;paths=list(dict.fromkeys(p[k:] for p in bank));work={};selector=None
-    if prefer_inherited and eng.prior is not None:
+    if prefer_inherited and eng.has_inherited:
         # Only for the existing fixed declared task. No new support/physics
         # authorization; eng.plan rechecks exact task/history/state binding.
         r=eng.plan([],prefer_inherited=True);total=time.perf_counter()-begin
         return r,dict(prediction_work={'skipped':'BOUND_PRIOR_SUFFIX'},scoring_s=0.,total_s=total,cycle_budget_s=soft_seconds,cycle_budget_overrun=total>soft_seconds,public_actor_ids=[],support=list(eng.support),inheritance_only=True)
-    X,meta=build_track_inputs(frames,'target',maps,horizon=min(30,10*len(paths[0])),mode=input_mode,cutoff_time_s=frames[-1]['time_s'])
-    if cycle is not None and soft_seconds>0 and len(meta['actor_ids'])>1:
+    # A fixed search (or expired budget) does not need a neural feature tensor.
+    meta={'actor_ids':[]}
+    if cycle is not None and soft_seconds>0 and paths and time.perf_counter()<deadline:
+        X,meta=build_track_inputs(frames,'target',maps,horizon=min(30,10*len(paths[0])),mode=input_mode,cutoff_time_s=frames[-1]['time_s'])
+    if cycle is not None and len(meta['actor_ids'])>1 and time.perf_counter()<deadline:
         scored=paths[:max_scored_paths];scores,work,_=predict_score(cycle,frames,maps,polygons,eng.initial,scored,world_coordinates,mode=='feedback',input_mode=input_mode,point=eng.point,prepared=(X,meta),deadline=deadline);penalties={(w,p):max(0.,-scores[p]['score']) if p in scores else 1. for w in eng.support for p in paths}
-        if eng.prior:
-            for w,z in eng.prior['policy'].items():
-                for v in eng.support:penalties.setdefault((v,z['path']),1.)
+        for p in eng.inherited_paths():
+            for v in eng.support:penalties.setdefault((v,p),1.)
         selector=budget_selector(eng.task,eng.support,penalties,k) if scores else None
     elif cycle is not None:work={'skipped':'NO_CURRENT_OTHER_OR_BUDGET'}
     spent=time.perf_counter()-begin;r=eng.plan(paths,first=True,soft_seconds=max(0.,deadline-time.perf_counter()),selector=selector)

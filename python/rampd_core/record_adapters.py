@@ -379,6 +379,7 @@ def parse_womd_scenario_proto(
     clocks: FourClockInjection | None = None,
     split: str = "unknown",
     parser_version: str = WOMD_PARSER_VERSION,
+    factual_without_map: bool = False,
 ) -> ParsedScene:
     """Convert one ``waymo_open_dataset.protos.scenario_pb2.Scenario``.
 
@@ -509,10 +510,15 @@ def parse_womd_scenario_proto(
     )
     if not manifest.scenario_id:
         raise RecordParseError("WOMD scenario_id is empty")
-    map_ctx = from_womd_scenario(scenario)
-    scene = UnifiedScene(manifest, tuple(tracks), tuple(map_ids),
-                         {"dynamic_map_states": metadata["dynamic_map_states_digest"],
-                          "map_geometry_complete": map_ctx.complete_geometry}, map_ctx)
+    if type(factual_without_map) is not bool:
+        raise ValueError("explicit factual-only flag required")
+    # Opt-in offline motion recovery: no usable map or signal information is
+    # exported. Original raw-byte identity is retained, never repair a map.
+    map_ctx = None if factual_without_map else from_womd_scenario(scenario)
+    scene = UnifiedScene(manifest, tuple(tracks), () if factual_without_map else tuple(map_ids),
+                         {"dynamic_map_states": None if factual_without_map else metadata["dynamic_map_states_digest"],
+                          "map_geometry_complete": False if factual_without_map else map_ctx.complete_geometry,
+                          **({"scope": "OFFLINE_FACTUAL_WITHOUT_MAP_NOT_SUPPORT"} if factual_without_map else {})}, map_ctx)
     scene.assert_valid()
     return ParsedScene(scene, source_file, record_index, content_sha256,
                        parser_version, "womd-scenario-proto-v1", clocks,

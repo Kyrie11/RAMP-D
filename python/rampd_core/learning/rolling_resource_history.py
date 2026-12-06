@@ -53,3 +53,34 @@ class ResourceHistory:
             states={(b,e or (a and not b),k or (j if e and not a and b else 0)) for a,e,k in states for b in _bits(bit)}
         allowed=sorted({k for _,_,k in states})
         return dict(first_reentry_allowed=allowed,reentry_allowed=sorted({k>0 for k in allowed}),horizon_steps=len(future),scope='OFFLINE_SAMPLED_CONDITIONAL_REENTRY_NOT_CONTINUOUS')
+
+
+class PublicSampledResourceRegistry:
+    """Task-bound sampled event memory, with a complete *declared* key roster.
+
+    The caller supplies only contacts known at delivery cutoff; omitted or
+    ambiguous contacts become UNKNOWN. A missing sample is never free space.
+    This registry is a statistical/task-state feature, not a support filter.
+    Integer nominal sample ticks avoid float-clock equality problems.
+    """
+    def __init__(self, context_id, actor_ids, resource_ids):
+        actor_ids=tuple(actor_ids);resource_ids=tuple(resource_ids)
+        if (not isinstance(context_id,str) or not context_id or not actor_ids or not resource_ids
+            or len(set(actor_ids))!=len(actor_ids) or len(set(resource_ids))!=len(resource_ids)
+            or any(not isinstance(v,str) or not v for v in actor_ids+resource_ids)):
+            raise ValueError('resource registry roster')
+        self.context_id=context_id
+        self.keys=frozenset((a,r) for a in actor_ids for r in resource_ids)
+        self._last=None;self._states={}
+    def advance(self,tick,contacts):
+        if type(tick) is not int or tick<0 or (self._last is not None and tick!=self._last+1):raise ValueError('resource registry clock; submit explicit unknown ticks')
+        if not set(contacts)<=self.keys:raise ValueError('resource registry identity')
+        for b in contacts.values():_bits(b)
+        updated={}
+        for a,r in self.keys:
+            b=contacts.get((a,r));key=(self.context_id,a,r)
+            updated[a,r]=ResourceHistory.start(key,tick,b,step=1) if self._last is None else self._states[a,r].append(key,tick,b)
+        self._states=updated;self._last=tick
+        return self.snapshot()
+    def snapshot(self):
+        return dict(context_id=self.context_id,tick=self._last,rows=[self._states[k].public_state() for k in sorted(self._states)],scope='PUBLIC_SAMPLED_MEMORY_NOT_CLEARANCE_OR_ROSTER_PROOF',support_update_allowed=False)

@@ -1,0 +1,116 @@
+{
+  "scope": "DERIVED_BYTE_AND_SEMANTIC_AUDIT_NOT_RAW_REPLAY",
+  "counts": {
+    "geometry_signal:training": {
+      "rows": 1159,
+      "resource_scenes": 901,
+      "birth_scenes": 1117,
+      "known": 895396,
+      "occupied": 31836,
+      "unknown": 127728,
+      "reentry_negative": 25105,
+      "reentry_ambiguous": 7886,
+      "signal_negative": 4140,
+      "signal_ambiguous": 813,
+      "signal_positive": 501,
+      "reentry_positive": 13
+    },
+    "geometry_signal:validation": {
+      "rows": 568,
+      "birth_scenes": 547,
+      "signal_positive": 247,
+      "resource_scenes": 407,
+      "known": 414575,
+      "occupied": 13716,
+      "unknown": 56532,
+      "reentry_negative": 11663,
+      "reentry_ambiguous": 3533,
+      "signal_negative": 1914,
+      "signal_ambiguous": 315,
+      "reentry_positive": 1
+    },
+    "raw_queue_context:training": {
+      "rows": 23202,
+      "negative": 15909,
+      "informative": 23004,
+      "ambiguous": 6505,
+      "positive": 788
+    },
+    "raw_queue_context:validation": {
+      "rows": 12173,
+      "negative": 8477,
+      "informative": 12080,
+      "ambiguous": 3359,
+      "positive": 337
+    },
+    "raw_speed_drop:training": {
+      "rows": 10013,
+      "known": 7668,
+      "positive": 2673,
+      "unknown": 2345
+    },
+    "raw_speed_drop:validation": {
+      "rows": 4868,
+      "known": 3711,
+      "positive": 1321,
+      "unknown": 1157
+    }
+  },
+  "scenes": 1727,
+  "resource_scenes": 1308,
+  "birth_scenes": 1664,
+  "models": {
+    "raw_queue_context": {
+      "train": 16697,
+      "validation": 8814,
+      "train_positive": 788,
+      "validation_positive": 337,
+      "constant": {
+        "ap": 0.03823462673020195,
+        "brier": 0.03685301233079486,
+        "nll": 0.16324456511225155
+      },
+      "logistic": {
+        "ap": 0.20011054504605383,
+        "brier": 0.034231941170325256,
+        "nll": 0.13615603639240756
+      },
+      "scope": "OFFLINE_PROXY_ONLY_NOT_ONLINE_MODEL_SELECTION"
+    },
+    "raw_speed_drop": {
+      "train": 7668,
+      "validation": 3711,
+      "train_positive": 2673,
+      "validation_positive": 1321,
+      "constant": {
+        "ap": 0.3559687415790892,
+        "brier": 0.22930941956367382,
+        "nll": 0.6511828762735774
+      },
+      "logistic": {
+        "ap": 0.3636350233811284,
+        "brier": 0.22912337836210714,
+        "nll": 0.650746488604438
+      },
+      "scope": "OFFLINE_PROXY_ONLY_NOT_ONLINE_MODEL_SELECTION"
+    }
+  },
+  "source_summary_sha256": "67cd11b1dddb7d61cc731b5abfe552a251edc71b71774a72fe8b8aa2069cc6a4",
+  "training_allowed": false,
+  "formal_sc": false,
+  "geometry_admission": {
+    "requested_splits": {
+      "training": 2000,
+      "validation": 1000
+    },
+    "accepted_splits": {
+      "training": 1159,
+      "validation": 568
+    },
+    "rejected_splits": {
+      "training": 841,
+      "validation": 432
+    },
+    "policy": "STRICT_WOMD_XY_SCENE_ADMISSION_V1"
+  }
+}

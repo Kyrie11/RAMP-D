@@ -1,0 +1,714 @@
+{
+  "scope": "EMPIRICAL_ONLY",
+  "profiles": {
+    "hold": {
+      "runs": 3,
+      "samples": 12,
+      "max_speed": 0.010360016904141123,
+      "max_avg_acceleration": 0.07561931968264121,
+      "rows": [
+        {
+          "scope": "EMPIRICAL_COMMAND_PROFILE_NOT_DISTURBANCE_BOUND",
+          "profile": "hold",
+          "status": "CALIBRATION_SAMPLES_RECORDED_NOT_BOUND",
+          "samples": [
+            {
+              "sample": 1,
+              "speed_error_mps": 0.0027389562747948126,
+              "average_acceleration_error_mps2": 0.02738956233981184,
+              "projected_x": 17.27110743390305,
+              "yaw": -0.0014402375175146531,
+              "readback": {
+                "throttle": 0.16196134686470032,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            },
+            {
+              "sample": 2,
+              "speed_error_mps": 0.0016913431236642573,
+              "average_acceleration_error_mps2": -0.010476131355199031,
+              "projected_x": 17.53014477590253,
+              "yaw": -0.0014402375175146531,
+              "readback": {
+                "throttle": 0.157523512840271,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            },
+            {
+              "sample": 3,
+              "speed_error_mps": -0.0027980848231954347,
+              "average_acceleration_error_mps2": -0.04489427879962003,
+              "projected_x": 17.78888076576445,
+              "yaw": -0.0014402375175146531,
+              "readback": {
+                "throttle": 0.15343986451625824,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            },
+            {
+              "sample": 4,
+              "speed_error_mps": -0.010360016904141123,
+              "average_acceleration_error_mps2": -0.07561931968264121,
+              "projected_x": 18.047033103869065,
+              "yaw": -0.0014402375175146531,
+              "readback": {
+                "throttle": 0.14973697066307068,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            }
+          ],
+          "source_sha256": "6d8eefe1e0e1d12d3ffff0f4d4a39cfec3f73e74ba9c7419e162479682e53588",
+          "max_abs_speed_error_mps": 0.010360016904141123,
+          "max_abs_average_acceleration_error_mps2": 0.07561931968264121,
+          "physical_authorization": false,
+          "training_allowed": false
+        },
+        {
+          "scope": "EMPIRICAL_COMMAND_PROFILE_NOT_DISTURBANCE_BOUND",
+          "profile": "hold",
+          "status": "CALIBRATION_SAMPLES_RECORDED_NOT_BOUND",
+          "samples": [
+            {
+              "sample": 1,
+              "speed_error_mps": 0.0027389562747948126,
+              "average_acceleration_error_mps2": 0.02738956233981184,
+              "projected_x": 17.27110743390305,
+              "yaw": -0.0014402375175146531,
+              "readback": {
+                "throttle": 0.16196134686470032,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            },
+            {
+              "sample": 2,
+              "speed_error_mps": 0.0016913431236642573,
+              "average_acceleration_error_mps2": -0.010476131355199031,
+              "projected_x": 17.53014477590253,
+              "yaw": -0.0014402375175146531,
+              "readback": {
+                "throttle": 0.157523512840271,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            },
+            {
+              "sample": 3,
+              "speed_error_mps": -0.0027980848231954347,
+              "average_acceleration_error_mps2": -0.04489427879962003,
+              "projected_x": 17.78888076576445,
+              "yaw": -0.0014402375175146531,
+              "readback": {
+                "throttle": 0.15343986451625824,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            },
+            {
+              "sample": 4,
+              "speed_error_mps": -0.010360016904141123,
+              "average_acceleration_error_mps2": -0.07561931968264121,
+              "projected_x": 18.047033103869065,
+              "yaw": -0.0014402375175146531,
+              "readback": {
+                "throttle": 0.14973697066307068,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            }
+          ],
+          "source_sha256": "b459c4938aaa7ce3ceed078f4cc3d325883d880ae235608178bd9a0f75c813f0",
+          "max_abs_speed_error_mps": 0.010360016904141123,
+          "max_abs_average_acceleration_error_mps2": 0.07561931968264121,
+          "physical_authorization": false,
+          "training_allowed": false
+        },
+        {
+          "scope": "EMPIRICAL_COMMAND_PROFILE_NOT_DISTURBANCE_BOUND",
+          "profile": "hold",
+          "status": "CALIBRATION_SAMPLES_RECORDED_NOT_BOUND",
+          "samples": [
+            {
+              "sample": 1,
+              "speed_error_mps": 0.0027389562747948126,
+              "average_acceleration_error_mps2": 0.02738956233981184,
+              "projected_x": 17.27110743390305,
+              "yaw": -0.0014402375175146531,
+              "readback": {
+                "throttle": 0.16196134686470032,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            },
+            {
+              "sample": 2,
+              "speed_error_mps": 0.0016913431236642573,
+              "average_acceleration_error_mps2": -0.010476131355199031,
+              "projected_x": 17.53014477590253,
+              "yaw": -0.0014402375175146531,
+              "readback": {
+                "throttle": 0.157523512840271,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            },
+            {
+              "sample": 3,
+              "speed_error_mps": -0.0027980848231954347,
+              "average_acceleration_error_mps2": -0.04489427879962003,
+              "projected_x": 17.78888076576445,
+              "yaw": -0.0014402375175146531,
+              "readback": {
+                "throttle": 0.15343986451625824,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            },
+            {
+              "sample": 4,
+              "speed_error_mps": -0.010360016904141123,
+              "average_acceleration_error_mps2": -0.07561931968264121,
+              "projected_x": 18.047033103869065,
+              "yaw": -0.0014402375175146531,
+              "readback": {
+                "throttle": 0.14973697066307068,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            }
+          ],
+          "source_sha256": "0f0e4c3b97fa4b07366a031bf52c49d1cedcdf8bb52e520d3a878ce27e79233d",
+          "max_abs_speed_error_mps": 0.010360016904141123,
+          "max_abs_average_acceleration_error_mps2": 0.07561931968264121,
+          "physical_authorization": false,
+          "training_allowed": false
+        }
+      ]
+    },
+    "rise": {
+      "runs": 3,
+      "samples": 12,
+      "max_speed": 0.10982786596433503,
+      "max_avg_acceleration": 0.3224197371191057,
+      "rows": [
+        {
+          "scope": "EMPIRICAL_COMMAND_PROFILE_NOT_DISTURBANCE_BOUND",
+          "profile": "rise",
+          "status": "CALIBRATION_SAMPLES_RECORDED_NOT_BOUND",
+          "samples": [
+            {
+              "sample": 1,
+              "speed_error_mps": -0.022226691088317097,
+              "average_acceleration_error_mps2": -0.22226690757113596,
+              "projected_x": 17.288426502097916,
+              "yaw": 0.0005190500964564748,
+              "readback": {
+                "throttle": 0.16203488409519196,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            },
+            {
+              "sample": 2,
+              "speed_error_mps": -0.04819920846207637,
+              "average_acceleration_error_mps2": -0.25972516986738614,
+              "projected_x": 17.547492415630643,
+              "yaw": 0.0005190500964564748,
+              "readback": {
+                "throttle": 0.15770842134952545,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            },
+            {
+              "sample": 3,
+              "speed_error_mps": -0.07751629135834692,
+              "average_acceleration_error_mps2": -0.2931708245941198,
+              "projected_x": 17.806298938417374,
+              "yaw": 0.0005190500964564748,
+              "readback": {
+                "throttle": 0.1538383960723877,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            },
+            {
+              "sample": 4,
+              "speed_error_mps": -0.10973304442602272,
+              "average_acceleration_error_mps2": -0.3221675258760877,
+              "projected_x": 18.064479848055235,
+              "yaw": 0.0005190500964564748,
+              "readback": {
+                "throttle": 0.15047456324100494,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            }
+          ],
+          "source_sha256": "d56fa0b1d609f150ed5fc4196f5b8b3729de06e24798ad8a3761d90234c30e8b",
+          "max_abs_speed_error_mps": 0.10973304442602272,
+          "max_abs_average_acceleration_error_mps2": 0.3221675258760877,
+          "physical_authorization": false,
+          "training_allowed": false
+        },
+        {
+          "scope": "EMPIRICAL_COMMAND_PROFILE_NOT_DISTURBANCE_BOUND",
+          "profile": "rise",
+          "status": "CALIBRATION_SAMPLES_RECORDED_NOT_BOUND",
+          "samples": [
+            {
+              "sample": 1,
+              "speed_error_mps": -0.022249361424623082,
+              "average_acceleration_error_mps2": -0.22249361093081765,
+              "projected_x": 17.27110743390305,
+              "yaw": -0.0014402375175146531,
+              "readback": {
+                "throttle": 0.16199883818626404,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            },
+            {
+              "sample": 2,
+              "speed_error_mps": -0.04824595285149291,
+              "average_acceleration_error_mps2": -0.25996591039490435,
+              "projected_x": 17.53014477590253,
+              "yaw": -0.0014402375175146531,
+              "readback": {
+                "throttle": 0.15767063200473785,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            },
+            {
+              "sample": 3,
+              "speed_error_mps": -0.07758589177198161,
+              "average_acceleration_error_mps2": -0.2933993848328954,
+              "projected_x": 17.78894180051582,
+              "yaw": -0.0014402375175146531,
+              "readback": {
+                "throttle": 0.15379942953586578,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            },
+            {
+              "sample": 4,
+              "speed_error_mps": -0.10982786596433503,
+              "average_acceleration_error_mps2": -0.3224197371191057,
+              "projected_x": 18.04706362124475,
+              "yaw": -0.0014402375175146531,
+              "readback": {
+                "throttle": 0.15043430030345917,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            }
+          ],
+          "source_sha256": "19c1e11533031c69db1e02cd0ccf3ed3322fdf70c5900c25a47488d900a2d072",
+          "max_abs_speed_error_mps": 0.10982786596433503,
+          "max_abs_average_acceleration_error_mps2": 0.3224197371191057,
+          "physical_authorization": false,
+          "training_allowed": false
+        },
+        {
+          "scope": "EMPIRICAL_COMMAND_PROFILE_NOT_DISTURBANCE_BOUND",
+          "profile": "rise",
+          "status": "CALIBRATION_SAMPLES_RECORDED_NOT_BOUND",
+          "samples": [
+            {
+              "sample": 1,
+              "speed_error_mps": -0.022249361424623082,
+              "average_acceleration_error_mps2": -0.22249361093081765,
+              "projected_x": 17.27110743390305,
+              "yaw": -0.0014402375175146531,
+              "readback": {
+                "throttle": 0.16199883818626404,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            },
+            {
+              "sample": 2,
+              "speed_error_mps": -0.04824595285149291,
+              "average_acceleration_error_mps2": -0.25996591039490435,
+              "projected_x": 17.53014477590253,
+              "yaw": -0.0014402375175146531,
+              "readback": {
+                "throttle": 0.15767063200473785,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            },
+            {
+              "sample": 3,
+              "speed_error_mps": -0.07758589177198161,
+              "average_acceleration_error_mps2": -0.2933993848328954,
+              "projected_x": 17.78894180051582,
+              "yaw": -0.0014402375175146531,
+              "readback": {
+                "throttle": 0.15379942953586578,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            },
+            {
+              "sample": 4,
+              "speed_error_mps": -0.10982786596433503,
+              "average_acceleration_error_mps2": -0.3224197371191057,
+              "projected_x": 18.04706362124475,
+              "yaw": -0.0014402375175146531,
+              "readback": {
+                "throttle": 0.15043430030345917,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            }
+          ],
+          "source_sha256": "aae759376d3d904897cd30e6fab06ae9ca857acde888e45b91cbee734049cf82",
+          "max_abs_speed_error_mps": 0.10982786596433503,
+          "max_abs_average_acceleration_error_mps2": 0.3224197371191057,
+          "physical_authorization": false,
+          "training_allowed": false
+        }
+      ]
+    },
+    "fall": {
+      "runs": 3,
+      "samples": 12,
+      "max_speed": 0.08910473259261043,
+      "max_avg_acceleration": 0.277296572628543,
+      "rows": [
+        {
+          "scope": "EMPIRICAL_COMMAND_PROFILE_NOT_DISTURBANCE_BOUND",
+          "profile": "fall",
+          "status": "CALIBRATION_SAMPLES_RECORDED_NOT_BOUND",
+          "samples": [
+            {
+              "sample": 1,
+              "speed_error_mps": 0.027729657676058395,
+              "average_acceleration_error_mps2": 0.277296572628543,
+              "projected_x": 17.27110743390305,
+              "yaw": -0.0014402375175146531,
+              "readback": {
+                "throttle": 0.1619238406419754,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            },
+            {
+              "sample": 2,
+              "speed_error_mps": 0.051628877556525676,
+              "average_acceleration_error_mps2": 0.2389921952434116,
+              "projected_x": 17.53014477590253,
+              "yaw": -0.0014402375175146531,
+              "readback": {
+                "throttle": 0.15737579762935638,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            },
+            {
+              "sample": 3,
+              "speed_error_mps": 0.07198805360519644,
+              "average_acceleration_error_mps2": 0.2035917574529541,
+              "projected_x": 17.78888076576445,
+              "yaw": -0.0014402375175146531,
+              "readback": {
+                "throttle": 0.1530802994966507,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            },
+            {
+              "sample": 4,
+              "speed_error_mps": 0.08910473259261043,
+              "average_acceleration_error_mps2": 0.17116678732355592,
+              "projected_x": 18.04694155174201,
+              "yaw": -0.0014402375175146531,
+              "readback": {
+                "throttle": 0.14904002845287323,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            }
+          ],
+          "source_sha256": "308f5beda42bba36a9ab9dfad05e943a764e9f255075c16793c1994f83c74f7f",
+          "max_abs_speed_error_mps": 0.08910473259261043,
+          "max_abs_average_acceleration_error_mps2": 0.277296572628543,
+          "physical_authorization": false,
+          "training_allowed": false
+        },
+        {
+          "scope": "EMPIRICAL_COMMAND_PROFILE_NOT_DISTURBANCE_BOUND",
+          "profile": "fall",
+          "status": "CALIBRATION_SAMPLES_RECORDED_NOT_BOUND",
+          "samples": [
+            {
+              "sample": 1,
+              "speed_error_mps": 0.027729657676058395,
+              "average_acceleration_error_mps2": 0.277296572628543,
+              "projected_x": 17.27110743390305,
+              "yaw": -0.0014402375175146531,
+              "readback": {
+                "throttle": 0.1619238406419754,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            },
+            {
+              "sample": 2,
+              "speed_error_mps": 0.051628877556525676,
+              "average_acceleration_error_mps2": 0.2389921952434116,
+              "projected_x": 17.53014477590253,
+              "yaw": -0.0014402375175146531,
+              "readback": {
+                "throttle": 0.15737579762935638,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            },
+            {
+              "sample": 3,
+              "speed_error_mps": 0.07198805360519644,
+              "average_acceleration_error_mps2": 0.2035917574529541,
+              "projected_x": 17.78888076576445,
+              "yaw": -0.0014402375175146531,
+              "readback": {
+                "throttle": 0.1530802994966507,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            },
+            {
+              "sample": 4,
+              "speed_error_mps": 0.08910473259261043,
+              "average_acceleration_error_mps2": 0.17116678732355592,
+              "projected_x": 18.04694155174201,
+              "yaw": -0.0014402375175146531,
+              "readback": {
+                "throttle": 0.14904002845287323,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            }
+          ],
+          "source_sha256": "0ddca69571391ea0096a3d2110e82f0c0d8c4a3ceaa6044379ace5c65d918997",
+          "max_abs_speed_error_mps": 0.08910473259261043,
+          "max_abs_average_acceleration_error_mps2": 0.277296572628543,
+          "physical_authorization": false,
+          "training_allowed": false
+        },
+        {
+          "scope": "EMPIRICAL_COMMAND_PROFILE_NOT_DISTURBANCE_BOUND",
+          "profile": "fall",
+          "status": "CALIBRATION_SAMPLES_RECORDED_NOT_BOUND",
+          "samples": [
+            {
+              "sample": 1,
+              "speed_error_mps": 0.027729657676058395,
+              "average_acceleration_error_mps2": 0.277296572628543,
+              "projected_x": 17.27110743390305,
+              "yaw": -0.0014402375175146531,
+              "readback": {
+                "throttle": 0.1619238406419754,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            },
+            {
+              "sample": 2,
+              "speed_error_mps": 0.051628877556525676,
+              "average_acceleration_error_mps2": 0.2389921952434116,
+              "projected_x": 17.53014477590253,
+              "yaw": -0.0014402375175146531,
+              "readback": {
+                "throttle": 0.15737579762935638,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            },
+            {
+              "sample": 3,
+              "speed_error_mps": 0.07198805360519644,
+              "average_acceleration_error_mps2": 0.2035917574529541,
+              "projected_x": 17.78888076576445,
+              "yaw": -0.0014402375175146531,
+              "readback": {
+                "throttle": 0.1530802994966507,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            },
+            {
+              "sample": 4,
+              "speed_error_mps": 0.08910473259261043,
+              "average_acceleration_error_mps2": 0.17116678732355592,
+              "projected_x": 18.04694155174201,
+              "yaw": -0.0014402375175146531,
+              "readback": {
+                "throttle": 0.14904002845287323,
+                "brake": 0.0,
+                "steer": 0.0,
+                "gear": 1,
+                "reverse": false,
+                "hand_brake": false,
+                "manual_gear_shift": false
+              }
+            }
+          ],
+          "source_sha256": "3209097f3cdef1df57e59df6b5e8848031c49cd2bcf674ea39ecbc07b6ee6024",
+          "max_abs_speed_error_mps": 0.08910473259261043,
+          "max_abs_average_acceleration_error_mps2": 0.277296572628543,
+          "physical_authorization": false,
+          "training_allowed": false
+        }
+      ]
+    }
+  },
+  "physical_authorization": false
+}

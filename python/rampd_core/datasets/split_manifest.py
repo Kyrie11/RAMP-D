@@ -114,9 +114,11 @@ def geometry_coverage(manifest, selected_ids, accepted_ids, rejected):
                 rejected=sorted(rejected,key=lambda r:r['scenario_id']))
 
 
-def stream_records(manifest, *, reader=_iter_tfrecord, decoder=decode, selected_ids=None, on_geometry_reject=None):
+def stream_records(manifest, *, reader=_iter_tfrecord, decoder=decode, selected_ids=None, on_geometry_reject=None, factual_without_map=False):
     from ..record_adapters import parse_womd_scenario_proto
     from ..map_context import DegenerateMapGeometry
+    if type(factual_without_map) is not bool or (factual_without_map and on_geometry_reject is not None):
+        raise ValueError("factual-only recovery cannot claim geometry admission")
     validate_manifest(manifest)
     root = Path(manifest['root']).resolve()
     groups = {}
@@ -138,7 +140,7 @@ def stream_records(manifest, *, reader=_iter_tfrecord, decoder=decode, selected_
                 raise ValueError('raw record changed after split audit')
             found.add(i)
             try:
-                parsed = parse_womd_scenario_proto(s, source_file=path, record_index=i, record_sha256=digest, split=split)
+                parsed = parse_womd_scenario_proto(s, source_file=path, record_index=i, record_sha256=digest, split=split, factual_without_map=factual_without_map)
             except DegenerateMapGeometry as exc:
                 if on_geometry_reject is None: raise
                 v = exc.vertices

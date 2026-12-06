@@ -1225,6 +1225,19 @@
     "search_teacher_rows": 240,
     "status": "DECLARED_MULTISTAGE_VELOCITY_EXECUTION_AND_LOGGED_CARLA_SHADOW_NOT_FULL_SC"
   },
+  "phase7c_task_readiness": {
+    "formal_training": false,
+    "matrix_certified": 2,
+    "matrix_families": 4,
+    "native_recompiled": false,
+    "new_tests": 8,
+    "physical_authorization": false,
+    "public_variants": 16,
+    "public_variants_discoverable": 4,
+    "raw_womd_recovery_run": false,
+    "status": "LOCAL_TARGETED_AND_FINITE_MATRIX_PASS_SERVER_INTEGRATION_PENDING",
+    "targeted_tests": 53
+  },
   "phase7c_typed_integration": {
     "formal_sc": false,
     "full_suffix_replays": 44,
