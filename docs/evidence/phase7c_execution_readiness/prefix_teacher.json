@@ -1,0 +1,512 @@
+{
+  "scope": "FINITE_OFFLINE_ORACLE_COST_NOT_ONLINE_ADAPTIVE_OPTIMALITY",
+  "source_sha256": "008475a76c691985be0528d653eaf65a5c620942f74a15189dfbf62f47b1f198",
+  "families": [
+    {
+      "family": 0,
+      "additive_proxy_cost": null,
+      "additive_policy_union_cost": null,
+      "union_oracle": {
+        "status": "NO_DISCOVERABLE_PASS_POLICY_IN_TABLE",
+        "combinations": 0,
+        "feasible": 0
+      }
+    },
+    {
+      "family": 1,
+      "additive_proxy_cost": 28.0,
+      "additive_policy_union_cost": 10,
+      "union_oracle": {
+        "status": "FINITE_ORACLE_MINIMUM",
+        "combinations": 36,
+        "feasible": 4,
+        "cost": 10.0,
+        "additional_checks": 4,
+        "missing_unique_prefixes": 6,
+        "paths": {
+          "0": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "1": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "2": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "3": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "formal_sc": false,
+        "training_allowed": false
+      }
+    },
+    {
+      "family": 2,
+      "additive_proxy_cost": null,
+      "additive_policy_union_cost": null,
+      "union_oracle": {
+        "status": "NO_DISCOVERABLE_PASS_POLICY_IN_TABLE",
+        "combinations": 0,
+        "feasible": 0
+      }
+    },
+    {
+      "family": 3,
+      "additive_proxy_cost": 28.0,
+      "additive_policy_union_cost": 10,
+      "union_oracle": {
+        "status": "FINITE_ORACLE_MINIMUM",
+        "combinations": 36,
+        "feasible": 2,
+        "cost": 10.0,
+        "additional_checks": 4,
+        "missing_unique_prefixes": 6,
+        "paths": {
+          "0": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "1": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "2": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "3": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "formal_sc": false,
+        "training_allowed": false
+      }
+    },
+    {
+      "family": 4,
+      "additive_proxy_cost": 28.0,
+      "additive_policy_union_cost": 10,
+      "union_oracle": {
+        "status": "FINITE_ORACLE_MINIMUM",
+        "combinations": 4,
+        "feasible": 1,
+        "cost": 10.0,
+        "additional_checks": 4,
+        "missing_unique_prefixes": 6,
+        "paths": {
+          "0": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "1": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "2": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "3": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "formal_sc": false,
+        "training_allowed": false
+      }
+    },
+    {
+      "family": 5,
+      "additive_proxy_cost": 28.0,
+      "additive_policy_union_cost": 10,
+      "union_oracle": {
+        "status": "FINITE_ORACLE_MINIMUM",
+        "combinations": 16,
+        "feasible": 4,
+        "cost": 10.0,
+        "additional_checks": 4,
+        "missing_unique_prefixes": 6,
+        "paths": {
+          "0": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "1": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "2": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "3": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "formal_sc": false,
+        "training_allowed": false
+      }
+    }
+  ],
+  "training_allowed": false,
+  "formal_sc": false
+}

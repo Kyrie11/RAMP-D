@@ -1037,13 +1037,6 @@
     "unknown_tasks": 3,
     "verified_tasks": 5
   },
-  "phase7c_cycle_contract": {
-    "formal_sc": false,
-    "full_label_production": false,
-    "paper_edited": false,
-    "physical_authorization": false,
-    "status": "SCOPED_CYCLE_CONTRACT_AND_SMALL_ADAPTER_SEARCH_TRAINING"
-  },
   "phase7c_execution_bridge": {
     "actual_carla_new_run": false,
     "formal_sc": false,
@@ -1057,6 +1050,19 @@
     "public_resource_sample_misses": 0,
     "status": "LOCAL_CONDITIONAL_BRIDGE_AND_RECEIPT_AUDIT",
     "targeted_passed": 46
+  },
+  "phase7c_execution_readiness": {
+    "carla_physical_authorization": false,
+    "formal_sc": false,
+    "full_joint_training_allowed": false,
+    "full_learning_recheck": false,
+    "local_targeted_passed": 54,
+    "native_library_reused_from_uploaded_report": true,
+    "native_rebuild": false,
+    "new_tests": 13,
+    "paper_changed": false,
+    "real_womd_adapter_trained": false,
+    "status": "LOCAL_SCOPED_TESTS_PASS_SERVER_RECHECK_REQUIRED"
   },
   "phase7c_persistent_worlds": {
     "formal_sc": false,

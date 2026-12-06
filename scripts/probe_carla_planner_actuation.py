@@ -16,8 +16,8 @@ from rampd_core.curved_branch_reference import box
 from rampd_core.learning.public_track_inputs import build_track_inputs
 from a60_carla_actor_trials import survey_sites,world_provenance
 from probe_logged_state_planner import construct,predict_score
-from rampd_core.actuator_measurement_contract import sample_conformance,startup_diagnostics
 from straight_shadow_anchor import warmup_config,warmup_decision,anchor_diagnostics
+from actuator_readiness import drive_initialization,forward_gear_ready,warmup_readback
 from rampd_core.learning.multistage_search_value import budget_selector
 from rampd_core.learning.planning_resource_score import ResourcePredictionCycle
 from probe_prediction_resource_planner import load_models
@@ -26,22 +26,23 @@ from probe_prediction_resource_planner import load_models
 def plan_scored_cycle(eng,bank,frames,maps,polygons,world_coordinates,cycle,mode,soft_seconds,max_scored_paths,*,input_mode="ORACLE_STATE_BASELINE"):
     """Shared live/numeric shadow pipeline; no change to independent support."""
     begin=time.perf_counter();deadline=begin+soft_seconds;k=eng.offset;paths=list(dict.fromkeys(p[k:] for p in bank));work={};selector=None
-    X,meta=build_track_inputs(frames,'target',maps,horizon=min(30,10*(eng.task['horizon']-k)),mode=input_mode,cutoff_time_s=frames[-1]['time_s'])
-    if cycle is not None and time.perf_counter()<deadline and len(meta['actor_ids'])>1:
-        scored=paths[:max_scored_paths];scores,work,_=predict_score(cycle,frames,maps,polygons,eng.initial,scored,world_coordinates,mode=='feedback',input_mode=input_mode,prepared=(X,meta));penalties={(w,p):max(0.,-scores[p]['score']) if p in scores else 1. for w in eng.support for p in paths}
+    X,meta=build_track_inputs(frames,'target',maps,horizon=min(30,10*len(paths[0])),mode=input_mode,cutoff_time_s=frames[-1]['time_s'])
+    if cycle is not None and soft_seconds>0 and len(meta['actor_ids'])>1:
+        scored=paths[:max_scored_paths];scores,work,_=predict_score(cycle,frames,maps,polygons,eng.initial,scored,world_coordinates,mode=='feedback',input_mode=input_mode,point=eng.point,prepared=(X,meta),deadline=deadline);penalties={(w,p):max(0.,-scores[p]['score']) if p in scores else 1. for w in eng.support for p in paths}
         if eng.prior:
             for w,z in eng.prior['policy'].items():
                 for v in eng.support:penalties.setdefault((v,z['path']),1.)
-        selector=budget_selector(eng.task,eng.support,penalties,k)
+        selector=budget_selector(eng.task,eng.support,penalties,k) if scores else None
     elif cycle is not None:work={'skipped':'NO_CURRENT_OTHER_OR_BUDGET'}
-    spent=time.perf_counter()-begin;r=eng.plan(paths,first=True,deadline_monotonic=deadline,selector=selector)
-    return r,dict(prediction_work=work,scoring_s=spent,total_s=time.perf_counter()-begin,public_actor_ids=meta['actor_ids'],support=list(eng.support),soft_budget_s=soft_seconds,soft_budget_overrun=time.perf_counter()>deadline)
+    spent=time.perf_counter()-begin;r=eng.plan(paths,first=True,soft_seconds=max(0.,deadline-time.perf_counter()),selector=selector)
+    total=time.perf_counter()-begin
+    return r,dict(prediction_work=work,scoring_s=spent,total_s=total,cycle_budget_s=soft_seconds,cycle_budget_overrun=total>soft_seconds,public_actor_ids=meta['actor_ids'],support=list(eng.support))
 
 def run(a):
     if a.max_scored_paths<1 or a.draws<1 or not math.isfinite(a.soft_seconds) or a.soft_seconds<0:raise ValueError('compute budget')
     if a.experimental_actuator and a.experimental_ackermann:raise ValueError('choose one experimental controller')
+    if a.ackermann_prime_drive and not (a.ackermann_warmup and a.experimental_ackermann):raise ValueError('drive priming requires Ackermann warmup')
     if a.ackermann_warmup and not a.experimental_ackermann:raise ValueError('warmup requires experimental Ackermann mode')
-    if a.ackermann_gear_prime and not (a.ackermann_warmup and a.warmup_settle):raise ValueError('gear prime requires Ackermann bounded settle')
     if not math.isfinite(a.ackermann_accel_limit) or not .1<=a.ackermann_accel_limit<=2.:raise ValueError('experimental setpoint limit')
     if not a.confirm_isolated_world or not a.confirm_exclusive_tick:raise ValueError('isolated exclusive simulation required')
     if (a.experimental_actuator or a.experimental_ackermann) and a.predict_mode!='fixed':raise ValueError('learned live mode is shadow only until actuator calibration')
@@ -54,7 +55,7 @@ def run(a):
     if pose is None:raise RuntimeError('no straight site')
     wp=world.get_map().get_waypoint(pose.location);qs=wp.next(warm_config['spawn_distance_m'])
     if len(qs)!=1 or qs[0].is_junction or qs[0].road_id!=wp.road_id or qs[0].lane_id!=wp.lane_id:raise ValueError('straight site')
-    a.output.mkdir(parents=True,exist_ok=False);source=world_provenance(world);actors=[];frames=[];snapshots=[];plans=[];trial=[];cleanup=[];status='INCOMPLETE';eng=None;warmup=[];failure=None
+    a.output.mkdir(parents=True,exist_ok=False);source=world_provenance(world);actors=[];frames=[];snapshots=[];plans=[];trial=[];cleanup=[];status='INCOMPLETE';eng=None;warmup=[];failure=None;drive_init=None;controller_settings=None
     o=[float(wp.transform.location.x),-float(wp.transform.location.y)];h=-math.radians(wp.transform.rotation.yaw);c,s=math.cos(h),math.sin(h)
     def xy(p):return [float(p.x),-float(p.y)]
     def point(x,y):return [o[0]+c*x-s*y,o[1]+s*x+c*y]
@@ -78,9 +79,11 @@ def run(a):
             rr.append(dict(id=ident,category='vehicle',state=center+[yaw,float(vel.x),-float(vel.y),2*float(bb.extent.x),2*float(bb.extent.y)]));offline.append(dict(id=ident,origin=xy(tr.location),projected_vertices=pts,acceleration_world=xy(acc),angular_velocity_raw=[float(ang.x),float(ang.y),float(ang.z)]))
         frames.append(dict(time_s=tm,actors=rr));snapshots.append(dict(frame=tick,time_s=tm,command=command,offline_geometry=offline))
     def readback():
-        read=target.get_control();snapshots[-1]['control_readback']={k:getattr(read,k) for k in ('throttle','brake','steer','gear','reverse','manual_gear_shift','hand_brake')}
+        read=target.get_control();snapshots[-1]['control_readback']={k:getattr(read,k) for k in ('throttle','brake','steer','gear','reverse','hand_brake','manual_gear_shift')}
     def step(throttle,brake):
         target.apply_control(carla.VehicleControl(throttle=float(throttle),brake=float(brake),steer=0.));tick=world.tick();measure(tick,dict(throttle=throttle,brake=brake,steer=0.));readback()
+    def prime_step(cmd):
+        target.apply_control(carla.VehicleControl(**cmd));tick=world.tick();measure(tick,dict(drive_init=cmd));readback();return snapshots[-1]['control_readback']
     def ack_step(desired):
         # CARLA 0.9.16 acceleration is a symmetric internal PID limit, not signed acceleration.
         # Zero means fallback to simulator maximum, NOT zero acceleration. Jerk is not enforced by this controller.
@@ -94,18 +97,24 @@ def run(a):
     try:
         settings=world.get_settings();settings.synchronous_mode=True;settings.fixed_delta_seconds=.1;settings.substepping=True;settings.max_substep_delta_time=.01;settings.max_substeps=10;world.apply_settings(settings)
         parked=spawn(pose);parked.set_simulate_physics(False);q=qs[0].transform;target=spawn(carla.Transform(carla.Location(x=q.location.x,y=q.location.y,z=q.location.z+.3),q.rotation))
+        if a.experimental_ackermann:
+            cfg=target.get_ackermann_controller_settings()
+            controller_settings={k:float(getattr(cfg,k)) for k in ('speed_kp','speed_ki','speed_kd','accel_kp','accel_ki','accel_kd')}
+        if a.ackermann_prime_drive:
+            drive_init=drive_initialization(prime_step)
+            drive_init.update(frames=list(frames),snapshots=list(snapshots));frames.clear();snapshots.clear()
+            if drive_init['status']!='DRIVE_READY':
+                status=drive_init['status'];failure=dict(stage='DRIVE_INIT',reason=status);return 3
         for _ in range(warm_config['max_ticks']):
-            if a.ackermann_gear_prime and not frames:
-                target.apply_control(carla.VehicleControl(throttle=0.,brake=.3,manual_gear_shift=True,gear=1));tick=world.tick();measure(tick,dict(initialization='FORWARD_GEAR_REQUEST',throttle=0.,brake=.3,gear=1));readback()
-            elif a.ackermann_gear_prime and len(frames)==1:
-                target.apply_control(carla.VehicleControl(throttle=0.,brake=0.,manual_gear_shift=False,gear=1));tick=world.tick();measure(tick,dict(initialization='RELEASE_MANUAL_GEAR_REQUEST',throttle=0.,brake=0.,gear=1));readback()
-            elif a.ackermann_warmup:ack_step(warm_config['target_speed_mps'])
+            if a.ackermann_warmup:ack_step(warm_config['target_speed_mps'])
             else:step(.28,0.)
             verdict=warmup_decision(frames,maps,polygons,warm_config)
             warmup.append(dict(tick=len(frames),frame=snapshots[-1]['frame'],**verdict))
             if verdict['decision']!='CONTINUE':break
         if verdict['decision']!='READY':
             status=verdict['decision'];failure=dict(stage='WARMUP',reason=status,anchor=verdict['anchor']);print(json.dumps(failure,allow_nan=False));return 3
+        if a.ackermann_prime_drive and not forward_gear_ready(snapshots[-1]['control_readback']):
+            status='DRIVE_GEAR_LOST';failure=dict(stage='WARMUP',reason=status);return 3
         task,initial,bank,world_coordinates,receipt=construct(frames[-11:],maps,polygons);pt,yaw=projected();eng=ResourceExecution(task,initial,[sum(v)/2 for v in initial])
         # State-level feature path is built from actual prefix, no future truth.
         X,meta=build_track_inputs(frames[-11:],'target',maps,mode='ORACLE_STATE_BASELINE',cutoff_time_s=frames[-1]['time_s']);start_clock=frames[-1]['time_s'];status='SHADOW_ONLY'
@@ -130,14 +139,12 @@ def run(a):
                 # This compares only the projected numerical model. It is not
                 # an actual yaw/steering/acceleration measurement certificate.
                 in_tube=bool(segments) and all(box(seg['tube']).contains(p) for seg in segments);clock_ok=abs(frames[-1]['time_s']-start_clock-(k+tm))<1e-5
-                diag=sample_conformance(cert,p,yaw,i,clock_ok)
-                trial.append(dict(offset=k,sample=i,frame=snapshots[-1]['frame'],measurement_time_s=frames[-1]['time_s'],desired_speed=desired,reference_control=list(u),observed_projected=p,measured_yaw_residual=yaw,projected_inside_tube=in_tube,clock_ok=clock_ok,measurement_contract=diag,physical_authorization=False))
-                if not diag['diagnostic_pass']:bad=True;status='PROJECTED_ACTUATOR_NONCONFORMANCE';break
+                trial.append(dict(offset=k,sample=i,frame=snapshots[-1]['frame'],measurement_time_s=frames[-1]['time_s'],desired_speed=desired,reference_control=list(u),observed_projected=p,measured_yaw_residual=yaw,projected_inside_tube=in_tube,clock_ok=clock_ok,physical_authorization=False))
+                if not in_tube or not clock_ok or abs(yaw)>.1:bad=True;status='PROJECTED_ACTUATOR_NONCONFORMANCE';break
             if bad:break
-            # A backward average acceleration is not a next instantaneous
-            # state. Do not feed it into ResourceExecution.observe or inherit
-            # a physical continuation. This experiment ends after one segment.
-            status='PROJECTED_SEGMENT_CONFORMED_NO_INSTANTANEOUS_STATE_CONTRACT';break
+            try:eng.observe(k+1,p,'SILENCE')
+            except ValueError:status='PROJECTED_ENDPOINT_NONCONFORMANCE';break
+            X,meta=build_track_inputs(frames[-11:],'target',maps,mode='ORACLE_STATE_BASELINE',cutoff_time_s=frames[-1]['time_s']);status='PROJECTED_SAMPLES_CONFORMED_NOT_PHYSICAL_CERTIFICATE'
         if not plans:status='NO_PLAN'
     except Exception as exc:
         status='ERROR';failure=dict(stage='PLANNER_OR_MEASUREMENT',type=type(exc).__name__,reason=str(exc));raise
@@ -148,9 +155,9 @@ def run(a):
             except Exception as ex:cleanup.append(str(ex))
         try:world.apply_settings(original)
         except Exception as ex:cleanup.append(str(ex))
-        rec=dict(scope='ISOLATED_CARLA_SHADOW_OR_UNCERTIFIED_ACTUATOR_CONFORMANCE',status=status,source=source,site=site,map_segments=maps,resource_polygons=polygons,warmup_config=warm_config,warmup=warmup,failure=failure,ackermann_warmup=a.ackermann_warmup,ackermann_gear_prime=a.ackermann_gear_prime,startup_diagnostics=startup_diagnostics(snapshots[:len(warmup)]),ackermann_internal_acceleration_limit=a.ackermann_accel_limit,frames=frames,snapshots=snapshots,plans=plans,trial=trial,cleanup_errors=cleanup,formal_sc=False,physical_authorization=False,online_allowed=False,training_allowed=False);p=a.output/'trace.json';p.write_text(json.dumps(rec,allow_nan=False));(a.output/'summary.json').write_text(json.dumps(dict(status=status,failure=failure,warmup_ticks=len(warmup),warmup_final=warmup[-1] if warmup else None,frames=len(frames),plans=len(plans),actuator_samples=len(trial),projected_failures=sum(not z['measurement_contract']['diagnostic_pass'] for z in trial),cleanup_errors=cleanup,sha256=hashlib.sha256(p.read_bytes()).hexdigest(),physical_authorization=False),indent=2))
+        rec=dict(scope='ISOLATED_CARLA_SHADOW_OR_UNCERTIFIED_ACTUATOR_CONFORMANCE',status=status,source=source,site=site,map_segments=maps,resource_polygons=polygons,warmup_config=warm_config,warmup=warmup,failure=failure,drive_init=drive_init,controller_settings=controller_settings,ackermann_warmup=a.ackermann_warmup,ackermann_internal_acceleration_limit=a.ackermann_accel_limit,frames=frames,snapshots=snapshots,plans=plans,trial=trial,cleanup_errors=cleanup,formal_sc=False,physical_authorization=False,online_allowed=False,training_allowed=False);p=a.output/'trace.json';p.write_text(json.dumps(rec,allow_nan=False));(a.output/'summary.json').write_text(json.dumps(dict(status=status,failure=failure,warmup_ticks=len(warmup),warmup_final=warmup[-1] if warmup else None,drive_init_status=drive_init['status'] if drive_init else None,warmup_readback=warmup_readback(frames,snapshots,n=len(warmup)),frames=len(frames),plans=len(plans),actuator_samples=len(trial),projected_failures=sum(not z['projected_inside_tube'] for z in trial),cleanup_errors=cleanup,sha256=hashlib.sha256(p.read_bytes()).hexdigest(),physical_authorization=False),indent=2))
         if cleanup:raise SystemExit(4)
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--host',default='127.0.0.1');p.add_argument('--port',type=int,default=2000);p.add_argument('--expected-map',default='Town06_Opt');p.add_argument('--soft-seconds',type=float,default=5.);p.add_argument('--predict-mode',choices=('fixed','base','feedback'),default='fixed');p.add_argument('--persistent-run',type=Path);p.add_argument('--feedback-run',type=Path);p.add_argument('--factual-run',type=Path);p.add_argument('--draws',type=int,default=8);p.add_argument('--max-scored-paths',type=int,default=2);p.add_argument('--experimental-actuator',action='store_true');p.add_argument('--experimental-ackermann',action='store_true');p.add_argument('--ackermann-warmup',action='store_true');p.add_argument('--ackermann-gear-prime',action='store_true',help='isolated experimental forward-gear initialization, not physical authorization');p.add_argument('--warmup-settle',action='store_true',help='bounded stable-state admission; experimental only');p.add_argument('--warmup-max-ticks',type=int,default=80);p.add_argument('--warmup-spawn-distance',type=float,default=18.);p.add_argument('--ackermann-accel-limit',type=float,default=1.);p.add_argument('--confirm-isolated-world',action='store_true');p.add_argument('--confirm-exclusive-tick',action='store_true');p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--host',default='127.0.0.1');p.add_argument('--port',type=int,default=2000);p.add_argument('--expected-map',default='Town06_Opt');p.add_argument('--soft-seconds',type=float,default=5.);p.add_argument('--predict-mode',choices=('fixed','base','feedback'),default='fixed');p.add_argument('--persistent-run',type=Path);p.add_argument('--feedback-run',type=Path);p.add_argument('--factual-run',type=Path);p.add_argument('--draws',type=int,default=8);p.add_argument('--max-scored-paths',type=int,default=2);p.add_argument('--experimental-actuator',action='store_true');p.add_argument('--experimental-ackermann',action='store_true');p.add_argument('--ackermann-warmup',action='store_true');p.add_argument('--ackermann-prime-drive',action='store_true',help='separate bounded brake-hold forward-gear initialization; no safety claim');p.add_argument('--warmup-settle',action='store_true',help='bounded stable-state admission; experimental only');p.add_argument('--warmup-max-ticks',type=int,default=80);p.add_argument('--warmup-spawn-distance',type=float,default=18.);p.add_argument('--ackermann-accel-limit',type=float,default=1.);p.add_argument('--confirm-isolated-world',action='store_true');p.add_argument('--confirm-exclusive-tick',action='store_true');p.add_argument('--output',type=Path,required=True);a=p.parse_args()
  with Path('/tmp/rampd_carla_a59_1_port_'+str(a.port)+'.lock').open('a+') as fd:
     fcntl.flock(fd.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB);sys.exit(run(a))

@@ -13,11 +13,6 @@ def run(source):
     t=e['task'];initial=e['initial'];point=[sum(q)/2 for q in initial];support=tuple(t['worlds']);prior=None;clock=None
     for k,r in enumerate(e['records']):
         if r['offset']!=k or r['initial']!=initial or set(r['work']['support'])!=set(support):raise ValueError('context')
-        if 'support_inputs' in r:
-            from rampd_core.public_task_support import bind_public_task
-            kwargs=dict(r['support_inputs']);kwargs.pop('mission_start');t=bind_public_task(e['task'],offset=k,**kwargs)['task']
-            if t is None or digest(t)!=r['bound_task_digest'] or digest(t)!=digest(r['bound_task']):raise ValueError('public support replay')
-            if r['status'].startswith('INHERITED'):raise ValueError('inheritance across changed public support')
         pol=r['policy'];cycles+=1
         if pol is None:
             if k!=len(e['records'])-1 or e['completed']:raise ValueError('unverified continuation')

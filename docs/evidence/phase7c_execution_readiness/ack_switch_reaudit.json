@@ -1,0 +1,75 @@
+{
+  "scope": "PROJECTED_RECEIPT_REPLAY_NOT_CALIBRATION",
+  "samples": [
+    {
+      "average_acceleration_outer": [
+        0.7781524276356261,
+        0.8967945052258116
+      ],
+      "average_acceleration_violation": 1.642669858200183,
+      "reference_average_acceleration": 0.8486397788097951,
+      "instantaneous_comparison_not_valid_for_fd": true,
+      "offset": 0,
+      "sample": 1,
+      "covered_segments": 1,
+      "projected_all_tubes": false,
+      "violations": {
+        "px": 0.0,
+        "py": 0.0,
+        "psi_proxy": 0.0,
+        "v": 0.1606064461802501,
+        "a_fd": 1.642669858200183,
+        "delta_proxy": 0.0
+      },
+      "desired_speed": 3.0087621264058,
+      "actual_speed": 2.8374464041801333,
+      "speed_error": -0.1713157222256667,
+      "average_acceleration": -0.864517430564557,
+      "reference_instantaneous_acceleration": 0.8039745272934901,
+      "measured_yaw_residual": -0.004771852041203917,
+      "physical_authorization": false
+    }
+  ],
+  "frames": 27,
+  "status": "PROJECTED_ACTUATOR_NONCONFORMANCE",
+  "warmup": {
+    "scope": "LEGACY_CHOSEN_WAYPOINT_RECONSTRUCTION_NOT_EXACT_FRAME_BINDING",
+    "ticks": 26,
+    "final": {
+      "time_s": 223426.41702557355,
+      "dt_s": 0.10000000149011612,
+      "projected_x": 20.684583534084183,
+      "speed_mps": 2.9238981485248203,
+      "acceleration_fd_mps2": 0.8933050303261001,
+      "yaw_rad": -0.004438424272726027,
+      "lateral_m": -0.004716437170245669,
+      "lateral_speed_mps": -0.012610328699529135,
+      "resource_headroom_m": 0.8995267068520612,
+      "violations": {},
+      "eligible": true,
+      "acceleration_semantics": "BACKWARD_INTERVAL_AVERAGE_PROXY"
+    }
+  },
+  "warmup_readback": {
+    "scope": "MEASURED_READBACK_NOT_CAUSAL_OR_PHYSICAL_CERTIFICATE",
+    "samples": 26,
+    "readbacks": 0,
+    "neutral_ticks": 0,
+    "max_speed_mps": 2.9239253416147237,
+    "max_throttle": null,
+    "final": {
+      "frame": 26312373,
+      "speed_mps": 2.9239253416147237,
+      "gear": null,
+      "throttle": null,
+      "brake": null
+    },
+    "status": "READBACK_UNAVAILABLE",
+    "physical_authorization": false
+  },
+  "drive_init_status": null,
+  "plans": 1,
+  "actuator_samples": 1,
+  "conformance_evaluated": true,
+  "physical_authorization": false
+}

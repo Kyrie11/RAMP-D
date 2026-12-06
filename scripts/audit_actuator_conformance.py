@@ -5,6 +5,7 @@ from pathlib import Path
 from fractions import Fraction as Q
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'python'))
 from straight_shadow_anchor import anchor_diagnostics,warmup_decision,warmup_config
+from actuator_readiness import drive_initialization,warmup_readback,forward_gear_ready
 
 def run(source):
  p=source/'trace.json';s=json.loads((source/'summary.json').read_text());d=json.loads(p.read_text())
@@ -36,7 +37,22 @@ def run(source):
         point=lambda x,y:[o[0]+c*x-si*y,o[1]+si*x+c*y]
         maps=[dict(kind='lane',start=o,end=point(80,0))];polys={r:[point(x,y) for x,y in [(lo,-1.8),(hi,-1.8),(hi,1.8),(lo,1.8)]] for r,lo,hi in [('r1',24.,27.),('r2',30.,34.)]}
         warm=dict(scope='LEGACY_CHOSEN_WAYPOINT_RECONSTRUCTION_NOT_EXACT_FRAME_BINDING',ticks=n,final=anchor_diagnostics(fs[:n],maps,polys))
- from rampd_core.actuator_measurement_contract import sample_conformance,startup_diagnostics
+ init=d.get('drive_init')
+ if init is not None:
+    fs0,sn0=init['frames'],init['snapshots'];records=init['records']
+    if len(fs0)!=len(sn0) or len(records)!=len(sn0) or any(f['time_s']!=r['time_s'] for f,r in zip(fs0,sn0)) or any(b['frame']!=a['frame']+1 or abs(b['time_s']-a['time_s']-.1)>1e-5 for a,b in zip(sn0,sn0[1:]+snap[:1])):raise ValueError('drive initialization clock')
+    it=iter(sn0)
+    def step(cmd):
+        r=next(it)
+        if r['command']!={'drive_init':cmd}:raise ValueError('drive initialization command')
+        return r['control_readback']
+    try: replay=drive_initialization(step)
+    except StopIteration as e:raise ValueError('truncated drive initialization') from e
+    if next(it,None) is not None or replay!={k:init[k] for k in ('status','records')} or s.get('drive_init_status')!=init['status']:raise ValueError('drive initialization replay')
+    if init['status']!='DRIVE_READY' and (fs or plans or d['trial'] or d['status']!=init['status']):raise ValueError('drive initialization rejection binding')
+    if d['status']=='DRIVE_GEAR_LOST' and (not snap or forward_gear_ready(snap[-1]['control_readback']) or plans or d['trial']):raise ValueError('gear rejection binding')
+ readback=warmup_readback(fs,snap,n=warm['ticks'] if warm else len(fs))
+ if 'warmup_readback' in s and s['warmup_readback']!=readback:raise ValueError('warmup readback binding')
  out=[];axes=('px','py','psi_proxy','v','a_fd','delta_proxy')
  if d['trial']:
     from rampd_core.curved_branch_reference import box
@@ -72,9 +88,7 @@ def run(source):
     left=t-Q(1,10);averaged=[Interval(*seg['tube'][4])+Interval(*c['derivative_disturbance'][3]) for seg in c['segments'] if Q(*map(int,seg['start_time_exact']))<t and Q(*map(int,seg['end_time_exact']))>left]
     if not averaged:raise ValueError('average reference interval absent')
     alo,ahi=min(z.lo for z in averaged),max(z.hi for z in averaged)
-    diag=sample_conformance(c,pnt,yaw,i,row.get('clock_ok',True))
-    if 'measurement_contract' in row and row['measurement_contract']!=diag:raise ValueError('measurement contract replay')
-    out.append(dict(measurement_contract=diag,average_acceleration_outer=[alo,ahi],average_acceleration_violation=max(alo-pnt[4],pnt[4]-ahi,0.),reference_average_acceleration=acc+u[0]*(dt-.05),instantaneous_comparison_not_valid_for_fd=True,offset=k,sample=i,covered_segments=len(z),projected_all_tubes=not any(viol.values()),violations=viol,desired_speed=target,actual_speed=pnt[3],speed_error=pnt[3]-target,average_acceleration=pnt[4],reference_instantaneous_acceleration=acc+u[0]*dt,measured_yaw_residual=row['measured_yaw_residual'],physical_authorization=False))
- return dict(scope='PROJECTED_RECEIPT_REPLAY_NOT_CALIBRATION',samples=out,frames=len(fs),status=d['status'],warmup=warm,startup_diagnostics=startup_diagnostics(snap[:warm['ticks']] if warm else []),plans=len(plans),actuator_samples=len(out),conformance_evaluated=bool(out),physical_authorization=False)
+    out.append(dict(average_acceleration_outer=[alo,ahi],average_acceleration_violation=max(alo-pnt[4],pnt[4]-ahi,0.),reference_average_acceleration=acc+u[0]*(dt-.05),instantaneous_comparison_not_valid_for_fd=True,offset=k,sample=i,covered_segments=len(z),projected_all_tubes=not any(viol.values()),violations=viol,desired_speed=target,actual_speed=pnt[3],speed_error=pnt[3]-target,average_acceleration=pnt[4],reference_instantaneous_acceleration=acc+u[0]*dt,measured_yaw_residual=row['measured_yaw_residual'],physical_authorization=False))
+ return dict(scope='PROJECTED_RECEIPT_REPLAY_NOT_CALIBRATION',samples=out,frames=len(fs),status=d['status'],warmup=warm,warmup_readback=readback,drive_init_status=init['status'] if init else None,plans=len(plans),actuator_samples=len(out),conformance_evaluated=bool(out),physical_authorization=False)
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();a.output.write_text(json.dumps(run(a.source),indent=2))

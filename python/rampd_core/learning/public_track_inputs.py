@@ -123,6 +123,7 @@ def build_estimated_anchor_inputs(frames,ego_id,map_segments,registry_tracks,*,c
     if not frames or abs(frames[-1]['time_s']-t)>1e-6:raise ValueError('anchor cutoff')
     f=deepcopy(frames);now={a['id']:a for a in f[-1]['actors']};est={};seen=set();unavailable=[]
     for r in registry_tracks:
+        if 'snapshot_cutoff_s' in r and abs(r['snapshot_cutoff_s']-t)>1e-6:raise ValueError('registry snapshot cutoff mismatch')
         i=r['id'];a=r['actor'];ts,tr=r['source_time_s'],r['received_time_s'];age=t-ts
         if i in seen or a['id']!=i or not all(math.isfinite(v) for v in (ts,tr,t)) or not ts<=tr<=t:raise ValueError('registry anchor provenance')
         seen.add(i)

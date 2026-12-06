@@ -49,9 +49,7 @@ def obstacle_box(world,a,b,*,inner=False):
     if a<0 or b<a or inner and a!=b:raise ValueError('obstacle clock')
     if vel is None:return tuple(tuple(x) for x in r)
     if len(vel)!=2 or any(len(v)!=2 or not all(math.isfinite(x) for x in v) or v[0]>v[1] for v in vel):raise ValueError('declared obstacle velocity')
-    ref=Q(world.get("obstacle_reference_time_s",0))
-    if ref<0:raise ValueError("obstacle reference clock")
-    clock=_time_interval(a-ref,b-ref);out=[]
+    clock=_time_interval(a,b);out=[]
     for (lo,hi),v in zip(r,vel):
         d=Interval(*v)*clock;l=Interval.point(lo)+d;h=Interval.point(hi)+d
         bounds=(l.hi,h.lo) if inner else (l.lo,h.hi)
