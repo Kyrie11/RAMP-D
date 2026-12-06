@@ -1,0 +1,101 @@
+{
+  "scope": "DERIVED_BYTE_AND_SEMANTIC_AUDIT_NOT_RAW_REPLAY",
+  "counts": {
+    "geometry_signal:training": {
+      "rows": 500,
+      "resource_scenes": 392,
+      "birth_scenes": 483,
+      "known": 402486,
+      "occupied": 12316,
+      "unknown": 59476,
+      "reentry_negative": 11211,
+      "signal_negative": 1985,
+      "reentry_ambiguous": 3686,
+      "signal_ambiguous": 285,
+      "signal_positive": 299,
+      "reentry_positive": 5
+    },
+    "geometry_signal:validation": {
+      "rows": 300,
+      "resource_scenes": 223,
+      "birth_scenes": 284,
+      "known": 230908,
+      "occupied": 7341,
+      "unknown": 30949,
+      "reentry_negative": 6460,
+      "reentry_ambiguous": 1986,
+      "signal_negative": 1153,
+      "signal_positive": 126,
+      "signal_ambiguous": 194,
+      "reentry_positive": 1
+    },
+    "raw_queue_context:training": {
+      "rows": 10051,
+      "negative": 6738,
+      "informative": 9970,
+      "ambiguous": 2950,
+      "positive": 363
+    },
+    "raw_queue_context:validation": {
+      "rows": 6085,
+      "ambiguous": 1691,
+      "informative": 6035,
+      "negative": 4250,
+      "positive": 144
+    },
+    "raw_speed_drop:training": {
+      "rows": 4610,
+      "known": 3488,
+      "positive": 1272,
+      "unknown": 1122
+    },
+    "raw_speed_drop:validation": {
+      "rows": 2615,
+      "known": 2007,
+      "positive": 724,
+      "unknown": 608
+    }
+  },
+  "scenes": 800,
+  "resource_scenes": 615,
+  "birth_scenes": 767,
+  "models": {
+    "raw_queue_context": {
+      "train": 7101,
+      "validation": 4394,
+      "train_positive": 363,
+      "validation_positive": 144,
+      "constant": {
+        "ap": 0.032771961766044605,
+        "brier": 0.03203459467194836,
+        "nll": 0.14820316263549468
+      },
+      "logistic": {
+        "ap": 0.15359144449745654,
+        "brier": 0.03037292961397499,
+        "nll": 0.12311584119795993
+      },
+      "scope": "OFFLINE_PROXY_ONLY_NOT_ONLINE_MODEL_SELECTION"
+    },
+    "raw_speed_drop": {
+      "train": 3488,
+      "validation": 2007,
+      "train_positive": 1272,
+      "validation_positive": 724,
+      "constant": {
+        "ap": 0.36073741903338313,
+        "brier": 0.23062146880749462,
+        "nll": 0.653874877705884
+      },
+      "logistic": {
+        "ap": 0.38816578497635423,
+        "brier": 0.23055676373828474,
+        "nll": 0.6537351848383922
+      },
+      "scope": "OFFLINE_PROXY_ONLY_NOT_ONLINE_MODEL_SELECTION"
+    }
+  },
+  "source_summary_sha256": "0680283174d6094e7355ab5aa740c23df1bc59a59f31fff84224442546e0192a",
+  "training_allowed": false,
+  "formal_sc": false
+}

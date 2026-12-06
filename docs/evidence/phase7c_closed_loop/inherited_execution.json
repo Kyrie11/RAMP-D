@@ -1,0 +1,899 @@
+{
+  "scope": "DECLARED_NUMERIC_UNCHANGED_TASK_ONLY_NOT_REALTIME_OR_CARLA",
+  "rows": [
+    {
+      "world": "0",
+      "prefer_inherited": false,
+      "trace": [
+        {
+          "offset": 0,
+          "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "new_certificate": true,
+          "checks": 24,
+          "integrations": 25,
+          "manager_seconds": 4.574204237999993,
+          "endpoint": [
+            1.8333333333333042,
+            0.0,
+            0.0,
+            1.5,
+            -1.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 1,
+          "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "new_certificate": true,
+          "checks": 24,
+          "integrations": 22,
+          "manager_seconds": 6.530717586000037,
+          "endpoint": [
+            2.9999999999998455,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 2,
+          "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "new_certificate": true,
+          "checks": 8,
+          "integrations": 10,
+          "manager_seconds": 1.3471107470001016,
+          "endpoint": [
+            3.9999999999998455,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 3,
+          "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "new_certificate": true,
+          "checks": 4,
+          "integrations": 9,
+          "manager_seconds": 0.4514744430000519,
+          "endpoint": [
+            5.166666666666815,
+            0.0,
+            0.0,
+            1.5,
+            1.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 4,
+          "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "new_certificate": true,
+          "checks": 4,
+          "integrations": 6,
+          "manager_seconds": 0.3791189089999989,
+          "endpoint": [
+            6.9999999999998455,
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 5,
+          "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "new_certificate": true,
+          "checks": 2,
+          "integrations": 1,
+          "manager_seconds": 0.06980404599994472,
+          "endpoint": [
+            8.999999999999845,
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0
+          ],
+          "task_completed": true
+        }
+      ],
+      "completed": true
+    },
+    {
+      "world": "0",
+      "prefer_inherited": true,
+      "trace": [
+        {
+          "offset": 0,
+          "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "new_certificate": true,
+          "checks": 24,
+          "integrations": 25,
+          "manager_seconds": 6.807915385000001,
+          "endpoint": [
+            1.8333333333333042,
+            0.0,
+            0.0,
+            1.5,
+            -1.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 1,
+          "status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "new_certificate": false,
+          "checks": 0,
+          "integrations": 0,
+          "manager_seconds": 0.13195484200002738,
+          "endpoint": [
+            2.9999999999998455,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 2,
+          "status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "new_certificate": false,
+          "checks": 0,
+          "integrations": 0,
+          "manager_seconds": 0.029447110999967663,
+          "endpoint": [
+            3.9999999999998455,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 3,
+          "status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "new_certificate": false,
+          "checks": 0,
+          "integrations": 0,
+          "manager_seconds": 0.019020376999947075,
+          "endpoint": [
+            5.166666666666815,
+            0.0,
+            0.0,
+            1.5,
+            1.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 4,
+          "status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "new_certificate": false,
+          "checks": 0,
+          "integrations": 0,
+          "manager_seconds": 0.013887046000036207,
+          "endpoint": [
+            6.9999999999998455,
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 5,
+          "status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "new_certificate": false,
+          "checks": 0,
+          "integrations": 0,
+          "manager_seconds": 0.010601397999948858,
+          "endpoint": [
+            8.999999999999845,
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0
+          ],
+          "task_completed": true
+        }
+      ],
+      "completed": true
+    },
+    {
+      "world": "1",
+      "prefer_inherited": false,
+      "trace": [
+        {
+          "offset": 0,
+          "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "new_certificate": true,
+          "checks": 24,
+          "integrations": 25,
+          "manager_seconds": 4.8240813819999175,
+          "endpoint": [
+            1.8333333333333042,
+            0.0,
+            0.0,
+            1.5,
+            -1.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 1,
+          "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "new_certificate": true,
+          "checks": 24,
+          "integrations": 22,
+          "manager_seconds": 3.797503061000043,
+          "endpoint": [
+            2.9999999999998455,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 2,
+          "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "new_certificate": true,
+          "checks": 8,
+          "integrations": 10,
+          "manager_seconds": 0.8565165219999926,
+          "endpoint": [
+            3.9999999999998455,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 3,
+          "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "new_certificate": true,
+          "checks": 4,
+          "integrations": 9,
+          "manager_seconds": 0.461236117999988,
+          "endpoint": [
+            5.166666666666815,
+            0.0,
+            0.0,
+            1.5,
+            1.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 4,
+          "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "new_certificate": true,
+          "checks": 4,
+          "integrations": 6,
+          "manager_seconds": 0.29375520999997207,
+          "endpoint": [
+            6.9999999999998455,
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 5,
+          "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "new_certificate": true,
+          "checks": 2,
+          "integrations": 1,
+          "manager_seconds": 0.06400452399998358,
+          "endpoint": [
+            8.999999999999845,
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0
+          ],
+          "task_completed": true
+        }
+      ],
+      "completed": true
+    },
+    {
+      "world": "1",
+      "prefer_inherited": true,
+      "trace": [
+        {
+          "offset": 0,
+          "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "new_certificate": true,
+          "checks": 24,
+          "integrations": 25,
+          "manager_seconds": 4.293291051000097,
+          "endpoint": [
+            1.8333333333333042,
+            0.0,
+            0.0,
+            1.5,
+            -1.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 1,
+          "status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "new_certificate": false,
+          "checks": 0,
+          "integrations": 0,
+          "manager_seconds": 0.23857365200001368,
+          "endpoint": [
+            2.9999999999998455,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 2,
+          "status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "new_certificate": false,
+          "checks": 0,
+          "integrations": 0,
+          "manager_seconds": 0.026338698000017757,
+          "endpoint": [
+            3.9999999999998455,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 3,
+          "status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "new_certificate": false,
+          "checks": 0,
+          "integrations": 0,
+          "manager_seconds": 0.017597159000047213,
+          "endpoint": [
+            5.166666666666815,
+            0.0,
+            0.0,
+            1.5,
+            1.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 4,
+          "status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "new_certificate": false,
+          "checks": 0,
+          "integrations": 0,
+          "manager_seconds": 0.014639713999940795,
+          "endpoint": [
+            6.9999999999998455,
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 5,
+          "status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "new_certificate": false,
+          "checks": 0,
+          "integrations": 0,
+          "manager_seconds": 0.018208586000014293,
+          "endpoint": [
+            8.999999999999845,
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0
+          ],
+          "task_completed": true
+        }
+      ],
+      "completed": true
+    },
+    {
+      "world": "2",
+      "prefer_inherited": false,
+      "trace": [
+        {
+          "offset": 0,
+          "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "new_certificate": true,
+          "checks": 24,
+          "integrations": 25,
+          "manager_seconds": 4.238026807999972,
+          "endpoint": [
+            1.8333333333333042,
+            0.0,
+            0.0,
+            1.5,
+            -1.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 1,
+          "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "new_certificate": true,
+          "checks": 24,
+          "integrations": 22,
+          "manager_seconds": 5.373748169999999,
+          "endpoint": [
+            2.9999999999998455,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 2,
+          "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "new_certificate": true,
+          "checks": 10,
+          "integrations": 14,
+          "manager_seconds": 3.0108408080000117,
+          "endpoint": [
+            4.166666666666413,
+            0.0,
+            0.0,
+            1.5,
+            1.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 3,
+          "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "new_certificate": true,
+          "checks": 5,
+          "integrations": 12,
+          "manager_seconds": 1.6267940049999652,
+          "endpoint": [
+            5.999999999999443,
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 4,
+          "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "new_certificate": true,
+          "checks": 2,
+          "integrations": 2,
+          "manager_seconds": 0.3011285019999832,
+          "endpoint": [
+            7.999999999999443,
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 5,
+          "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "new_certificate": true,
+          "checks": 2,
+          "integrations": 1,
+          "manager_seconds": 0.06939364200002274,
+          "endpoint": [
+            9.999999999999442,
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0
+          ],
+          "task_completed": true
+        }
+      ],
+      "completed": true
+    },
+    {
+      "world": "2",
+      "prefer_inherited": true,
+      "trace": [
+        {
+          "offset": 0,
+          "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "new_certificate": true,
+          "checks": 24,
+          "integrations": 25,
+          "manager_seconds": 3.281689977000042,
+          "endpoint": [
+            1.8333333333333042,
+            0.0,
+            0.0,
+            1.5,
+            -1.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 1,
+          "status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "new_certificate": false,
+          "checks": 0,
+          "integrations": 0,
+          "manager_seconds": 0.06486780900002032,
+          "endpoint": [
+            2.9999999999998455,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 2,
+          "status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "new_certificate": false,
+          "checks": 0,
+          "integrations": 0,
+          "manager_seconds": 0.02479993600002217,
+          "endpoint": [
+            4.166666666666413,
+            0.0,
+            0.0,
+            1.5,
+            1.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 3,
+          "status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "new_certificate": false,
+          "checks": 0,
+          "integrations": 0,
+          "manager_seconds": 0.020755387999997765,
+          "endpoint": [
+            5.999999999999443,
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 4,
+          "status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "new_certificate": false,
+          "checks": 0,
+          "integrations": 0,
+          "manager_seconds": 0.012472421999973449,
+          "endpoint": [
+            7.999999999999443,
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 5,
+          "status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "new_certificate": false,
+          "checks": 0,
+          "integrations": 0,
+          "manager_seconds": 0.008771726999952989,
+          "endpoint": [
+            9.999999999999442,
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0
+          ],
+          "task_completed": true
+        }
+      ],
+      "completed": true
+    },
+    {
+      "world": "3",
+      "prefer_inherited": false,
+      "trace": [
+        {
+          "offset": 0,
+          "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "new_certificate": true,
+          "checks": 24,
+          "integrations": 25,
+          "manager_seconds": 5.421692201000042,
+          "endpoint": [
+            1.8333333333333042,
+            0.0,
+            0.0,
+            1.5,
+            -1.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 1,
+          "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "new_certificate": true,
+          "checks": 24,
+          "integrations": 22,
+          "manager_seconds": 3.966911677999974,
+          "endpoint": [
+            2.9999999999998455,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 2,
+          "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "new_certificate": true,
+          "checks": 10,
+          "integrations": 14,
+          "manager_seconds": 1.6093262059999915,
+          "endpoint": [
+            4.166666666666413,
+            0.0,
+            0.0,
+            1.5,
+            1.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 3,
+          "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "new_certificate": true,
+          "checks": 5,
+          "integrations": 12,
+          "manager_seconds": 0.666554470000051,
+          "endpoint": [
+            5.999999999999443,
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 4,
+          "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "new_certificate": true,
+          "checks": 2,
+          "integrations": 2,
+          "manager_seconds": 0.16865478900001563,
+          "endpoint": [
+            7.999999999999443,
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 5,
+          "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "new_certificate": true,
+          "checks": 2,
+          "integrations": 1,
+          "manager_seconds": 0.07888071900003979,
+          "endpoint": [
+            9.999999999999442,
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0
+          ],
+          "task_completed": true
+        }
+      ],
+      "completed": true
+    },
+    {
+      "world": "3",
+      "prefer_inherited": true,
+      "trace": [
+        {
+          "offset": 0,
+          "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "new_certificate": true,
+          "checks": 24,
+          "integrations": 25,
+          "manager_seconds": 4.336972968000055,
+          "endpoint": [
+            1.8333333333333042,
+            0.0,
+            0.0,
+            1.5,
+            -1.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 1,
+          "status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "new_certificate": false,
+          "checks": 0,
+          "integrations": 0,
+          "manager_seconds": 0.14830695700004526,
+          "endpoint": [
+            2.9999999999998455,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 2,
+          "status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "new_certificate": false,
+          "checks": 0,
+          "integrations": 0,
+          "manager_seconds": 0.13147162299992488,
+          "endpoint": [
+            4.166666666666413,
+            0.0,
+            0.0,
+            1.5,
+            1.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 3,
+          "status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "new_certificate": false,
+          "checks": 0,
+          "integrations": 0,
+          "manager_seconds": 0.583506089000025,
+          "endpoint": [
+            5.999999999999443,
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 4,
+          "status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "new_certificate": false,
+          "checks": 0,
+          "integrations": 0,
+          "manager_seconds": 0.022073199000033128,
+          "endpoint": [
+            7.999999999999443,
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0
+          ],
+          "task_completed": false
+        },
+        {
+          "offset": 5,
+          "status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "new_certificate": false,
+          "checks": 0,
+          "integrations": 0,
+          "manager_seconds": 0.008653856000023552,
+          "endpoint": [
+            9.999999999999442,
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0
+          ],
+          "task_completed": true
+        }
+      ],
+      "completed": true
+    }
+  ],
+  "summary": {
+    "eager": {
+      "completed": 4,
+      "cycles": 24,
+      "tail_checks": 170,
+      "tail_integrations": 198,
+      "tail_manager_seconds": 31.123474155000167,
+      "max_tail_manager_seconds": 6.530717586000037,
+      "inherited": 0
+    },
+    "reuse": {
+      "completed": 4,
+      "cycles": 24,
+      "tail_checks": 0,
+      "tail_integrations": 0,
+      "tail_manager_seconds": 1.5459475889999794,
+      "max_tail_manager_seconds": 0.583506089000025,
+      "inherited": 20
+    }
+  },
+  "formal_sc": false,
+  "physical_authorization": false
+}

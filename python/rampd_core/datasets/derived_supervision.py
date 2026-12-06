@@ -37,6 +37,7 @@ def factual_motion_rows(row):
 
 def raw_geometry_labels(record,horizon=30,radius=60):
     from shapely.geometry import Polygon,Point
+    from shapely.prepared import prep
     if type(horizon) is not int or horizon<1 or not math.isfinite(radius) or radius<=0:raise ValueError('geometry query')
     scene=record['scene'];m=scene['manifest'];mc=scene['map_context'];k=m['current_time_index'];times=m['timestamps'];H=min(horizon,len(times)-k-1)
     if any(not math.isfinite(t) for t in times) or any(b<=a for a,b in zip(times,times[1:])):raise ValueError('sample clock')
@@ -55,13 +56,17 @@ def raw_geometry_labels(record,horizon=30,radius=60):
     resource=min(choices,key=lambda q:q[:2]) if choices else None;rows=[]
     if resource:
         _,rid,poly=resource
+        prepared=prep(poly); xmin,ymin,xmax,ymax=poly.bounds
         for t in scene['tracks']:
             if not t['states'][k]['valid']:continue
             values=[]
             for s in t['states'][k:k+H+1]:
                 if not s['valid'] or any(s.get(z) is None or not math.isfinite(s[z]) for z in ('x','y','heading','length','width')) or s['length']<=0 or s['width']<=0:values.append(None);continue
                 c,si=math.cos(s['heading']),math.sin(s['heading']);L,W=s['length']/2,s['width']/2
-                box=Polygon([(s['x']+c*x-si*y,s['y']+si*x+c*y) for x,y in ((-L,-W),(L,-W),(L,W),(-L,W))]);values.append(bool(poly.intersects(box)))
+                vertices=[(s['x']+c*x-si*y,s['y']+si*x+c*y) for x,y in ((-L,-W),(L,-W),(L,W),(-L,W))]
+                xs,ys=zip(*vertices)
+                if max(xs)<xmin or min(xs)>xmax or max(ys)<ymin or min(ys)>ymax:values.append(False);continue
+                values.append(bool(prepared.intersects(Polygon(vertices))))
             rows.append(dict(actor_id=str(t['track_id']),sampled_contact=values))
     # Recorded signal transitions are event proxies, not Ego observations.
     signals={};lane_ids={str(v['feature_id']) for v in mc['primitives'] if v['kind']=='lane'}

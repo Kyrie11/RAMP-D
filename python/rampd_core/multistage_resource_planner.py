@@ -77,7 +77,7 @@ def verify_candidate(task,initial,path,certs,w,offset=0,*,terminal=True,replay=N
     # Disjoint terminal coordinate is an actual task failure witness only with
     # valid dynamics; unproven physical slab never becomes collision FAIL.
     status='PASS' if not bad and (accepted or not terminal) else 'FAIL' if terminal and not bad and any(x['disjoint'] for x in axes) else 'UNKNOWN'
-    return dict(status=status,physical_prefix_certified=not bad,terminal_accepted=accepted,terminal_axes=axes,endpoint=prev,failed_slabs=bad,margin=minmargin,margin_scope='LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES',margin_components=dict(road_lower_m=min(r['road_lower'] for r in rows),collision_axis_lower_m=min(r['collision_lower'] for r in rows),friction_slack_lower=min(1-r['friction_upper'] for r in rows)),possible_resource_intervals=possible_intervals(rows),rows=rows,scope='DECLARED_RECTANGULAR_RESOURCE_TUBE_NOT_GENERAL_SC')
+    return dict(status=status,physical_prefix_certified=not bad,terminal_accepted=accepted,terminal_axes=axes,endpoint=prev,failed_slabs=bad,margin=minmargin,margin_scope='LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES',margin_components=dict(road_lower_m=min(r['road_lower'] for r in rows),collision_axis_lower_m=min(r['collision_lower'] for r in rows) if z['obstacles'] else None,friction_slack_lower=min(1-r['friction_upper'] for r in rows)),possible_resource_intervals=possible_intervals(rows,expected_start=offset,expected_end=offset+len(path),expected_resources=[r[0] for r in spec]),rows=rows,scope='DECLARED_RECTANGULAR_RESOURCE_TUBE_NOT_GENERAL_SC')
 
 
 def synthesize(task,support,paths,offset=0,epsilon=.01):
@@ -208,10 +208,12 @@ def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=
     if chosen and room(len(support)):
         check_public(task,support,chosen['paths'],offset);policy={}
         for w,p in chosen['paths'].items():
+            if not room(1):break
             cert=cache[p];r=verify_candidate(task,initial,p,cert,w,offset);checks+=1
             if r['status']!='PASS':raise ValueError('fresh replay mismatch')
             policy[w]=dict(path=p,certificates=cert)
-        result.update(status='CERTIFIED_DECLARED_TASK_SUFFIX',policy=policy,completion_certified=True,selection=chosen)
+        if len(policy)==len(support) and not expired():
+            result.update(status='CERTIFIED_DECLARED_TASK_SUFFIX',policy=policy,completion_certified=True,selection=chosen)
     elif allow_safety_only:
         # Only a freshly checked common finite prefix; no implicit relaxation of
         # terminal task, no claim of a recoverable state after this segment.
@@ -221,6 +223,7 @@ def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=
             if cert is None or not room(len(support)):continue
             ok=True
             for w in support:
+                if not room(1):ok=False;break
                 r=verify_candidate(task,initial,(u,),cert,w,offset,terminal=False);checks+=1;ok=ok and r['physical_prefix_certified']
             if ok:
                 result.update(status='CERTIFIED_SAFETY_ONLY_1S',safety_control=u,safety_certificate=cert[0],safety_horizon_s=1,completion_certified=False);break
@@ -250,15 +253,20 @@ class ResourceExecution:
         expected=tuple(w for w,z in self.task['worlds'].items() if z['observations'][:self.offset]==self.history)
         if expected!=self.support:raise ValueError('public support/history mismatch')
     def plan(self,paths,**kwargs):
-        self._check()
+        plan_start=time.perf_counter();self._check()
         if self._pending is not None or self.offset>=self.task['horizon']:raise ValueError('execution not ready')
-        allow=kwargs.pop('allow_safety_only',False);old=self._prior
+        allow=kwargs.pop('allow_safety_only',False);prefer=kwargs.pop('prefer_inherited',False);old=self._prior
+        if type(prefer) is not bool:raise ValueError('inheritance preference')
         if old is not None:
             if old['offset']!=self.offset or old['context']!=self.identity or old['initial']!=self.initial or old['digest']!=digest(old['policy']) or set(old['policy'])!=set(self.support):raise ValueError('invalid inherited suffix')
             paths=list(paths)+[p['path'] for p in old['policy'].values()]
-        r=search(self.task,self.initial,self.support,self.offset,paths,allow_safety_only=allow and old is None,**kwargs)
+        if prefer and old is not None:
+            r=dict(status='INHERITED_DECLARED_TASK_SUFFIX',policy=deepcopy(old['policy']),completion_certified=True,checks=0,integrations=0,records=[],elapsed_s=0.,formal_sc=False,online_allowed=False,soft_budget_overrun=False,new_certificate=False,inheritance_only=True)
+        else:
+            r=search(self.task,self.initial,self.support,self.offset,paths,allow_safety_only=allow and old is None,**kwargs)
+            r['new_certificate']=r['completion_certified']
         if r['policy'] is None and old is not None:
-            r.update(status='INHERITED_DECLARED_TASK_SUFFIX',policy=deepcopy(old['policy']),completion_certified=True)
+            r.update(status='INHERITED_DECLARED_TASK_SUFFIX',policy=deepcopy(old['policy']),completion_certified=True,new_certificate=False)
         if r['policy'] is not None:
             p=r['policy'];check_public(self.task,self.support,{w:x['path'] for w,x in p.items()},self.offset)
             first=next(iter(p.values()));c=first['certificates'][0];u=first['path'][0]
@@ -267,6 +275,7 @@ class ResourceExecution:
         elif r['status']=='CERTIFIED_SAFETY_ONLY_1S':
             self._pending=dict(policy=None,certificate=deepcopy(r['safety_certificate']),control=tuple(r['safety_control']),completion=False)
         if self._pending:r.update(control=self._pending['control'],certificate=deepcopy(self._pending['certificate']))
+        r['execution_manager_elapsed_s']=time.perf_counter()-plan_start
         return r
     def observe(self,offset,point,observation):
         try:

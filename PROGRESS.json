@@ -1020,6 +1020,22 @@
     "status": "STATE_CYCLE_AND_CONDITIONAL_RESOURCE_REPLAY_NOT_CARLA_PHYSICAL_AUTHORIZATION",
     "targeted_local_pass": 44
   },
+  "phase7c_closed_loop": {
+    "carla_physical_authorization": false,
+    "full_joint_training_allowed": false,
+    "inherited_numeric_worlds_completed": 4,
+    "learning_deselected": 15,
+    "local_learning_pass": 317,
+    "local_targeted_pass": 52,
+    "native_library_reused": true,
+    "native_recompiled": false,
+    "new_tests": 13,
+    "paper_changed": false,
+    "raw_label_semantic_audit_scenes": 800,
+    "raw_replayed_locally": false,
+    "real_time_certified": false,
+    "scope": "DECLARED_NUMERIC_INTEGRATION_AND_DERIVED_DIAGNOSTICS_NOT_PHYSICAL_SC"
+  },
   "phase7c_continuous_integration": {
     "finite_training_rows": 222,
     "formal_sc": false,

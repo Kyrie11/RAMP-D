@@ -1,0 +1,580 @@
+{
+  "scope": "FINITE_CERTIFIED_TABLE_PUBLIC_ROOT_ACTION_IMPACT_NOT_PRUNING",
+  "families": 6,
+  "omission_creates_discoverable_policy": 0,
+  "omission_expands_root_actions": 0,
+  "branch_group_omissions": 10,
+  "branch_group_creates_policy": 1,
+  "branch_group_expands_root_actions": 3,
+  "rows": [
+    {
+      "family": 0,
+      "full_root_actions": [],
+      "roles": [
+        {
+          "world": "0",
+          "omission_creates_discoverable_policy": false,
+          "extra_root_actions": [],
+          "full_root_actions": [],
+          "reduced_root_actions": [],
+          "full_prefix_cost": null,
+          "reduced_prefix_cost": null,
+          "scope": "OFFLINE_FINITE_TABLE_OMISSION_NOT_FORMAL_VIABILITY"
+        },
+        {
+          "world": "1",
+          "omission_creates_discoverable_policy": false,
+          "extra_root_actions": [],
+          "full_root_actions": [],
+          "reduced_root_actions": [],
+          "full_prefix_cost": null,
+          "reduced_prefix_cost": null,
+          "scope": "OFFLINE_FINITE_TABLE_OMISSION_NOT_FORMAL_VIABILITY"
+        },
+        {
+          "world": "2",
+          "omission_creates_discoverable_policy": false,
+          "extra_root_actions": [],
+          "full_root_actions": [],
+          "reduced_root_actions": [],
+          "full_prefix_cost": null,
+          "reduced_prefix_cost": null,
+          "scope": "OFFLINE_FINITE_TABLE_OMISSION_NOT_FORMAL_VIABILITY"
+        },
+        {
+          "world": "3",
+          "omission_creates_discoverable_policy": false,
+          "extra_root_actions": [],
+          "full_root_actions": [],
+          "reduced_root_actions": [],
+          "full_prefix_cost": null,
+          "reduced_prefix_cost": null,
+          "scope": "OFFLINE_FINITE_TABLE_OMISSION_NOT_FORMAL_VIABILITY"
+        }
+      ],
+      "branch_group_roles": [
+        {
+          "omitted_worlds": [
+            "0",
+            "1"
+          ],
+          "omission_creates_discoverable_policy": true,
+          "extra_root_actions": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              -0.5,
+              0.0
+            ]
+          ]
+        },
+        {
+          "omitted_worlds": [
+            "2",
+            "3"
+          ],
+          "omission_creates_discoverable_policy": false,
+          "extra_root_actions": []
+        }
+      ]
+    },
+    {
+      "family": 1,
+      "full_root_actions": [
+        [
+          -1.0,
+          0.0
+        ]
+      ],
+      "roles": [
+        {
+          "world": "0",
+          "omission_creates_discoverable_policy": false,
+          "extra_root_actions": [],
+          "full_root_actions": [
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "reduced_root_actions": [
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "full_prefix_cost": 10.0,
+          "reduced_prefix_cost": 9.0,
+          "scope": "OFFLINE_FINITE_TABLE_OMISSION_NOT_FORMAL_VIABILITY"
+        },
+        {
+          "world": "1",
+          "omission_creates_discoverable_policy": false,
+          "extra_root_actions": [],
+          "full_root_actions": [
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "reduced_root_actions": [
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "full_prefix_cost": 10.0,
+          "reduced_prefix_cost": 9.0,
+          "scope": "OFFLINE_FINITE_TABLE_OMISSION_NOT_FORMAL_VIABILITY"
+        },
+        {
+          "world": "2",
+          "omission_creates_discoverable_policy": false,
+          "extra_root_actions": [],
+          "full_root_actions": [
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "reduced_root_actions": [
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "full_prefix_cost": 10.0,
+          "reduced_prefix_cost": 9.0,
+          "scope": "OFFLINE_FINITE_TABLE_OMISSION_NOT_FORMAL_VIABILITY"
+        },
+        {
+          "world": "3",
+          "omission_creates_discoverable_policy": false,
+          "extra_root_actions": [],
+          "full_root_actions": [
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "reduced_root_actions": [
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "full_prefix_cost": 10.0,
+          "reduced_prefix_cost": 9.0,
+          "scope": "OFFLINE_FINITE_TABLE_OMISSION_NOT_FORMAL_VIABILITY"
+        }
+      ],
+      "branch_group_roles": [
+        {
+          "omitted_worlds": [
+            "0",
+            "1"
+          ],
+          "omission_creates_discoverable_policy": false,
+          "extra_root_actions": [
+            [
+              -0.5,
+              0.0
+            ]
+          ]
+        },
+        {
+          "omitted_worlds": [
+            "2",
+            "3"
+          ],
+          "omission_creates_discoverable_policy": false,
+          "extra_root_actions": []
+        }
+      ]
+    },
+    {
+      "family": 2,
+      "full_root_actions": [],
+      "roles": [
+        {
+          "world": "0",
+          "omission_creates_discoverable_policy": false,
+          "extra_root_actions": [],
+          "full_root_actions": [],
+          "reduced_root_actions": [],
+          "full_prefix_cost": null,
+          "reduced_prefix_cost": null,
+          "scope": "OFFLINE_FINITE_TABLE_OMISSION_NOT_FORMAL_VIABILITY"
+        },
+        {
+          "world": "1",
+          "omission_creates_discoverable_policy": false,
+          "extra_root_actions": [],
+          "full_root_actions": [],
+          "reduced_root_actions": [],
+          "full_prefix_cost": null,
+          "reduced_prefix_cost": null,
+          "scope": "OFFLINE_FINITE_TABLE_OMISSION_NOT_FORMAL_VIABILITY"
+        },
+        {
+          "world": "2",
+          "omission_creates_discoverable_policy": false,
+          "extra_root_actions": [],
+          "full_root_actions": [],
+          "reduced_root_actions": [],
+          "full_prefix_cost": null,
+          "reduced_prefix_cost": null,
+          "scope": "OFFLINE_FINITE_TABLE_OMISSION_NOT_FORMAL_VIABILITY"
+        },
+        {
+          "world": "3",
+          "omission_creates_discoverable_policy": false,
+          "extra_root_actions": [],
+          "full_root_actions": [],
+          "reduced_root_actions": [],
+          "full_prefix_cost": null,
+          "reduced_prefix_cost": null,
+          "scope": "OFFLINE_FINITE_TABLE_OMISSION_NOT_FORMAL_VIABILITY"
+        }
+      ],
+      "branch_group_roles": [
+        {
+          "omitted_worlds": [
+            "0",
+            "1"
+          ],
+          "omission_creates_discoverable_policy": false,
+          "extra_root_actions": []
+        },
+        {
+          "omitted_worlds": [
+            "2",
+            "3"
+          ],
+          "omission_creates_discoverable_policy": false,
+          "extra_root_actions": []
+        }
+      ]
+    },
+    {
+      "family": 3,
+      "full_root_actions": [
+        [
+          -1.0,
+          0.0
+        ]
+      ],
+      "roles": [
+        {
+          "world": "0",
+          "omission_creates_discoverable_policy": false,
+          "extra_root_actions": [],
+          "full_root_actions": [
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "reduced_root_actions": [
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "full_prefix_cost": 10.0,
+          "reduced_prefix_cost": 9.0,
+          "scope": "OFFLINE_FINITE_TABLE_OMISSION_NOT_FORMAL_VIABILITY"
+        },
+        {
+          "world": "1",
+          "omission_creates_discoverable_policy": false,
+          "extra_root_actions": [],
+          "full_root_actions": [
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "reduced_root_actions": [
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "full_prefix_cost": 10.0,
+          "reduced_prefix_cost": 9.0,
+          "scope": "OFFLINE_FINITE_TABLE_OMISSION_NOT_FORMAL_VIABILITY"
+        },
+        {
+          "world": "2",
+          "omission_creates_discoverable_policy": false,
+          "extra_root_actions": [],
+          "full_root_actions": [
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "reduced_root_actions": [
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "full_prefix_cost": 10.0,
+          "reduced_prefix_cost": 9.0,
+          "scope": "OFFLINE_FINITE_TABLE_OMISSION_NOT_FORMAL_VIABILITY"
+        },
+        {
+          "world": "3",
+          "omission_creates_discoverable_policy": false,
+          "extra_root_actions": [],
+          "full_root_actions": [
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "reduced_root_actions": [
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "full_prefix_cost": 10.0,
+          "reduced_prefix_cost": 9.0,
+          "scope": "OFFLINE_FINITE_TABLE_OMISSION_NOT_FORMAL_VIABILITY"
+        }
+      ],
+      "branch_group_roles": []
+    },
+    {
+      "family": 4,
+      "full_root_actions": [
+        [
+          -1.0,
+          0.0
+        ]
+      ],
+      "roles": [
+        {
+          "world": "0",
+          "omission_creates_discoverable_policy": false,
+          "extra_root_actions": [],
+          "full_root_actions": [
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "reduced_root_actions": [
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "full_prefix_cost": 10.0,
+          "reduced_prefix_cost": 9.0,
+          "scope": "OFFLINE_FINITE_TABLE_OMISSION_NOT_FORMAL_VIABILITY"
+        },
+        {
+          "world": "1",
+          "omission_creates_discoverable_policy": false,
+          "extra_root_actions": [],
+          "full_root_actions": [
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "reduced_root_actions": [
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "full_prefix_cost": 10.0,
+          "reduced_prefix_cost": 9.0,
+          "scope": "OFFLINE_FINITE_TABLE_OMISSION_NOT_FORMAL_VIABILITY"
+        },
+        {
+          "world": "2",
+          "omission_creates_discoverable_policy": false,
+          "extra_root_actions": [],
+          "full_root_actions": [
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "reduced_root_actions": [
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "full_prefix_cost": 10.0,
+          "reduced_prefix_cost": 9.0,
+          "scope": "OFFLINE_FINITE_TABLE_OMISSION_NOT_FORMAL_VIABILITY"
+        },
+        {
+          "world": "3",
+          "omission_creates_discoverable_policy": false,
+          "extra_root_actions": [],
+          "full_root_actions": [
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "reduced_root_actions": [
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "full_prefix_cost": 10.0,
+          "reduced_prefix_cost": 9.0,
+          "scope": "OFFLINE_FINITE_TABLE_OMISSION_NOT_FORMAL_VIABILITY"
+        }
+      ],
+      "branch_group_roles": [
+        {
+          "omitted_worlds": [
+            "0",
+            "1"
+          ],
+          "omission_creates_discoverable_policy": false,
+          "extra_root_actions": [
+            [
+              -0.5,
+              0.0
+            ]
+          ]
+        },
+        {
+          "omitted_worlds": [
+            "2",
+            "3"
+          ],
+          "omission_creates_discoverable_policy": false,
+          "extra_root_actions": []
+        }
+      ]
+    },
+    {
+      "family": 5,
+      "full_root_actions": [
+        [
+          -1.0,
+          0.0
+        ]
+      ],
+      "roles": [
+        {
+          "world": "0",
+          "omission_creates_discoverable_policy": false,
+          "extra_root_actions": [],
+          "full_root_actions": [
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "reduced_root_actions": [
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "full_prefix_cost": 10.0,
+          "reduced_prefix_cost": 9.0,
+          "scope": "OFFLINE_FINITE_TABLE_OMISSION_NOT_FORMAL_VIABILITY"
+        },
+        {
+          "world": "1",
+          "omission_creates_discoverable_policy": false,
+          "extra_root_actions": [],
+          "full_root_actions": [
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "reduced_root_actions": [
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "full_prefix_cost": 10.0,
+          "reduced_prefix_cost": 9.0,
+          "scope": "OFFLINE_FINITE_TABLE_OMISSION_NOT_FORMAL_VIABILITY"
+        },
+        {
+          "world": "2",
+          "omission_creates_discoverable_policy": false,
+          "extra_root_actions": [],
+          "full_root_actions": [
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "reduced_root_actions": [
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "full_prefix_cost": 10.0,
+          "reduced_prefix_cost": 9.0,
+          "scope": "OFFLINE_FINITE_TABLE_OMISSION_NOT_FORMAL_VIABILITY"
+        },
+        {
+          "world": "3",
+          "omission_creates_discoverable_policy": false,
+          "extra_root_actions": [],
+          "full_root_actions": [
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "reduced_root_actions": [
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "full_prefix_cost": 10.0,
+          "reduced_prefix_cost": 9.0,
+          "scope": "OFFLINE_FINITE_TABLE_OMISSION_NOT_FORMAL_VIABILITY"
+        }
+      ],
+      "branch_group_roles": [
+        {
+          "omitted_worlds": [
+            "0",
+            "1"
+          ],
+          "omission_creates_discoverable_policy": false,
+          "extra_root_actions": []
+        },
+        {
+          "omitted_worlds": [
+            "2",
+            "3"
+          ],
+          "omission_creates_discoverable_policy": false,
+          "extra_root_actions": []
+        }
+      ]
+    }
+  ],
+  "source_sha256": "61df9a3dc1cb88193c4c682576d2b0d318a8f6f635351af8ac146684c6cc15a4",
+  "training_allowed": false,
+  "formal_sc": false
+}

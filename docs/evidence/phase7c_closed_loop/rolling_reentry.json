@@ -1,0 +1,33 @@
+{
+  "scope": "OFFLINE_HISTORY_CONDITIONED_REENTRY_NOT_MODEL_EVALUATION",
+  "rows": 48,
+  "horizons": {
+    "10": {
+      "at_risk_windows": 2877,
+      "negative_within_horizon": 2857,
+      "positive": 20
+    },
+    "30": {
+      "at_risk_windows": 2443,
+      "negative_within_horizon": 2391,
+      "positive": 52
+    },
+    "60": {
+      "at_risk_windows": 1783,
+      "negative_within_horizon": 1701,
+      "positive": 82
+    },
+    "90": {
+      "at_risk_windows": 1114,
+      "negative_within_horizon": 1026,
+      "positive": 88
+    },
+    "150": {
+      "at_risk_windows": 72,
+      "negative_within_horizon": 45,
+      "positive": 27
+    }
+  },
+  "training_allowed": false,
+  "formal_sc": false
+}

@@ -116,7 +116,7 @@ def _verify_path(initial,certs,controls,world,offset=Q(0),terminal=False,*,world
     qy=py+Interval.point(3.)*sin(psi)+Interval.point(corner_y)*cos(psi)
     inner=obstacle_box(w,t,t,inner=True);collision=inner is not None and all(Interval(*r).contains(x) for r,x in zip(inner,(qx,qy)))
     result=dict(ok=not bad and accepted,endpoint=prev,rows=rows,failed_slabs=len(bad),accepted=accepted,endpoint_collision_proved=collision,body_point_box=[[qx.lo,qx.hi],[qy.lo,qy.hi]])
-    if specs is not None:result['possible_resource_intervals']=possible_intervals(rows)
+    if specs is not None:result['possible_resource_intervals']=possible_intervals(rows,expected_start=offset,expected_end=t,expected_resources=[r[0] for r in specs])
     return result
 
 def solve(certs,receipt=Q(1),*,return_kernel=False,worlds_override=None):

@@ -22,6 +22,8 @@ def witness_roles(rows):
                 if any(z!=component_sets[0] for z in component_sets):raise ValueError('component roster mismatch')
                 for component in sorted(component_sets[0]):
                     vals={w:c['margin_components'][component] for w,c in good.items()}
+                    vals={w:v for w,v in vals.items() if v is not None}
+                    if not vals:continue
                     if any(type(v) not in (float,int) or not isfinite(v) or v<0 for v in vals.values()):raise ValueError('invalid certified margin component')
                     for fn,role in [(min,'worst'),(max,'best')]:
                         val=fn(vals.values());add(h,p,role+'_margin/'+component,[w for w,v in vals.items() if v==val])

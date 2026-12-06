@@ -44,19 +44,26 @@ def slab_resource_checks(specs,xy,obstacle,a,b):
     return out
 
 
-def possible_intervals(rows):
+def possible_intervals(rows, *, expected_start=None, expected_end=None, expected_resources=None):
     """Union of conservative possible-occupancy slabs, not exact entry/exit."""
+    rows=sorted(rows,key=lambda r:Q(r['start']))
+    if not rows:raise ValueError('empty swept slab evidence')
+    if expected_start is not None and Q(rows[0]['start'])!=Q(expected_start):raise ValueError('missing initial slab')
+    if expected_end is not None and Q(rows[-1]['end'])!=Q(expected_end):raise ValueError('missing terminal slab')
+    required=None if expected_resources is None else tuple(expected_resources)
+    if required is not None and (not required or len(set(required))!=len(required)):raise ValueError('invalid expected resource roster')
     by={};roster=None;last=None
-    for row in sorted(rows,key=lambda r:Q(r['start'])):
+    for row in rows:
         a,b=Q(row['start']),Q(row['end'])
         if a<0 or b<=a or (last is not None and a!=last):raise ValueError('invalid or incomplete swept slab clock')
         last=b
         seen=set()
         for z in row['resources']:
             key=z['id']
-            if key in seen or type(z['possible_occupied'])!=bool:raise ValueError('invalid slab resource roster')
+            if not isinstance(key,str) or not key or key in seen or type(z['possible_occupied'])!=bool:raise ValueError('invalid slab resource roster')
             seen.add(key);intervals=by.setdefault(key,[])
             if z['possible_occupied']:intervals.append((a,b))
+        if not seen or (required is not None and seen!=set(required)):raise ValueError('missing expected resource')
         if roster is None:roster=seen
         elif roster!=seen:raise ValueError('incomplete slab resource roster')
     out={}

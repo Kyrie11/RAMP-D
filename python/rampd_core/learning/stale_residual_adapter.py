@@ -43,8 +43,12 @@ class StaleResidualAdapter(nn.Module):
         for p in base.parameters():p.requires_grad_(False)
         self.correction=nn.Sequential(nn.Linear(10,hidden),nn.SiLU(),nn.Linear(hidden,2))
         nn.init.zeros_(self.correction[-1].weight);nn.init.zeros_(self.correction[-1].bias)
+    def train(self,mode=True):
+        super().train(mode);self.base.eval();return self
     def forward(self,x,c,extra):
         with torch.no_grad():p=self.base(x,c)
+        return self.correct(x,extra,p)
+    def correct(self,x,extra,p):
         m=x['anchor_is_estimate'];a=current_anchor(x)
         if not m.any():return p
         B,K,A,H,_=p['xy'].shape
@@ -55,3 +59,30 @@ class StaleResidualAdapter(nn.Module):
         features=torch.cat((expand(a[...,2:6]),expand(extra),expand(age[...,None]),dt,p['xy']-cv),-1)
         delta=self.correction(features)*dt
         return dict(logits=p['logits'],xy=torch.where(m[:,None,:,None,None],p['xy']+delta,p['xy']))
+
+
+@torch.no_grad()
+def physical_missingness_diagnostics(original,x,extra,target,valid,base_prediction,adapted_prediction):
+    """Offline additive sufficient statistics. True cutoff state is used ONLY
+    for retrospective stratification/oracle diagnostic, not for any model input.
+    CA is an unvalidated constant-acceleration point forecast, not hard support.
+    """
+    m=x['anchor_is_estimate'];cur=original['history'][:,:,-1];a=current_anchor(x)
+    age=x['anchor_age_s'];t=x['dt'][:,None,:,None];T=age[...,None,None]+t
+    cv=a[:,:,None,:2]+a[:,:,None,4:6]*t
+    ca=cv+.5*extra[:,:,None,:]*T.square()
+    truth_cv=cur[:,:,None,:2]+cur[:,:,None,4:6]*t
+    active=m & (cur[...,9]==1) & valid.any(-1)
+    delta_speed=(cur[...,4:6].norm(dim=-1)-a[...,4:6].norm(dim=-1)).abs()
+    # sin, cos heading encoding; angle between headings in [0, pi].
+    dh=torch.atan2((cur[...,2]*a[...,3]-cur[...,3]*a[...,2]).abs(),cur[...,2]*a[...,2]+cur[...,3]*a[...,3])
+    masks={'all':active,'speed_change_ge_1mps':active&(delta_speed>=1.),'heading_change_ge_15deg':active&(dh>=torch.pi/12),'low_change':active&(delta_speed<1.)&(dh<torch.pi/12)}
+    def expected(p):
+        y=torch.where(valid[...,None],target,0.);xy=torch.where(valid[:,None,:,:,None],p['xy'],0.)
+        return ((xy-y[:,None]).norm(dim=-1)*p['logits'].softmax(-1)[:,:,None,None]).sum(1)
+    y=torch.where(valid[...,None],target,0.)
+    errors={name:(torch.where(valid[...,None],q,0.)-y).norm(dim=-1) for name,q in [('cv',cv),('ca',ca),('oracle_current_cv',truth_cv)]};errors.update(base=expected(base_prediction),adapter=expected(adapted_prediction))
+    out={}
+    for name,g in masks.items():
+        v=valid&g[...,None];out[name]=dict(actors=int(g.sum()),knots=int(v.sum()),anchor_error_sum=float((a[...,:2]-cur[...,:2]).norm(dim=-1)[g].sum()),speed_delta_sum=float(delta_speed[g].sum()),heading_delta_rad_sum=float(dh[g].sum()),**{k+'_error_sum':float(z[v].sum()) for k,z in errors.items()})
+    return out

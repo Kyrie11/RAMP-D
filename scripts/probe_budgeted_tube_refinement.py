@@ -14,7 +14,7 @@ from probe_continuous_public_control import slacks
 from probe_tube_control_refinement import propose,probe
 
 
-def run(source,out,budgets):
+def run(source,out,budgets,proposal_min_seconds=2.,verification_reserve_seconds=2.):
     if not budgets or len(set(budgets))!=len(budgets) or any(not math.isfinite(b) or b<0 for b in budgets):raise ValueError('budget roster')
     out.mkdir(parents=True,exist_ok=False);rows=[]
     for row in json.loads((source/'rows.json').read_text()):
@@ -32,8 +32,8 @@ def run(source,out,budgets):
                 z=propose(task,nominal.x,pad).x
                 from probe_continuous_public_control import path
                 return dict(paths=[path(z[0],z[1],True),path(z[0],z[2],False)],checks=2,integrations=12)
-            r=refine_under_budget(task,INITIAL,support,0,bank,seconds=seconds,proposer=proposal)
+            r=refine_under_budget(task,INITIAL,support,0,bank,seconds=seconds,proposer=proposal,proposal_min_seconds=proposal_min_seconds,verification_reserve_seconds=verification_reserve_seconds)
             rows.append(dict(family=row['family'],budget_s=seconds,**{k:v for k,v in r.items() if k not in ('budget_s','result','policy')},policy=r['policy']));(out/'partial_rows.json').write_text(json.dumps(rows,allow_nan=False));print(row['family'],seconds,r['status'],r['elapsed_s'],flush=True)
     (out/'rows.json').write_text(json.dumps(rows,allow_nan=False));(out/'summary.json').write_text(json.dumps(dict(scope='DECLARED_BUDGETED_REFINEMENT_NOT_REALTIME_OR_GENERAL_SC',budgets={str(b):dict(tasks=sum(r['budget_s']==b for r in rows),certified=sum(r['budget_s']==b and r['completion_certified'] for r in rows),overruns=sum(r['budget_s']==b and r['soft_budget_overrun'] for r in rows),mean_seconds=sum(r['elapsed_s'] for r in rows if r['budget_s']==b)/sum(r['budget_s']==b for r in rows)) for b in budgets},formal_sc=False,physical_authorization=False,training_allowed=False),indent=2))
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--budgets',type=float,nargs='+',default=[1.,5.,20.]);a=p.parse_args();run(a.source,a.output,a.budgets)
+ p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--budgets',type=float,nargs='+',default=[1.,5.,20.]);p.add_argument('--proposal-min-seconds',type=float,default=2.);p.add_argument('--verification-reserve-seconds',type=float,default=2.);a=p.parse_args();run(a.source,a.output,a.budgets,a.proposal_min_seconds,a.verification_reserve_seconds)

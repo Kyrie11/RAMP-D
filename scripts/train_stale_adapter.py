@@ -9,7 +9,7 @@ from rampd_core.datasets.factual_dataset import file_sha
 from rampd_core.datasets.feature_contract import build_features
 from rampd_core.datasets.collate import collate
 from rampd_core.learning.joint_decoder import FactualJointModel
-from rampd_core.learning.stale_residual_adapter import controlled_stale,StaleResidualAdapter
+from rampd_core.learning.stale_residual_adapter import controlled_stale,StaleResidualAdapter,physical_missingness_diagnostics
 from rampd_core.learning.masked_losses import joint_nll
 
 
@@ -57,7 +57,7 @@ def run(a):
             for b in batches('validation'):
                 x,e=controlled_stale(b['inputs'],delay);c=b['candidate'];y=b['target'];v=b['valid']&(x['anchor_is_estimate'][...,None] if delay else x['actor_mask'][...,None]);n=int(v.sum())
                 if not n:continue
-                p=model.base(x,c);q=model(x,c,e)
+                p=model.base(x,c);q=model(x,c,e) if delay==0 else model.correct(x,e,p)
                 if delay==0:
                     if not torch.equal(p['xy'],q['xy']) or not torch.equal(p['logits'],q['logits']):raise ValueError('normal identity changed')
                     matches+=len(c)
@@ -77,8 +77,18 @@ def run(a):
         if not active:raise ValueError('no informative missingness samples')
         history.append(dict(epoch=ep,active_batches=active,validation=evaluate()))
     if any(not torch.equal(v.cpu(),original[k]) for k,v in model.base.state_dict().items()):raise ValueError('base changed')
+    diagnostics={}
+    if a.diagnose_physics:
+        from collections import Counter
+        with torch.no_grad():
+            for delay in (2,5,10,15):
+                groups={}
+                for b in batches('validation'):
+                    x,e=controlled_stale(b['inputs'],delay);p=model.base(x,b['candidate']);q=model.correct(x,e,p)
+                    for key,z in physical_missingness_diagnostics(b['inputs'],x,e,b['target'],b['valid'],p,q).items():groups.setdefault(key,Counter()).update(z)
+                diagnostics[str(delay)]={key:dict(z) for key,z in groups.items()}
     path=a.output/'adapter.pt';torch.save(model.correction.state_dict(),path)
-    result=dict(scope='OFFLINE_CONTROLLED_MISSINGNESS_CONDITIONAL_FACTUAL_ROSTER_NOT_PERCEPTION',base_sha256=base_hash,manifest_sha256=canonical_digest(m),adapter_sha256=file_sha(path),seed=a.seed,selected_scenario_ids=sorted(selected),rows={k:len(v) for k,v in rows.items()},rejected=rejected,history=history,training_allowed=False,online_allowed=False,formal_sc=False)
+    result=dict(scope='OFFLINE_CONTROLLED_MISSINGNESS_CONDITIONAL_FACTUAL_ROSTER_NOT_PERCEPTION',base_sha256=base_hash,manifest_sha256=canonical_digest(m),adapter_sha256=file_sha(path),seed=a.seed,selected_scenario_ids=sorted(selected),rows={k:len(v) for k,v in rows.items()},rejected=rejected,history=history,physics_diagnostics_scope='OFFLINE_TRUTH_STRATIFICATION_OVERLAPPING_GROUPS_NOT_ONLINE_FEATURES',physics_diagnostics=diagnostics,training_allowed=False,online_allowed=False,formal_sc=False)
     (a.output/'summary.json').write_text(json.dumps(result,indent=2,allow_nan=False));print(history[-1])
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--manifest',type=Path,required=True);p.add_argument('--base-cache',type=Path,required=True);p.add_argument('--base-run',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--epochs',type=int,default=3);p.add_argument('--batch-size',type=int,default=2);p.add_argument('--threads',type=int,default=2);p.add_argument('--seed',type=int,default=7);p.add_argument('--device',default='cpu');p.add_argument('--train-cap',type=int,default=500);p.add_argument('--validation-cap',type=int,default=300);run(p.parse_args())
+ p=argparse.ArgumentParser();p.add_argument('--manifest',type=Path,required=True);p.add_argument('--base-cache',type=Path,required=True);p.add_argument('--base-run',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--epochs',type=int,default=3);p.add_argument('--batch-size',type=int,default=2);p.add_argument('--threads',type=int,default=2);p.add_argument('--seed',type=int,default=7);p.add_argument('--device',default='cpu');p.add_argument('--diagnose-physics',action='store_true');p.add_argument('--train-cap',type=int,default=500);p.add_argument('--validation-cap',type=int,default=300);run(p.parse_args())
