@@ -7,21 +7,18 @@ No future logged state, hidden actor, or ground-truth outcome is used in search.
 import argparse,json,sys,hashlib,math,time
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'python'))
-from rampd_core.multistage_resource_planner import search
-from rampd_core.learning.public_track_inputs import build_track_inputs,local_candidate
-from rampd_core.learning.planning_resource_score import ResourcePredictionCycle
-from probe_prediction_resource_planner import load_models
-import torch
+from straight_shadow_anchor import anchor_diagnostics
 
 
 def construct(frames,map_segments,polygons,*,horizon=9):
-    f=frames[-1];prev=frames[-2];a={z['id']:z['state'] for z in f['actors']};b={z['id']:z['state'] for z in prev['actors']}
+    f=frames[-1];a={z['id']:z['state'] for z in f['actors']}
     lane=next(z for z in map_segments if z['kind']=='lane');o=lane['start'];dx,dy=[lane['end'][i]-o[i] for i in range(2)];length=math.hypot(dx,dy);ux,uy=dx/length,dy/length
     def local(x,y):return ((x-o[0])*ux+(y-o[1])*uy,-(x-o[0])*uy+(y-o[1])*ux)
     def world(x,y):return (o[0]+ux*x-uy*y,o[1]+uy*x+ux*y)
-    def speed(z):return ux*z[3]+uy*z[4]
-    x,y=local(*a['target'][:2]);v=speed(a['target']);acc=(v-speed(b['target']))/(f['time_s']-prev['time_s']);L,W=a['target'][5:];yaw=math.atan2(math.sin(a['target'][2]-math.atan2(uy,ux)),math.cos(a['target'][2]-math.atan2(uy,ux)))
-    if not .1<=v<=3.6 or abs(acc)>1 or abs(yaw)>.1 or abs(y)>.3:raise ValueError('outside declared straight shadow operating range')
+    diag=anchor_diagnostics(frames,map_segments,polygons)
+    x,y,v,acc,yaw=(diag[k] for k in ('projected_x','lateral_m','speed_mps','acceleration_fd_mps2','yaw_rad'));L,W=a['target'][5:]
+    if diag['violations']:raise ValueError('outside declared straight shadow operating range: '+json.dumps(diag['violations'],allow_nan=False))
+    if not diag['eligible']:raise ValueError('shadow starts at/after first resource: '+str(diag['resource_headroom_m']))
     res=[];road=[[0.,length],[-1.8,1.8]]
     for rid,poly in polygons.items():
         pts=[local(*z) for z in poly];lo,hi=min(z[0] for z in pts),max(z[0] for z in pts)
@@ -42,6 +39,7 @@ def construct(frames,map_segments,polygons,*,horizon=9):
 
 
 def predict_score(cycle,frames,maps,polys,initial,paths,world,improved,*,input_mode="ORACLE_STATE_BASELINE"):
+    from rampd_core.learning.public_track_inputs import build_track_inputs,local_candidate
     H=min(30,10*len(paths[0]));x,meta=build_track_inputs(frames,'target',maps,horizon=H,mode=input_mode,cutoff_time_s=frames[-1]['time_s'])
     ex,ey=meta['origin'];h=meta['yaw'];c,s=math.cos(h),math.sin(h)
     region={r:[[c*(p[0]-ex)+s*(p[1]-ey),-s*(p[0]-ex)+c*(p[1]-ey)] for p in z] for r,z in polys.items()}
@@ -55,6 +53,7 @@ def predict_score(cycle,frames,maps,polys,initial,paths,world,improved,*,input_m
 
 
 def plan_prefix(frames,maps,polys,cycle=None,*,horizon=9):
+    from rampd_core.multistage_resource_planner import search
     task,initial,paths,world,receipt=construct(frames,maps,polys,horizon=horizon);modes={}
     for mode in (('fixed','base','feedback') if cycle is not None else ('fixed',)):
         start=time.perf_counter();kw={};work={};score_receipt={};scores=None
@@ -71,6 +70,9 @@ def run(a):
     cycle=None;identity=None
     if a.persistent_run or a.feedback_run:
         if not a.persistent_run or not a.feedback_run:raise ValueError('both checkpoints required')
+        import torch
+        from rampd_core.learning.planning_resource_score import ResourcePredictionCycle
+        from probe_prediction_resource_planner import load_models
         torch.set_num_threads(1);b,p,f,identity,groups=load_models(a.persistent_run,a.feedback_run,a.factual_run);cycle=ResourcePredictionCycle(b,p,f,draws=a.draws,groups=groups)
     a.output.mkdir(parents=True,exist_ok=False);rows=[]
     for ep in d['episodes']:

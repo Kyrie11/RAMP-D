@@ -991,6 +991,17 @@
     "status": "BOUNDED_JOINT_FEEDBACK_AND_FINITE_SEARCH_REVIEW_ONLY",
     "temporal_training_runs": 6
   },
+  "phase7c_ackermann_warmup_repair": {
+    "bounded_settle_opt_in": true,
+    "carla_executed_here": false,
+    "fixed_26_arm_preserved": true,
+    "full_learning_regression": "INTERRUPTED_TIMEOUT_NO_FINAL_RESULT",
+    "hard_domain_changed": false,
+    "native_replay_here": false,
+    "physical_authorization": false,
+    "pure_warmup_tests_passed": 10,
+    "status": "LOCAL_WARMUP_CONTRACT_TESTS_PASS_REAL_CARLA_PENDING"
+  },
   "phase7c_actuator_contract": {
     "archived_sumo_path_rows": 432,
     "declared_numeric_cycles": 36,
@@ -1120,6 +1131,14 @@
     "semantic_frames": 24,
     "status": "SCOPED_MULTI_RESOURCE_GRID_AND_GRADIENT_REVIEW"
   },
+  "phase7c_robust_bridge": {
+    "full_joint_training_allowed": false,
+    "full_sc": false,
+    "old_docs_excluded": true,
+    "physical_authorization": false,
+    "source_only_release": true,
+    "status": "CONDITIONAL_TUBE_REFINEMENT_AND_PUBLIC_SUPPORT_BRIDGE"
+  },
   "phase7c_rolling_planner": {
     "actuated_world_ticks": 480,
     "carla_specialized_passed_with_uploaded_native": 8,
@@ -1216,13 +1235,5 @@
     "python": "3.10",
     "simulator_mode": "headless",
     "sumo": "1.20"
-  },
-  "phase7c_robust_bridge": {
-    "status": "CONDITIONAL_TUBE_REFINEMENT_AND_PUBLIC_SUPPORT_BRIDGE",
-    "physical_authorization": false,
-    "full_sc": false,
-    "full_joint_training_allowed": false,
-    "source_only_release": true,
-    "old_docs_excluded": true
   }
 }
