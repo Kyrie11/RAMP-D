@@ -1051,6 +1051,19 @@
     "status": "LOCAL_CONDITIONAL_BRIDGE_AND_RECEIPT_AUDIT",
     "targeted_passed": 46
   },
+  "phase7c_execution_readiness": {
+    "carla_physical_authorization": false,
+    "formal_sc": false,
+    "full_joint_training_allowed": false,
+    "full_learning_recheck": false,
+    "local_targeted_passed": 54,
+    "native_library_reused_from_uploaded_report": true,
+    "native_rebuild": false,
+    "new_tests": 13,
+    "paper_changed": false,
+    "real_womd_adapter_trained": false,
+    "status": "LOCAL_SCOPED_TESTS_PASS_SERVER_RECHECK_REQUIRED"
+  },
   "phase7c_persistent_worlds": {
     "formal_sc": false,
     "fresh_native_build": false,

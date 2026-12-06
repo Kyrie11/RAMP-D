@@ -1,0 +1,20 @@
+{
+  "scope": "DECLARED_BUDGETED_REFINEMENT_NOT_REALTIME_OR_GENERAL_SC",
+  "budgets": {
+    "0.0": {
+      "tasks": 3,
+      "certified": 0,
+      "overruns": 3,
+      "mean_seconds": 4.703666718341992e-06
+    },
+    "0.05": {
+      "tasks": 3,
+      "certified": 0,
+      "overruns": 3,
+      "mean_seconds": 0.09030945233325838
+    }
+  },
+  "formal_sc": false,
+  "physical_authorization": false,
+  "training_allowed": false
+}

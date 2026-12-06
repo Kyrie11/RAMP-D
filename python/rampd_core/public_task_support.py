@@ -20,6 +20,7 @@ def bind_public_task(task,tracks,bounds,*,cutoff,roster,roster_complete,ego_id,f
     if t<0 or len(set(roster))!=len(roster) or ego_id not in roster:raise ValueError('roster/cutoff')
     by={r['id']:r for r in tracks}
     if len(by)!=len(tracks) or not set(by)<=set(roster) or not set(bounds)<=set(roster):raise ValueError('registry identity')
+    if any('snapshot_cutoff_s' in r and Q(r['snapshot_cutoff_s'])!=t for r in tracks):raise ValueError('registry snapshot cutoff mismatch')
     if not roster_complete or ego_id not in by or Q(by[ego_id]['source_time_s'])!=t or Q(by[ego_id]['received_time_s'])>t:
         return dict(status='UNKNOWN_PUBLIC_SUPPORT',task=None,reason='INCOMPLETE_ROSTER_OR_EGO',physical_authorization=False)
     obs=[];missing=[]

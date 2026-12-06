@@ -77,7 +77,7 @@ def verify_candidate(task,initial,path,certs,w,offset=0,*,terminal=True,replay=N
     # Disjoint terminal coordinate is an actual task failure witness only with
     # valid dynamics; unproven physical slab never becomes collision FAIL.
     status='PASS' if not bad and (accepted or not terminal) else 'FAIL' if terminal and not bad and any(x['disjoint'] for x in axes) else 'UNKNOWN'
-    return dict(status=status,physical_prefix_certified=not bad,terminal_accepted=accepted,terminal_axes=axes,endpoint=prev,failed_slabs=bad,margin=minmargin,possible_resource_intervals=possible_intervals(rows),rows=rows,scope='DECLARED_RECTANGULAR_RESOURCE_TUBE_NOT_GENERAL_SC')
+    return dict(status=status,physical_prefix_certified=not bad,terminal_accepted=accepted,terminal_axes=axes,endpoint=prev,failed_slabs=bad,margin=minmargin,margin_scope='LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES',margin_components=dict(road_lower_m=min(r['road_lower'] for r in rows),collision_axis_lower_m=min(r['collision_lower'] for r in rows),friction_slack_lower=min(1-r['friction_upper'] for r in rows)),possible_resource_intervals=possible_intervals(rows),rows=rows,scope='DECLARED_RECTANGULAR_RESOURCE_TUBE_NOT_GENERAL_SC')
 
 
 def synthesize(task,support,paths,offset=0,epsilon=.01):
@@ -176,6 +176,10 @@ def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=
         else:replayed[key]=replay_certificate(c).ok
         return replayed[key]
     while remaining and room(1+len(support)):
+        if max_integrations is not None and integrations>=max_integrations:
+            # Cached full paths may still be independently verified. Do not
+            # dispatch every unintegrated path just to manufacture UNKNOWN rows.
+            if not any(p in cache and cache[p] is not None for _,p in remaining):break
         observed=tuple((r['world'],r['path'],r['status']) for r in records)
         if cache_aware_selector is not None:
             # Only exact generated prefixes, no verification labels or hidden state.
@@ -183,13 +187,17 @@ def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=
             cell=cache_aware_selector(tuple(remaining),observed,costs)
         else:cell=remaining[0] if selector is None else selector(tuple(remaining),observed)
         if cell not in remaining:raise ValueError('selector must return remaining cell')
+        if expired():break
+        if max_integrations is not None and integrations>=max_integrations and (cell[1] not in cache or cache[cell[1]] is None):
+            cell=next((c for c in remaining if c[1] in cache and cache[c[1]] is not None),None)
+            if cell is None:break
         remaining.remove(cell);w,p=cell;work_start=time.perf_counter();prior_integrations=integrations;cached_prefix=sum(p[:j] in cache and cache[p[:j]] is not None for j in range(1,len(p)+1));cert=get(p)
         if cert is None:
             records.append(dict(world=w,path=p,status='UNKNOWN',reason='INTEGRATION_OR_BUDGET',cached_prefix=cached_prefix,new_integrations=integrations-prior_integrations,cell_seconds=time.perf_counter()-work_start));continue
         if not room(1+len(support)):
             remaining.insert(0,cell);break
         r=verify_candidate(task,initial,p,cert,w,offset,replay=replay);checks+=1
-        records.append(dict(world=w,path=p,status=r['status'],physical_prefix_certified=r['physical_prefix_certified'],terminal_accepted=r['terminal_accepted'],terminal_axes=r['terminal_axes'],margin=r['margin'],cached_prefix=cached_prefix,new_integrations=integrations-prior_integrations,cell_seconds=time.perf_counter()-work_start))
+        records.append(dict(world=w,path=p,status=r['status'],physical_prefix_certified=r['physical_prefix_certified'],terminal_accepted=r['terminal_accepted'],terminal_axes=r['terminal_axes'],margin=r['margin'],margin_scope=r['margin_scope'],margin_components=r['margin_components'],cached_prefix=cached_prefix,new_integrations=integrations-prior_integrations,cell_seconds=time.perf_counter()-work_start))
         if r['status']=='PASS':
             passing.append((w,p,r['margin'],sum(u[0]**2+u[1]**2 for u in p)))
             if first and set(w for w,_,_,_ in passing)==set(support):
