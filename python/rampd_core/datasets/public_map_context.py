@@ -16,7 +16,7 @@ def closest_segment(p,a,b):
     q=(a[0]+t*dx,a[1]+t*dy);return math.hypot(p[0]-q[0],p[1]-q[1]),t,math.sqrt(den),q
 
 
-def map_relations(record, *, distance_m=4., max_candidates=4):
+def map_relations(record, *, distance_m=4., max_candidates=4, _broad_phase=True):
     if not math.isfinite(distance_m) or distance_m<=0 or type(max_candidates) is not int or max_candidates<1:raise ValueError('map budget')
     scene=record['scene'];manifest=scene['manifest'];mc=scene['map_context'];k=manifest['current_time_index']
     if mc['scenario_id']!=manifest['scenario_id'] or mc['coordinate_frame']!=manifest['coordinate_frame']:raise ValueError('map source frame')
@@ -32,17 +32,29 @@ def map_relations(record, *, distance_m=4., max_candidates=4):
         for a,b in zip(pts[:-1],pts[1:]):
             n=math.dist(a,b)
             if n>0:segments.append((a,b,arc,n));arc+=n
-        if segments:geoms[i]=(segments,arc)
+        if segments:
+            xs,ys=zip(*pts)
+            # Broad phase only: a deliberately generous padding avoids changing
+            # the original floating-point cutoff, including exact boundary ties.
+            # Fall back to the original loop outside ordinary metric coordinates.
+            bounds=(min(xs),min(ys),max(xs),max(ys))
+            geoms[i]=(segments,arc,bounds)
     # Stop points in logged dynamic signals are geometry, but their visibility is
     # unproved. No logged signal state (past/current/future) becomes public input.
     actors=[]
     for track in scene['tracks']:
         if not track['states'][k]['valid']:continue
         s=track['states'][k];pos=(s['x'],s['y']);heading=s['heading'];candidates=[]
-        for i,(segments,total) in geoms.items():
+        c,si=(math.cos(heading),math.sin(heading)) if geoms else (None,None)
+        padding=2*distance_m+1e-6
+        for i,(segments,total,bounds) in geoms.items():
+            if _broad_phase and all(abs(v)<=1e7 for v in (*pos,*bounds)):
+                xmin,ymin,xmax,ymax=bounds
+                if pos[0]<xmin-padding or pos[0]>xmax+padding or pos[1]<ymin-padding or pos[1]>ymax+padding:
+                    continue
             p=lanes[i];best=None
             for a,b,arc,n in segments:
-                d,t,_,q=closest_segment(pos,a,b);align=(math.cos(heading)*(b[0]-a[0])+math.sin(heading)*(b[1]-a[1]))/n
+                d,t,_,q=closest_segment(pos,a,b);align=(c*(b[0]-a[0])+si*(b[1]-a[1]))/n
                 if d<=distance_m and align>=.5:
                     item=(d,-align,arc+t*n,q)
                     if best is None or item[:3]<best[:3]:best=item

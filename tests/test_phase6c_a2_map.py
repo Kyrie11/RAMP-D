@@ -237,3 +237,86 @@ def test_av2_unknown_track_category_rejected_instead_of_erasing_score_mask():
     from rampd_core import RecordParseError
     with pytest.raises(RecordParseError, match='object_category'):
         parse_av2_rows(rows)
+
+
+def _admission_fixture(tmp_path):
+    """Actual parser + raw SHA checks on WOMD-shaped objects (no Waymo install)."""
+    import hashlib
+    from rampd_core.datasets.split_manifest import SCHEMA
+    samples={}; rows=[]; payloads={}
+    for split, names in [('training',('good-train','bad-xy','bad-poly','missing-map')),('validation',('good-val',))]:
+        folder=tmp_path/split;folder.mkdir();path=folder/'part.tfrecord';path.touch();payloads[path]=[]
+        for index,name in enumerate(names):
+            src=_womd();src.scenario_id=name
+            # Full 30-step forecast and a valid response rolling anchor.
+            import copy
+            src.timestamps_seconds=tuple(i*.1 for i in range(41));src.current_time_index=10
+            src.tracks[0].states=[copy.deepcopy(src.tracks[0].states[0]) for _ in src.timestamps_seconds]
+            src.dynamic_map_states=[copy.deepcopy(src.dynamic_map_states[i%4]) for i in range(41)]
+            for st in src.tracks[0].states:st.length=4.;st.width=2.;st.height=1.
+            for aid,v in [(20,0.),(21,2.)]:
+                track=copy.deepcopy(src.tracks[0]);track.id=aid
+                for st in track.states:st.center_x=1.;st.velocity_x=v
+                src.tracks.append(track)
+            if name=='bad-xy':src.map_features.append(Obj(id=39,road_edge=Obj(polyline=[Obj(x=3.,y=4.,z=0.),Obj(x=3.,y=4.,z=1.)])))
+            if name=='bad-poly':src.map_features[-1].crosswalk.polygon=[Obj(x=0.,y=0.),Obj(x=1.,y=1.),Obj(x=2.,y=2.)]
+            if name=='missing-map':src.map_features=[]
+            raw=src.SerializeToString();samples[raw]=src;payloads[path].append(raw)
+            rows.append(dict(split=split,scenario_id=name,shard=path.relative_to(tmp_path).as_posix(),record_index=index,record_sha256=hashlib.sha256(raw).hexdigest()))
+    m=dict(schema=SCHEMA,scope='BOUNDED_OFFICIAL_DIRECTORY_PILOT',root=str(tmp_path),records=rows)
+    return m,lambda path: iter(payloads[path]),samples.__getitem__
+
+
+def test_womd_geometry_admission_continues_only_with_explicit_receipt(tmp_path):
+    from rampd_core.datasets.split_manifest import stream_records,geometry_coverage
+    m,reader,decoder=_admission_fixture(tmp_path)
+    with pytest.raises(MapContractError,match='degenerate geometry for 39'):
+        list(stream_records(m,reader=reader,decoder=decoder))
+    rejected=[];records=list(stream_records(m,reader=reader,decoder=decoder,on_geometry_reject=rejected.append))
+    ids={r['scene']['manifest']['scenario_id'] for r in records}
+    assert ids=={'good-train','good-val'}
+    assert [r['issues'][0]['reason'] for r in rejected]==['DEGENERATE_XY_GEOMETRY','INVALID_XY_POLYGON','INCOMPLETE_PARSED_MAP']
+    assert rejected[0]['issues'][0]['feature_id']=='39' and rejected[0]['issues'][0]['unique_xy']==1
+    receipt=geometry_coverage(m,{r['scenario_id'] for r in m['records']},ids,rejected)
+    assert receipt['rejected_splits']=={'training':3,'validation':0}
+    with pytest.raises(ValueError,match='roster'):geometry_coverage(m,receipt['requested_ids'],ids,rejected[:-1])
+    # Raw-byte corruption is never swallowed as a geometry rejection.
+    broken=dict(m,records=[dict(r) for r in m['records']]);broken['records'][1]['record_sha256']='a'*64
+    with pytest.raises(ValueError,match='raw record changed'):
+        list(stream_records(broken,reader=reader,decoder=decoder,on_geometry_reject=lambda r:None))
+
+
+def test_womd_export_audit_replay_and_response_share_admission(tmp_path,monkeypatch):
+    import sys,functools
+    from rampd_core.datasets.split_manifest import stream_records
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1]/'scripts'))
+    import export_derived_supervision as export, audit_derived_review as audit, replay_derived_sample as replay, export_response_evidence as response
+    m,reader,decoder=_admission_fixture(tmp_path);mp=tmp_path/'manifest.json';mp.write_text(json.dumps(m));out=tmp_path/'derived'
+    for module in (export,replay,response):monkeypatch.setattr(module,'stream_records',functools.partial(stream_records,reader=reader,decoder=decoder))
+    monkeypatch.setattr(sys,'argv',['export','--manifest',str(mp),'--all-raw','--queue-context','--output',str(out)]);export.main()
+    s=json.loads((out/'summary.json').read_text());assert s['raw_all_requested_records_accounted'] and not s['raw_all_manifest_records'] and not s['raw_all_selected_records']
+    assert s['raw']['scenes']==2 and len(s['geometry_admission']['rejected'])==3
+    a=audit.run(out);assert a['scenes']==2 and a['geometry_admission']['rejected_splits']['training']==3
+    r=replay.run(out,mp,2,check_direct=True);assert r['status']=='PASS' and r['geometry_admission_rechecked_rejections']==3 and r['direct_geometry']['compared_samples']>0
+    res=tmp_path/'response';monkeypatch.setattr(sys,'argv',['response','--manifest',str(mp),'--rolling-stride','10','--output',str(res)]);response.main()
+    rs=json.loads((res/'summary.json').read_text());assert rs['geometry_admission']==s['geometry_admission'] and rs['anchors']==2
+    assert (res/'response_v2.jsonl').stat().st_size>0
+    # An unaccounted rejection must not become an apparently complete label set.
+    s['geometry_admission']['rejected'].pop();(out/'summary.json').write_text(json.dumps(s))
+    with pytest.raises(ValueError,match='roster'):audit.run(out)
+    with pytest.raises(ValueError,match='roster'):replay.run(out,mp,2)
+
+
+def test_lane_broad_phase_exact_equivalence(tmp_path):
+    import copy,random
+    from rampd_core.datasets.public_map_context import map_relations
+    from rampd_core.datasets.split_manifest import canonical_digest
+    src=_womd();r=parse_womd_scenario_proto(src).to_dict();scene=r['scene'];mc=scene['map_context'];rng=random.Random(18)
+    mc['primitives']=list(mc['primitives']);scene['tracks']=list(scene['tracks']);lane=mc['primitives'][0]
+    for i in range(120):
+        p=copy.deepcopy(lane);p['feature_id']=str(1000+i);x=rng.uniform(-100,100);y=rng.uniform(-100,100)
+        p['vertices']=[dict(x=x+j*.8,y=y+j*.13,z=0.) for j in range(30)];mc['primitives'].append(p)
+    # Exact threshold, endpoint and tie cases must keep original sorting/digest.
+    for i,(x,y) in enumerate([(0.,4.),(0.,-4.),(10.,4.),(0.,4.00000000001),(0.,3.99999999999),(10000001.,0.)]):
+        t=copy.deepcopy(scene['tracks'][0]);t['track_id']=str(900+i);st=t['states'][scene['manifest']['current_time_index']];st['x']=x;st['y']=y;scene['tracks'].append(t)
+    assert canonical_digest(map_relations(r))==canonical_digest(map_relations(r,_broad_phase=False))

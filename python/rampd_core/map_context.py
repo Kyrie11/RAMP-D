@@ -19,6 +19,14 @@ class MapContractError(ValueError):
     pass
 
 
+class DegenerateMapGeometry(MapContractError):
+    """A known geometry admission failure, not a generic parser error."""
+    def __init__(self, feature_id, kind, geometry_type, vertices):
+        super().__init__(f"degenerate geometry for {feature_id}")
+        self.feature_id, self.kind, self.geometry_type = feature_id, kind, geometry_type
+        self.vertices = vertices
+
+
 def _numeric(v: Any, name: str) -> float:
     if isinstance(v, bool):
         raise MapContractError(f"{name} must be numeric, not bool")
@@ -139,7 +147,7 @@ class MapPrimitive:
             (self.geometry_type == "missing" and n)):
             raise MapContractError(f"invalid {self.geometry_type} geometry for {self.feature_id}")
         if len({(x.x, x.y) for x in self.vertices}) < (3 if self.geometry_type == "polygon" else 1 if self.geometry_type == "point" else 2 if self.geometry_type == "polyline" else 0):
-            raise MapContractError(f"degenerate geometry for {self.feature_id}")
+            raise DegenerateMapGeometry(self.feature_id, self.kind, self.geometry_type, self.vertices)
 
     def transform(self, origin: tuple[float, float], yaw_rad: float) -> "MapPrimitive":
         return replace(self, vertices=tuple(v.transform(origin, yaw_rad) for v in self.vertices))

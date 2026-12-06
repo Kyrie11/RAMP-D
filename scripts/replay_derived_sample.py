@@ -12,7 +12,7 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'python'))
-from rampd_core.datasets.split_manifest import stream_records, validate_manifest
+from rampd_core.datasets.split_manifest import stream_records, validate_manifest, geometry_coverage
 from rampd_core.datasets.factual_dataset import file_sha
 from rampd_core.datasets.derived_supervision import (
     raw_geometry_labels, raw_sampled_speed_rows, raw_queue_context_rows,
@@ -97,6 +97,7 @@ def run(source, manifest, n=20, seed=7, *, scenario_ids=None, check_direct=False
     if not s['raw_source_replayed'] or manifest_sha != s['raw_source_sha256']:
         raise ValueError('raw manifest identity')
     rng = random.Random(seed); groups = defaultdict(list); expected = {}; seen = set()
+    manifest_rows={r['scenario_id']:r for r in m['records']}
     for name in NAMES:
         p = source/(name+'.jsonl')
         if file_sha(p) != s['output_sha256'][p.name]: raise ValueError('file hash '+p.name)
@@ -106,8 +107,24 @@ def run(source, manifest, n=20, seed=7, *, scenario_ids=None, check_direct=False
                 for l in f:
                     r = json.loads(l); sid = r['scenario_id']
                     if sid in roster: raise ValueError('duplicate geometry scenario '+sid)
+                    if sid not in manifest_rows or (r['split'],r['source_digest'])!=(manifest_rows[sid]['split'],manifest_rows[sid]['record_sha256']):raise ValueError('geometry row manifest identity '+sid)
                     roster.add(sid)
                     groups[r['split'], bool(r['resource_id']), any(v is True for a in r['occupancy'] for v in a['sampled_contact'])].append(sid)
+    admission=s.get('geometry_admission')
+    if admission is not None:
+        requested=set(admission['requested_ids']); rejected=admission['rejected']
+        if s.get('raw_all_requested_records_accounted'):
+            part=s['partition']; eligible=[r for r in m['records'] if part['split'] is None or r['split']==part['split']]
+            shards=sorted({(r['split'],r['shard']) for r in eligible})
+            assigned=set(shards[part['index']::part['count']]); full={r['scenario_id'] for r in eligible if (r['split'],r['shard']) in assigned}
+            if requested!=full:raise ValueError('requested manifest partition mismatch')
+        if geometry_coverage(m,requested,roster,rejected)!=admission:raise ValueError('geometry admission receipt mismatch')
+        # Reconfirm every declared rejection against its raw record. A rejected
+        # scene becoming admissible, or vice versa, must not pass silently.
+        rechecked=[]; bad={r['scenario_id'] for r in rejected}
+        if bad:
+            if list(stream_records(m,selected_ids=bad,on_geometry_reject=rechecked.append)) or sorted(rechecked,key=lambda r:r['scenario_id'])!=rejected:
+                raise ValueError('geometry rejection replay mismatch')
     if scenario_ids is not None:
         selected = set(scenario_ids)
         if not selected or not selected <= roster: raise ValueError('requested scenario absent from labels')
@@ -130,7 +147,9 @@ def run(source, manifest, n=20, seed=7, *, scenario_ids=None, check_direct=False
     counts = dict.fromkeys(NAMES, 0); matched = dict.fromkeys(NAMES, 0)
     mismatches = []; mismatch_total = 0; serialization_only = 0
     direct_count = 0; direct_errors = 0; direct_examples = []; geometry_seconds = 0.; direct_seconds = 0.
-    for record in stream_records(m, selected_ids=selected):
+    sample_rejected=[]
+    records=stream_records(m,selected_ids=selected,on_geometry_reject=sample_rejected.append) if admission is not None else stream_records(m,selected_ids=selected)
+    for record in records:
         sid = record['scene']['manifest']['scenario_id']
         if sid in seen: raise ValueError('duplicate replay scene '+sid)
         seen.add(sid)
@@ -151,7 +170,7 @@ def run(source, manifest, n=20, seed=7, *, scenario_ids=None, check_direct=False
             direct_count += c; direct_errors += len(ds)
             for d in ds[:max(0,100-len(direct_examples))]:
                 direct_examples.append(dict(scenario_id=sid, **d))
-    if seen != selected: raise ValueError('missing sample')
+    if seen != selected or sample_rejected: raise ValueError('missing or newly rejected sample')
     result = dict(scope=SCOPE, status='PASS' if mismatch_total == 0 and direct_errors == 0 else 'FAIL',
                   scenarios=len(seen), scenario_ids=sorted(seen), rows=counts, matched_rows=matched,
                   comparison='EXACT_CANONICAL_JSON_NO_NUMERIC_TOLERANCE',
@@ -160,6 +179,7 @@ def run(source, manifest, n=20, seed=7, *, scenario_ids=None, check_direct=False
                   manifest_sha256=manifest_sha, source_summary_sha256=file_sha(source/'summary.json'),
                   seed=seed, selection='EXPLICIT_IDS' if scenario_ids is not None else 'ORIGINAL_STRATIFIED',
                   training_allowed=False, formal_sc=False)
+    if admission is not None:result['geometry_admission_rechecked_rejections']=len(admission['rejected']);result['geometry_admission_accepted_splits']=admission['accepted_splits']
     if check_direct:
         result['direct_geometry'] = dict(scope='DIFFERENTIAL_CONTACT_CHECK_SHARED_FOOTPRINT_AND_RESOURCE_NOT_INDEPENDENT_ORACLE', compared_samples=direct_count, mismatch_samples=direct_errors, examples=direct_examples, optimized_full_geometry_label_seconds=geometry_seconds, direct_contact_only_seconds=direct_seconds, timing_note='Different scopes; do not compute speedup from these timers.')
     return result

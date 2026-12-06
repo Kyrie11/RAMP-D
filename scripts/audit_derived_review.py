@@ -4,7 +4,7 @@ import argparse,json,math,sys
 from pathlib import Path
 from collections import Counter,defaultdict
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'python'))
-from rampd_core.datasets.split_manifest import canonical_digest
+from rampd_core.datasets.split_manifest import canonical_digest, GEOMETRY_ADMISSION
 from rampd_core.datasets.factual_dataset import file_sha
 from rampd_core.learning.rolling_resource_history import ResourceHistory
 
@@ -74,12 +74,24 @@ def run(source):
         if total('raw_speed_drop',k)!=s['raw'][field]:raise ValueError('speed count')
     for k,field in [('rows','actors'),('informative','start_known'),('positive','start_positive'),('negative','binary_known_no_crossing'),('ambiguous','binary_ambiguous')]:
         if total('raw_queue_context',k)!=s['raw_queue'][field]:raise ValueError('queue count')
+    admission=s.get('geometry_admission')
+    if admission is not None:
+        if admission['policy']!=GEOMETRY_ADMISSION:raise ValueError('unknown geometry admission policy')
+        accepted=admission['accepted_ids'];requested=admission['requested_ids'];rejected=admission['rejected'];bad={r['scenario_id'] for r in rejected}
+        if len(set(accepted))!=len(accepted) or len(set(requested))!=len(requested) or len(bad)!=len(rejected) or set(accepted)!=scenes or scenes&bad or set(requested)!=scenes|bad:raise ValueError('geometry admission roster')
+        for row in rejected:
+            if row['record']['scenario_id']!=row['scenario_id'] or not row['issues'] or row['record']['split'] not in ('training','validation'):raise ValueError('geometry rejection receipt')
+        for split in ('training','validation'):
+            n=sum(ids[sid][0]==split for sid in scenes);b=sum(r['record']['split']==split for r in rejected)
+            if (n,b,n+b)!=(admission['accepted_splits'][split],admission['rejected_splits'][split],admission['requested_splits'][split]):raise ValueError('geometry admission split counts')
     models={}
     for kind,d in data.items():
         if not d['training'] or not d['validation'] or len({v for _,v in d['training']})<2 or len({v for _,v in d['validation']})<2:continue
         x,y=zip(*d['training']);v,z=zip(*d['validation']);m=make_pipeline(StandardScaler(),LogisticRegression(max_iter=500,random_state=7));m.fit(x,y);p=m.predict_proba(v)[:,1];q=np.full(len(z),np.mean(y));score=lambda p:dict(ap=float(average_precision_score(z,p)),brier=float(brier_score_loss(z,p)),nll=float(log_loss(z,p,labels=[0,1])))
         models[kind]=dict(train=len(y),validation=len(z),train_positive=int(sum(y)),validation_positive=int(sum(z)),constant=score(q),logistic=score(p),scope='OFFLINE_PROXY_ONLY_NOT_ONLINE_MODEL_SELECTION')
-    return dict(scope='DERIVED_BYTE_AND_SEMANTIC_AUDIT_NOT_RAW_REPLAY',counts={k:dict(v) for k,v in counts.items()},scenes=len(scenes),resource_scenes=resources,birth_scenes=births,models=models,source_summary_sha256=file_sha(source/'summary.json'),training_allowed=False,formal_sc=False)
+    result=dict(scope='DERIVED_BYTE_AND_SEMANTIC_AUDIT_NOT_RAW_REPLAY',counts={k:dict(v) for k,v in counts.items()},scenes=len(scenes),resource_scenes=resources,birth_scenes=births,models=models,source_summary_sha256=file_sha(source/'summary.json'),training_allowed=False,formal_sc=False)
+    if admission is not None:result['geometry_admission']={k:v for k,v in admission.items() if k.endswith('_splits')};result['geometry_admission']['policy']=admission['policy']
+    return result
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();r=run(a.source);a.output.write_text(json.dumps(r,indent=2,allow_nan=False));print(json.dumps(r,indent=2))

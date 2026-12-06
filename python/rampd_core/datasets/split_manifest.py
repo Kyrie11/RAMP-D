@@ -3,7 +3,7 @@ Identity audit is scoped to scanned records; it is not global log-family isolati
 """
 from __future__ import annotations
 from pathlib import Path
-import hashlib, json
+import hashlib, json, math
 from itertools import islice
 from ..record_adapters import _iter_tfrecord
 
@@ -78,8 +78,45 @@ def build_manifest(root, *, train_limit=5, validation_limit=5, max_shards=2, rea
     validate_manifest(manifest)
     return manifest
 
-def stream_records(manifest, *, reader=_iter_tfrecord, decoder=decode, selected_ids=None):
+GEOMETRY_ADMISSION = 'STRICT_WOMD_XY_SCENE_ADMISSION_V1'
+
+
+def geometry_admission_issues(mc):
+    """Offline admission only. Never repair or erase a map feature.
+    Parsed coverage is not a claim that the physical map is complete.
+    """
+    from shapely.geometry import Polygon
+    issues = []
+    if not mc.complete_geometry:
+        issues.append(dict(reason='INCOMPLETE_PARSED_MAP', feature_ids=[p.feature_id for p in mc.primitives if p.geometry_type=='missing']))
+    for p in mc.primitives:
+        if p.geometry_type == 'polygon':
+            poly = Polygon([(v.x,v.y) for v in p.vertices])
+            if not poly.is_valid or not math.isfinite(poly.area) or poly.area <= 0:
+                issues.append(dict(reason='INVALID_XY_POLYGON', feature_id=p.feature_id, kind=p.kind))
+    return issues
+
+
+def geometry_coverage(manifest, selected_ids, accepted_ids, rejected):
+    """Receipt with complete requested/accepted/rejected identity accounting."""
+    rows = {r['scenario_id']:r for r in manifest['records']}
+    requested, accepted = set(selected_ids), set(accepted_ids)
+    bad = {r['scenario_id']:r for r in rejected}
+    if len(bad)!=len(rejected) or accepted & bad.keys() or requested != accepted | bad.keys() or not requested <= rows.keys():
+        raise ValueError('geometry admission roster incomplete or overlapping')
+    for sid,r in bad.items():
+        if r.get('record') != rows[sid] or not r.get('issues'):
+            raise ValueError('geometry rejection identity')
+    def counts(ids):
+        return {s:sum(rows[i]['split']==s for i in ids) for s in SPLITS}
+    return dict(policy=GEOMETRY_ADMISSION, requested_ids=sorted(requested), accepted_ids=sorted(accepted),
+                requested_splits=counts(requested), accepted_splits=counts(accepted), rejected_splits=counts(bad),
+                rejected=sorted(rejected,key=lambda r:r['scenario_id']))
+
+
+def stream_records(manifest, *, reader=_iter_tfrecord, decoder=decode, selected_ids=None, on_geometry_reject=None):
     from ..record_adapters import parse_womd_scenario_proto
+    from ..map_context import DegenerateMapGeometry
     validate_manifest(manifest)
     root = Path(manifest['root']).resolve()
     groups = {}
@@ -100,7 +137,20 @@ def stream_records(manifest, *, reader=_iter_tfrecord, decoder=decode, selected_
             if digest != r['record_sha256'] or s.scenario_id != r['scenario_id']:
                 raise ValueError('raw record changed after split audit')
             found.add(i)
-            yield parse_womd_scenario_proto(s, source_file=path, record_index=i, record_sha256=digest, split=split).to_dict()
+            try:
+                parsed = parse_womd_scenario_proto(s, source_file=path, record_index=i, record_sha256=digest, split=split)
+            except DegenerateMapGeometry as exc:
+                if on_geometry_reject is None: raise
+                v = exc.vertices
+                issues = [dict(reason='DEGENERATE_XY_GEOMETRY', feature_id=exc.feature_id, kind=exc.kind,
+                               geometry_type=exc.geometry_type, vertex_count=len(v), unique_xy=len({(p.x,p.y) for p in v}),
+                               vertices_preview=[[p.x,p.y,p.z] for p in v[:8]])]
+            else:
+                issues = geometry_admission_issues(parsed.scene.map_context) if on_geometry_reject is not None else []
+            if issues:
+                on_geometry_reject(dict(scenario_id=r['scenario_id'], record=dict(r), issues=issues))
+                continue
+            yield parsed.to_dict()
         if found != set(wanted): raise ValueError('manifest record missing')
 
 
