@@ -15,6 +15,7 @@ from .footprint import SweptFootprint,VehicleGeometry
 from .interval import Interval
 from .model import friction_value_enclosure
 from .continuous_resource_contract import resource_specs,possible_intervals
+from .declared_actor_motion import actor_outer,validate_actor_motion
 
 
 def geometry_for(task):
@@ -37,7 +38,7 @@ def validate_task(task):
         if ref is not None and g!=ref:raise ValueError('resource graph mismatch')
         ref=g
         if not isinstance(z['obstacles'],list):raise ValueError('explicit obstacle roster')
-        for ob in z['obstacles']:obstacle_box(ob,Q(0),Q(H))
+        for ob in z['obstacles']:validate_actor_motion(ob,H)
     return H
 
 
@@ -58,7 +59,7 @@ def verify_candidate(task,initial,path,certs,w,offset=0,*,terminal=True,replay=N
             a,b=(Q(offset+i)+Q(*map(int,seg[k])) for k in ('start_time_exact','end_time_exact'))
             s=box(seg['tube']);f=SweptFootprint(s,geom,a,b).aabb;xy=((f.x.lo,f.x.hi),(f.y.lo,f.y.hi))
             road_m=min(min((Interval.point(x[0])-Interval.point(r[0])).lo,(Interval.point(r[1])-Interval.point(x[1])).lo) for x,r in zip(xy,road))
-            obs=[obstacle_box(ob,a,b) for ob in z['obstacles']]
+            obs=[actor_outer(ob,a,b) for ob in z['obstacles']]
             sep=min((max(gap(x,y) for x,y in zip(xy,ob)) for ob in obs),default=100.)
             rr=[]
             for key,r,opening,closing in spec:
@@ -139,7 +140,7 @@ def check_public(task,support,policy,offset):
             if old!=u:raise ValueError('nonpublic control')
 
 
-def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=None,first=True,soft_seconds=None,selector=None,allow_safety_only=False,max_step_s=.03125,cache_aware_selector=None):
+def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=None,first=True,soft_seconds=None,selector=None,allow_safety_only=False,max_step_s=.03125,cache_aware_selector=None,exact_quality=False):
     start=time.perf_counter();H=validate_task(task);support=tuple(support)
     if max_step_s not in (.03125,.015625,.0078125):raise ValueError("supported integration resolution")
     if selector is not None and cache_aware_selector is not None:raise ValueError("choose one selector")
@@ -202,14 +203,14 @@ def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=
         if not room(1+len(support)):
             remaining.insert(0,cell);break
         t0=time.perf_counter();r=verify_candidate(task,initial,p,cert,w,offset,replay=replay);checks+=1;timing['candidate_verify_s']+=time.perf_counter()-t0
-        records.append(dict(world=w,path=p,status=r['status'],physical_prefix_certified=r['physical_prefix_certified'],terminal_accepted=r['terminal_accepted'],terminal_axes=r['terminal_axes'],margin=r['margin'],margin_scope=r['margin_scope'],margin_components=r['margin_components'],cached_prefix=cached_prefix,new_integrations=integrations-prior_integrations,cell_seconds=time.perf_counter()-work_start))
+        records.append(dict(world=w,path=p,status=r['status'],physical_prefix_certified=r['physical_prefix_certified'],terminal_accepted=r['terminal_accepted'],terminal_axes=r['terminal_axes'],margin=r['margin'],margin_scope=r['margin_scope'],margin_components=r['margin_components'],possible_resource_intervals=r['possible_resource_intervals'],cached_prefix=cached_prefix,new_integrations=integrations-prior_integrations,cell_seconds=time.perf_counter()-work_start))
         if r['status']=='PASS':
-            passing.append((w,p,r['margin'],sum(u[0]**2+u[1]**2 for u in p)))
+            passing.append((w,p,r['margin'],float(suffix_effort({w:{'path':p}})) if exact_quality else sum(u[0]**2+u[1]**2 for u in p)))
             if first and set(w for w,_,_,_ in passing)==set(support):
-                t0=time.perf_counter();chosen=synthesize(task,support,passing,offset);timing['synthesis_s']+=time.perf_counter()-t0
+                t0=time.perf_counter();chosen=synthesize(task,support,passing,offset,epsilon=0. if exact_quality else .01);timing['synthesis_s']+=time.perf_counter()-t0
                 if chosen:break
     if not first:
-        t0=time.perf_counter();chosen=synthesize(task,support,passing,offset) if passing else None;timing['synthesis_s']+=time.perf_counter()-t0
+        t0=time.perf_counter();chosen=synthesize(task,support,passing,offset,epsilon=0. if exact_quality else .01) if passing else None;timing['synthesis_s']+=time.perf_counter()-t0
     result=dict(status='UNKNOWN',policy=None,records=records,checks=checks,integrations=integrations,cache_hits=hits,unchecked=len(remaining),completion_certified=False,formal_sc=False,online_allowed=False)
     if chosen and room(len(support)):
         check_public(task,support,chosen['paths'],offset);policy={};quality={}
@@ -276,11 +277,11 @@ def suffix_effort(policy):
 
 class ResourceExecution:
     """One finite declared mission, with exact suffix inheritance."""
-    def __init__(self,task,initial,point):
+    def __init__(self,task,initial,point,*,require_commit=False):
         validate_task(task)
         if not box(initial).contains(point):raise ValueError('initial state outside support')
         if task.get('center_reference_straight_only') and (point[2]!=0 or point[5]!=0):raise ValueError('declared straight point invariant')
-        self.task=deepcopy(task);self.identity=digest(task);self.initial=deepcopy(initial);self.point=tuple(point);self.support=tuple(task['worlds']);self.offset=0;self.history=[];self._prior=None;self._pending=None;self.failed=False;self.task_preserved=True
+        self.task=deepcopy(task);self.identity=digest(task);self.initial=deepcopy(initial);self.point=tuple(point);self.support=tuple(task['worlds']);self.offset=0;self.history=[];self._prior=None;self._pending=None;self.failed=False;self.task_preserved=True;self.require_commit=bool(require_commit);self._commit=None;self.revocation=None
     @property
     def pending(self):return deepcopy(self._pending)
     @property
@@ -295,6 +296,21 @@ class ResourceExecution:
         if self.failed or digest(self.task)!=self.identity or not box(self.initial).contains(self.point):raise ValueError('execution context/state invalid')
         expected=tuple(w for w,z in self.task['worlds'].items() if z['observations'][:self.offset]==self.history)
         if expected!=self.support:raise ValueError('public support/history mismatch')
+    def revoke_context(self,reason):
+        """Fail closed on an unmodelled context change; no implied safe fallback.
+        A separately constructed complete new task is required before execution.
+        """
+        if not isinstance(reason,str) or not reason:raise ValueError('revocation reason')
+        self.revocation=reason;self.failed=True;self._prior=None;self._pending=None;self._commit=None;self.task_preserved=False
+        return dict(status='UNKNOWN_CONTEXT_REVOKED',reason=reason,control=None,completion_certified=False)
+    def commit_pending(self,*,expected_context,expected_offset,deadline=None):
+        self._check()
+        if self._pending is None or self._commit is not None or expected_context!=self.identity or expected_offset!=self.offset:raise ValueError('commit context/phase')
+        prepared=dict(context=self.identity,offset=self.offset,control=list(self._pending['control']),certificate_digest=digest(self._pending['certificate']))
+        result=deepcopy(prepared)
+        if deadline is not None and (not math.isfinite(deadline) or time.perf_counter()>=deadline):raise ValueError('commit deadline missed')
+        self._commit=prepared
+        return result
     def plan(self,paths,**kwargs):
         plan_start=time.perf_counter();self._check()
         if self._pending is not None or self.offset>=self.task['horizon']:raise ValueError('execution not ready')
@@ -309,7 +325,7 @@ class ResourceExecution:
         else:
             search_kwargs=dict(kwargs)
             if refine and old is not None:
-                search_kwargs['soft_seconds']=max(0.,kwargs['soft_seconds']-(time.perf_counter()-plan_start));search_kwargs.setdefault('first',False)
+                search_kwargs['soft_seconds']=max(0.,kwargs['soft_seconds']-(time.perf_counter()-plan_start));search_kwargs.setdefault('first',False);search_kwargs['exact_quality']=True
             r=search(self.task,self.initial,self.support,self.offset,paths,allow_safety_only=allow and old is None,**search_kwargs)
             r['new_certificate']=r['completion_certified']
         if refine and old is not None:
@@ -328,7 +344,11 @@ class ResourceExecution:
             p=r['policy'];check_public(self.task,self.support,{w:x['path'] for w,x in p.items()},self.offset)
             first=next(iter(p.values()));c=first['certificates'][0];u=first['path'][0]
             if c['initial']!=self.initial or any(x['certificates'][0]!=c for x in p.values()):raise ValueError('inconsistent shared prefix')
-            self._pending=dict(policy=deepcopy(p),certificate=deepcopy(c),control=tuple(u),completion=True,quality=deepcopy(r['quality_by_world']))
+            prepared=dict(policy=deepcopy(p),certificate=deepcopy(c),control=tuple(u),completion=True,quality=deepcopy(r['quality_by_world']))
+            if refine and old is not None and r.get('refinement',{}).get('accepted') and time.perf_counter()-plan_start>=kwargs['soft_seconds']:
+                r['refinement']['accepted']=False;r['refinement']['late_preparation']=True;r.update(status='INHERITED_DECLARED_TASK_SUFFIX',policy=deepcopy(old['policy']),completion_certified=True,new_certificate=False,quality_by_world=deepcopy(old['quality']));r.pop('selection',None)
+                p=r['policy'];first=next(iter(p.values()));prepared=dict(policy=deepcopy(p),certificate=deepcopy(first['certificates'][0]),control=tuple(first['path'][0]),completion=True,quality=deepcopy(old['quality']))
+            self._pending=prepared
         elif r['status']=='CERTIFIED_SAFETY_ONLY_1S':
             self._pending=dict(policy=None,certificate=deepcopy(r['safety_certificate']),control=tuple(r['safety_control']),completion=False)
         if self._pending:r.update(control=self._pending['control'],certificate=deepcopy(self._pending['certificate']))
@@ -340,9 +360,9 @@ class ResourceExecution:
         The already selected completion policy is never cleared on failed search.
         """
         start=time.perf_counter();self._check();old=self._pending
-        if old is None or not old['completion'] or not math.isfinite(soft_seconds) or soft_seconds<0:raise ValueError('certified pending policy and finite budget required')
+        if self._commit is not None or old is None or not old['completion'] or not math.isfinite(soft_seconds) or soft_seconds<0:raise ValueError('certified pending policy and finite budget required')
         incumbent=suffix_quality(old['policy'],old['quality'])
-        result=search(self.task,self.initial,self.support,self.offset,paths,first=False,soft_seconds=max(0.,soft_seconds-(time.perf_counter()-start)),max_checks=max_checks,max_integrations=max_integrations)
+        result=search(self.task,self.initial,self.support,self.offset,paths,first=False,exact_quality=True,soft_seconds=max(0.,soft_seconds-(time.perf_counter()-start)),max_checks=max_checks,max_integrations=max_integrations)
         candidate=suffix_quality(result['policy'],result['quality_by_world']) if result['completion_certified'] else None
         accepted=False
         if candidate is not None and candidate>incumbent and not result['soft_budget_overrun']:
@@ -352,14 +372,48 @@ class ResourceExecution:
             prepared=dict(policy=deepcopy(p),certificate=deepcopy(c),control=tuple(first['path'][0]),completion=True,quality=deepcopy(result['quality_by_world']))
             if time.perf_counter()-start<soft_seconds:self._pending=prepared;accepted=True
         return dict(accepted=accepted,incumbent=[incumbent[0],str(-incumbent[1])],proposal=None if candidate is None else [candidate[0],str(-candidate[1])],checks=result['checks'],integrations=result['integrations'],elapsed_s=time.perf_counter()-start,scope='DECLARED_FIXED_CONTEXT_LEX_REFINEMENT_NOT_HARD_REALTIME',control=self._pending['control'],certificate=deepcopy(self._pending['certificate']),completion_certified=True)
-    def observe(self,offset,point,observation):
+    def managed_cycle(self,paths,*,soft_seconds,refinement_seconds=0.,execution_reserve_seconds=.01,max_checks=None,max_integrations=None):
+        """Synchronous diagnostic scheduler: discover/retain, refine, commit.
+        A result without a commit has NO executable control. Reserve is a
+        configured admission heuristic, not a worst-case timing guarantee.
+        No fallback safety claim on missed deadline. The caller must use the
+        accepted token and check the actual post state before the next cycle.
+        """
+        if any(not math.isfinite(v) or v<0 for v in (soft_seconds,refinement_seconds,execution_reserve_seconds)):raise ValueError('managed budget')
+        start=time.perf_counter();deadline=start+soft_seconds;cutoff=deadline-execution_reserve_seconds
+        paths=tuple(tuple(tuple(u) for u in p) for p in paths)
+        initial=self.plan(paths,prefer_inherited=True,first=True,soft_seconds=max(0.,cutoff-time.perf_counter()),max_checks=max_checks,max_integrations=max_integrations)
+        counts=dict(checks=initial['checks'],integrations=initial['integrations']);refinement=None
+        if not initial['completion_certified']:
+            return dict(status='UNKNOWN_NO_COMPLETION_POLICY',control=None,commit=None,completion_certified=False,**counts)
+        remaining=min(refinement_seconds,max(0.,cutoff-time.perf_counter()))
+        # Account for shared work cap, including initial verification/replay.
+        if remaining>0 and (max_checks is None or counts['checks']<max_checks) and (max_integrations is None or counts['integrations']<max_integrations):
+            refinement=self.refine_pending(paths,soft_seconds=remaining,max_checks=None if max_checks is None else max_checks-counts['checks'],max_integrations=None if max_integrations is None else max_integrations-counts['integrations'])
+            counts['checks']+=refinement['checks'];counts['integrations']+=refinement['integrations']
+        try:
+            token=self.commit_pending(expected_context=self.identity,expected_offset=self.offset,deadline=cutoff)
+        except ValueError as exc:
+            # A missed deadline alone is not evidence that the fixed-context
+            # incumbent became invalid. Keep it for audit, but do not dispatch.
+            # A caller advancing the actual context must revoke/revalidate it.
+            return dict(status='UNKNOWN_COMMIT_REJECTED',reason=str(exc),control=None,commit=None,completion_certified=False,incumbent_retained=self._pending is not None,elapsed_s=time.perf_counter()-start,**counts)
+        pending=self.pending
+        # Copying the executable receipt is part of the soft budget too.
+        if time.perf_counter()>=deadline:
+            self._commit=None
+            return dict(status='UNKNOWN_COMMIT_REJECTED',reason='managed result delivery missed deadline',control=None,commit=None,completion_certified=False,incumbent_retained=True,elapsed_s=time.perf_counter()-start,**counts)
+        return dict(status='COMMITTED_DECLARED_POLICY',control=token['control'],commit=token,certificate=pending['certificate'],policy=pending['policy'],completion_certified=True,initial_status=initial['status'],refinement=None if refinement is None else {k:v for k,v in refinement.items() if k!='certificate'},elapsed_s=time.perf_counter()-start,**counts)
+    def observe(self,offset,point,observation,*,commit=None):
         try:
             self._check()
+            if self.require_commit or self._commit is not None:
+                if self._commit is None or commit!=self._commit or self._pending is None or self._commit['certificate_digest']!=digest(self._pending['certificate']) or self._commit['control']!=list(self._pending['control']):raise ValueError('execution commitment mismatch')
             if self._pending is None or type(offset)!=int or offset!=self.offset+1 or not box(self._pending['certificate']['endpoint']).contains(point):raise ValueError('post state/clock')
             if self.task.get('center_reference_straight_only') and (point[2]!=0 or point[5]!=0):raise ValueError('declared straight point invariant')
             nextsupport=tuple(w for w in self.support if self.task['worlds'][w]['observations'][self.offset]==observation)
             if not nextsupport:raise ValueError('unexpected public observation')
-            p=self._pending;self.offset=offset;self.history.append(observation);self.support=nextsupport;self.initial=deepcopy(p['certificate']['endpoint']);self.point=tuple(point);self._pending=None;self._prior=None
+            p=self._pending;self.offset=offset;self.history.append(observation);self.support=nextsupport;self.initial=deepcopy(p['certificate']['endpoint']);self.point=tuple(point);self._pending=None;self._prior=None;self._commit=None
             if not p['completion']:self.task_preserved=False
             elif offset<self.task['horizon']:
                 tails={w:dict(path=p['policy'][w]['path'][1:],certificates=p['policy'][w]['certificates'][1:]) for w in nextsupport}
@@ -367,4 +421,4 @@ class ResourceExecution:
                 self._prior=dict(offset=offset,context=self.identity,initial=deepcopy(self.initial),policy=tails,digest=digest(tails),quality=quality,quality_digest=digest(quality))
             return dict(offset=offset,support=list(nextsupport),remaining_steps=self.task['horizon']-offset,completion_certificate_preserved=p['completion'],task_completed=offset==self.task['horizon'] and p['completion'],prior_completion_interrupted=not self.task_preserved)
         except Exception:
-            self.failed=True;raise
+            self.failed=True;self._prior=None;self._pending=None;self._commit=None;self.task_preserved=False;raise

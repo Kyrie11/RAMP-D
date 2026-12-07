@@ -70,7 +70,7 @@ def build_track_inputs(frames,ego_id,map_segments,*,horizon=30,history_steps=11,
     for identity in sorted(set().union(*(set(by[i]) for i in slots.values()))-set(now)):
         i=max(i for i in slots.values() if identity in by[i]);cat,state=by[i][identity]
         stale.append(dict(id=identity,category=cat,last_source_time_s=times[i],age_s=t-times[i],last_state=state,anchor_estimate_available=False))
-    return x,dict(mode=mode,actor_ids=ids,clock=t,origin=[ex,ey],yaw=h,actors_dropped=len(now)-len(ids),missing_history_slots=history_steps-len(slots),not_observed_in_current_frame=sorted(set().union(*(set(d) for d in by))-set(now)),stale_tracks=stale,support_update_allowed=False,formal_sc=False,online_allowed=False)
+    return x,dict(mode=mode,actor_ids=ids,clock=t,origin=[ex,ey],yaw=h,actors_dropped=len(now)-len(ids),unrepresented_current_actor_ids=sorted(set(now)-set(ids)),missing_history_slots=history_steps-len(slots),not_observed_in_current_frame=sorted(set().union(*(set(d) for d in by))-set(now)),stale_tracks=stale,support_update_allowed=False,formal_sc=False,online_allowed=False)
 
 def local_candidate(points,receipt,dt):
     """Candidate world-frame bbox centers at the explicit model forecast knots."""
@@ -137,7 +137,7 @@ def build_estimated_anchor_inputs(frames,ego_id,map_segments,registry_tracks,*,c
     x,m=build_track_inputs(f,ego_id,map_segments,cutoff_time_s=t,**kwargs)
     anchor=x['history'][:,:,-1].clone();mask=torch.tensor([[i in est for i in m['actor_ids']]],dtype=torch.bool);ages=torch.tensor([[est.get(i,0.) for i in m['actor_ids']]],dtype=anchor.dtype)
     anchor[...,9]=torch.where(mask,0.,anchor[...,9]);x['history'][:,:,-1]=torch.where(mask[...,None],0.,x['history'][:,:,-1]);x.update(anchor_state=anchor,anchor_is_estimate=mask,anchor_age_s=ages)
-    m.update(estimated_actor_ids=[i for i in m['actor_ids'] if i in est],unrepresented_stale_actor_ids=sorted(set(unavailable)| (set(est)-set(m['actor_ids']))),observed_current_actor_ids=sorted(now),anchor_scope='STATISTICAL_CV_NOT_MEASUREMENT_OR_SUPPORT')
+    m.update(estimated_actor_ids=[i for i in m['actor_ids'] if i in est],unrepresented_stale_actor_ids=sorted(set(unavailable)| (set(est)-set(m['actor_ids']))),observed_current_actor_ids=sorted(now),registry_actor_ids=sorted(seen),unrepresented_registry_actor_ids=sorted(seen-set(m['actor_ids'])),anchor_scope='STATISTICAL_CV_NOT_MEASUREMENT_OR_SUPPORT')
     return x,m
 
 

@@ -38,7 +38,7 @@ def construct(frames,map_segments,polygons,*,horizon=9):
     return task,initial,paths,world,dict(projected_x=x,projected_y=y,measured_longitudinal_speed=v,finite_difference_acceleration=acc,measured_yaw_residual=yaw,lateral_speed=-uy*a['target'][3]+ux*a['target'][4],scope='DECLARED_STRAIGHT_CENTER_PROXY_NOT_ACTUATOR_CALIBRATION')
 
 
-def predict_score(cycle,frames,maps,polys,initial,paths,world,improved,*,input_mode="ORACLE_STATE_BASELINE",point=None,prepared=None,deadline=None,forecast=None,stale_extra=None):
+def predict_score(cycle,frames,maps,polys,initial,paths,world,improved,*,input_mode="ORACLE_STATE_BASELINE",point=None,prepared=None,deadline=None,forecast=None,stale_extra=None,resource_history=None):
     from rampd_core.learning.public_track_inputs import build_track_inputs,local_candidate
     H=min(30,10*len(paths[0]));x,meta=prepared if prepared is not None else build_track_inputs(frames,'target',maps,horizon=H,mode=input_mode,cutoff_time_s=frames[-1]['time_s'])
     if x['dt'].shape[1]!=H:raise ValueError('prepared forecast horizon')
@@ -52,7 +52,7 @@ def predict_score(cycle,frames,maps,polys,initial,paths,world,improved,*,input_m
         for k in range(H):
             j=p[k//10][0];dt=.1;pos+=v*dt+.5*a*dt**2+j*dt**3/6;v+=a*dt+.5*j*dt**2;a+=j*dt;xx,yy=world(pos,y);points.append((xx,yy,(k+1)*dt))
         candidates[p]=local_candidate(points,meta,x['dt'])
-    score,work=cycle.score(x,candidates,region,improved=improved,deadline=deadline,**({} if forecast is None else dict(forecast=forecast,stale_extra=stale_extra)));return score,work,meta
+    score,work=cycle.score(x,candidates,region,improved=improved,deadline=deadline,**({} if resource_history is None else dict(resource_history=resource_history,actor_ids=meta['actor_ids'])),**({} if forecast is None else dict(forecast=forecast,stale_extra=stale_extra)));return score,work,meta
 
 
 def plan_prefix(frames,maps,polys,cycle=None,*,horizon=9):

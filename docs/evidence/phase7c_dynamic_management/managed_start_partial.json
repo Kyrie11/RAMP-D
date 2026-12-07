@@ -1,0 +1,2940 @@
+[
+  {
+    "family": "start",
+    "task": {
+      "horizon": 6,
+      "worlds": {
+        "0": {
+          "observations": [
+            "SILENCE",
+            "late",
+            "leaf0",
+            "SILENCE",
+            "SILENCE",
+            "SILENCE"
+          ],
+          "obstacles": [
+            {
+              "obstacle": [
+                [
+                  5.15,
+                  5.55
+                ],
+                [
+                  2.3,
+                  4.3
+                ]
+              ],
+              "motion_segments": [
+                {
+                  "start": "0",
+                  "end": "0.25",
+                  "velocity": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "start": "0.25",
+                  "end": "6",
+                  "velocity": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1.0,
+                      1.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "resource_windows": [
+            {
+              "id": "r1",
+              "x": [
+                5.2,
+                5.5
+              ],
+              "open": "19/16",
+              "close": "6"
+            },
+            {
+              "id": "r2",
+              "x": [
+                7.0,
+                7.4
+              ],
+              "open": "89/32",
+              "close": "6"
+            }
+          ]
+        },
+        "1": {
+          "observations": [
+            "SILENCE",
+            "late",
+            "leaf1",
+            "SILENCE",
+            "SILENCE",
+            "SILENCE"
+          ],
+          "obstacles": [
+            {
+              "obstacle": [
+                [
+                  5.15,
+                  5.55
+                ],
+                [
+                  2.3,
+                  4.3
+                ]
+              ],
+              "motion_segments": [
+                {
+                  "start": "0",
+                  "end": "0.25",
+                  "velocity": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "start": "0.25",
+                  "end": "6",
+                  "velocity": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1.0,
+                      1.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "resource_windows": [
+            {
+              "id": "r1",
+              "x": [
+                5.2,
+                5.5
+              ],
+              "open": "19/16",
+              "close": "6"
+            },
+            {
+              "id": "r2",
+              "x": [
+                7.0,
+                7.4
+              ],
+              "open": "89/32",
+              "close": "6"
+            }
+          ]
+        },
+        "2": {
+          "observations": [
+            "SILENCE",
+            "early",
+            "leaf2",
+            "SILENCE",
+            "SILENCE",
+            "SILENCE"
+          ],
+          "obstacles": [
+            {
+              "obstacle": [
+                [
+                  5.15,
+                  5.55
+                ],
+                [
+                  2.3,
+                  4.3
+                ]
+              ],
+              "motion_segments": [
+                {
+                  "start": "0",
+                  "end": "0.25",
+                  "velocity": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "start": "0.25",
+                  "end": "6",
+                  "velocity": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      2.0,
+                      2.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "resource_windows": [
+            {
+              "id": "r1",
+              "x": [
+                5.2,
+                5.5
+              ],
+              "open": "19/16",
+              "close": "6"
+            },
+            {
+              "id": "r2",
+              "x": [
+                7.0,
+                7.4
+              ],
+              "open": "0",
+              "close": "11/2"
+            }
+          ]
+        },
+        "3": {
+          "observations": [
+            "SILENCE",
+            "early",
+            "leaf3",
+            "SILENCE",
+            "SILENCE",
+            "SILENCE"
+          ],
+          "obstacles": [
+            {
+              "obstacle": [
+                [
+                  5.15,
+                  5.55
+                ],
+                [
+                  2.3,
+                  4.3
+                ]
+              ],
+              "motion_segments": [
+                {
+                  "start": "0",
+                  "end": "0.25",
+                  "velocity": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "start": "0.25",
+                  "end": "6",
+                  "velocity": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      2.0,
+                      2.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "resource_windows": [
+            {
+              "id": "r1",
+              "x": [
+                5.2,
+                5.5
+              ],
+              "open": "19/16",
+              "close": "6"
+            },
+            {
+              "id": "r2",
+              "x": [
+                7.0,
+                7.4
+              ],
+              "open": "0",
+              "close": "11/2"
+            }
+          ]
+        }
+      },
+      "road": [
+        [
+          -2,
+          16
+        ],
+        [
+          -3,
+          3
+        ]
+      ],
+      "goal": [
+        [
+          7.9,
+          11.8
+        ],
+        [
+          -0.5,
+          0.5
+        ],
+        [
+          -0.1,
+          0.1
+        ],
+        [
+          1.8,
+          2.2
+        ],
+        [
+          -0.01,
+          0.01
+        ],
+        [
+          -0.01,
+          0.01
+        ]
+      ],
+      "declared_complete": true
+    },
+    "bank": [
+      [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          -0.5,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ],
+        [
+          -0.5,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    ],
+    "task_digest": "2266a57d00ef40ea3011e85363dfd24203f94b8d5492e024e4ff7c954369b7e9",
+    "reference_records": [
+      {
+        "world": "0",
+        "path": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9346791237195173,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9346791237195173,
+          "collision_axis_lower_m": 1.370745219724229,
+          "friction_slack_lower": 1.0
+        },
+        "cached_prefix": 0,
+        "new_integrations": 6,
+        "cell_seconds": 0.23238426500000742
+      },
+      {
+        "world": "1",
+        "path": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9346791237195173,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9346791237195173,
+          "collision_axis_lower_m": 1.370745219724229,
+          "friction_slack_lower": 1.0
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.09639340799998308
+      },
+      {
+        "world": "2",
+        "path": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9346791237195173,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9346791237195173,
+          "collision_axis_lower_m": 1.4334455867825713,
+          "friction_slack_lower": 1.0
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.09444658799998251
+      },
+      {
+        "world": "3",
+        "path": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9346791237195173,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9346791237195173,
+          "collision_axis_lower_m": 1.4334455867825713,
+          "friction_slack_lower": 1.0
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.10143072100004247
+      },
+      {
+        "world": "0",
+        "path": [
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9705859751184658,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 1.3732515740265532,
+          "friction_slack_lower": 0.9836256151083088
+        },
+        "cached_prefix": 0,
+        "new_integrations": 6,
+        "cell_seconds": 0.18415586300000086
+      },
+      {
+        "world": "1",
+        "path": [
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9705859751184658,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 1.3732515740265532,
+          "friction_slack_lower": 0.9836256151083088
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.09344747399995867
+      },
+      {
+        "world": "2",
+        "path": [
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9705859751184658,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 1.435251810910842,
+          "friction_slack_lower": 0.9836256151083088
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.0910744010000144
+      },
+      {
+        "world": "3",
+        "path": [
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9705859751184658,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 1.435251810910842,
+          "friction_slack_lower": 0.9836256151083088
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.09379095099995993
+      },
+      {
+        "world": "0",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "FAIL",
+        "physical_prefix_certified": true,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 1.375757929007086,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 0,
+        "new_integrations": 6,
+        "cell_seconds": 0.17123885799998106
+      },
+      {
+        "world": "1",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "FAIL",
+        "physical_prefix_certified": true,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 1.375757929007086,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.09102522699998872
+      },
+      {
+        "world": "2",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 1.4370580356551526,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.09199734099996704
+      },
+      {
+        "world": "3",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 1.4370580356551526,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.09011860300000762
+      },
+      {
+        "world": "0",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "PASS",
+        "physical_prefix_certified": true,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 1.375757929007086,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 3,
+        "new_integrations": 3,
+        "cell_seconds": 0.13423451300002398
+      },
+      {
+        "world": "1",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "PASS",
+        "physical_prefix_certified": true,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 1.375757929007086,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.09583677599999874
+      },
+      {
+        "world": "2",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 1.4370580356551526,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.10727626099998133
+      },
+      {
+        "world": "3",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 1.4370580356551526,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.11275109199999633
+      },
+      {
+        "world": "0",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 1.375757929007086,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 2,
+        "new_integrations": 4,
+        "cell_seconds": 0.1542775550000215
+      },
+      {
+        "world": "1",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 1.375757929007086,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.09921792000000096
+      },
+      {
+        "world": "2",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "PASS",
+        "physical_prefix_certified": true,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 1.4370580356551526,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.09865914900001371
+      },
+      {
+        "world": "3",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "PASS",
+        "physical_prefix_certified": true,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 1.4370580356551526,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.10136023500001556
+      }
+    ],
+    "reference_certified": true,
+    "teacher": {
+      "status": "FINITE_ORACLE_MINIMUM",
+      "combinations": 1,
+      "feasible": 1,
+      "cost": 14.0,
+      "additional_checks": 4,
+      "missing_unique_prefixes": 10,
+      "paths": {
+        "0": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "1": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "2": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "3": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "formal_sc": false,
+      "training_allowed": false
+    },
+    "modes": {
+      "fixed": {
+        "certified": false,
+        "late_result": false,
+        "checks": 8,
+        "integrations": 12,
+        "elapsed_s": 0.9264686359999814,
+        "scoring": {},
+        "actor_ids": [],
+        "estimated": [],
+        "scores": [],
+        "first_action": null
+      },
+      "cheap": {
+        "certified": true,
+        "late_result": false,
+        "checks": 8,
+        "integrations": 10,
+        "elapsed_s": 1.0093364579999502,
+        "scoring": {},
+        "actor_ids": [],
+        "estimated": [],
+        "scores": [],
+        "first_action": [
+          -1.0,
+          0.0
+        ]
+      },
+      "cv": {
+        "certified": true,
+        "late_result": false,
+        "checks": 8,
+        "integrations": 10,
+        "elapsed_s": 2.340664834999984,
+        "scoring": {
+          "encoder_calls": 0,
+          "candidates": 5
+        },
+        "actor_ids": [
+          "ego",
+          "other"
+        ],
+        "estimated": [],
+        "scores": [
+          {
+            "path": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "score": -0.9499495724836985
+          },
+          {
+            "path": [
+              [
+                -0.5,
+                0.0
+              ],
+              [
+                0.5,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.5,
+                0.0
+              ],
+              [
+                -0.5,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "score": -0.9166162391503652
+          },
+          {
+            "path": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "score": -0.8830823719501495
+          },
+          {
+            "path": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "score": -0.8830823719501495
+          },
+          {
+            "path": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "score": -0.8832306891679763
+          }
+        ],
+        "first_action": [
+          -1.0,
+          0.0
+        ]
+      },
+      "cv_delayed": {
+        "certified": true,
+        "late_result": false,
+        "checks": 8,
+        "integrations": 10,
+        "elapsed_s": 1.0148807730000158,
+        "scoring": {
+          "encoder_calls": 0,
+          "candidates": 5
+        },
+        "actor_ids": [
+          "ego",
+          "other"
+        ],
+        "estimated": [
+          "other"
+        ],
+        "scores": [
+          {
+            "path": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "score": -0.9499495724836985
+          },
+          {
+            "path": [
+              [
+                -0.5,
+                0.0
+              ],
+              [
+                0.5,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.5,
+                0.0
+              ],
+              [
+                -0.5,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "score": -0.9166162391503652
+          },
+          {
+            "path": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "score": -0.8830823719501495
+          },
+          {
+            "path": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "score": -0.8830823719501495
+          },
+          {
+            "path": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "score": -0.8832306891679763
+          }
+        ],
+        "first_action": [
+          -1.0,
+          0.0
+        ]
+      }
+    },
+    "training_allowed": false,
+    "formal_sc": false,
+    "managed_execution": [
+      {
+        "world": "0",
+        "completed": true,
+        "trace": [
+          {
+            "checks": 24,
+            "integrations": 25,
+            "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+            "commit": {
+              "context": "2266a57d00ef40ea3011e85363dfd24203f94b8d5492e024e4ff7c954369b7e9",
+              "offset": 0,
+              "control": [
+                -1.0,
+                0.0
+              ],
+              "certificate_digest": "25a0350f7368fe7f8b389d6313f5ab4315d3590e4bb6312183a2f5be0353a849"
+            },
+            "post": {
+              "offset": 1,
+              "support": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "remaining_steps": 5,
+              "completion_certificate_preserved": true,
+              "task_completed": false,
+              "prior_completion_interrupted": false
+            }
+          },
+          {
+            "checks": 0,
+            "integrations": 0,
+            "status": "INHERITED_DECLARED_TASK_SUFFIX",
+            "commit": {
+              "context": "2266a57d00ef40ea3011e85363dfd24203f94b8d5492e024e4ff7c954369b7e9",
+              "offset": 1,
+              "control": [
+                1.0,
+                0.0
+              ],
+              "certificate_digest": "9a3ea4a3ca463c9e0bfe5dd29f2fcc09ab3afd799f8a86e0f3359dc9c40e7f0d"
+            },
+            "post": {
+              "offset": 2,
+              "support": [
+                "0",
+                "1"
+              ],
+              "remaining_steps": 4,
+              "completion_certificate_preserved": true,
+              "task_completed": false,
+              "prior_completion_interrupted": false
+            }
+          },
+          {
+            "checks": 0,
+            "integrations": 0,
+            "status": "INHERITED_DECLARED_TASK_SUFFIX",
+            "commit": {
+              "context": "2266a57d00ef40ea3011e85363dfd24203f94b8d5492e024e4ff7c954369b7e9",
+              "offset": 2,
+              "control": [
+                0.0,
+                0.0
+              ],
+              "certificate_digest": "55c8df05f8f166f7f5b975fad9eee0ae276780b17ca53d2c76e5ce888a2e5941"
+            },
+            "post": {
+              "offset": 3,
+              "support": [
+                "0"
+              ],
+              "remaining_steps": 3,
+              "completion_certificate_preserved": true,
+              "task_completed": false,
+              "prior_completion_interrupted": false
+            }
+          },
+          {
+            "checks": 0,
+            "integrations": 0,
+            "status": "INHERITED_DECLARED_TASK_SUFFIX",
+            "commit": {
+              "context": "2266a57d00ef40ea3011e85363dfd24203f94b8d5492e024e4ff7c954369b7e9",
+              "offset": 3,
+              "control": [
+                1.0,
+                0.0
+              ],
+              "certificate_digest": "0fceaeb7e6cdf7d7135e1c18f9bba83a5f1511d189fc4566a2e709813b4a209f"
+            },
+            "post": {
+              "offset": 4,
+              "support": [
+                "0"
+              ],
+              "remaining_steps": 2,
+              "completion_certificate_preserved": true,
+              "task_completed": false,
+              "prior_completion_interrupted": false
+            }
+          },
+          {
+            "checks": 0,
+            "integrations": 0,
+            "status": "INHERITED_DECLARED_TASK_SUFFIX",
+            "commit": {
+              "context": "2266a57d00ef40ea3011e85363dfd24203f94b8d5492e024e4ff7c954369b7e9",
+              "offset": 4,
+              "control": [
+                -1.0,
+                0.0
+              ],
+              "certificate_digest": "bc685515eef00ba3a99bc0a3b1e97b8c1fcf98bbc0f4634e643b6437a2bee73d"
+            },
+            "post": {
+              "offset": 5,
+              "support": [
+                "0"
+              ],
+              "remaining_steps": 1,
+              "completion_certificate_preserved": true,
+              "task_completed": false,
+              "prior_completion_interrupted": false
+            }
+          },
+          {
+            "checks": 0,
+            "integrations": 0,
+            "status": "INHERITED_DECLARED_TASK_SUFFIX",
+            "commit": {
+              "context": "2266a57d00ef40ea3011e85363dfd24203f94b8d5492e024e4ff7c954369b7e9",
+              "offset": 5,
+              "control": [
+                0.0,
+                0.0
+              ],
+              "certificate_digest": "7fd93f6d8b302c1672c4c5bba7e4b6636a544b1aed5fb8269627f09e3c8e6505"
+            },
+            "post": {
+              "offset": 6,
+              "support": [
+                "0"
+              ],
+              "remaining_steps": 0,
+              "completion_certificate_preserved": true,
+              "task_completed": true,
+              "prior_completion_interrupted": false
+            }
+          }
+        ]
+      },
+      {
+        "world": "1",
+        "completed": true,
+        "trace": [
+          {
+            "checks": 24,
+            "integrations": 25,
+            "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+            "commit": {
+              "context": "2266a57d00ef40ea3011e85363dfd24203f94b8d5492e024e4ff7c954369b7e9",
+              "offset": 0,
+              "control": [
+                -1.0,
+                0.0
+              ],
+              "certificate_digest": "4805278187289feec1777959798d7ef22b6ecf40546d1a1b72d9112b14e41683"
+            },
+            "post": {
+              "offset": 1,
+              "support": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "remaining_steps": 5,
+              "completion_certificate_preserved": true,
+              "task_completed": false,
+              "prior_completion_interrupted": false
+            }
+          },
+          {
+            "checks": 0,
+            "integrations": 0,
+            "status": "INHERITED_DECLARED_TASK_SUFFIX",
+            "commit": {
+              "context": "2266a57d00ef40ea3011e85363dfd24203f94b8d5492e024e4ff7c954369b7e9",
+              "offset": 1,
+              "control": [
+                1.0,
+                0.0
+              ],
+              "certificate_digest": "8a9bb33e8770c9f1037f759fe76eb8e0ec571b24bdd0cc3939210c33098a8fa1"
+            },
+            "post": {
+              "offset": 2,
+              "support": [
+                "0",
+                "1"
+              ],
+              "remaining_steps": 4,
+              "completion_certificate_preserved": true,
+              "task_completed": false,
+              "prior_completion_interrupted": false
+            }
+          },
+          {
+            "checks": 0,
+            "integrations": 0,
+            "status": "INHERITED_DECLARED_TASK_SUFFIX",
+            "commit": {
+              "context": "2266a57d00ef40ea3011e85363dfd24203f94b8d5492e024e4ff7c954369b7e9",
+              "offset": 2,
+              "control": [
+                0.0,
+                0.0
+              ],
+              "certificate_digest": "b93e7e649db7b3685820ad234c99534c46b83905f21668e5370b6571ec75a5bb"
+            },
+            "post": {
+              "offset": 3,
+              "support": [
+                "1"
+              ],
+              "remaining_steps": 3,
+              "completion_certificate_preserved": true,
+              "task_completed": false,
+              "prior_completion_interrupted": false
+            }
+          },
+          {
+            "checks": 0,
+            "integrations": 0,
+            "status": "INHERITED_DECLARED_TASK_SUFFIX",
+            "commit": {
+              "context": "2266a57d00ef40ea3011e85363dfd24203f94b8d5492e024e4ff7c954369b7e9",
+              "offset": 3,
+              "control": [
+                1.0,
+                0.0
+              ],
+              "certificate_digest": "917f29fe3ae20e395880f419c23e9ab1e86201e89824cdb509e0172b1efc7810"
+            },
+            "post": {
+              "offset": 4,
+              "support": [
+                "1"
+              ],
+              "remaining_steps": 2,
+              "completion_certificate_preserved": true,
+              "task_completed": false,
+              "prior_completion_interrupted": false
+            }
+          },
+          {
+            "checks": 0,
+            "integrations": 0,
+            "status": "INHERITED_DECLARED_TASK_SUFFIX",
+            "commit": {
+              "context": "2266a57d00ef40ea3011e85363dfd24203f94b8d5492e024e4ff7c954369b7e9",
+              "offset": 4,
+              "control": [
+                -1.0,
+                0.0
+              ],
+              "certificate_digest": "1454837dd1a4c7023cb403043c9cca7e55f8118e60706cc0b7e2f0562b1b2c2c"
+            },
+            "post": {
+              "offset": 5,
+              "support": [
+                "1"
+              ],
+              "remaining_steps": 1,
+              "completion_certificate_preserved": true,
+              "task_completed": false,
+              "prior_completion_interrupted": false
+            }
+          },
+          {
+            "checks": 0,
+            "integrations": 0,
+            "status": "INHERITED_DECLARED_TASK_SUFFIX",
+            "commit": {
+              "context": "2266a57d00ef40ea3011e85363dfd24203f94b8d5492e024e4ff7c954369b7e9",
+              "offset": 5,
+              "control": [
+                0.0,
+                0.0
+              ],
+              "certificate_digest": "06a414aee2efebc7788d5bfc2af4636e86789bfc810516b6bdaca3f19fec5d4e"
+            },
+            "post": {
+              "offset": 6,
+              "support": [
+                "1"
+              ],
+              "remaining_steps": 0,
+              "completion_certificate_preserved": true,
+              "task_completed": true,
+              "prior_completion_interrupted": false
+            }
+          }
+        ]
+      },
+      {
+        "world": "2",
+        "completed": true,
+        "trace": [
+          {
+            "checks": 24,
+            "integrations": 25,
+            "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+            "commit": {
+              "context": "2266a57d00ef40ea3011e85363dfd24203f94b8d5492e024e4ff7c954369b7e9",
+              "offset": 0,
+              "control": [
+                -1.0,
+                0.0
+              ],
+              "certificate_digest": "44d0aae4f5ba023912f6aa328cc2e3a577005312c1a381f798ae110af56b9d26"
+            },
+            "post": {
+              "offset": 1,
+              "support": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "remaining_steps": 5,
+              "completion_certificate_preserved": true,
+              "task_completed": false,
+              "prior_completion_interrupted": false
+            }
+          },
+          {
+            "checks": 0,
+            "integrations": 0,
+            "status": "INHERITED_DECLARED_TASK_SUFFIX",
+            "commit": {
+              "context": "2266a57d00ef40ea3011e85363dfd24203f94b8d5492e024e4ff7c954369b7e9",
+              "offset": 1,
+              "control": [
+                1.0,
+                0.0
+              ],
+              "certificate_digest": "f8825f0108667fe91cd51411240a35b183aab5aa9048aef7894697957846d0ac"
+            },
+            "post": {
+              "offset": 2,
+              "support": [
+                "2",
+                "3"
+              ],
+              "remaining_steps": 4,
+              "completion_certificate_preserved": true,
+              "task_completed": false,
+              "prior_completion_interrupted": false
+            }
+          },
+          {
+            "checks": 0,
+            "integrations": 0,
+            "status": "INHERITED_DECLARED_TASK_SUFFIX",
+            "commit": {
+              "context": "2266a57d00ef40ea3011e85363dfd24203f94b8d5492e024e4ff7c954369b7e9",
+              "offset": 2,
+              "control": [
+                1.0,
+                0.0
+              ],
+              "certificate_digest": "051594358fff4cdc590d3eb2561e6413cfbb95f91d9b8f1061781baebf06cec0"
+            },
+            "post": {
+              "offset": 3,
+              "support": [
+                "2"
+              ],
+              "remaining_steps": 3,
+              "completion_certificate_preserved": true,
+              "task_completed": false,
+              "prior_completion_interrupted": false
+            }
+          },
+          {
+            "checks": 0,
+            "integrations": 0,
+            "status": "INHERITED_DECLARED_TASK_SUFFIX",
+            "commit": {
+              "context": "2266a57d00ef40ea3011e85363dfd24203f94b8d5492e024e4ff7c954369b7e9",
+              "offset": 3,
+              "control": [
+                -1.0,
+                0.0
+              ],
+              "certificate_digest": "76b3e86118966552fe916a62f00ecd9cffa056d73aa0a41c858114ef74a04b0c"
+            },
+            "post": {
+              "offset": 4,
+              "support": [
+                "2"
+              ],
+              "remaining_steps": 2,
+              "completion_certificate_preserved": true,
+              "task_completed": false,
+              "prior_completion_interrupted": false
+            }
+          },
+          {
+            "checks": 0,
+            "integrations": 0,
+            "status": "INHERITED_DECLARED_TASK_SUFFIX",
+            "commit": {
+              "context": "2266a57d00ef40ea3011e85363dfd24203f94b8d5492e024e4ff7c954369b7e9",
+              "offset": 4,
+              "control": [
+                0.0,
+                0.0
+              ],
+              "certificate_digest": "d11677ec4d643e8a4a73b5977c3d0c035c3f1fb3edd545d41a85e04ebda59d2c"
+            },
+            "post": {
+              "offset": 5,
+              "support": [
+                "2"
+              ],
+              "remaining_steps": 1,
+              "completion_certificate_preserved": true,
+              "task_completed": false,
+              "prior_completion_interrupted": false
+            }
+          },
+          {
+            "checks": 0,
+            "integrations": 0,
+            "status": "INHERITED_DECLARED_TASK_SUFFIX",
+            "commit": {
+              "context": "2266a57d00ef40ea3011e85363dfd24203f94b8d5492e024e4ff7c954369b7e9",
+              "offset": 5,
+              "control": [
+                0.0,
+                0.0
+              ],
+              "certificate_digest": "8b7f525a46353f4205ac510f6ff05fb883e31261cbeb793bfa9b081a5c626bd2"
+            },
+            "post": {
+              "offset": 6,
+              "support": [
+                "2"
+              ],
+              "remaining_steps": 0,
+              "completion_certificate_preserved": true,
+              "task_completed": true,
+              "prior_completion_interrupted": false
+            }
+          }
+        ]
+      },
+      {
+        "world": "3",
+        "completed": true,
+        "trace": [
+          {
+            "checks": 24,
+            "integrations": 25,
+            "status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+            "commit": {
+              "context": "2266a57d00ef40ea3011e85363dfd24203f94b8d5492e024e4ff7c954369b7e9",
+              "offset": 0,
+              "control": [
+                -1.0,
+                0.0
+              ],
+              "certificate_digest": "bcf83718c499d414c8d92dd48ff17a4356e8c8006f88556c18b5c09cc75f6afe"
+            },
+            "post": {
+              "offset": 1,
+              "support": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "remaining_steps": 5,
+              "completion_certificate_preserved": true,
+              "task_completed": false,
+              "prior_completion_interrupted": false
+            }
+          },
+          {
+            "checks": 0,
+            "integrations": 0,
+            "status": "INHERITED_DECLARED_TASK_SUFFIX",
+            "commit": {
+              "context": "2266a57d00ef40ea3011e85363dfd24203f94b8d5492e024e4ff7c954369b7e9",
+              "offset": 1,
+              "control": [
+                1.0,
+                0.0
+              ],
+              "certificate_digest": "9fd10eee8c7abe527e08bc9612d6f52b25a5dfc407adcd45e1a7bece4535863c"
+            },
+            "post": {
+              "offset": 2,
+              "support": [
+                "2",
+                "3"
+              ],
+              "remaining_steps": 4,
+              "completion_certificate_preserved": true,
+              "task_completed": false,
+              "prior_completion_interrupted": false
+            }
+          },
+          {
+            "checks": 0,
+            "integrations": 0,
+            "status": "INHERITED_DECLARED_TASK_SUFFIX",
+            "commit": {
+              "context": "2266a57d00ef40ea3011e85363dfd24203f94b8d5492e024e4ff7c954369b7e9",
+              "offset": 2,
+              "control": [
+                1.0,
+                0.0
+              ],
+              "certificate_digest": "9b52282d4c903fd09e2760c84645d0fd2ab2a13c9a6d37043f9977e4993f74f9"
+            },
+            "post": {
+              "offset": 3,
+              "support": [
+                "3"
+              ],
+              "remaining_steps": 3,
+              "completion_certificate_preserved": true,
+              "task_completed": false,
+              "prior_completion_interrupted": false
+            }
+          },
+          {
+            "checks": 0,
+            "integrations": 0,
+            "status": "INHERITED_DECLARED_TASK_SUFFIX",
+            "commit": {
+              "context": "2266a57d00ef40ea3011e85363dfd24203f94b8d5492e024e4ff7c954369b7e9",
+              "offset": 3,
+              "control": [
+                -1.0,
+                0.0
+              ],
+              "certificate_digest": "50b4eb085180241cd2dea860ff59ffe8c669d83fab76e56ffcb03cbb391a8c87"
+            },
+            "post": {
+              "offset": 4,
+              "support": [
+                "3"
+              ],
+              "remaining_steps": 2,
+              "completion_certificate_preserved": true,
+              "task_completed": false,
+              "prior_completion_interrupted": false
+            }
+          },
+          {
+            "checks": 0,
+            "integrations": 0,
+            "status": "INHERITED_DECLARED_TASK_SUFFIX",
+            "commit": {
+              "context": "2266a57d00ef40ea3011e85363dfd24203f94b8d5492e024e4ff7c954369b7e9",
+              "offset": 4,
+              "control": [
+                0.0,
+                0.0
+              ],
+              "certificate_digest": "55541897d9c3b4f53ea50f15f84aac09a4a2f808c76a6db9bf042a0f1d8f0db4"
+            },
+            "post": {
+              "offset": 5,
+              "support": [
+                "3"
+              ],
+              "remaining_steps": 1,
+              "completion_certificate_preserved": true,
+              "task_completed": false,
+              "prior_completion_interrupted": false
+            }
+          },
+          {
+            "checks": 0,
+            "integrations": 0,
+            "status": "INHERITED_DECLARED_TASK_SUFFIX",
+            "commit": {
+              "context": "2266a57d00ef40ea3011e85363dfd24203f94b8d5492e024e4ff7c954369b7e9",
+              "offset": 5,
+              "control": [
+                0.0,
+                0.0
+              ],
+              "certificate_digest": "632984833f6ac2582280e09f0ee96f34b3954661d3d3a5fe394e7549aac4fa01"
+            },
+            "post": {
+              "offset": 6,
+              "support": [
+                "3"
+              ],
+              "remaining_steps": 0,
+              "completion_certificate_preserved": true,
+              "task_completed": true,
+              "prior_completion_interrupted": false
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

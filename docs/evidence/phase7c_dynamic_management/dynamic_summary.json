@@ -1,0 +1,38 @@
+{
+  "scope": "DECLARED_DYNAMIC_BOX_ROOT_RANKING_NOT_FULL_REA_OR_PHYSICAL_CLOSED_LOOP",
+  "families": 4,
+  "weights": null,
+  "budget_s": 10.0,
+  "max_checks": 12,
+  "reference_certified": 3,
+  "modes": {
+    "fixed": {
+      "certified": 0,
+      "checks": 32,
+      "integrations": 48,
+      "mean_s": 0.9748611167499917
+    },
+    "cheap": {
+      "certified": 3,
+      "checks": 32,
+      "integrations": 55,
+      "mean_s": 1.051898054999981
+    },
+    "cv": {
+      "certified": 3,
+      "checks": 32,
+      "integrations": 55,
+      "mean_s": 1.3605099017500208
+    },
+    "cv_delayed": {
+      "certified": 3,
+      "checks": 32,
+      "integrations": 55,
+      "mean_s": 1.0518621482499952
+    }
+  },
+  "managed_completed": 0,
+  "training_allowed": false,
+  "formal_sc": false,
+  "online_allowed": false
+}

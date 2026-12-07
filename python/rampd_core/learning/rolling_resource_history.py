@@ -107,3 +107,12 @@ class PublicSampledResourceRegistry:
         return self.snapshot()
     def snapshot(self):
         return dict(context_id=self.context_id,tick=self._last,rows=[self._states[k].public_state() for k in sorted(self._states)],scope='PUBLIC_SAMPLED_MEMORY_NOT_CLEARANCE_OR_ROSTER_PROOF',support_update_allowed=False)
+
+
+def sampled_reentry_bounds(joint_states,future):
+    """For one statistical future bit path, possible re-entry times from public
+    past. Includes no-event (0). No current estimated contact is substituted.
+    """
+    if not joint_states or any(len(v)!=2 or any(type(b) is not bool for b in v) for v in joint_states):raise ValueError('history states')
+    h=ResourceHistory(('diagnostic','actor','resource'),Fraction(1),Fraction(0),frozenset(tuple(v) for v in joint_states))
+    return h.future_reentry_support(future)

@@ -1065,6 +1065,21 @@
     "unknown_tasks": 3,
     "verified_tasks": 5
   },
+  "phase7c_dynamic_management": {
+    "carla_l3_passed": false,
+    "cheap_certified": 3,
+    "cv_certified": 3,
+    "families": 4,
+    "fixed_certified": 0,
+    "formal_sc": false,
+    "full_learning": "TIMEOUT_NO_FINAL_SUMMARY",
+    "learned_dynamic_evaluation_pending": true,
+    "new_tests": 8,
+    "reference_certified": 3,
+    "status": "DECLARED_DYNAMIC_ROOT_AND_POLICY_MANAGEMENT_DIAGNOSTIC_PASS",
+    "targeted_passed": 43,
+    "training_allowed": false
+  },
   "phase7c_execution_bridge": {
     "actual_carla_new_run": false,
     "formal_sc": false,

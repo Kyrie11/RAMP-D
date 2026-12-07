@@ -23,8 +23,9 @@ from rampd_core.learning.planning_resource_score import ResourcePredictionCycle
 from probe_prediction_resource_planner import load_models
 
 
-def plan_scored_cycle(eng,bank,frames,maps,polygons,world_coordinates,cycle,mode,soft_seconds,max_scored_paths,*,input_mode="ORACLE_STATE_BASELINE",prefer_inherited=False,registry_tracks=None):
+def plan_scored_cycle(eng,bank,frames,maps,polygons,world_coordinates,cycle,mode,soft_seconds,max_scored_paths,*,input_mode="ORACLE_STATE_BASELINE",prefer_inherited=False,registry_tracks=None,resource_history=None):
     """Shared live/numeric shadow pipeline; no change to independent support."""
+    if resource_history is not None and resource_history['context_id']!=eng.identity:raise ValueError('resource history task binding')
     begin=time.perf_counter();deadline=begin+soft_seconds;k=eng.offset;paths=list(dict.fromkeys(p[k:] for p in bank));work={};selector=None
     if prefer_inherited and eng.has_inherited:
         # Only for the existing fixed declared task. No new support/physics
@@ -41,14 +42,14 @@ def plan_scored_cycle(eng,bank,frames,maps,polygons,world_coordinates,cycle,mode
             X,meta=build_estimated_anchor_inputs(frames,'target',maps,registry_tracks,horizon=min(30,10*len(paths[0])),mode=input_mode,cutoff_time_s=frames[-1]['time_s'])
             extra=estimated_anchor_extra(frames,meta,X)
     if cycle is not None and len(meta['actor_ids'])>1 and time.perf_counter()<deadline:
-        scored=paths[:max_scored_paths];scores,work,_=predict_score(cycle,frames,maps,polygons,eng.initial,scored,world_coordinates,mode=='feedback',input_mode=input_mode,point=eng.point,prepared=(X,meta),deadline=deadline,forecast=forecast,stale_extra=extra);penalties={(w,p):max(0.,-scores[p]['score']) if p in scores else 1. for w in eng.support for p in paths}
+        scored=paths[:max_scored_paths];scores,work,_=predict_score(cycle,frames,maps,polygons,eng.initial,scored,world_coordinates,mode=='feedback',input_mode=input_mode,point=eng.point,prepared=(X,meta),deadline=deadline,forecast=forecast,stale_extra=extra,resource_history=resource_history);work['scores']=[dict(path=p,**s) for p,s in scores.items()];penalties={(w,p):max(0.,-scores[p]['score']) if p in scores else 1. for w in eng.support for p in paths}
         for p in eng.inherited_paths():
             for v in eng.support:penalties.setdefault((v,p),1.)
         selector=budget_selector(eng.task,eng.support,penalties,k) if scores else None
     elif cycle is not None:work={'skipped':'NO_CURRENT_OTHER_OR_BUDGET'}
     spent=time.perf_counter()-begin;r=eng.plan(paths,first=True,soft_seconds=max(0.,deadline-time.perf_counter()),selector=selector)
     total=time.perf_counter()-begin
-    return r,dict(prediction_work=work,scoring_s=spent,total_s=total,cycle_budget_s=soft_seconds,cycle_budget_overrun=total>soft_seconds,public_actor_ids=meta['actor_ids'],estimated_actor_ids=meta.get('estimated_actor_ids',[]),forecast=forecast,support=list(eng.support))
+    return r,dict(prediction_work=work,scoring_s=spent,total_s=total,cycle_budget_s=soft_seconds,cycle_budget_overrun=total>soft_seconds,public_actor_ids=meta['actor_ids'],estimated_actor_ids=meta.get('estimated_actor_ids',[]),unrepresented_actor_ids=sorted(set(meta.get('unrepresented_registry_actor_ids',[]))|set(meta.get('unrepresented_current_actor_ids',[]))|set(meta.get('not_observed_in_current_frame',[]))-set(meta['actor_ids'])),forecast=forecast,support=list(eng.support))
 
 def run(a):
     if a.max_scored_paths<1 or a.draws<1 or not math.isfinite(a.soft_seconds) or a.soft_seconds<0:raise ValueError('compute budget')

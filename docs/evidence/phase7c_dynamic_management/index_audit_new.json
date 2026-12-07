@@ -1,0 +1,58 @@
+{
+  "status": "PASS_REFERENCE_REPLAY",
+  "rows": 90927,
+  "scenes": 3000,
+  "source_counts": {
+    "0": 1727,
+    "1": 35375,
+    "2": 14881,
+    "3": 38944
+  },
+  "counts": {
+    "training:sampled_geometry:geometry:structured_mask_required": 1159,
+    "validation:sampled_geometry:geometry:structured_mask_required": 568,
+    "training:start_proxy:geometry_context:negative": 15909,
+    "training:start_proxy:geometry_context:ambiguous": 6505,
+    "training:start_proxy:geometry_context:positive": 788,
+    "validation:start_proxy:geometry_context:negative": 8477,
+    "validation:start_proxy:geometry_context:ambiguous": 3359,
+    "validation:start_proxy:geometry_context:positive": 337,
+    "training:speed_drop_proxy:geometry_admitted:negative": 4995,
+    "training:speed_drop_proxy:geometry_admitted:positive": 2673,
+    "training:speed_drop_proxy:geometry_admitted:unknown": 2345,
+    "validation:speed_drop_proxy:geometry_admitted:negative": 2390,
+    "validation:speed_drop_proxy:geometry_admitted:positive": 1321,
+    "validation:speed_drop_proxy:geometry_admitted:unknown": 1157,
+    "training:speed_drop_proxy:mapfree:negative": 4044,
+    "training:start_proxy:mapfree:negative": 11763,
+    "training:speed_drop_proxy:mapfree:positive": 2266,
+    "training:speed_drop_proxy:mapfree:unknown": 2031,
+    "training:start_proxy:mapfree:positive": 624,
+    "training:start_proxy:mapfree:ambiguous": 5197,
+    "validation:speed_drop_proxy:mapfree:positive": 1102,
+    "validation:speed_drop_proxy:mapfree:unknown": 1032,
+    "validation:start_proxy:mapfree:negative": 6188,
+    "validation:start_proxy:mapfree:positive": 248,
+    "validation:start_proxy:mapfree:ambiguous": 2513,
+    "validation:speed_drop_proxy:mapfree:negative": 1936
+  },
+  "speed_drop_diagnostic": {
+    "train": 13978,
+    "constant": {
+      "n": 6749,
+      "positives": 2423,
+      "ap": 0.35901615054082087,
+      "brier": 0.23015576192971562,
+      "nll": 0.6529203319395994
+    },
+    "speed_only": {
+      "n": 6749,
+      "positives": 2423,
+      "ap": 0.3645518025556589,
+      "brier": 0.23000668723871256,
+      "nll": 0.6525831114629845
+    }
+  },
+  "training_allowed": false,
+  "formal_sc": false
+}

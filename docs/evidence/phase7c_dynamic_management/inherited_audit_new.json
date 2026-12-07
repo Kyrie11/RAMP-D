@@ -1,0 +1,10 @@
+{
+  "scope": "FRESH_DECLARED_NUMERIC_REPLAY_NOT_CARLA_AUTHORITY",
+  "source_sha256": "c4a25c74ebae6f720ff4f6242eac230c805f96ce5ad60a7d2353c099fadccab9",
+  "episodes": 4,
+  "cycles": 36,
+  "full_policy_world_replays": 36,
+  "completed": 4,
+  "online_allowed": false,
+  "formal_sc": false
+}

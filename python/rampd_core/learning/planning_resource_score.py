@@ -18,7 +18,7 @@ class ResourcePredictionCycle:
             if (model.encoder.aa.k,model.local_history,model.soft_gate,model.anchor_cv,model.encoder.motion_context)!=(base.encoder.aa.k,base.local_history,base.soft_gate,base.anchor_cv,base.encoder.motion_context):raise ValueError('base architecture identity')
         self.base=base.eval();self.persistent=persistent.eval();self.feedback=feedback.eval();self.draws=draws;self.seed=seed;self.groups=groups;self.feedback_groups=feedback_groups;self.stale_adapter=stale_adapter
     @torch.no_grad()
-    def score(self,inputs,candidates,polygons,*,improved,deadline=None,forecast=None,stale_extra=None):
+    def score(self,inputs,candidates,polygons,*,improved,deadline=None,forecast=None,stale_extra=None,resource_history=None,actor_ids=None):
         """One scene hypothesis; all paths on the identical forecast clock.
         Return expected any-agent co-occupancy at sampled knots and temporal risk.
         Probability law is finite mean paths or empirical draws, not safety support.
@@ -35,6 +35,15 @@ class ResourcePredictionCycle:
         if x['history'].shape[0]!=1 or not x['actor_mask'][0,0] or not polygons:raise ValueError('scene/resource roster')
         actors=[i for i in range(1,x['history'].shape[1]) if bool(x['actor_mask'][0,i])]
         if not actors:raise ValueError('no queried actor')
+        history={}
+        if resource_history is not None:
+            if actor_ids is None or len(actor_ids)!=x['history'].shape[1] or len(set(actor_ids))!=len(actor_ids):raise ValueError('history actor identity')
+            for row in resource_history['rows']:
+                context,aid,rid=row['key']
+                if context!=resource_history['context_id'] or row['cutoff']!=str(resource_history['tick']) or (aid,rid) in history:raise ValueError('history binding')
+                history[aid,rid]=row['joint_states']
+            if any((actor_ids[i],rid) not in history for i in actors for rid in polygons):raise ValueError('history roster')
+            from .rolling_resource_history import sampled_reentry_bounds
         for key,c in candidates.items():
             if expired():break
             if c.shape!=(*x['dt'].shape,3) or not torch.allclose(c[...,2],x['dt']) or not torch.isfinite(c).all():raise ValueError('candidate clock')
@@ -49,12 +58,23 @@ class ResourcePredictionCycle:
                 p=self.base.decode_candidate(x,z,c)
                 if forecast=='adapter':p=self.stale_adapter.correct(x,stale_extra,p)
                 xy=p['xy'].clone();xy[:,:,0]=c[:,None,:,:2];weights=p['logits'][0].double().softmax(-1).tolist()
-            unique_worlds+=len(weights);ev=sampled_resource_events(xy,x,polygons,[0]+actors,heading_policy='velocity_proxy');H=c.shape[1];risk=0.;peak=0.;event=0.
+            unique_worlds+=len(weights);ev=sampled_resource_events(xy,x,polygons,[0]+actors,heading_policy='velocity_proxy');H=c.shape[1];risk=0.;peak=0.;event=0.;reentry_upper=0.
             for k,w in enumerate(weights):
                 # Union across resources and other actors at each knot, no sum of
                 # marginal probabilities and no independence assumption.
                 bits=[any(ev[f'resource:{rid}:0']['sampled_occupancy'][k][j] and any(ev[f'resource:{rid}:{i}']['sampled_occupancy'][k][j] for i in actors) for rid in polygons) for j in range(1,H+1)]
                 risk+=w*sum(bits)/H;event+=w*any(bits)
+                if resource_history is not None:
+                    # Upper possibility of a sampled future re-entry coinciding
+                    # with ego use; public history, not estimated current contact.
+                    possible=False
+                    for rid in polygons:
+                        ego_bits=ev[f'resource:{rid}:0']['sampled_occupancy'][k][1:]
+                        for i in actors:
+                            future=ev[f'resource:{rid}:{i}']['sampled_occupancy'][k][1:]
+                            times=sampled_reentry_bounds(history[actor_ids[i],rid],future)['first_reentry_allowed']
+                            possible|=any(j>0 and any(a and b for a,b in zip(ego_bits[j-1:],future[j-1:])) for j in times)
+                    reentry_upper+=w*possible
             # Time aligned sampled center distance proxy (not collision).
-            dist=(xy[:,:,1:]-c[:,None,None,:,:2]).norm(dim=-1);mask=x['actor_mask'][0,1:];dist=dist[:,:,mask];d=dist.amin(dim=(-1,-2))[0].double();proximity=float((torch.exp(-d/3)*torch.tensor(weights,dtype=torch.double,device=d.device)).sum());results[key]=dict(cooccupancy_fraction=risk,any_cooccupancy=event,proximity=proximity,score=-risk-.25*event-.1*proximity)
+            dist=(xy[:,:,1:]-c[:,None,None,:,:2]).norm(dim=-1);mask=x['actor_mask'][0,1:];dist=dist[:,:,mask];d=dist.amin(dim=(-1,-2))[0].double();proximity=float((torch.exp(-d/3)*torch.tensor(weights,dtype=torch.double,device=d.device)).sum());results[key]=dict(cooccupancy_fraction=risk,any_cooccupancy=event,proximity=proximity,reentry_overlap_upper=reentry_upper,history_used=resource_history is not None,score=-risk-.25*event-.1*proximity-.25*reentry_upper)
         return results,dict(encoder_calls=encoded,candidates=len(results),unique_worlds=unique_worlds,elapsed_s=time.perf_counter()-start,budget_exhausted=expired(),scope='DECLARED_HYPOTHESIS_SAMPLED_PREDICTION_RANKING_ONLY')
