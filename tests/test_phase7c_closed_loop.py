@@ -62,7 +62,8 @@ def test_inherit_without_new_search(monkeypatch):
     task,_=task_and_bank();eng=m.ResourceExecution(task,INITIAL,[sum(v)/2 for v in INITIAL]);eng.offset=1;eng.history=[task['worlds']['0']['observations'][0]];eng.support=tuple(w for w,z in task['worlds'].items() if z['observations'][:1]==eng.history)
     p={w:dict(path=[(0.,0.)]*(task['horizon']-1),certificates=[dict(initial=INITIAL)]*(task['horizon']-1)) for w in eng.support}
     # Mock a previously bound receipt to isolate scheduling only; not proof.
-    eng._prior=dict(offset=1,context=eng.identity,initial=eng.initial,policy=p,digest=digest(p));monkeypatch.setattr(m,'search',lambda *a,**k:pytest.fail('unnecessary search'))
+    quality={w:[1.]*(task['horizon']-1) for w in eng.support}
+    eng._prior=dict(offset=1,context=eng.identity,initial=eng.initial,policy=p,digest=digest(p),quality=quality,quality_digest=digest(quality));monkeypatch.setattr(m,'search',lambda *a,**k:pytest.fail('unnecessary search'))
     r=eng.plan([],prefer_inherited=True);assert r['completion_certified'] and r['checks']==0 and not r['new_certificate']
 
 

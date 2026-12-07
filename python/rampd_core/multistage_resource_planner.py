@@ -212,14 +212,15 @@ def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=
         t0=time.perf_counter();chosen=synthesize(task,support,passing,offset) if passing else None;timing['synthesis_s']+=time.perf_counter()-t0
     result=dict(status='UNKNOWN',policy=None,records=records,checks=checks,integrations=integrations,cache_hits=hits,unchecked=len(remaining),completion_certified=False,formal_sc=False,online_allowed=False)
     if chosen and room(len(support)):
-        check_public(task,support,chosen['paths'],offset);policy={}
+        check_public(task,support,chosen['paths'],offset);policy={};quality={}
         for w,p in chosen['paths'].items():
             if not room(1):break
             t0=time.perf_counter();cert=cache[p];r=verify_candidate(task,initial,p,cert,w,offset);checks+=1;timing['final_verify_s']+=time.perf_counter()-t0
             if r['status']!='PASS':raise ValueError('fresh replay mismatch')
             policy[w]=dict(path=p,certificates=cert)
+            quality[w]=step_margin_evidence(r,z_has_obstacles=bool(task['worlds'][w]['obstacles']),offset=offset,length=len(p))
         if len(policy)==len(support) and not expired():
-            result.update(status='CERTIFIED_DECLARED_TASK_SUFFIX',policy=policy,completion_certified=True,selection=chosen)
+            result.update(status='CERTIFIED_DECLARED_TASK_SUFFIX',policy=policy,completion_certified=True,selection=chosen,quality_by_world=quality)
     elif allow_safety_only:
         # Only a freshly checked common finite prefix; no implicit relaxation of
         # terminal task, no claim of a recoverable state after this segment.
@@ -235,13 +236,42 @@ def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=
                 result.update(status='CERTIFIED_SAFETY_ONLY_1S',safety_control=u,safety_certificate=cert[0],safety_horizon_s=1,completion_certified=False);break
     overrun=soft_seconds is not None and time.perf_counter()-start>soft_seconds
     if overrun and result['status']!='UNKNOWN':
-        for key in ('selection','safety_control','safety_certificate','safety_horizon_s'):result.pop(key,None)
+        for key in ('selection','quality_by_world','safety_control','safety_certificate','safety_horizon_s'):result.pop(key,None)
         result.update(status='UNKNOWN',policy=None,completion_certified=False,late_certificate_discarded=True)
     # A certified policy is not a global optimum, even after exhausting the bank:
     # UNKNOWN cells can hide better policies. Report the evaluated domain.
     result.update(bank_exhausted=not remaining,all_cells_verified=not remaining and len(records)==len(paths)*len(support) and all('reason' not in r for r in records),unknown_cells=sum(r['status']=='UNKNOWN' for r in records),checks=checks,integrations=integrations,cache_hits=hits,elapsed_s=time.perf_counter()-start,soft_budget_overrun=overrun,task_digest=digest(task))
     timing['unattributed_s']=max(0.,result['elapsed_s']-sum(timing.values()));result['timing_breakdown']=timing
     return result
+
+
+def step_margin_evidence(result,*,z_has_obstacles,offset,length):
+    """Per-step normalized margin from the already independently replayed rows.
+    Scale = 1 m for distances and 1 for friction slack; exclude N/A collision.
+    No extra dynamics replay, and no physical interpretation of the aggregate.
+    """
+    values=[[] for _ in range(length)]
+    for r in result['rows']:
+        i=int(Q(r['start']))-offset
+        if not 0<=i<length or Q(r['end'])>offset+i+1:raise ValueError('margin step clock')
+        values[i].append(min(r['road_lower'],1-r['friction_upper'],r['collision_lower'] if z_has_obstacles else math.inf))
+    if any(not v for v in values):raise ValueError('missing step margin evidence')
+    return [min(v) for v in values]
+
+
+def suffix_quality(policy,quality):
+    if set(policy)!=set(quality) or any(len(quality[w])!=len(x['path']) or not all(math.isfinite(v) for v in quality[w]) for w,x in policy.items()):raise ValueError('quality scope')
+    return min(v for q in quality.values() for v in q),-suffix_effort(policy)
+
+
+def suffix_effort(policy):
+    """Exact worst-world normalized control effort, fixed horizon; ranking only.
+
+    No physical-margin or optimality claim. Compare only fully certified policies
+    of the same context, initial interval, support and offset.
+    """
+    if not policy:raise ValueError('empty policy')
+    return max(sum((Q(float(u[0]))**2+(Q(float(u[1]))/Q(1,10))**2 for u in x['path']),Q(0)) for x in policy.values())
 
 
 class ResourceExecution:
@@ -268,28 +298,60 @@ class ResourceExecution:
     def plan(self,paths,**kwargs):
         plan_start=time.perf_counter();self._check()
         if self._pending is not None or self.offset>=self.task['horizon']:raise ValueError('execution not ready')
-        allow=kwargs.pop('allow_safety_only',False);prefer=kwargs.pop('prefer_inherited',False);old=self._prior
-        if type(prefer) is not bool:raise ValueError('inheritance preference')
+        allow=kwargs.pop('allow_safety_only',False);prefer=kwargs.pop('prefer_inherited',False);old=self._prior;refine=kwargs.pop('refine_inherited',False)
+        if type(prefer) is not bool or type(refine) is not bool or (prefer and refine):raise ValueError('inheritance preference')
+        if refine and old is not None and (kwargs.get('soft_seconds') is None or not math.isfinite(kwargs['soft_seconds']) or kwargs['soft_seconds']<0):raise ValueError('refinement requires explicit finite soft budget')
         if old is not None:
-            if old['offset']!=self.offset or old['context']!=self.identity or old['initial']!=self.initial or old['digest']!=digest(old['policy']) or set(old['policy'])!=set(self.support):raise ValueError('invalid inherited suffix')
+            if old['offset']!=self.offset or old['context']!=self.identity or old['initial']!=self.initial or old['digest']!=digest(old['policy']) or set(old['policy'])!=set(self.support) or old.get('quality_digest')!=digest(old.get('quality')):raise ValueError('invalid inherited suffix')
             if not prefer: paths=list(paths)+[p['path'] for p in old['policy'].values()]
         if prefer and old is not None:
-            r=dict(status='INHERITED_DECLARED_TASK_SUFFIX',policy=deepcopy(old['policy']),completion_certified=True,checks=0,integrations=0,records=[],elapsed_s=0.,formal_sc=False,online_allowed=False,soft_budget_overrun=False,new_certificate=False,inheritance_only=True)
+            r=dict(status='INHERITED_DECLARED_TASK_SUFFIX',policy=deepcopy(old['policy']),completion_certified=True,checks=0,integrations=0,records=[],elapsed_s=0.,formal_sc=False,online_allowed=False,soft_budget_overrun=False,new_certificate=False,inheritance_only=True,quality_by_world=deepcopy(old['quality']))
         else:
-            r=search(self.task,self.initial,self.support,self.offset,paths,allow_safety_only=allow and old is None,**kwargs)
+            search_kwargs=dict(kwargs)
+            if refine and old is not None:
+                search_kwargs['soft_seconds']=max(0.,kwargs['soft_seconds']-(time.perf_counter()-plan_start));search_kwargs.setdefault('first',False)
+            r=search(self.task,self.initial,self.support,self.offset,paths,allow_safety_only=allow and old is None,**search_kwargs)
             r['new_certificate']=r['completion_certified']
+        if refine and old is not None:
+            incumbent=suffix_quality(old['policy'],old['quality']);proposal=r['policy']
+            candidate=suffix_quality(proposal,r['quality_by_world']) if proposal is not None else None
+            # Search retains full-support authorization. A late, missing or
+            # non-improving proposal can never evict the bound incumbent.
+            accepted=(proposal is not None and r['completion_certified'] and not r['soft_budget_overrun'] and candidate>incumbent and time.perf_counter()-plan_start<kwargs['soft_seconds'])
+            r['refinement']=dict(objective='LEX_MIN_NORMALIZED_MARGIN_THEN_NEG_WORST_NORMALIZED_EFFORT_FIXED_SUFFIX',incumbent=[incumbent[0],str(-incumbent[1])],proposal=None if candidate is None else [candidate[0],str(-candidate[1])],accepted=accepted)
+            if not accepted:
+                r.update(policy=None,completion_certified=False,new_certificate=False)
+                r.pop('selection',None);r.pop('quality_by_world',None)
         if r['policy'] is None and old is not None:
-            r.update(status='INHERITED_DECLARED_TASK_SUFFIX',policy=deepcopy(old['policy']),completion_certified=True,new_certificate=False)
+            r.update(status='INHERITED_DECLARED_TASK_SUFFIX',policy=deepcopy(old['policy']),completion_certified=True,new_certificate=False,quality_by_world=deepcopy(old['quality']))
         if r['policy'] is not None:
             p=r['policy'];check_public(self.task,self.support,{w:x['path'] for w,x in p.items()},self.offset)
             first=next(iter(p.values()));c=first['certificates'][0];u=first['path'][0]
             if c['initial']!=self.initial or any(x['certificates'][0]!=c for x in p.values()):raise ValueError('inconsistent shared prefix')
-            self._pending=dict(policy=deepcopy(p),certificate=deepcopy(c),control=tuple(u),completion=True)
+            self._pending=dict(policy=deepcopy(p),certificate=deepcopy(c),control=tuple(u),completion=True,quality=deepcopy(r['quality_by_world']))
         elif r['status']=='CERTIFIED_SAFETY_ONLY_1S':
             self._pending=dict(policy=None,certificate=deepcopy(r['safety_certificate']),control=tuple(r['safety_control']),completion=False)
         if self._pending:r.update(control=self._pending['control'],certificate=deepcopy(self._pending['certificate']))
         r['execution_manager_elapsed_s']=time.perf_counter()-plan_start
         return r
+    def refine_pending(self,paths,*,soft_seconds,max_checks=None,max_integrations=None):
+        """Optional anytime iteration BEFORE committing the common first control.
+        Caller must reserve execution time; this is not a hard real-time scheduler.
+        The already selected completion policy is never cleared on failed search.
+        """
+        start=time.perf_counter();self._check();old=self._pending
+        if old is None or not old['completion'] or not math.isfinite(soft_seconds) or soft_seconds<0:raise ValueError('certified pending policy and finite budget required')
+        incumbent=suffix_quality(old['policy'],old['quality'])
+        result=search(self.task,self.initial,self.support,self.offset,paths,first=False,soft_seconds=max(0.,soft_seconds-(time.perf_counter()-start)),max_checks=max_checks,max_integrations=max_integrations)
+        candidate=suffix_quality(result['policy'],result['quality_by_world']) if result['completion_certified'] else None
+        accepted=False
+        if candidate is not None and candidate>incumbent and not result['soft_budget_overrun']:
+            p=result['policy'];check_public(self.task,self.support,{w:x['path'] for w,x in p.items()},self.offset)
+            first=next(iter(p.values()));c=first['certificates'][0]
+            if c['initial']!=self.initial or any(x['certificates'][0]!=c for x in p.values()):raise ValueError('inconsistent refinement prefix')
+            prepared=dict(policy=deepcopy(p),certificate=deepcopy(c),control=tuple(first['path'][0]),completion=True,quality=deepcopy(result['quality_by_world']))
+            if time.perf_counter()-start<soft_seconds:self._pending=prepared;accepted=True
+        return dict(accepted=accepted,incumbent=[incumbent[0],str(-incumbent[1])],proposal=None if candidate is None else [candidate[0],str(-candidate[1])],checks=result['checks'],integrations=result['integrations'],elapsed_s=time.perf_counter()-start,scope='DECLARED_FIXED_CONTEXT_LEX_REFINEMENT_NOT_HARD_REALTIME',control=self._pending['control'],certificate=deepcopy(self._pending['certificate']),completion_certified=True)
     def observe(self,offset,point,observation):
         try:
             self._check()
@@ -301,7 +363,8 @@ class ResourceExecution:
             if not p['completion']:self.task_preserved=False
             elif offset<self.task['horizon']:
                 tails={w:dict(path=p['policy'][w]['path'][1:],certificates=p['policy'][w]['certificates'][1:]) for w in nextsupport}
-                self._prior=dict(offset=offset,context=self.identity,initial=deepcopy(self.initial),policy=tails,digest=digest(tails))
+                quality={w:p['quality'][w][1:] for w in nextsupport}
+                self._prior=dict(offset=offset,context=self.identity,initial=deepcopy(self.initial),policy=tails,digest=digest(tails),quality=quality,quality_digest=digest(quality))
             return dict(offset=offset,support=list(nextsupport),remaining_steps=self.task['horizon']-offset,completion_certificate_preserved=p['completion'],task_completed=offset==self.task['horizon'] and p['completion'],prior_completion_interrupted=not self.task_preserved)
         except Exception:
             self.failed=True;raise

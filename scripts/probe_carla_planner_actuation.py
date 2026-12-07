@@ -23,7 +23,7 @@ from rampd_core.learning.planning_resource_score import ResourcePredictionCycle
 from probe_prediction_resource_planner import load_models
 
 
-def plan_scored_cycle(eng,bank,frames,maps,polygons,world_coordinates,cycle,mode,soft_seconds,max_scored_paths,*,input_mode="ORACLE_STATE_BASELINE",prefer_inherited=False):
+def plan_scored_cycle(eng,bank,frames,maps,polygons,world_coordinates,cycle,mode,soft_seconds,max_scored_paths,*,input_mode="ORACLE_STATE_BASELINE",prefer_inherited=False,registry_tracks=None):
     """Shared live/numeric shadow pipeline; no change to independent support."""
     begin=time.perf_counter();deadline=begin+soft_seconds;k=eng.offset;paths=list(dict.fromkeys(p[k:] for p in bank));work={};selector=None
     if prefer_inherited and eng.has_inherited:
@@ -32,18 +32,23 @@ def plan_scored_cycle(eng,bank,frames,maps,polygons,world_coordinates,cycle,mode
         r=eng.plan([],prefer_inherited=True);total=time.perf_counter()-begin
         return r,dict(prediction_work={'skipped':'BOUND_PRIOR_SUFFIX'},scoring_s=0.,total_s=total,cycle_budget_s=soft_seconds,cycle_budget_overrun=total>soft_seconds,public_actor_ids=[],support=list(eng.support),inheritance_only=True)
     # A fixed search (or expired budget) does not need a neural feature tensor.
-    meta={'actor_ids':[]}
+    meta={'actor_ids':[]};forecast=mode if mode in ('cv','anchor','adapter') else None;extra=None
     if cycle is not None and soft_seconds>0 and paths and time.perf_counter()<deadline:
-        X,meta=build_track_inputs(frames,'target',maps,horizon=min(30,10*len(paths[0])),mode=input_mode,cutoff_time_s=frames[-1]['time_s'])
+        if forecast is None:X,meta=build_track_inputs(frames,'target',maps,horizon=min(30,10*len(paths[0])),mode=input_mode,cutoff_time_s=frames[-1]['time_s'])
+        else:
+            from rampd_core.learning.public_track_inputs import build_estimated_anchor_inputs,estimated_anchor_extra
+            if registry_tracks is None:raise ValueError('public registry required for stale forecast')
+            X,meta=build_estimated_anchor_inputs(frames,'target',maps,registry_tracks,horizon=min(30,10*len(paths[0])),mode=input_mode,cutoff_time_s=frames[-1]['time_s'])
+            extra=estimated_anchor_extra(frames,meta,X)
     if cycle is not None and len(meta['actor_ids'])>1 and time.perf_counter()<deadline:
-        scored=paths[:max_scored_paths];scores,work,_=predict_score(cycle,frames,maps,polygons,eng.initial,scored,world_coordinates,mode=='feedback',input_mode=input_mode,point=eng.point,prepared=(X,meta),deadline=deadline);penalties={(w,p):max(0.,-scores[p]['score']) if p in scores else 1. for w in eng.support for p in paths}
+        scored=paths[:max_scored_paths];scores,work,_=predict_score(cycle,frames,maps,polygons,eng.initial,scored,world_coordinates,mode=='feedback',input_mode=input_mode,point=eng.point,prepared=(X,meta),deadline=deadline,forecast=forecast,stale_extra=extra);penalties={(w,p):max(0.,-scores[p]['score']) if p in scores else 1. for w in eng.support for p in paths}
         for p in eng.inherited_paths():
             for v in eng.support:penalties.setdefault((v,p),1.)
         selector=budget_selector(eng.task,eng.support,penalties,k) if scores else None
     elif cycle is not None:work={'skipped':'NO_CURRENT_OTHER_OR_BUDGET'}
     spent=time.perf_counter()-begin;r=eng.plan(paths,first=True,soft_seconds=max(0.,deadline-time.perf_counter()),selector=selector)
     total=time.perf_counter()-begin
-    return r,dict(prediction_work=work,scoring_s=spent,total_s=total,cycle_budget_s=soft_seconds,cycle_budget_overrun=total>soft_seconds,public_actor_ids=meta['actor_ids'],support=list(eng.support))
+    return r,dict(prediction_work=work,scoring_s=spent,total_s=total,cycle_budget_s=soft_seconds,cycle_budget_overrun=total>soft_seconds,public_actor_ids=meta['actor_ids'],estimated_actor_ids=meta.get('estimated_actor_ids',[]),forecast=forecast,support=list(eng.support))
 
 def run(a):
     if a.max_scored_paths<1 or a.draws<1 or not math.isfinite(a.soft_seconds) or a.soft_seconds<0:raise ValueError('compute budget')
@@ -55,7 +60,7 @@ def run(a):
     if not math.isfinite(a.ackermann_accel_limit) or not .1<=a.ackermann_accel_limit<=2.:raise ValueError('experimental setpoint limit')
     if not a.confirm_isolated_world or not a.confirm_exclusive_tick:raise ValueError('isolated exclusive simulation required')
     if (a.experimental_actuator or a.experimental_ackermann) and a.predict_mode!='fixed':raise ValueError('learned live mode is shadow only until actuator calibration')
-    warm_config=warmup_config(settle=a.warmup_settle,max_ticks=a.warmup_max_ticks,spawn_distance=a.warmup_spawn_distance)
+    warm_config=warmup_config(settle=a.warmup_settle,max_ticks=a.warmup_max_ticks,spawn_distance=a.warmup_spawn_distance,target_speed=a.warmup_target_speed)
     import carla
     client=carla.Client(a.host,a.port);client.set_timeout(20.);world=client.get_world();require_map(world.get_map().name,a.expected_map)
     original=world.get_settings()
@@ -128,7 +133,7 @@ def run(a):
             # Short empirical setpoint profiles before the declared first strip.
             # No planner execution, no inferred disturbance bound.
             from actuator_readiness import calibration_targets
-            v0=speed(frames[-1]);targets=calibration_targets(v0,a.calibration_profile)
+            v0=speed(frames[-1]);targets=calibration_targets(v0,a.calibration_profile,ticks=a.calibration_ticks,rate=a.calibration_rate)
             for i,desired in enumerate(targets,1):
                 before=anchor_diagnostics(frames,maps,polygons)
                 if before['resource_headroom_m']<=.9 or not before['eligible']:
@@ -180,9 +185,9 @@ def run(a):
             except Exception as ex:cleanup.append(str(ex))
         try:world.apply_settings(original)
         except Exception as ex:cleanup.append(str(ex))
-        rec=dict(scope='ISOLATED_CARLA_SHADOW_OR_UNCERTIFIED_ACTUATOR_CONFORMANCE',status=status,source=source,site=site,map_segments=maps,resource_polygons=polygons,warmup_config=warm_config,warmup=warmup,failure=failure,drive_init=drive_init,controller_settings=controller_settings,ackermann_warmup=a.ackermann_warmup,ackermann_internal_acceleration_limit=a.ackermann_accel_limit,frames=frames,snapshots=snapshots,plans=plans,trial=trial,calibration_profile=a.calibration_profile,calibration=calibration,cleanup_errors=cleanup,formal_sc=False,physical_authorization=False,online_allowed=False,training_allowed=False);p=a.output/'trace.json';p.write_text(json.dumps(rec,allow_nan=False));(a.output/'summary.json').write_text(json.dumps(dict(status=status,failure=failure,warmup_ticks=len(warmup),warmup_final=warmup[-1] if warmup else None,drive_init_status=drive_init['status'] if drive_init else None,warmup_readback=warmup_readback(frames,snapshots,n=len(warmup)),frames=len(frames),plans=len(plans),actuator_samples=len(trial),calibration_samples=len(calibration),projected_failures=sum(not z['projected_inside_tube'] for z in trial),cleanup_errors=cleanup,sha256=hashlib.sha256(p.read_bytes()).hexdigest(),physical_authorization=False),indent=2))
+        rec=dict(scope='ISOLATED_CARLA_SHADOW_OR_UNCERTIFIED_ACTUATOR_CONFORMANCE',status=status,source=source,site=site,map_segments=maps,resource_polygons=polygons,warmup_config=warm_config,warmup=warmup,failure=failure,drive_init=drive_init,controller_settings=controller_settings,ackermann_warmup=a.ackermann_warmup,ackermann_internal_acceleration_limit=a.ackermann_accel_limit,frames=frames,snapshots=snapshots,plans=plans,trial=trial,calibration_profile=a.calibration_profile,calibration_config=dict(ticks=a.calibration_ticks,rate_mps2=a.calibration_rate) if a.calibration_profile else None,calibration=calibration,cleanup_errors=cleanup,formal_sc=False,physical_authorization=False,online_allowed=False,training_allowed=False);p=a.output/'trace.json';p.write_text(json.dumps(rec,allow_nan=False));(a.output/'summary.json').write_text(json.dumps(dict(status=status,failure=failure,warmup_ticks=len(warmup),warmup_final=warmup[-1] if warmup else None,drive_init_status=drive_init['status'] if drive_init else None,warmup_readback=warmup_readback(frames,snapshots,n=len(warmup)),frames=len(frames),plans=len(plans),actuator_samples=len(trial),calibration_samples=len(calibration),projected_failures=sum(not z['projected_inside_tube'] for z in trial),cleanup_errors=cleanup,sha256=hashlib.sha256(p.read_bytes()).hexdigest(),physical_authorization=False),indent=2))
         if cleanup:raise SystemExit(4)
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--host',default='127.0.0.1');p.add_argument('--port',type=int,default=2000);p.add_argument('--expected-map',default='Town06_Opt');p.add_argument('--soft-seconds',type=float,default=5.);p.add_argument('--predict-mode',choices=('fixed','base','feedback'),default='fixed');p.add_argument('--persistent-run',type=Path);p.add_argument('--feedback-run',type=Path);p.add_argument('--factual-run',type=Path);p.add_argument('--draws',type=int,default=8);p.add_argument('--max-scored-paths',type=int,default=2);p.add_argument('--experimental-actuator',action='store_true');p.add_argument('--experimental-ackermann',action='store_true');p.add_argument('--ackermann-warmup',action='store_true');p.add_argument('--ackermann-prime-drive',action='store_true',help='separate bounded brake-hold forward-gear initialization; no safety claim');p.add_argument('--warmup-settle',action='store_true',help='bounded stable-state admission; experimental only');p.add_argument('--warmup-max-ticks',type=int,default=80);p.add_argument('--warmup-spawn-distance',type=float,default=18.);p.add_argument('--ackermann-accel-limit',type=float,default=1.);p.add_argument('--prefer-inherited',action='store_true',help='reuse unchanged declared task suffix; not physical authorization');p.add_argument('--calibration-profile',choices=('hold','rise','fall'),help='short empirical pre-resource tracking profile; never a certificate');p.add_argument('--confirm-isolated-world',action='store_true');p.add_argument('--confirm-exclusive-tick',action='store_true');p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--host',default='127.0.0.1');p.add_argument('--port',type=int,default=2000);p.add_argument('--expected-map',default='Town06_Opt');p.add_argument('--soft-seconds',type=float,default=5.);p.add_argument('--predict-mode',choices=('fixed','base','feedback'),default='fixed');p.add_argument('--persistent-run',type=Path);p.add_argument('--feedback-run',type=Path);p.add_argument('--factual-run',type=Path);p.add_argument('--draws',type=int,default=8);p.add_argument('--max-scored-paths',type=int,default=2);p.add_argument('--experimental-actuator',action='store_true');p.add_argument('--experimental-ackermann',action='store_true');p.add_argument('--ackermann-warmup',action='store_true');p.add_argument('--ackermann-prime-drive',action='store_true',help='separate bounded brake-hold forward-gear initialization; no safety claim');p.add_argument('--warmup-settle',action='store_true',help='bounded stable-state admission; experimental only');p.add_argument('--warmup-max-ticks',type=int,default=80);p.add_argument('--warmup-spawn-distance',type=float,default=18.);p.add_argument('--ackermann-accel-limit',type=float,default=1.);p.add_argument('--prefer-inherited',action='store_true',help='reuse unchanged declared task suffix; not physical authorization');p.add_argument('--calibration-profile',choices=('hold','rise','fall','triangle','pulse'),help='short empirical pre-resource tracking profile; never a certificate');p.add_argument('--warmup-target-speed',type=float,default=2.5);p.add_argument('--calibration-ticks',type=int,default=4);p.add_argument('--calibration-rate',type=float,default=.25);p.add_argument('--confirm-isolated-world',action='store_true');p.add_argument('--confirm-exclusive-tick',action='store_true');p.add_argument('--output',type=Path,required=True);a=p.parse_args()
  with Path('/tmp/rampd_carla_a59_1_port_'+str(a.port)+'.lock').open('a+') as fd:
     fcntl.flock(fd.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB);sys.exit(run(a))

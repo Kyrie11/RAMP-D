@@ -85,7 +85,8 @@ def sampled_resource_events(xy,inputs,polygons,actors,*,heading_policy='anchor',
     from shapely.prepared import prep
     if heading_policy not in ('anchor','velocity_proxy'):raise ValueError('heading policy')
     if xy.ndim!=5 or xy.shape[0]!=1 or not torch.isfinite(xy).all():raise ValueError('resource paths')
-    cur=inputs['history'][0,:,-1];out={};H=xy.shape[-2]
+    from .rea_encoder import current_anchor
+    cur=current_anchor(inputs)[0];out={};H=xy.shape[-2]
     if len(set(actors))!=len(actors) or any(type(i)!=int or not 0<=i<xy.shape[2] for i in actors):raise ValueError('resource actor roster')
     if heading_policy=='velocity_proxy':
         dt=inputs['dt'][0].detach().cpu().tolist()

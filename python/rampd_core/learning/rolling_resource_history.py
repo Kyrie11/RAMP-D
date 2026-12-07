@@ -71,7 +71,7 @@ class PublicSampledResourceRegistry:
             raise ValueError('resource registry roster')
         self.context_id=context_id
         self.keys=frozenset((a,r) for a in actor_ids for r in resource_ids)
-        self._last=None;self._states={}
+        self._last=None;self._states={};self._contacts={};self._checkpoints={}
     def advance(self,tick,contacts):
         if type(tick) is not int or tick<0 or (self._last is not None and tick!=self._last+1):raise ValueError('resource registry clock; submit explicit unknown ticks')
         if not set(contacts)<=self.keys:raise ValueError('resource registry identity')
@@ -80,7 +80,30 @@ class PublicSampledResourceRegistry:
         for a,r in self.keys:
             b=contacts.get((a,r));key=(self.context_id,a,r)
             updated[a,r]=ResourceHistory.start(key,tick,b,step=1) if self._last is None else self._states[a,r].append(key,tick,b)
-        self._states=updated;self._last=tick
+        self._states=updated;self._last=tick;self._contacts[tick]=dict(contacts);self._checkpoints[tick]=updated
+        return self.snapshot()
+    def revise_delivered(self, source_tick, contacts, *, delivery_tick):
+        """At the CURRENT delivery tick only, incorporate older sampled contacts.
+        Caller establishes packet delivery provenance. Prior exported snapshots
+        are not retroactively changed. The current contact remains unknown if
+        no current measurement exists. This is bounded-episode replay memory.
+        """
+        if type(source_tick) is not int or type(delivery_tick) is not int or delivery_tick!=self._last or source_tick not in self._contacts or source_tick>=delivery_tick or not set(contacts)<=self.keys:raise ValueError('historical delivery clock/identity')
+        old=self._contacts[source_tick];new=dict(old)
+        for key,value in contacts.items():
+            _bits(value)
+            if value is None:continue
+            if old.get(key) is not None and old[key]!=value:raise ValueError('conflicting historical contact')
+            new[key]=value
+        if new==old:return self.snapshot()
+        start=min(self._contacts);prior=self._checkpoints.get(source_tick-1);updated={};staged={}
+        for t in range(source_tick,self._last+1):
+            row=new if t==source_tick else self._contacts[t];updated={}
+            for a,r in self.keys:
+                key=(self.context_id,a,r);b=row.get((a,r))
+                updated[a,r]=ResourceHistory.start(key,t,b,step=1) if t==start else prior[a,r].append(key,t,b)
+            staged[t]=updated;prior=updated
+        self._contacts[source_tick]=new;self._checkpoints.update(staged);self._states=updated
         return self.snapshot()
     def snapshot(self):
         return dict(context_id=self.context_id,tick=self._last,rows=[self._states[k].public_state() for k in sorted(self._states)],scope='PUBLIC_SAMPLED_MEMORY_NOT_CLEARANCE_OR_ROSTER_PROOF',support_update_allowed=False)

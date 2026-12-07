@@ -1,0 +1,60 @@
+{
+  "status": "REVIEW_INDEX_COMPLETE",
+  "scope": "SOURCE_REFERENCES_NOT_A_UNIFIED_FEATURE_TENSOR_OR_TRAINING_RELEASE",
+  "sources": [
+    {
+      "path": "/tmp/rampres/derived_2000_1000/geometry_signal.jsonl",
+      "sha256": "fba2361977f7cee33bf7efd3e0cd027d5f812e46c946fb30286a9adeb59c9a02",
+      "scope": "geometry"
+    },
+    {
+      "path": "/tmp/rampres/derived_2000_1000/raw_queue_context.jsonl",
+      "sha256": "7c509236d88e5918b4454209fa49d9def07693c9f71ddbc59f57257104a28461",
+      "scope": "geometry_context"
+    },
+    {
+      "path": "/tmp/rampres/derived_2000_1000/raw_speed_drop.jsonl",
+      "sha256": "51823a30e4b4a704da359db4c72535e2d7a95b46279cb4b3ea73850aec83ddb8",
+      "scope": "geometry_admitted"
+    },
+    {
+      "path": "/tmp/rampres/mapfree_rejected/mapfree_motion.jsonl",
+      "sha256": "9efb3f0d7c1a029e5d5bb97921ceb2267d795e7574e4e771141a4b140acb7eed",
+      "scope": "mapfree"
+    }
+  ],
+  "rows": 90927,
+  "scenes_with_rows": 3000,
+  "requested_scenes": 3000,
+  "counts": {
+    "training:sampled_geometry:geometry:structured_mask_required": 1159,
+    "validation:sampled_geometry:geometry:structured_mask_required": 568,
+    "training:start_proxy:geometry_context:negative": 15909,
+    "training:start_proxy:geometry_context:ambiguous": 6505,
+    "training:start_proxy:geometry_context:positive": 788,
+    "validation:start_proxy:geometry_context:negative": 8477,
+    "validation:start_proxy:geometry_context:ambiguous": 3359,
+    "validation:start_proxy:geometry_context:positive": 337,
+    "training:speed_drop_proxy:geometry_admitted:negative": 4995,
+    "training:speed_drop_proxy:geometry_admitted:positive": 2673,
+    "training:speed_drop_proxy:geometry_admitted:unknown": 2345,
+    "validation:speed_drop_proxy:geometry_admitted:negative": 2390,
+    "validation:speed_drop_proxy:geometry_admitted:positive": 1321,
+    "validation:speed_drop_proxy:geometry_admitted:unknown": 1157,
+    "training:speed_drop_proxy:mapfree:negative": 4044,
+    "training:start_proxy:mapfree:negative": 11763,
+    "training:speed_drop_proxy:mapfree:positive": 2266,
+    "training:speed_drop_proxy:mapfree:unknown": 2031,
+    "training:start_proxy:mapfree:positive": 624,
+    "training:start_proxy:mapfree:ambiguous": 5197,
+    "validation:speed_drop_proxy:mapfree:positive": 1102,
+    "validation:speed_drop_proxy:mapfree:unknown": 1032,
+    "validation:start_proxy:mapfree:negative": 6188,
+    "validation:start_proxy:mapfree:positive": 248,
+    "validation:start_proxy:mapfree:ambiguous": 2513,
+    "validation:speed_drop_proxy:mapfree:negative": 1936
+  },
+  "index_sha256": "b0a81e064c7c62773f1be212c41f30d331d9af83dce8abde64d8a3133fff5606",
+  "training_allowed": false,
+  "formal_sc": false
+}

@@ -1036,6 +1036,18 @@
     "real_time_certified": false,
     "scope": "DECLARED_NUMERIC_INTEGRATION_AND_DERIVED_DIAGNOSTICS_NOT_PHYSICAL_SC"
   },
+  "phase7c_consolidation": {
+    "anytime_native_diagnostic": true,
+    "full_joint_training_allowed": false,
+    "integrated_actual_weights_run": false,
+    "learning_deselected": 15,
+    "learning_pass": 347,
+    "mapfree_rows": 38944,
+    "physical_authorization": false,
+    "reference_rows": 90927,
+    "status": "SCOPED_CONSOLIDATION_REVIEW",
+    "targeted_pass": 59
+  },
   "phase7c_continuous_integration": {
     "finite_training_rows": 222,
     "formal_sc": false,

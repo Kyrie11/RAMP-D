@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "scope": "RECEIPT_AND_LABEL_SEMANTICS_NOT_INDEPENDENT_RAW_REPLAY",
+  "requested": 3000,
+  "geometry_accepted": 1727,
+  "mapfree_recovered": 1273,
+  "mapfree_rows": 38944,
+  "counts": {
+    "training:speed_drop": 8341,
+    "training:start": 17584,
+    "validation:speed_drop": 4070,
+    "validation:start": 8949
+  },
+  "outcomes": {
+    "training:speed_drop:negative": 4044,
+    "training:start:negative": 11763,
+    "training:speed_drop:positive": 2266,
+    "training:speed_drop:unknown": 2031,
+    "training:start:positive": 624,
+    "training:start:ambiguous": 5197,
+    "validation:speed_drop:positive": 1102,
+    "validation:speed_drop:unknown": 1032,
+    "validation:start:negative": 6188,
+    "validation:start:positive": 248,
+    "validation:start:ambiguous": 2513,
+    "validation:speed_drop:negative": 1936
+  },
+  "label_scene_counts": {
+    "training:speed_drop": 831,
+    "training:start": 807,
+    "validation:speed_drop": 428,
+    "validation:start": 402
+  },
+  "models": {
+    "speed_drop": {
+      "constant": {
+        "ap": 0.3627386438446346,
+        "brier": 0.2311724688819057,
+        "nll": 0.6550061774636119
+      },
+      "initial_speed": {
+        "ap": 0.3687101462762943,
+        "brier": 0.2310810106883499,
+        "nll": 0.654805696766182
+      },
+      "scope": "MAPFREE_OFFLINE_PROXY"
+    }
+  },
+  "source_summary_sha256": "67cd11b1dddb7d61cc731b5abfe552a251edc71b71774a72fe8b8aa2069cc6a4",
+  "recovery_summary_sha256": "2f989bd10eb4a270451909968c7890d4145a4980b994cb4bda0499b8dbc11c48",
+  "training_allowed": false,
+  "formal_sc": false
+}

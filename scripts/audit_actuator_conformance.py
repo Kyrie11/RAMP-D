@@ -17,7 +17,7 @@ def run(source):
  # exact post-selection projection. Reconstruct that frame as a diagnostic only.
  warm=None
  if 'warmup_config' in d:
-    cfg=d['warmup_config'];expected=warmup_config(settle=cfg['mode']=='BOUNDED_SETTLE',max_ticks=cfg['max_ticks'] if cfg['mode']=='BOUNDED_SETTLE' else 80,spawn_distance=cfg['spawn_distance_m'])
+    cfg=d['warmup_config'];expected=warmup_config(settle=cfg['mode']=='BOUNDED_SETTLE',max_ticks=cfg['max_ticks'] if cfg['mode']=='BOUNDED_SETTLE' else 80,spawn_distance=cfg['spawn_distance_m'],target_speed=cfg['target_speed_mps'])
     if cfg!=expected:raise ValueError('warmup configuration')
     rows=d['warmup'];n=len(rows)
     if n>len(fs) or n>cfg['max_ticks']:raise ValueError('warmup length')

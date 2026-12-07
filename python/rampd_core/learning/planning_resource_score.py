@@ -8,7 +8,7 @@ from .sampled_joint_worlds import sample_joint_assignments
 from .task_world_selection import sampled_resource_events
 
 class ResourcePredictionCycle:
-    def __init__(self,base,persistent,feedback,*,draws=16,seed=11,groups=('speed','gap','queue','conflict'),feedback_groups=None):
+    def __init__(self,base,persistent,feedback,*,draws=16,seed=11,groups=('speed','gap','queue','conflict'),feedback_groups=None,stale_adapter=None):
         if type(draws)!=int or draws<1:raise ValueError('draw budget')
         for model in (base,persistent.base,feedback.base):model.require_prefix_consistent_mode_prior()
         state=base.state_dict()
@@ -16,9 +16,9 @@ class ResourcePredictionCycle:
             s=model.state_dict()
             if set(s)!=set(state) or any(not torch.equal(s[k],state[k]) for k in state):raise ValueError('base weight identity')
             if (model.encoder.aa.k,model.local_history,model.soft_gate,model.anchor_cv,model.encoder.motion_context)!=(base.encoder.aa.k,base.local_history,base.soft_gate,base.anchor_cv,base.encoder.motion_context):raise ValueError('base architecture identity')
-        self.base=base.eval();self.persistent=persistent.eval();self.feedback=feedback.eval();self.draws=draws;self.seed=seed;self.groups=groups;self.feedback_groups=feedback_groups
+        self.base=base.eval();self.persistent=persistent.eval();self.feedback=feedback.eval();self.draws=draws;self.seed=seed;self.groups=groups;self.feedback_groups=feedback_groups;self.stale_adapter=stale_adapter
     @torch.no_grad()
-    def score(self,inputs,candidates,polygons,*,improved,deadline=None):
+    def score(self,inputs,candidates,polygons,*,improved,deadline=None,forecast=None,stale_extra=None):
         """One scene hypothesis; all paths on the identical forecast clock.
         Return expected any-agent co-occupancy at sampled knots and temporal risk.
         Probability law is finite mean paths or empirical draws, not safety support.
@@ -28,19 +28,27 @@ class ResourcePredictionCycle:
         def expired():return deadline is not None and time.perf_counter()>=deadline
         if not candidates or expired():
             return results,dict(encoder_calls=0,candidates=0,unique_worlds=0,elapsed_s=time.perf_counter()-start,budget_exhausted=expired(),scope='DECLARED_HYPOTHESIS_SAMPLED_PREDICTION_RANKING_ONLY')
-        x={k:v.detach().clone() for k,v in inputs.items()};z=self.base.encode_scene(x);encoded=1
+        x={k:v.detach().clone() for k,v in inputs.items()}
+        if forecast not in (None,'cv','anchor','adapter') or forecast is not None and improved:raise ValueError('forecast mode')
+        if forecast=='adapter' and (self.stale_adapter is None or stale_extra is None):raise ValueError('adapter checkpoint/features required')
+        z=None if forecast=='cv' else self.base.encode_scene(x);encoded=int(z is not None)
         if x['history'].shape[0]!=1 or not x['actor_mask'][0,0] or not polygons:raise ValueError('scene/resource roster')
         actors=[i for i in range(1,x['history'].shape[1]) if bool(x['actor_mask'][0,i])]
         if not actors:raise ValueError('no queried actor')
         for key,c in candidates.items():
             if expired():break
             if c.shape!=(*x['dt'].shape,3) or not torch.allclose(c[...,2],x['dt']) or not torch.isfinite(c).all():raise ValueError('candidate clock')
-            if improved:
+            if forecast=='cv':
+                from .rea_encoder import current_anchor
+                a=current_anchor(x);xy=(a[:,:,None,:2]+a[:,:,None,4:6]*x['dt'][:,None,:,None])[:,None].clone();xy[:,:,0]=c[:,None,:,:2];weights=[1.]
+            elif improved:
                 p=self.persistent.decode_candidate(x,z,c,feature_groups=self.groups);prop,sample=sample_joint_assignments(p,draws=self.draws,seed=self.seed);r=self.feedback.refine_worlds(x,c,prop,encoded=z,feature_groups=self.feedback_groups)
                 if r['assignments']!=sample['assignments']:raise ValueError('sample identity')
                 xy=r['xy'];weights=sample['empirical_weights']
             else:
-                p=self.base.decode_candidate(x,z,c);xy=p['xy'].clone();xy[:,:,0]=c[:,None,:,:2];weights=p['logits'][0].double().softmax(-1).tolist()
+                p=self.base.decode_candidate(x,z,c)
+                if forecast=='adapter':p=self.stale_adapter.correct(x,stale_extra,p)
+                xy=p['xy'].clone();xy[:,:,0]=c[:,None,:,:2];weights=p['logits'][0].double().softmax(-1).tolist()
             unique_worlds+=len(weights);ev=sampled_resource_events(xy,x,polygons,[0]+actors,heading_policy='velocity_proxy');H=c.shape[1];risk=0.;peak=0.;event=0.
             for k,w in enumerate(weights):
                 # Union across resources and other actors at each knot, no sum of

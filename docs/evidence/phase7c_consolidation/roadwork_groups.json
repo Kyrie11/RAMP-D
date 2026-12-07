@@ -1,0 +1,477 @@
+{
+  "status": "ANNOTATION_REVIEW_ONLY",
+  "scope": "GPS_SPLIT_NOT_TEMPORAL_INDEPENDENCE",
+  "splits": {
+    "train": {
+      "images": 5318,
+      "annotations": 60757,
+      "annotation_sha256": "8ec479c6543271262c3066b0abc2d2242dd7231eb2988122ac169d1a63306e7f",
+      "categories": {
+        "Temporary Traffic Control Sign": 6746,
+        "Drum": 4987,
+        "Barricade": 3736,
+        "Cone": 14818,
+        "Work Vehicle": 5795,
+        "Worker": 2802,
+        "Work Equipment": 663,
+        "Arrow Board": 665,
+        "Tubular Marker": 5726,
+        "Barrier": 3050,
+        "Fence": 2139,
+        "Temporary Traffic Control Message Board": 195,
+        "Police Vehicle": 103,
+        "Vertical Panel": 9083,
+        "Police Officer": 93,
+        "Other Roadwork Objects": 84,
+        "Bike Lane": 72
+      },
+      "unusable_bbox": 0,
+      "travel_alterations": {
+        "Partially Blocked": 4454,
+        "Fully Blocked": 1139,
+        "Lane Shift": 471,
+        "None": 513,
+        "Other": 32
+      },
+      "top_sign_text": [
+        [
+          "DETOUR",
+          507
+        ],
+        [
+          "ROAD CLOSED",
+          318
+        ],
+        [
+          "ROAD WORK AHEAD",
+          193
+        ],
+        [
+          "SIDEWALK CLOSED",
+          149
+        ],
+        [
+          "LANE CLOSED",
+          117
+        ],
+        [
+          "WORK ZONE",
+          81
+        ],
+        [
+          "SLOW",
+          50
+        ],
+        [
+          "TRUCK DETOUR",
+          47
+        ],
+        [
+          "DETOUR AHEAD",
+          44
+        ],
+        [
+          "RIGHT LANE CLOSED AHEAD",
+          38
+        ],
+        [
+          "ROAD CLOSED AHEAD",
+          36
+        ],
+        [
+          "UTILITY WORK AHEAD",
+          32
+        ],
+        [
+          "ROAD CLOSED TO THRU TRAFFIC",
+          30
+        ],
+        [
+          "LIBERTY BRIDGE",
+          30
+        ],
+        [
+          "RAMP CLOSED",
+          29
+        ],
+        [
+          "END DETOUR",
+          24
+        ],
+        [
+          "LANES SHIFT AHEAD",
+          23
+        ],
+        [
+          "LANE SHIFT",
+          22
+        ],
+        [
+          "BE PREPARED TO STOP",
+          20
+        ],
+        [
+          "FIFTH AVE",
+          20
+        ],
+        [
+          "LEFT LANE CLOSED",
+          19
+        ],
+        [
+          "CONSTRUCTION ENTRANCE AHEAD",
+          19
+        ],
+        [
+          "LOTHROP STREET",
+          19
+        ],
+        [
+          "DO NOT ENTER",
+          18
+        ],
+        [
+          "END ROAD WORK",
+          18
+        ],
+        [
+          "LANE SHIFT AHEAD",
+          17
+        ],
+        [
+          "RIGHT LANE CLOSED",
+          16
+        ],
+        [
+          "FIFTH AVE ALTERNATE ROUTE",
+          16
+        ],
+        [
+          "SIDEWALK CLOSED USE OTHER SIDE",
+          15
+        ],
+        [
+          "BUMP",
+          15
+        ],
+        [
+          "CHATHAM ST",
+          15
+        ],
+        [
+          "OFF",
+          14
+        ],
+        [
+          "UNIV A DRIVE DETOUR",
+          14
+        ],
+        [
+          "MERCHANT STREET",
+          13
+        ],
+        [
+          "W OHIO STREET",
+          13
+        ],
+        [
+          "STOP",
+          12
+        ],
+        [
+          "HIGHLAND PARK BRIDGE",
+          12
+        ],
+        [
+          "LANES SHIFT 1000 FT",
+          12
+        ],
+        [
+          "SPEED LIMIT 45",
+          12
+        ],
+        [
+          "SIDEWALK CLOSED CROSS HERE",
+          11
+        ]
+      ],
+      "arrow_states": {
+        "OFF": 266,
+        "PARTIAL": 3,
+        "LEFT": 122,
+        "": 140,
+        "DOUBLE": 3,
+        "DOUBLE (PARTIAL)": 1,
+        "LEFT (PARTIAL)": 7,
+        "RIGHT": 92,
+        "(PARTIAL)": 1,
+        "LEFT ARROW": 5,
+        "PARTIAL ON": 5,
+        "RIGHT (PARTIAL)": 5,
+        "STRAIGHT LINE (PARTIAL)": 2,
+        "BACK": 2,
+        "RIGHT ARROW": 5,
+        "PARTIAL LEFT": 1,
+        "DOUBLE ARROW": 2,
+        "RIGHT LANE ENDS": 1,
+        "RIGHT AND LEFT": 2
+      },
+      "occluded": {
+        "Work Vehicle": 4017,
+        "Cone": 3349,
+        "Worker": 1528,
+        "Work Equipment": 397,
+        "Tubular Marker": 1173,
+        "Barricade": 2171,
+        "Drum": 1648,
+        "Barrier": 1786,
+        "Temporary Traffic Control Sign": 312,
+        "Fence": 1631,
+        "Arrow Board": 346,
+        "Temporary Traffic Control Message Board": 120,
+        "Vertical Panel": 2543,
+        "Police Vehicle": 52,
+        "Police Officer": 28,
+        "Other Roadwork Objects": 25,
+        "Bike Lane": 44
+      },
+      "source_videos": 259,
+      "source_sequences": 568,
+      "unbound_images": 2338
+    },
+    "val": {
+      "images": 2098,
+      "annotations": 21261,
+      "annotation_sha256": "e54b50f036c3abca1adceb33e25a923b97d977ef6bc12ea93e8133a1cdd79722",
+      "categories": {
+        "Drum": 1643,
+        "Work Vehicle": 2463,
+        "Temporary Traffic Control Sign": 1491,
+        "Worker": 1258,
+        "Fence": 1032,
+        "Cone": 5436,
+        "Tubular Marker": 3122,
+        "Arrow Board": 166,
+        "Barricade": 1431,
+        "Temporary Traffic Control Message Board": 70,
+        "Vertical Panel": 1607,
+        "Barrier": 1087,
+        "Work Equipment": 310,
+        "Police Officer": 50,
+        "Police Vehicle": 47,
+        "Other Roadwork Objects": 22,
+        "Bike Lane": 26
+      },
+      "unusable_bbox": 1,
+      "travel_alterations": {
+        "Partially Blocked": 2018,
+        "Fully Blocked": 406,
+        "Lane Shift": 106,
+        "None": 29,
+        "Other": 5
+      },
+      "top_sign_text": [
+        [
+          "ROAD CLOSED",
+          136
+        ],
+        [
+          "DETOUR",
+          70
+        ],
+        [
+          "ROAD WORK AHEAD",
+          59
+        ],
+        [
+          "SIDEWALK CLOSED",
+          49
+        ],
+        [
+          "SLOW",
+          42
+        ],
+        [
+          "STOP",
+          21
+        ],
+        [
+          "UTILITY WORK AHEAD",
+          17
+        ],
+        [
+          "LANE CLOSED",
+          16
+        ],
+        [
+          "SIDEWALK CLOSED CROSS HERE",
+          9
+        ],
+        [
+          "ROAD CLOSED TO THRU TRAFFIC",
+          9
+        ],
+        [
+          "RIGHT LANE CLOSED AHEAD",
+          8
+        ],
+        [
+          "ROAD CLOSED AHEAD",
+          8
+        ],
+        [
+          "RIGHT LANE CLOSED",
+          8
+        ],
+        [
+          "LANE ENDS MERGE LEFT",
+          8
+        ],
+        [
+          "LEFT LANE CLOSED",
+          7
+        ],
+        [
+          "CHESTNUT ST",
+          7
+        ],
+        [
+          "KEEP RIGHT",
+          6
+        ],
+        [
+          "DETOUR AHEAD",
+          6
+        ],
+        [
+          "KEEP LEFT",
+          6
+        ],
+        [
+          "ONLY",
+          5
+        ],
+        [
+          "CAUTION STEEL PLATES AHEAD",
+          5
+        ],
+        [
+          "TRAFFIC SHIFT AHEAD",
+          5
+        ],
+        [
+          "CURB LANE CLOSED AHEAD",
+          5
+        ],
+        [
+          "SHOULDER CLOSED",
+          5
+        ],
+        [
+          "OPEN TRENCH",
+          5
+        ],
+        [
+          "RIGHT CHEVRON",
+          4
+        ],
+        [
+          "END DETOUR",
+          4
+        ],
+        [
+          "SIDEWALK CLOSED AHEAD",
+          4
+        ],
+        [
+          "2 RIGHT LANE CLOSED AHEAD",
+          4
+        ],
+        [
+          "BUMP",
+          3
+        ],
+        [
+          "AHEAD",
+          3
+        ],
+        [
+          "MERGE",
+          3
+        ],
+        [
+          "BIKE LANE CLOSED",
+          3
+        ],
+        [
+          "STREET CLOSED",
+          3
+        ],
+        [
+          "DO NOT ENTER",
+          3
+        ],
+        [
+          "NO TURN",
+          3
+        ],
+        [
+          "SHARE THE ROAD",
+          3
+        ],
+        [
+          "WORK ZONE",
+          3
+        ],
+        [
+          "DETOUR 1000 FT",
+          3
+        ],
+        [
+          "STEEL PLATES AHEAD",
+          3
+        ]
+      ],
+      "arrow_states": {
+        "LEFT": 28,
+        "OFF": 67,
+        "RIGHT": 15,
+        "": 54,
+        "(PARTIAL)": 1,
+        "LEFT (PARTIAL)": 1
+      },
+      "occluded": {
+        "Work Vehicle": 1864,
+        "Drum": 445,
+        "Worker": 692,
+        "Fence": 779,
+        "Cone": 1177,
+        "Tubular Marker": 540,
+        "Arrow Board": 68,
+        "Barricade": 806,
+        "Temporary Traffic Control Message Board": 47,
+        "Vertical Panel": 389,
+        "Barrier": 531,
+        "Work Equipment": 184,
+        "Police Vehicle": 22,
+        "Temporary Traffic Control Sign": 76,
+        "Other Roadwork Objects": 9,
+        "Police Officer": 13,
+        "Bike Lane": 16
+      },
+      "source_videos": 262,
+      "source_sequences": 552,
+      "unbound_images": 0
+    }
+  },
+  "exact_image_overlap": 0,
+  "shared_video_ids": 194,
+  "shared_video_sequence_ids": 222,
+  "strict_video_holdout_candidates": {
+    "train": 447,
+    "val": 620
+  },
+  "image_mask_alignment_checked": false,
+  "training_allowed": false,
+  "formal_sc": false
+}

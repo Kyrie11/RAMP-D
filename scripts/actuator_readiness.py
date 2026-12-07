@@ -46,8 +46,17 @@ def warmup_readback(frames,snapshots,*,n=None):
     return dict(scope='MEASURED_READBACK_NOT_CAUSAL_OR_PHYSICAL_CERTIFICATE',samples=n,readbacks=len(known),neutral_ticks=sum(r['gear']==0 for r in known),max_speed_mps=max((r['speed_mps'] for r in data),default=None),max_throttle=max((r['throttle'] for r in known),default=None),final=data[-1] if data else None,status='NEUTRAL_NO_MOTION_WITH_THROTTLE' if stalled else 'READBACK_RECORDED' if known else 'READBACK_UNAVAILABLE',physical_authorization=False)
 
 
-def calibration_targets(speed,profile):
-    """Four bounded setpoint samples, not physical acceleration guarantees."""
-    if not math.isfinite(speed) or not 2.2<=speed<=2.8 or profile not in ('hold','rise','fall'):raise ValueError('calibration profile')
-    rate={'hold':0.,'rise':.25,'fall':-.25}[profile]
-    return [speed+rate*i*.1 for i in range(1,5)]
+def calibration_targets(speed,profile,*,ticks=4,rate=.25):
+    """Bounded empirical setpoints. Rate is not actual acceleration.
+    Triangle and pulse exercise sign reversal / settling without new controller.
+    """
+    if (not math.isfinite(speed) or not 1.2<=speed<=3.3 or profile not in ('hold','rise','fall','triangle','pulse') or type(ticks)!=int or not 4<=ticks<=12 or not math.isfinite(rate) or not .1<=rate<=.5):raise ValueError('calibration profile')
+    out=[];delta=0.
+    for i in range(1,ticks+1):
+        direction={'hold':0.,'rise':1.,'fall':-1.,'triangle':1. if i<=ticks//2 else -1.,'pulse':1. if i<=ticks//3 else 0. if i<=2*ticks//3 else -1.}[profile]
+        # Legacy constant ramp arithmetic remains exactly replayable.
+        if profile in ('hold','rise','fall'):target=speed+direction*rate*i*.1
+        else:delta+=direction*rate*.1;target=speed+delta
+        if not .1<=target<=3.6:raise ValueError('calibration command outside declared proxy speed domain')
+        out.append(target)
+    return out

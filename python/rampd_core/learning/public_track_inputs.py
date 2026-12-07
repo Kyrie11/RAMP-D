@@ -139,3 +139,19 @@ def build_estimated_anchor_inputs(frames,ego_id,map_segments,registry_tracks,*,c
     anchor[...,9]=torch.where(mask,0.,anchor[...,9]);x['history'][:,:,-1]=torch.where(mask[...,None],0.,x['history'][:,:,-1]);x.update(anchor_state=anchor,anchor_is_estimate=mask,anchor_age_s=ages)
     m.update(estimated_actor_ids=[i for i in m['actor_ids'] if i in est],unrepresented_stale_actor_ids=sorted(set(unavailable)| (set(est)-set(m['actor_ids']))),observed_current_actor_ids=sorted(now),anchor_scope='STATISTICAL_CV_NOT_MEASUREMENT_OR_SUPPORT')
     return x,m
+
+
+def estimated_anchor_extra(frames, receipt, inputs):
+    """Last consecutive delivered velocity pair for each estimated actor.
+    Same clipped finite difference as training; no oracle current state.
+    """
+    out=inputs['history'].new_zeros((1,len(receipt['actor_ids']),2));h=receipt['yaw'];c,s=math.cos(h),math.sin(h)
+    for i,aid in enumerate(receipt['actor_ids']):
+        if not bool(inputs['anchor_is_estimate'][0,i]):continue
+        points=[(f['time_s'],a['state']) for f in frames for a in f['actors'] if a['id']==aid]
+        if len(points)<2:continue
+        (t0,a),(t1,b)=points[-2:];dt=t1-t0
+        if not .08<=dt<=.12:continue
+        dvx,dvy=(b[3]-a[3])/dt,(b[4]-a[4])/dt
+        out[0,i,0]=max(-8.,min(8.,c*dvx+s*dvy));out[0,i,1]=max(-8.,min(8.,-s*dvx+c*dvy))
+    return out

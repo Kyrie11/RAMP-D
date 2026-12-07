@@ -41,16 +41,17 @@ def anchor_diagnostics(frames, maps, polygons):
                 acceleration_semantics='BACKWARD_INTERVAL_AVERAGE_PROXY')
 
 
-def warmup_config(*, settle=False, max_ticks=80, spawn_distance=18.):
+def warmup_config(*, settle=False, max_ticks=80, spawn_distance=18., target_speed=2.5):
     if type(max_ticks) is not int or not 26<=max_ticks<=120:
         raise ValueError('warmup max ticks must be in [26,120]')
     if not math.isfinite(spawn_distance) or not 10.<=spawn_distance<=18.:
         raise ValueError('warmup spawn distance must be in [10,18]')
-    if not settle and (max_ticks!=80 or spawn_distance!=18.):
+    if not math.isfinite(target_speed) or not 1.5<=target_speed<=3.:raise ValueError('diagnostic warmup target')
+    if not settle and (max_ticks!=80 or spawn_distance!=18. or target_speed!=2.5):
         raise ValueError('custom warmup parameters require --warmup-settle')
     return dict(mode='BOUNDED_SETTLE' if settle else 'FIXED_26', min_ticks=26,
                 max_ticks=max_ticks if settle else 26, stable_ticks=5 if settle else 1,
-                spawn_distance_m=spawn_distance, target_speed_mps=2.5,
+                spawn_distance_m=spawn_distance, target_speed_mps=target_speed,
                 settle_speed_error_mps=.3, settle_acceleration_fd_mps2=.25,
                 stop_headroom_m=.5)
 

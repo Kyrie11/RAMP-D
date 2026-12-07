@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "scope": "ONE_DECLARED_FIXED_TASK_NOT_GENERAL_OR_HARD_REALTIME",
+  "upgrade": {
+    "accepted": true,
+    "incumbent": [
+      0.9346791237195173,
+      "0"
+    ],
+    "proposal": [
+      0.9705859751184658,
+      "1"
+    ],
+    "checks": 2,
+    "integrations": 6,
+    "elapsed_s": 0.25153381500001615,
+    "scope": "DECLARED_FIXED_CONTEXT_LEX_REFINEMENT_NOT_HARD_REALTIME",
+    "control": [
+      -0.5,
+      0.0
+    ],
+    "completion_certified": true
+  },
+  "downgrade": {
+    "accepted": false,
+    "incumbent": [
+      0.9705859751184658,
+      "1"
+    ],
+    "proposal": [
+      0.9346791237195173,
+      "0"
+    ],
+    "checks": 2,
+    "integrations": 6,
+    "elapsed_s": 0.23618852100003096,
+    "scope": "DECLARED_FIXED_CONTEXT_LEX_REFINEMENT_NOT_HARD_REALTIME",
+    "control": [
+      -0.5,
+      0.0
+    ],
+    "completion_certified": true
+  },
+  "zero_budget": {
+    "accepted": false,
+    "incumbent": [
+      0.9705859751184658,
+      "1"
+    ],
+    "proposal": null,
+    "checks": 0,
+    "integrations": 0,
+    "elapsed_s": 0.0004804040000863097,
+    "scope": "DECLARED_FIXED_CONTEXT_LEX_REFINEMENT_NOT_HARD_REALTIME",
+    "control": [
+      -0.5,
+      0.0
+    ],
+    "completion_certified": true
+  },
+  "formal_sc": false,
+  "online_allowed": false
+}
