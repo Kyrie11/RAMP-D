@@ -13,7 +13,7 @@ from .interval import Interval,square,sqrt
 from .public_reachability import _interval
 from .curved_branch_reference import digest
 
-def bind_public_task(task,tracks,bounds,*,cutoff,roster,roster_complete,ego_id,frame):
+def bind_public_task(task,tracks,bounds,*,cutoff,roster,roster_complete,ego_id,frame,unobserved_outer=None):
     if frame!='DECLARED_TASK_LOCAL_METRES':raise ValueError('explicit common coordinate frame required')
     if type(roster_complete)!=bool or not isinstance(ego_id,str) or not ego_id:raise ValueError('roster scope')
     t=Q(cutoff);roster=tuple(roster)
@@ -23,9 +23,19 @@ def bind_public_task(task,tracks,bounds,*,cutoff,roster,roster_complete,ego_id,f
     if any('snapshot_cutoff_s' in r and Q(r['snapshot_cutoff_s'])!=t for r in tracks):raise ValueError('registry snapshot cutoff mismatch')
     if not roster_complete or ego_id not in by or Q(by[ego_id]['source_time_s'])!=t or Q(by[ego_id]['received_time_s'])>t:
         return dict(status='UNKNOWN_PUBLIC_SUPPORT',task=None,reason='INCOMPLETE_ROSTER_OR_EGO',physical_authorization=False)
+    # Optional externally justified *whole horizon footprint* bounds for
+    # registered but never observed actors. No learned trajectory fills these.
+    outer={} if unobserved_outer is None else unobserved_outer
+    if not isinstance(outer,dict) or not set(outer)<=set(roster)-{ego_id} or set(outer)&set(by):raise ValueError('unobserved outer roster')
+    from .declared_actor_motion import validate_actor_motion
+    for i,z in outer.items():
+        if set(z)!={'obstacle','valid_from','valid_until','basis'} or not isinstance(z['basis'],str) or not z['basis'] or Q(str(z['valid_from']))>t or Q(str(z['valid_until']))<t+task['horizon']:raise ValueError('unobserved outer horizon/basis')
+        validate_actor_motion({'obstacle':z['obstacle']},task['horizon'])
     obs=[];missing=[]
     for i in roster:
         if i==ego_id:continue
+        if i in outer:
+            obs.append(dict(obstacle=deepcopy(outer[i]['obstacle']),public_actor=i));continue
         if i not in by or i not in bounds:missing.append(i);continue
         r=by[i];b=bounds[i];ts,tr=Q(r['source_time_s']),Q(r['received_time_s'])
         if not 0<=ts<=tr<=t:raise ValueError('future or invalid measurement')
@@ -39,6 +49,7 @@ def bind_public_task(task,tracks,bounds,*,cutoff,roster,roster_complete,ego_id,f
     for w in new['worlds'].values():w['obstacles']+=deepcopy(obs)
     # Digest changes even if geometric envelopes happen to be identical.
     new['public_support_binding']=dict(cutoff=str(t),frame=frame,ego_id=ego_id,roster=list(roster),measurement_digest=digest(tracks),bound_digest=digest(bounds))
+    if outer:new['public_support_binding']['unobserved_outer_digest']=digest(outer)
     from .multistage_resource_planner import validate_task
     validate_task(new)
     return dict(status='CONDITIONAL_DECLARED_PUBLIC_SUPPORT',task=new,physical_authorization=False)

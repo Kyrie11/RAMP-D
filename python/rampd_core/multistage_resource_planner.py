@@ -140,10 +140,12 @@ def check_public(task,support,policy,offset):
             if old!=u:raise ValueError('nonpublic control')
 
 
-def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=None,first=True,soft_seconds=None,selector=None,allow_safety_only=False,max_step_s=.03125,cache_aware_selector=None,exact_quality=False,stop_when_no_bundle=False):
+def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=None,first=True,soft_seconds=None,selector=None,allow_safety_only=False,max_step_s=.03125,cache_aware_selector=None,exact_quality=False,stop_when_no_bundle=False,expand_bank=None,expand_after_seconds=None):
     start=time.perf_counter();H=validate_task(task);support=tuple(support)
     if max_step_s not in (.03125,.015625,.0078125):raise ValueError("supported integration resolution")
     if selector is not None and cache_aware_selector is not None:raise ValueError("choose one selector")
+    if expand_bank is not None and (not first or allow_safety_only or soft_seconds is None):raise ValueError('expansion requires finite first-completion budget')
+    if expand_after_seconds is not None and (expand_bank is None or not math.isfinite(expand_after_seconds) or expand_after_seconds<0):raise ValueError('expansion time')
     if type(stop_when_no_bundle) is not bool or stop_when_no_bundle and (not first or allow_safety_only):raise ValueError('finite stop only for first completion search')
     if type(offset)!=int or not 0<=offset<H or not support or len(set(support))!=len(support) or not set(support)<=set(task['worlds']):raise ValueError('current support')
     # A root call cannot omit worlds. A later call must be issued from the
@@ -180,8 +182,30 @@ def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=
         if key in replayed:hits+=1
         else:replayed[key]=replay_certificate(c).ok
         return replayed[key]
-    stop_reason=None
-    while remaining and room(1+len(support)):
+    stop_reason=None; expansion=None
+    def extend_bank(reason):
+        nonlocal checks,integrations,expansion,stop_reason
+        if expand_bank is None or expansion is not None or not room(1+len(support)):return False
+        t0=time.perf_counter();deadline=start+soft_seconds
+        proposal=expand_bank(deadline,None if max_checks is None else max_checks-checks,None if max_integrations is None else max_integrations-integrations)
+        pc,pi=proposal['checks'],proposal['integrations']
+        if any(type(v) is not int or v<0 for v in (pc,pi)) or (max_checks is not None and checks+pc>max_checks) or (max_integrations is not None and integrations+pi>max_integrations):raise ValueError('proposal work budget')
+        checks+=pc;integrations+=pi
+        new=list(dict.fromkeys(tuple(tuple(float(v) for v in u) for u in p) for p in proposal['paths']))
+        if any(len(p)!=H-offset or any(len(u)!=2 or not all(math.isfinite(v) for v in u) for u in p) for p in new):raise ValueError('expanded candidate shape')
+        new=[p for p in new if p not in paths]
+        expansion=dict(trigger=reason,checks=pc,integrations=pi,seconds=time.perf_counter()-t0,new_paths=len(new),prior_pass_cells=len(passing),prior_candidate_checks=sum('reason' not in r for r in records),status=proposal.get('status','PROPOSAL_ONLY'))
+        timing['proposal_s']=expansion['seconds']
+        if expired() or not new:return False
+        paths.extend(new);remaining.extend((w,p) for p in new for w in support);stop_reason=None
+        return True
+    while room(1+len(support)):
+        if not remaining:
+            if extend_bank('BANK_EXHAUSTED'):continue
+            break
+        if expand_after_seconds is not None and expansion is None and time.perf_counter()-start>=expand_after_seconds:
+            extend_bank('FINE_TIME_SLICE')
+            if not room(1+len(support)):break
         if stop_when_no_bundle:
             # Optimistically treat every untested cell as PASS; checked non-PASS
             # is unavailable only for this bank and this verifier resolution.
@@ -192,16 +216,29 @@ def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=
             bound=minimum_bundle(task,support,optimistic,offset)
             timing['selector_s']+=time.perf_counter()-t0
             if bound is None:
-                stop_reason='NO_OPTIMISTIC_BUNDLE_FIXED_BANK_RESOLUTION';break
+                stop_reason='NO_OPTIMISTIC_BUNDLE_FIXED_BANK_RESOLUTION'
+                if extend_bank(stop_reason):continue
+                break
             if max_checks is not None and checks+bound[0]+len(support)>max_checks:
-                stop_reason='MINIMUM_MISSING_CHECKS_EXCEED_BUDGET';break
+                stop_reason='MINIMUM_MISSING_CHECKS_EXCEED_BUDGET'
+                if extend_bank(stop_reason):continue
+                break
         if max_integrations is not None and integrations>=max_integrations:
             # Cached full paths may still be independently verified. Do not
             # dispatch every unintegrated path just to manufacture UNKNOWN rows.
             if not any(p in cache and cache[p] is not None for _,p in remaining):break
         observed=tuple((r['world'],r['path'],r['status']) for r in records)
         t0=time.perf_counter()
-        if cache_aware_selector is not None:
+        if expansion is not None and expansion['new_paths']:
+            # An old selector may only know scores for the original bank.
+            # After expansion use observed PASS and a deterministic optimistic
+            # bundle order; no score extrapolation to unscored new candidates.
+            from .learning.multistage_search_value import minimum_bundle
+            costs={(w,p):0. for w,p,_,_ in passing};costs.update({c:1. for c in remaining})
+            b=minimum_bundle(task,support,costs,offset)
+            choices=[] if b is None else [(w,p) for w,p in b[1].items() if (w,p) in remaining]
+            cell=choices[0] if choices else remaining[0]
+        elif cache_aware_selector is not None:
             # Only exact generated prefixes, no verification labels or hidden state.
             costs={p:sum(p[:j] not in cache for j in range(1,len(p)+1)) for _,p in remaining}
             cell=cache_aware_selector(tuple(remaining),observed,costs)
@@ -226,7 +263,7 @@ def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=
                 if chosen:break
     if not first:
         t0=time.perf_counter();chosen=synthesize(task,support,passing,offset,epsilon=0. if exact_quality else .01) if passing else None;timing['synthesis_s']+=time.perf_counter()-t0
-    result=dict(status='UNKNOWN',policy=None,records=records,checks=checks,integrations=integrations,cache_hits=hits,unchecked=len(remaining),completion_certified=False,formal_sc=False,online_allowed=False,finite_stop_reason=stop_reason)
+    result=dict(status='UNKNOWN',policy=None,records=records,checks=checks,integrations=integrations,cache_hits=hits,unchecked=len(remaining),completion_certified=False,formal_sc=False,online_allowed=False,finite_stop_reason=stop_reason,expansion=expansion)
     if chosen and room(len(support)):
         check_public(task,support,chosen['paths'],offset);policy={};quality={}
         for w,p in chosen['paths'].items():
@@ -278,6 +315,15 @@ def step_margin_evidence(result,*,z_has_obstacles,offset,length):
 def suffix_quality(policy,quality):
     if set(policy)!=set(quality) or any(len(quality[w])!=len(x['path']) or not all(math.isfinite(v) for v in quality[w]) for w,x in policy.items()):raise ValueError('quality scope')
     return min(v for q in quality.values() for v in q),-suffix_effort(policy)
+
+
+def policy_resolution(policy):
+    """Compare certificate quality only at one declared integration resolution.
+    A tighter enclosure is not evidence of a physically better control.
+    """
+    steps={c['options']['max_step_s'] for w in policy.values() for c in w['certificates']}
+    if len(steps)!=1:raise ValueError('mixed policy integration resolution')
+    return next(iter(steps))
 
 
 def suffix_effort(policy):
@@ -341,7 +387,19 @@ class ResourceExecution:
             search_kwargs=dict(kwargs)
             if refine and old is not None:
                 search_kwargs['soft_seconds']=max(0.,kwargs['soft_seconds']-(time.perf_counter()-plan_start));search_kwargs.setdefault('first',False);search_kwargs['exact_quality']=True
-            r=search(self.task,self.initial,self.support,self.offset,paths,allow_safety_only=allow and old is None,**search_kwargs)
+                step=policy_resolution(old['policy'])
+                if search_kwargs.get('max_step_s',step)!=step:raise ValueError('refinement quality resolution mismatch')
+                search_kwargs['max_step_s']=step
+            staged=search_kwargs.pop('staged_refinement',None)
+            if staged is not None:
+                if allow or refine or not search_kwargs.pop('first',True):raise ValueError('staged first completion only')
+                from .budgeted_refinement import refine_under_budget
+                seconds=search_kwargs.pop('soft_seconds',None)
+                if seconds is None:raise ValueError('staged finite budget required')
+                staged_result=refine_under_budget(self.task,self.initial,self.support,self.offset,paths,seconds=max(0.,seconds-(time.perf_counter()-plan_start)),**search_kwargs,**staged)
+                r=staged_result['result'] or dict(status='UNKNOWN',policy=None,completion_certified=False,records=[],soft_budget_overrun=staged_result['soft_budget_overrun'])
+                r.update(checks=staged_result['checks'],integrations=staged_result['integrations'],elapsed_s=staged_result['elapsed_s'],stages=staged_result['stages'])
+            else:r=search(self.task,self.initial,self.support,self.offset,paths,allow_safety_only=allow and old is None,**search_kwargs)
             r['new_certificate']=r['completion_certified']
         if refine and old is not None:
             incumbent=suffix_quality(old['policy'],old['quality']);proposal=r['policy']
@@ -377,7 +435,7 @@ class ResourceExecution:
         start=time.perf_counter();self._check();old=self._pending
         if self._commit is not None or old is None or not old['completion'] or not math.isfinite(soft_seconds) or soft_seconds<0:raise ValueError('certified pending policy and finite budget required')
         incumbent=suffix_quality(old['policy'],old['quality'])
-        result=search(self.task,self.initial,self.support,self.offset,paths,first=False,exact_quality=True,soft_seconds=max(0.,soft_seconds-(time.perf_counter()-start)),max_checks=max_checks,max_integrations=max_integrations)
+        result=search(self.task,self.initial,self.support,self.offset,paths,first=False,exact_quality=True,max_step_s=policy_resolution(old['policy']),soft_seconds=max(0.,soft_seconds-(time.perf_counter()-start)),max_checks=max_checks,max_integrations=max_integrations)
         candidate=suffix_quality(result['policy'],result['quality_by_world']) if result['completion_certified'] else None
         accepted=False
         if candidate is not None and candidate>incumbent and not result['soft_budget_overrun']:
@@ -387,7 +445,7 @@ class ResourceExecution:
             prepared=dict(policy=deepcopy(p),certificate=deepcopy(c),control=tuple(first['path'][0]),completion=True,quality=deepcopy(result['quality_by_world']))
             if time.perf_counter()-start<soft_seconds:self._pending=prepared;accepted=True
         return dict(accepted=accepted,incumbent=[incumbent[0],str(-incumbent[1])],proposal=None if candidate is None else [candidate[0],str(-candidate[1])],checks=result['checks'],integrations=result['integrations'],elapsed_s=time.perf_counter()-start,scope='DECLARED_FIXED_CONTEXT_LEX_REFINEMENT_NOT_HARD_REALTIME',control=self._pending['control'],certificate=deepcopy(self._pending['certificate']),completion_certified=True)
-    def managed_cycle(self,paths,*,soft_seconds,refinement_seconds=0.,execution_reserve_seconds=.01,max_checks=None,max_integrations=None):
+    def managed_cycle(self,paths,*,soft_seconds,refinement_seconds=0.,execution_reserve_seconds=.01,max_checks=None,max_integrations=None,staged_refinement=None):
         """Synchronous diagnostic scheduler: discover/retain, refine, commit.
         A result without a commit has NO executable control. Reserve is a
         configured admission heuristic, not a worst-case timing guarantee.
@@ -397,10 +455,10 @@ class ResourceExecution:
         if any(not math.isfinite(v) or v<0 for v in (soft_seconds,refinement_seconds,execution_reserve_seconds)):raise ValueError('managed budget')
         start=time.perf_counter();deadline=start+soft_seconds;cutoff=deadline-execution_reserve_seconds
         paths=tuple(tuple(tuple(u) for u in p) for p in paths)
-        initial=self.plan(paths,prefer_inherited=True,first=True,soft_seconds=max(0.,cutoff-time.perf_counter()),max_checks=max_checks,max_integrations=max_integrations)
+        initial=self.plan(paths,prefer_inherited=True,first=True,soft_seconds=max(0.,cutoff-time.perf_counter()),max_checks=max_checks,max_integrations=max_integrations,staged_refinement=staged_refinement)
         counts=dict(checks=initial['checks'],integrations=initial['integrations']);refinement=None
         if not initial['completion_certified']:
-            return dict(status='UNKNOWN_NO_COMPLETION_POLICY',control=None,commit=None,completion_certified=False,**counts)
+            return dict(status='UNKNOWN_NO_COMPLETION_POLICY',control=None,commit=None,completion_certified=False,stages=initial.get('stages',[]),**counts)
         remaining=min(refinement_seconds,max(0.,cutoff-time.perf_counter()))
         # Account for shared work cap, including initial verification/replay.
         if remaining>0 and (max_checks is None or counts['checks']<max_checks) and (max_integrations is None or counts['integrations']<max_integrations):
@@ -418,7 +476,7 @@ class ResourceExecution:
         if time.perf_counter()>=deadline:
             self._commit=None
             return dict(status='UNKNOWN_COMMIT_REJECTED',reason='managed result delivery missed deadline',control=None,commit=None,completion_certified=False,incumbent_retained=True,elapsed_s=time.perf_counter()-start,**counts)
-        return dict(status='COMMITTED_DECLARED_POLICY',control=token['control'],commit=token,certificate=pending['certificate'],policy=pending['policy'],completion_certified=True,initial_status=initial['status'],refinement=None if refinement is None else {k:v for k,v in refinement.items() if k!='certificate'},elapsed_s=time.perf_counter()-start,**counts)
+        return dict(status='COMMITTED_DECLARED_POLICY',control=token['control'],commit=token,certificate=pending['certificate'],policy=pending['policy'],completion_certified=True,initial_status=initial['status'],stages=initial.get('stages',[]),refinement=None if refinement is None else {k:v for k,v in refinement.items() if k!='certificate'},elapsed_s=time.perf_counter()-start,**counts)
     def observe(self,offset,point,observation,*,commit=None):
         try:
             self._check()

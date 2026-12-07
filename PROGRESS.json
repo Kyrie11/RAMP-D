@@ -1120,6 +1120,18 @@
     "sumo_pairs_audited": 3,
     "temporal_cells": 4964
   },
+  "phase7c_pipeline_join": {
+    "formal_sc": false,
+    "full_learning_regression": false,
+    "managed_hard_completed_worlds": 4,
+    "new_tests": 9,
+    "physical_authorization": false,
+    "post_root_checks": 0,
+    "post_root_integrations": 0,
+    "related_tests": 54,
+    "status": "LOCAL_STAGED_DECLARED_PIPELINE_PASS_SERVER_V2_PENDING",
+    "training_allowed": false
+  },
   "phase7c_planner_evidence": {
     "carla_calibration_pending": true,
     "finite_cases": 300,
