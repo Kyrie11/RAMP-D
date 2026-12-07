@@ -1,0 +1,279 @@
+{
+  "scope": "DIAGNOSTIC_PARTIAL_START_NOT_FORMAL_TRAINING_OR_ONLINE",
+  "train": 40786,
+  "validation": 21122,
+  "constant": {
+    "known": 15250,
+    "positive": 585,
+    "ap": 0.03836065573770492,
+    "brier": 0.036895732651484006,
+    "nll": 0.16278478280943762,
+    "partial": {
+      "n": 21122,
+      "informative": 20959,
+      "exact_first_bin": 15228,
+      "ambiguous_first_bin": 5894,
+      "uninformative": 163,
+      "support_nll": 0.2145961146200274,
+      "zero_allowed_mass": 0,
+      "horizon_brier_bounds": {
+        "lower": 0.0271043702365587,
+        "upper": 0.28234928789059444,
+        "known": 15250,
+        "ambiguous": 5872
+      },
+      "time_brier_bounds": [
+        {
+          "lower": 9.46790494834584e-05,
+          "upper": 0.01808211865916937,
+          "known": 20742,
+          "ambiguous": 380,
+          "step": 1,
+          "positive_lower": 9.46880030300161e-05,
+          "positive_upper": 0.018085408578733076,
+          "mean_prediction": 9.118495291335433e-05
+        },
+        {
+          "lower": 0.0004259922653853987,
+          "upper": 0.07030175700058475,
+          "known": 19644,
+          "ambiguous": 1478,
+          "step": 5,
+          "positive_lower": 0.00042609601363507245,
+          "positive_upper": 0.07040053025281696,
+          "mean_prediction": 0.0007050396695262785
+        },
+        {
+          "lower": 0.0047601954288215825,
+          "upper": 0.12868727598766105,
+          "known": 18473,
+          "ambiguous": 2649,
+          "step": 10,
+          "positive_lower": 0.004781744153015813,
+          "positive_upper": 0.13019600416627214,
+          "mean_prediction": 0.005929068410002485
+        },
+        {
+          "lower": 0.016586393552532306,
+          "upper": 0.22038481587294925,
+          "known": 16594,
+          "ambiguous": 4528,
+          "step": 20,
+          "positive_lower": 0.016807120537827857,
+          "positive_upper": 0.2311807593977843,
+          "mean_prediction": 0.024665384689504494
+        },
+        {
+          "lower": 0.0271043702365587,
+          "upper": 0.28234928789059444,
+          "known": 15250,
+          "ambiguous": 5872,
+          "step": 30,
+          "positive_lower": 0.02769624088627971,
+          "positive_upper": 0.30570021778240697,
+          "mean_prediction": 0.04093297422611186
+        }
+      ],
+      "calibration_frequency_bounds": [
+        {
+          "bin": 0,
+          "n": 21122,
+          "mean_prediction": 0.04093297422611186,
+          "frequency_lower": 0.02769624088627971,
+          "frequency_upper": 0.30570021778240697
+        }
+      ],
+      "scope": "PARTIAL_LABEL_IDENTIFICATION_NOT_SAFETY_OR_MISSINGNESS_CORRECTION"
+    }
+  },
+  "conditional": {
+    "known": 15250,
+    "positive": 585,
+    "ap": 0.21512682405225314,
+    "brier": 0.03293206149675496,
+    "nll": 0.13896748729801792,
+    "partial": {
+      "n": 21122,
+      "informative": 20959,
+      "exact_first_bin": 15228,
+      "ambiguous_first_bin": 5894,
+      "uninformative": 163,
+      "support_nll": 0.20043202820448866,
+      "zero_allowed_mass": 0,
+      "horizon_brier_bounds": {
+        "lower": 0.024321835361151813,
+        "upper": 0.2854712503244566,
+        "known": 15250,
+        "ambiguous": 5872
+      },
+      "time_brier_bounds": [
+        {
+          "lower": 9.469043377353475e-05,
+          "upper": 0.01808218245848947,
+          "known": 20742,
+          "ambiguous": 380,
+          "step": 1,
+          "positive_lower": 9.46880030300161e-05,
+          "positive_upper": 0.018085408578733076,
+          "mean_prediction": 8.787689269163831e-05
+        },
+        {
+          "lower": 0.000427976702729908,
+          "upper": 0.07029396567310071,
+          "known": 19644,
+          "ambiguous": 1478,
+          "step": 5,
+          "positive_lower": 0.00042609601363507245,
+          "positive_upper": 0.07040053025281696,
+          "mean_prediction": 0.0007325859672757251
+        },
+        {
+          "lower": 0.004435406262005186,
+          "upper": 0.12844294568894155,
+          "known": 18473,
+          "ambiguous": 2649,
+          "step": 10,
+          "positive_lower": 0.004781744153015813,
+          "positive_upper": 0.13019600416627214,
+          "mean_prediction": 0.005723567478743249
+        },
+        {
+          "lower": 0.014587809724626439,
+          "upper": 0.22085563799472818,
+          "known": 16594,
+          "ambiguous": 4528,
+          "step": 20,
+          "positive_lower": 0.016807120537827857,
+          "positive_upper": 0.2311807593977843,
+          "mean_prediction": 0.023229037392142354
+        },
+        {
+          "lower": 0.024321835361151813,
+          "upper": 0.2854712503244566,
+          "known": 15250,
+          "ambiguous": 5872,
+          "step": 30,
+          "positive_lower": 0.02769624088627971,
+          "positive_upper": 0.30570021778240697,
+          "mean_prediction": 0.03792013931453677
+        }
+      ],
+      "calibration_frequency_bounds": [
+        {
+          "bin": 0,
+          "n": 20010,
+          "mean_prediction": 0.028130911139207702,
+          "frequency_lower": 0.020289855072463767,
+          "frequency_upper": 0.30324837581209396
+        },
+        {
+          "bin": 1,
+          "n": 888,
+          "mean_prediction": 0.13955479716870514,
+          "frequency_lower": 0.09009009009009009,
+          "frequency_upper": 0.2939189189189189
+        },
+        {
+          "bin": 2,
+          "n": 83,
+          "mean_prediction": 0.23827624771154637,
+          "frequency_lower": 0.24096385542168675,
+          "frequency_upper": 0.3253012048192771
+        },
+        {
+          "bin": 3,
+          "n": 25,
+          "mean_prediction": 0.34551956390487193,
+          "frequency_lower": 0.44,
+          "frequency_upper": 0.6
+        },
+        {
+          "bin": 4,
+          "n": 23,
+          "mean_prediction": 0.44885019489671185,
+          "frequency_lower": 0.4782608695652174,
+          "frequency_upper": 0.5652173913043478
+        },
+        {
+          "bin": 5,
+          "n": 15,
+          "mean_prediction": 0.5471396291056532,
+          "frequency_lower": 0.4666666666666667,
+          "frequency_upper": 0.6666666666666666
+        },
+        {
+          "bin": 6,
+          "n": 9,
+          "mean_prediction": 0.6697526094588366,
+          "frequency_lower": 0.6666666666666666,
+          "frequency_upper": 0.7777777777777778
+        },
+        {
+          "bin": 7,
+          "n": 16,
+          "mean_prediction": 0.7344125369557677,
+          "frequency_lower": 0.5625,
+          "frequency_upper": 0.75
+        },
+        {
+          "bin": 8,
+          "n": 14,
+          "mean_prediction": 0.8617240105447476,
+          "frequency_lower": 0.7857142857142857,
+          "frequency_upper": 0.8571428571428571
+        },
+        {
+          "bin": 9,
+          "n": 39,
+          "mean_prediction": 0.9573567697269666,
+          "frequency_lower": 0.6153846153846154,
+          "frequency_upper": 0.8205128205128205
+        }
+      ],
+      "scope": "PARTIAL_LABEL_IDENTIFICATION_NOT_SAFETY_OR_MISSINGNESS_CORRECTION"
+    }
+  },
+  "paired": {
+    "scope": "PAIRED_PARTIAL_LABEL_SENSITIVITY",
+    "time": [
+      {
+        "step": 1,
+        "lower": -7.594111641653419e-07,
+        "upper": 8.345947743421902e-07,
+        "known": 20742,
+        "known_delta": 1.139503133806364e-08
+      },
+      {
+        "step": 5,
+        "lower": -2.6720651764874616e-05,
+        "upper": 2.091376162538192e-05,
+        "known": 19644,
+        "known_delta": 1.8302012928257084e-06
+      },
+      {
+        "step": 10,
+        "lower": -0.0007809480979949282,
+        "upper": 0.0002118286324590428,
+        "known": 18473,
+        "known_delta": -0.0004179255587474147
+      },
+      {
+        "step": 20,
+        "lower": -0.0038241863827357466,
+        "upper": 0.0022964246766087756,
+        "known": 16594,
+        "known_delta": -0.002642410452362141
+      },
+      {
+        "step": 30,
+        "lower": -0.00624728521099619,
+        "upper": 0.006586712769451469,
+        "known": 15250,
+        "known_delta": -0.00396367115472904
+      }
+    ]
+  },
+  "training_allowed": false,
+  "formal_sc": false,
+  "online_allowed": false
+}

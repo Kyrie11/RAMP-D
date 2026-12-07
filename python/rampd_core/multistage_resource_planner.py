@@ -140,10 +140,11 @@ def check_public(task,support,policy,offset):
             if old!=u:raise ValueError('nonpublic control')
 
 
-def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=None,first=True,soft_seconds=None,selector=None,allow_safety_only=False,max_step_s=.03125,cache_aware_selector=None,exact_quality=False):
+def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=None,first=True,soft_seconds=None,selector=None,allow_safety_only=False,max_step_s=.03125,cache_aware_selector=None,exact_quality=False,stop_when_no_bundle=False):
     start=time.perf_counter();H=validate_task(task);support=tuple(support)
     if max_step_s not in (.03125,.015625,.0078125):raise ValueError("supported integration resolution")
     if selector is not None and cache_aware_selector is not None:raise ValueError("choose one selector")
+    if type(stop_when_no_bundle) is not bool or stop_when_no_bundle and (not first or allow_safety_only):raise ValueError('finite stop only for first completion search')
     if type(offset)!=int or not 0<=offset<H or not support or len(set(support))!=len(support) or not set(support)<=set(task['worlds']):raise ValueError('current support')
     # A root call cannot omit worlds. A later call must be issued from the
     # bound execution manager, which verifies history (see run_episode).
@@ -179,7 +180,21 @@ def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=
         if key in replayed:hits+=1
         else:replayed[key]=replay_certificate(c).ok
         return replayed[key]
+    stop_reason=None
     while remaining and room(1+len(support)):
+        if stop_when_no_bundle:
+            # Optimistically treat every untested cell as PASS; checked non-PASS
+            # is unavailable only for this bank and this verifier resolution.
+            # No support shrinkage or general physical infeasibility conclusion.
+            from .learning.multistage_search_value import minimum_bundle
+            t0=time.perf_counter()
+            optimistic={(w,p):0. for w,p,_,_ in passing};optimistic.update({c:1. for c in remaining})
+            bound=minimum_bundle(task,support,optimistic,offset)
+            timing['selector_s']+=time.perf_counter()-t0
+            if bound is None:
+                stop_reason='NO_OPTIMISTIC_BUNDLE_FIXED_BANK_RESOLUTION';break
+            if max_checks is not None and checks+bound[0]+len(support)>max_checks:
+                stop_reason='MINIMUM_MISSING_CHECKS_EXCEED_BUDGET';break
         if max_integrations is not None and integrations>=max_integrations:
             # Cached full paths may still be independently verified. Do not
             # dispatch every unintegrated path just to manufacture UNKNOWN rows.
@@ -211,7 +226,7 @@ def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=
                 if chosen:break
     if not first:
         t0=time.perf_counter();chosen=synthesize(task,support,passing,offset,epsilon=0. if exact_quality else .01) if passing else None;timing['synthesis_s']+=time.perf_counter()-t0
-    result=dict(status='UNKNOWN',policy=None,records=records,checks=checks,integrations=integrations,cache_hits=hits,unchecked=len(remaining),completion_certified=False,formal_sc=False,online_allowed=False)
+    result=dict(status='UNKNOWN',policy=None,records=records,checks=checks,integrations=integrations,cache_hits=hits,unchecked=len(remaining),completion_certified=False,formal_sc=False,online_allowed=False,finite_stop_reason=stop_reason)
     if chosen and room(len(support)):
         check_public(task,support,chosen['paths'],offset);policy={};quality={}
         for w,p in chosen['paths'].items():

@@ -1,0 +1,51 @@
+{
+  "scope": "DECLARED_DYNAMIC_BOX_ROOT_RANKING_NOT_FULL_REA_OR_PHYSICAL_CLOSED_LOOP",
+  "families": 1,
+  "weights": null,
+  "prefix_v2": true,
+  "gated": true,
+  "stop_impossible": true,
+  "cheap_checks": 4,
+  "prediction_horizon_s": 3.0,
+  "task_horizon_s": 6.0,
+  "budget_s": 10.0,
+  "max_checks": 12,
+  "reference_certified": 0,
+  "modes": {
+    "fixed": {
+      "certified": 0,
+      "checks": 5,
+      "integrations": 12,
+      "mean_s": 0.6786966029999348
+    },
+    "cheap": {
+      "certified": 0,
+      "checks": 5,
+      "integrations": 22,
+      "mean_s": 0.8345739500000491
+    },
+    "cv": {
+      "certified": 0,
+      "checks": 5,
+      "integrations": 22,
+      "mean_s": 2.071662501999981
+    },
+    "cv_delayed": {
+      "certified": 0,
+      "checks": 5,
+      "integrations": 22,
+      "mean_s": 0.8308659989997977
+    },
+    "gated_cv": {
+      "certified": 0,
+      "checks": 5,
+      "integrations": 22,
+      "mean_s": 0.8864946569997301
+    }
+  },
+  "managed_budget": null,
+  "managed_completed": 0,
+  "training_allowed": false,
+  "formal_sc": false,
+  "online_allowed": false
+}

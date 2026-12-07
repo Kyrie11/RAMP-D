@@ -22,7 +22,7 @@ def run(source):
             comps={}
             for k in ('road_lower_m','collision_axis_lower_m','friction_slack_lower'):
                 r2=[(w,p,r['margin_components'][k],0.) for (w,p),r in rr.items() if w in group and r['status']=='PASS' and r['margin_components'][k] is not None];best=synthesize(task,group,r2,epsilon=0.) if r2 else None;comps[k]=None if best is None else best['best_margin']
-            return dict(root_actions=action_set(task,group,v),discoverable=s is not None,best_components=comps,normalized_margin=None if s is None else s['best_margin'])
+            return dict(root_actions=action_set(task,group,v),discoverable=s is not None,best_components=comps,legacy_mixed_margin=None if s is None else s['best_margin'],margin_scope='LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES')
         root=summary(ws);groups={tuple(w for w in ws if t['worlds'][w]['observations'][:k]==t['worlds'][q]['observations'][:k]) for k in range(1,t['horizon']+1) for q in ws};roles=[]
         for g in sorted(g for g in groups if 0<len(g)<len(ws)):
             other=tuple(w for w in ws if w not in g);z=summary(other);roles.append(dict(omitted=g,remaining=z,component_delta={k:None if root['best_components'][k] is None or x is None else x-root['best_components'][k] for k,x in z['best_components'].items()},extra_root_actions=[a for a in z['root_actions'] if a not in root['root_actions']]))

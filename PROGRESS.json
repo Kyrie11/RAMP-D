@@ -1265,6 +1265,20 @@
     "status": "LOCAL_TARGETED_AND_FINITE_MATRIX_PASS_SERVER_INTEGRATION_PENDING",
     "targeted_tests": 53
   },
+  "phase7c_task_value": {
+    "formal_sc": false,
+    "formal_weights_v2_pending": true,
+    "full_learning": "NOT_RUN_NEW_RELEASE",
+    "legacy_prediction_order_matches": 48,
+    "legacy_replay_matches": 64,
+    "new_tests": 8,
+    "physical_authorization": false,
+    "status": "FINITE_TASK_VALUE_DIAGNOSTICS_AND_GATED_SEARCH_NOT_FULL_REA",
+    "targeted_passed": 42,
+    "training_allowed": false,
+    "uploaded_learning_passed": 355,
+    "v2_partial_families_completed": 3
+  },
   "phase7c_typed_integration": {
     "formal_sc": false,
     "full_suffix_replays": 44,

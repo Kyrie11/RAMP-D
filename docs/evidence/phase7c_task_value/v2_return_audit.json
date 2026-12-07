@@ -1,0 +1,114 @@
+{
+  "scope": "LOGGED_V2_VALUE_AUDIT_NOT_NATIVE_REPLAY",
+  "source_sha256": "e655ec1b7bb45740ced96d63960ecc655315fc4ed16532f7893bdec15cbb7cbc",
+  "partial": false,
+  "families": 1,
+  "rows": [
+    {
+      "family": "return",
+      "reference": false,
+      "modes": {
+        "fixed": {
+          "certified": false,
+          "delivered_seconds": null,
+          "first_bundle_candidate_checks": null,
+          "checks": 5,
+          "integrations": 12,
+          "gate_triggered": null,
+          "scored_candidates": 0,
+          "finite_stop_reason": "MINIMUM_MISSING_CHECKS_EXCEED_BUDGET"
+        },
+        "cheap": {
+          "certified": false,
+          "delivered_seconds": null,
+          "first_bundle_candidate_checks": null,
+          "checks": 5,
+          "integrations": 22,
+          "gate_triggered": null,
+          "scored_candidates": 0,
+          "finite_stop_reason": "MINIMUM_MISSING_CHECKS_EXCEED_BUDGET"
+        },
+        "cv": {
+          "certified": false,
+          "delivered_seconds": null,
+          "first_bundle_candidate_checks": null,
+          "checks": 5,
+          "integrations": 22,
+          "gate_triggered": null,
+          "scored_candidates": 5,
+          "finite_stop_reason": "MINIMUM_MISSING_CHECKS_EXCEED_BUDGET"
+        },
+        "cv_delayed": {
+          "certified": false,
+          "delivered_seconds": null,
+          "first_bundle_candidate_checks": null,
+          "checks": 5,
+          "integrations": 22,
+          "gate_triggered": null,
+          "scored_candidates": 5,
+          "finite_stop_reason": "MINIMUM_MISSING_CHECKS_EXCEED_BUDGET"
+        },
+        "gated_cv": {
+          "certified": false,
+          "delivered_seconds": null,
+          "first_bundle_candidate_checks": null,
+          "checks": 5,
+          "integrations": 22,
+          "gate_triggered": true,
+          "scored_candidates": 5,
+          "finite_stop_reason": "MINIMUM_MISSING_CHECKS_EXCEED_BUDGET"
+        }
+      },
+      "pre_post_pair": null
+    }
+  ],
+  "delivery_curve": {
+    "cheap": {
+      "0.1": 0.0,
+      "0.5": 0.0,
+      "1": 0.0,
+      "2": 0.0,
+      "5": 0.0,
+      "10": 0.0,
+      "20": 0.0
+    },
+    "cv": {
+      "0.1": 0.0,
+      "0.5": 0.0,
+      "1": 0.0,
+      "2": 0.0,
+      "5": 0.0,
+      "10": 0.0,
+      "20": 0.0
+    },
+    "cv_delayed": {
+      "0.1": 0.0,
+      "0.5": 0.0,
+      "1": 0.0,
+      "2": 0.0,
+      "5": 0.0,
+      "10": 0.0,
+      "20": 0.0
+    },
+    "fixed": {
+      "0.1": 0.0,
+      "0.5": 0.0,
+      "1": 0.0,
+      "2": 0.0,
+      "5": 0.0,
+      "10": 0.0,
+      "20": 0.0
+    },
+    "gated_cv": {
+      "0.1": 0.0,
+      "0.5": 0.0,
+      "1": 0.0,
+      "2": 0.0,
+      "5": 0.0,
+      "10": 0.0,
+      "20": 0.0
+    }
+  },
+  "training_allowed": false,
+  "formal_sc": false
+}

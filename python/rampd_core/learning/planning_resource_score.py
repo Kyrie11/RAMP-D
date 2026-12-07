@@ -29,7 +29,7 @@ class ResourcePredictionCycle:
         if not candidates or expired():
             return results,dict(encoder_calls=0,candidates=0,unique_worlds=0,elapsed_s=time.perf_counter()-start,budget_exhausted=expired(),scope='DECLARED_HYPOTHESIS_SAMPLED_PREDICTION_RANKING_ONLY')
         x={k:v.detach().clone() for k,v in inputs.items()}
-        if forecast not in (None,'cv','anchor','adapter') or forecast is not None and improved:raise ValueError('forecast mode')
+        if forecast not in (None,'cv','anchor','adapter','persistent_pre') or forecast is not None and improved:raise ValueError('forecast mode')
         if forecast=='adapter' and (self.stale_adapter is None or stale_extra is None):raise ValueError('adapter checkpoint/features required')
         z=None if forecast=='cv' else self.base.encode_scene(x);encoded=int(z is not None)
         if x['history'].shape[0]!=1 or not x['actor_mask'][0,0] or not polygons:raise ValueError('scene/resource roster')
@@ -45,15 +45,20 @@ class ResourcePredictionCycle:
             if any((actor_ids[i],rid) not in history for i in actors for rid in polygons):raise ValueError('history roster')
             from .rolling_resource_history import sampled_reentry_bounds
         for key,c in candidates.items():
+            assignment_receipt=None
             if expired():break
             if c.shape!=(*x['dt'].shape,3) or not torch.allclose(c[...,2],x['dt']) or not torch.isfinite(c).all():raise ValueError('candidate clock')
             if forecast=='cv':
                 from .rea_encoder import current_anchor
                 a=current_anchor(x);xy=(a[:,:,None,:2]+a[:,:,None,4:6]*x['dt'][:,None,:,None])[:,None].clone();xy[:,:,0]=c[:,None,:,:2];weights=[1.]
-            elif improved:
-                p=self.persistent.decode_candidate(x,z,c,feature_groups=self.groups);prop,sample=sample_joint_assignments(p,draws=self.draws,seed=self.seed);r=self.feedback.refine_worlds(x,c,prop,encoded=z,feature_groups=self.feedback_groups)
-                if r['assignments']!=sample['assignments']:raise ValueError('sample identity')
-                xy=r['xy'];weights=sample['empirical_weights']
+            elif improved or forecast=='persistent_pre':
+                p=self.persistent.decode_candidate(x,z,c,feature_groups=self.groups);prop,sample=sample_joint_assignments(p,draws=self.draws,seed=self.seed)
+                if improved:
+                    r=self.feedback.refine_worlds(x,c,prop,encoded=z,feature_groups=self.feedback_groups)
+                    if r['assignments']!=sample['assignments']:raise ValueError('sample identity')
+                    xy=r['xy']
+                else:xy=torch.stack([row['xy'] for row in prop['worlds']])[None]
+                weights=sample['empirical_weights'];assignment_receipt=dict(assignments=sample['assignments'],counts=sample['counts'],seed=sample['seed'])
             else:
                 p=self.base.decode_candidate(x,z,c)
                 if forecast=='adapter':p=self.stale_adapter.correct(x,stale_extra,p)
@@ -76,5 +81,5 @@ class ResourcePredictionCycle:
                             possible|=any(j>0 and any(a and b for a,b in zip(ego_bits[j-1:],future[j-1:])) for j in times)
                     reentry_upper+=w*possible
             # Time aligned sampled center distance proxy (not collision).
-            dist=(xy[:,:,1:]-c[:,None,None,:,:2]).norm(dim=-1);mask=x['actor_mask'][0,1:];dist=dist[:,:,mask];d=dist.amin(dim=(-1,-2))[0].double();proximity=float((torch.exp(-d/3)*torch.tensor(weights,dtype=torch.double,device=d.device)).sum());results[key]=dict(cooccupancy_fraction=risk,any_cooccupancy=event,proximity=proximity,reentry_overlap_upper=reentry_upper,history_used=resource_history is not None,score=-risk-.25*event-.1*proximity-.25*reentry_upper)
+            dist=(xy[:,:,1:]-c[:,None,None,:,:2]).norm(dim=-1);mask=x['actor_mask'][0,1:];dist=dist[:,:,mask];d=dist.amin(dim=(-1,-2))[0].double();proximity=float((torch.exp(-d/3)*torch.tensor(weights,dtype=torch.double,device=d.device)).sum());results[key]=dict(cooccupancy_fraction=risk,any_cooccupancy=event,proximity=proximity,reentry_overlap_upper=reentry_upper,history_used=resource_history is not None,assignment_receipt=assignment_receipt,score=-risk-.25*event-.1*proximity-.25*reentry_upper)
         return results,dict(encoder_calls=encoded,candidates=len(results),unique_worlds=unique_worlds,elapsed_s=time.perf_counter()-start,budget_exhausted=expired(),scope='DECLARED_HYPOTHESIS_SAMPLED_PREDICTION_RANKING_ONLY')

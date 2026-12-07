@@ -1,0 +1,3315 @@
+[
+  {
+    "family": "start",
+    "task": {
+      "horizon": 6,
+      "worlds": {
+        "0": {
+          "observations": [
+            "SILENCE",
+            "late",
+            "leaf0",
+            "SILENCE",
+            "SILENCE",
+            "SILENCE"
+          ],
+          "obstacles": [
+            {
+              "obstacle": [
+                [
+                  5.15,
+                  5.55
+                ],
+                [
+                  2.3,
+                  4.3
+                ]
+              ],
+              "motion_segments": [
+                {
+                  "start": "0",
+                  "end": "0.25",
+                  "velocity": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "start": "0.25",
+                  "end": "6",
+                  "velocity": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1.0,
+                      1.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "resource_windows": [
+            {
+              "id": "r1",
+              "x": [
+                5.2,
+                5.5
+              ],
+              "open": "19/16",
+              "close": "6"
+            },
+            {
+              "id": "r2",
+              "x": [
+                7.0,
+                7.4
+              ],
+              "open": "89/32",
+              "close": "6"
+            }
+          ]
+        },
+        "1": {
+          "observations": [
+            "SILENCE",
+            "late",
+            "leaf1",
+            "SILENCE",
+            "SILENCE",
+            "SILENCE"
+          ],
+          "obstacles": [
+            {
+              "obstacle": [
+                [
+                  5.15,
+                  5.55
+                ],
+                [
+                  2.3,
+                  4.3
+                ]
+              ],
+              "motion_segments": [
+                {
+                  "start": "0",
+                  "end": "0.25",
+                  "velocity": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "start": "0.25",
+                  "end": "6",
+                  "velocity": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1.0,
+                      1.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "resource_windows": [
+            {
+              "id": "r1",
+              "x": [
+                5.2,
+                5.5
+              ],
+              "open": "19/16",
+              "close": "6"
+            },
+            {
+              "id": "r2",
+              "x": [
+                7.0,
+                7.4
+              ],
+              "open": "89/32",
+              "close": "6"
+            }
+          ]
+        },
+        "2": {
+          "observations": [
+            "SILENCE",
+            "early",
+            "leaf2",
+            "SILENCE",
+            "SILENCE",
+            "SILENCE"
+          ],
+          "obstacles": [
+            {
+              "obstacle": [
+                [
+                  5.15,
+                  5.55
+                ],
+                [
+                  2.3,
+                  4.3
+                ]
+              ],
+              "motion_segments": [
+                {
+                  "start": "0",
+                  "end": "0.25",
+                  "velocity": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "start": "0.25",
+                  "end": "6",
+                  "velocity": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      2.0,
+                      2.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "resource_windows": [
+            {
+              "id": "r1",
+              "x": [
+                5.2,
+                5.5
+              ],
+              "open": "19/16",
+              "close": "6"
+            },
+            {
+              "id": "r2",
+              "x": [
+                7.0,
+                7.4
+              ],
+              "open": "0",
+              "close": "11/2"
+            }
+          ]
+        },
+        "3": {
+          "observations": [
+            "SILENCE",
+            "early",
+            "leaf3",
+            "SILENCE",
+            "SILENCE",
+            "SILENCE"
+          ],
+          "obstacles": [
+            {
+              "obstacle": [
+                [
+                  5.15,
+                  5.55
+                ],
+                [
+                  2.3,
+                  4.3
+                ]
+              ],
+              "motion_segments": [
+                {
+                  "start": "0",
+                  "end": "0.25",
+                  "velocity": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "start": "0.25",
+                  "end": "6",
+                  "velocity": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      2.0,
+                      2.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "resource_windows": [
+            {
+              "id": "r1",
+              "x": [
+                5.2,
+                5.5
+              ],
+              "open": "19/16",
+              "close": "6"
+            },
+            {
+              "id": "r2",
+              "x": [
+                7.0,
+                7.4
+              ],
+              "open": "0",
+              "close": "11/2"
+            }
+          ]
+        }
+      },
+      "road": [
+        [
+          -2,
+          16
+        ],
+        [
+          -3,
+          3
+        ]
+      ],
+      "goal": [
+        [
+          7.9,
+          11.8
+        ],
+        [
+          -0.5,
+          0.5
+        ],
+        [
+          -0.1,
+          0.1
+        ],
+        [
+          1.8,
+          2.2
+        ],
+        [
+          -0.01,
+          0.01
+        ],
+        [
+          -0.01,
+          0.01
+        ]
+      ],
+      "declared_complete": true
+    },
+    "bank": [
+      [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          -0.5,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ],
+        [
+          -0.5,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    ],
+    "task_digest": "2266a57d00ef40ea3011e85363dfd24203f94b8d5492e024e4ff7c954369b7e9",
+    "reference_records": [
+      {
+        "world": "0",
+        "path": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9346791237195173,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9346791237195173,
+          "collision_axis_lower_m": 1.370745219724229,
+          "friction_slack_lower": 1.0
+        },
+        "possible_resource_intervals": {
+          "r1": [
+            [
+              "17/16",
+              "105/32"
+            ]
+          ],
+          "r2": [
+            [
+              "63/32",
+              "17/4"
+            ]
+          ]
+        },
+        "cached_prefix": 0,
+        "new_integrations": 6,
+        "cell_seconds": 0.2142723179999848
+      },
+      {
+        "world": "1",
+        "path": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9346791237195173,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9346791237195173,
+          "collision_axis_lower_m": 1.370745219724229,
+          "friction_slack_lower": 1.0
+        },
+        "possible_resource_intervals": {
+          "r1": [
+            [
+              "17/16",
+              "105/32"
+            ]
+          ],
+          "r2": [
+            [
+              "63/32",
+              "17/4"
+            ]
+          ]
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.09353852000003826
+      },
+      {
+        "world": "2",
+        "path": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9346791237195173,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9346791237195173,
+          "collision_axis_lower_m": 1.4334455867825713,
+          "friction_slack_lower": 1.0
+        },
+        "possible_resource_intervals": {
+          "r1": [
+            [
+              "17/16",
+              "105/32"
+            ]
+          ],
+          "r2": [
+            [
+              "63/32",
+              "17/4"
+            ]
+          ]
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.1019854529999975
+      },
+      {
+        "world": "3",
+        "path": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9346791237195173,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9346791237195173,
+          "collision_axis_lower_m": 1.4334455867825713,
+          "friction_slack_lower": 1.0
+        },
+        "possible_resource_intervals": {
+          "r1": [
+            [
+              "17/16",
+              "105/32"
+            ]
+          ],
+          "r2": [
+            [
+              "63/32",
+              "17/4"
+            ]
+          ]
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.11771391999991465
+      },
+      {
+        "world": "0",
+        "path": [
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9705859751184658,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 1.3732515740265532,
+          "friction_slack_lower": 0.9836256151083088
+        },
+        "possible_resource_intervals": {
+          "r1": [
+            [
+              "9/8",
+              "131/32"
+            ]
+          ],
+          "r2": [
+            [
+              "9/4",
+              "41/8"
+            ]
+          ]
+        },
+        "cached_prefix": 0,
+        "new_integrations": 6,
+        "cell_seconds": 0.1833547709998129
+      },
+      {
+        "world": "1",
+        "path": [
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9705859751184658,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 1.3732515740265532,
+          "friction_slack_lower": 0.9836256151083088
+        },
+        "possible_resource_intervals": {
+          "r1": [
+            [
+              "9/8",
+              "131/32"
+            ]
+          ],
+          "r2": [
+            [
+              "9/4",
+              "41/8"
+            ]
+          ]
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.09772201500027222
+      },
+      {
+        "world": "2",
+        "path": [
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9705859751184658,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 1.435251810910842,
+          "friction_slack_lower": 0.9836256151083088
+        },
+        "possible_resource_intervals": {
+          "r1": [
+            [
+              "9/8",
+              "131/32"
+            ]
+          ],
+          "r2": [
+            [
+              "9/4",
+              "41/8"
+            ]
+          ]
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.09726685199984786
+      },
+      {
+        "world": "3",
+        "path": [
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            -0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9705859751184658,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 1.435251810910842,
+          "friction_slack_lower": 0.9836256151083088
+        },
+        "possible_resource_intervals": {
+          "r1": [
+            [
+              "9/8",
+              "131/32"
+            ]
+          ],
+          "r2": [
+            [
+              "9/4",
+              "41/8"
+            ]
+          ]
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.09832656399976258
+      },
+      {
+        "world": "0",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "FAIL",
+        "physical_prefix_certified": true,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 1.375757929007086,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "possible_resource_intervals": {
+          "r1": [
+            [
+              "19/16",
+              "189/32"
+            ]
+          ],
+          "r2": [
+            [
+              "91/32",
+              "6"
+            ]
+          ]
+        },
+        "cached_prefix": 0,
+        "new_integrations": 6,
+        "cell_seconds": 0.17794989499998337
+      },
+      {
+        "world": "1",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "FAIL",
+        "physical_prefix_certified": true,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 1.375757929007086,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "possible_resource_intervals": {
+          "r1": [
+            [
+              "19/16",
+              "189/32"
+            ]
+          ],
+          "r2": [
+            [
+              "91/32",
+              "6"
+            ]
+          ]
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.09752907700021751
+      },
+      {
+        "world": "2",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 1.4370580356551526,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "possible_resource_intervals": {
+          "r1": [
+            [
+              "19/16",
+              "189/32"
+            ]
+          ],
+          "r2": [
+            [
+              "91/32",
+              "6"
+            ]
+          ]
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.09978888499972527
+      },
+      {
+        "world": "3",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": false,
+        "terminal_axes": [
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": false,
+            "disjoint": true
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 1.4370580356551526,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "possible_resource_intervals": {
+          "r1": [
+            [
+              "19/16",
+              "189/32"
+            ]
+          ],
+          "r2": [
+            [
+              "91/32",
+              "6"
+            ]
+          ]
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.11184075499977553
+      },
+      {
+        "world": "0",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "PASS",
+        "physical_prefix_certified": true,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 1.375757929007086,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "possible_resource_intervals": {
+          "r1": [
+            [
+              "19/16",
+              "159/32"
+            ]
+          ],
+          "r2": [
+            [
+              "91/32",
+              "6"
+            ]
+          ]
+        },
+        "cached_prefix": 3,
+        "new_integrations": 3,
+        "cell_seconds": 0.14364927699989494
+      },
+      {
+        "world": "1",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "PASS",
+        "physical_prefix_certified": true,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 1.375757929007086,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "possible_resource_intervals": {
+          "r1": [
+            [
+              "19/16",
+              "159/32"
+            ]
+          ],
+          "r2": [
+            [
+              "91/32",
+              "6"
+            ]
+          ]
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.10051677199999176
+      },
+      {
+        "world": "2",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 1.4370580356551526,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "possible_resource_intervals": {
+          "r1": [
+            [
+              "19/16",
+              "159/32"
+            ]
+          ],
+          "r2": [
+            [
+              "91/32",
+              "6"
+            ]
+          ]
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.09880805400007375
+      },
+      {
+        "world": "3",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 1.4370580356551526,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "possible_resource_intervals": {
+          "r1": [
+            [
+              "19/16",
+              "159/32"
+            ]
+          ],
+          "r2": [
+            [
+              "91/32",
+              "6"
+            ]
+          ]
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.09808575299985023
+      },
+      {
+        "world": "0",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 1.375757929007086,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "possible_resource_intervals": {
+          "r1": [
+            [
+              "19/16",
+              "143/32"
+            ]
+          ],
+          "r2": [
+            [
+              "87/32",
+              "11/2"
+            ]
+          ]
+        },
+        "cached_prefix": 2,
+        "new_integrations": 4,
+        "cell_seconds": 0.1532418219999272
+      },
+      {
+        "world": "1",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "UNKNOWN",
+        "physical_prefix_certified": false,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 1.375757929007086,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "possible_resource_intervals": {
+          "r1": [
+            [
+              "19/16",
+              "143/32"
+            ]
+          ],
+          "r2": [
+            [
+              "87/32",
+              "11/2"
+            ]
+          ]
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.09684869300008359
+      },
+      {
+        "world": "2",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "PASS",
+        "physical_prefix_certified": true,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 1.4370580356551526,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "possible_resource_intervals": {
+          "r1": [
+            [
+              "19/16",
+              "143/32"
+            ]
+          ],
+          "r2": [
+            [
+              "87/32",
+              "11/2"
+            ]
+          ]
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.09692796299987094
+      },
+      {
+        "world": "3",
+        "path": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "status": "PASS",
+        "physical_prefix_certified": true,
+        "terminal_accepted": true,
+        "terminal_axes": [
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          },
+          {
+            "contained": true,
+            "disjoint": false
+          }
+        ],
+        "margin": 0.9345024607105166,
+        "margin_scope": "LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES",
+        "margin_components": {
+          "road_lower_m": 0.9705859751184658,
+          "collision_axis_lower_m": 1.4370580356551526,
+          "friction_slack_lower": 0.9345024607105166
+        },
+        "possible_resource_intervals": {
+          "r1": [
+            [
+              "19/16",
+              "143/32"
+            ]
+          ],
+          "r2": [
+            [
+              "87/32",
+              "11/2"
+            ]
+          ]
+        },
+        "cached_prefix": 6,
+        "new_integrations": 0,
+        "cell_seconds": 0.09712906400000065
+      }
+    ],
+    "reference_certified": true,
+    "teacher": {
+      "status": "FINITE_ORACLE_MINIMUM",
+      "combinations": 1,
+      "feasible": 1,
+      "cost": 14.0,
+      "additional_checks": 4,
+      "missing_unique_prefixes": 10,
+      "paths": {
+        "0": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "1": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "2": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "3": [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "formal_sc": false,
+      "training_allowed": false
+    },
+    "modes": {
+      "fixed": {
+        "certified": false,
+        "late_result": false,
+        "checks": 5,
+        "integrations": 12,
+        "elapsed_s": 0.6702584280001247,
+        "scoring": {},
+        "actor_ids": [],
+        "estimated": [],
+        "scores": [],
+        "verification_order": [
+          {
+            "world": "0",
+            "path": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "status": "UNKNOWN"
+          },
+          {
+            "world": "1",
+            "path": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "status": "UNKNOWN"
+          },
+          {
+            "world": "2",
+            "path": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "status": "UNKNOWN"
+          },
+          {
+            "world": "3",
+            "path": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "status": "UNKNOWN"
+          },
+          {
+            "world": "0",
+            "path": [
+              [
+                -0.5,
+                0.0
+              ],
+              [
+                0.5,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.5,
+                0.0
+              ],
+              [
+                -0.5,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "status": "UNKNOWN"
+          }
+        ],
+        "timing": {
+          "preparation_s": 0.00046513000006598304,
+          "integration_s": 0.08488787299938849,
+          "candidate_verify_s": 0.5822886019996076,
+          "selector_s": 0.0017493260006631317,
+          "synthesis_s": 0.0,
+          "final_verify_s": 0.0,
+          "safety_verify_s": 0.0,
+          "unattributed_s": 0.0002061210002466396
+        },
+        "finite_stop_reason": "MINIMUM_MISSING_CHECKS_EXCEED_BUDGET",
+        "first_action": null
+      },
+      "cheap": {
+        "certified": true,
+        "late_result": false,
+        "checks": 8,
+        "integrations": 10,
+        "elapsed_s": 1.0873796519999814,
+        "scoring": {},
+        "actor_ids": [],
+        "estimated": [],
+        "scores": [],
+        "verification_order": [
+          {
+            "world": "0",
+            "path": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "status": "PASS"
+          },
+          {
+            "world": "1",
+            "path": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "status": "PASS"
+          },
+          {
+            "world": "2",
+            "path": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "status": "PASS"
+          },
+          {
+            "world": "3",
+            "path": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "status": "PASS"
+          }
+        ],
+        "timing": {
+          "preparation_s": 0.0004199009999865666,
+          "integration_s": 0.0647599160001846,
+          "candidate_verify_s": 0.4667551749998893,
+          "selector_s": 0.0027895260004697775,
+          "synthesis_s": 0.00034181399996668915,
+          "final_verify_s": 0.5463058270001966,
+          "safety_verify_s": 0.0,
+          "unattributed_s": 0.0025524559991936258
+        },
+        "finite_stop_reason": null,
+        "first_action": [
+          -1.0,
+          0.0
+        ]
+      },
+      "cv": {
+        "certified": true,
+        "late_result": false,
+        "checks": 8,
+        "integrations": 10,
+        "elapsed_s": 2.289664681999966,
+        "scoring": {
+          "encoder_calls": 0,
+          "candidates": 5
+        },
+        "actor_ids": [
+          "ego",
+          "other"
+        ],
+        "estimated": [],
+        "scores": [
+          {
+            "path": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "score": -0.9499495724836985
+          },
+          {
+            "path": [
+              [
+                -0.5,
+                0.0
+              ],
+              [
+                0.5,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.5,
+                0.0
+              ],
+              [
+                -0.5,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "score": -0.9166162391503652
+          },
+          {
+            "path": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "score": -0.8830823719501495
+          },
+          {
+            "path": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "score": -0.8830823719501495
+          },
+          {
+            "path": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "score": -0.8832306891679763
+          }
+        ],
+        "verification_order": [
+          {
+            "world": "0",
+            "path": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "status": "PASS"
+          },
+          {
+            "world": "1",
+            "path": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "status": "PASS"
+          },
+          {
+            "world": "2",
+            "path": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "status": "PASS"
+          },
+          {
+            "world": "3",
+            "path": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "status": "PASS"
+          }
+        ],
+        "timing": {
+          "preparation_s": 0.0005080549999547657,
+          "integration_s": 0.0770194939996145,
+          "candidate_verify_s": 0.4646026669997809,
+          "selector_s": 0.0036806659995818336,
+          "synthesis_s": 0.0002918500003943336,
+          "final_verify_s": 0.5418698909998056,
+          "safety_verify_s": 0.0,
+          "unattributed_s": 0.0023791950006852858
+        },
+        "finite_stop_reason": null,
+        "first_action": [
+          -1.0,
+          0.0
+        ]
+      },
+      "cv_delayed": {
+        "certified": true,
+        "late_result": false,
+        "checks": 8,
+        "integrations": 10,
+        "elapsed_s": 1.1025669840000774,
+        "scoring": {
+          "encoder_calls": 0,
+          "candidates": 5
+        },
+        "actor_ids": [
+          "ego",
+          "other"
+        ],
+        "estimated": [
+          "other"
+        ],
+        "scores": [
+          {
+            "path": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "score": -0.9499495724836985
+          },
+          {
+            "path": [
+              [
+                -0.5,
+                0.0
+              ],
+              [
+                0.5,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.5,
+                0.0
+              ],
+              [
+                -0.5,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "score": -0.9166162391503652
+          },
+          {
+            "path": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "score": -0.8830823719501495
+          },
+          {
+            "path": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "score": -0.8830823719501495
+          },
+          {
+            "path": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "score": -0.8832306891679763
+          }
+        ],
+        "verification_order": [
+          {
+            "world": "0",
+            "path": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "status": "PASS"
+          },
+          {
+            "world": "1",
+            "path": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "status": "PASS"
+          },
+          {
+            "world": "2",
+            "path": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "status": "PASS"
+          },
+          {
+            "world": "3",
+            "path": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "status": "PASS"
+          }
+        ],
+        "timing": {
+          "preparation_s": 0.00044052199973521056,
+          "integration_s": 0.06658291800022198,
+          "candidate_verify_s": 0.46111289200007377,
+          "selector_s": 0.0024286509997182293,
+          "synthesis_s": 0.00027442800001153955,
+          "final_verify_s": 0.5541337929989822,
+          "safety_verify_s": 0.0,
+          "unattributed_s": 0.002532503001020814
+        },
+        "finite_stop_reason": null,
+        "first_action": [
+          -1.0,
+          0.0
+        ]
+      },
+      "gated_cv": {
+        "certified": true,
+        "late_result": false,
+        "checks": 8,
+        "integrations": 10,
+        "elapsed_s": 1.0985147940000388,
+        "scoring": {
+          "gate_triggered": false,
+          "cheap_checks": 4
+        },
+        "actor_ids": [],
+        "estimated": [],
+        "scores": [],
+        "verification_order": [
+          {
+            "world": "0",
+            "path": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "status": "PASS"
+          },
+          {
+            "world": "1",
+            "path": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "status": "PASS"
+          },
+          {
+            "world": "2",
+            "path": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "status": "PASS"
+          },
+          {
+            "world": "3",
+            "path": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "status": "PASS"
+          }
+        ],
+        "timing": {
+          "preparation_s": 0.00041090700005952385,
+          "integration_s": 0.07074395700010427,
+          "candidate_verify_s": 0.4708252700002049,
+          "selector_s": 0.0025973140000132844,
+          "synthesis_s": 0.0003072009999414149,
+          "final_verify_s": 0.5468349779994242,
+          "safety_verify_s": 0.0,
+          "unattributed_s": 0.0026936750005006616
+        },
+        "finite_stop_reason": null,
+        "first_action": [
+          -1.0,
+          0.0
+        ]
+      }
+    },
+    "training_allowed": false,
+    "formal_sc": false
+  }
+]
