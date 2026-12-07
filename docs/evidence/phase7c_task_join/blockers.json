@@ -1,0 +1,274 @@
+{
+  "scope": "NATIVE_REPLAY_OF_LOGGED_SELECTED_CELLS_NOT_COMPLETE_TABLE",
+  "source_sha256": "6979a354b859882e4e03ba784c5b34ff4834f9d03974fad78d3ed7348f5e6cb7",
+  "rows": [
+    {
+      "family": "start",
+      "world": "0",
+      "path": [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "status": "PASS",
+      "margin_components": {
+        "road_lower_m": 0.9705859751184658,
+        "collision_axis_lower_m": 1.375757929007086,
+        "friction_slack_lower": 0.9345024607105166
+      },
+      "constraint_evidence": {
+        "unproven_slabs": {
+          "road": 0,
+          "collision_separation": 0,
+          "friction": 0,
+          "state_control_limits": 0,
+          "resource_window": 0,
+          "resource_capacity": 0
+        },
+        "terminal_axes_uncontained": [],
+        "terminal_axes_disjoint": [],
+        "terminal_resource_clear": true,
+        "resources": {
+          "r1": {
+            "possible_occupied_slabs": 121,
+            "window_unproven_slabs": 0,
+            "capacity_unproven_slabs": 0,
+            "window_slack_lower_s": "0"
+          },
+          "r2": {
+            "possible_occupied_slabs": 101,
+            "window_unproven_slabs": 0,
+            "capacity_unproven_slabs": 0,
+            "window_slack_lower_s": "0"
+          }
+        },
+        "scope": "DECLARED_OUTER_SLAB_DIAGNOSTICS_NOT_PHYSICAL_FAIL"
+      },
+      "failed_slabs": 0,
+      "terminal_accepted": true
+    },
+    {
+      "family": "start",
+      "world": "2",
+      "path": [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "status": "PASS",
+      "margin_components": {
+        "road_lower_m": 0.9705859751184658,
+        "collision_axis_lower_m": 1.4370580356551526,
+        "friction_slack_lower": 0.9345024607105166
+      },
+      "constraint_evidence": {
+        "unproven_slabs": {
+          "road": 0,
+          "collision_separation": 0,
+          "friction": 0,
+          "state_control_limits": 0,
+          "resource_window": 0,
+          "resource_capacity": 0
+        },
+        "terminal_axes_uncontained": [],
+        "terminal_axes_disjoint": [],
+        "terminal_resource_clear": true,
+        "resources": {
+          "r1": {
+            "possible_occupied_slabs": 105,
+            "window_unproven_slabs": 0,
+            "capacity_unproven_slabs": 0,
+            "window_slack_lower_s": "0"
+          },
+          "r2": {
+            "possible_occupied_slabs": 89,
+            "window_unproven_slabs": 0,
+            "capacity_unproven_slabs": 0,
+            "window_slack_lower_s": "0"
+          }
+        },
+        "scope": "DECLARED_OUTER_SLAB_DIAGNOSTICS_NOT_PHYSICAL_FAIL"
+      },
+      "failed_slabs": 0,
+      "terminal_accepted": true
+    },
+    {
+      "family": "return",
+      "world": "0",
+      "path": [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "status": "UNKNOWN",
+      "margin_components": {
+        "road_lower_m": 0.9705859751184658,
+        "collision_axis_lower_m": 1.3735572551052506,
+        "friction_slack_lower": 0.9345024607105166
+      },
+      "constraint_evidence": {
+        "unproven_slabs": {
+          "road": 0,
+          "collision_separation": 0,
+          "friction": 0,
+          "state_control_limits": 0,
+          "resource_window": 0,
+          "resource_capacity": 16
+        },
+        "terminal_axes_uncontained": [],
+        "terminal_axes_disjoint": [],
+        "terminal_resource_clear": true,
+        "resources": {
+          "r1": {
+            "possible_occupied_slabs": 121,
+            "window_unproven_slabs": 0,
+            "capacity_unproven_slabs": 16,
+            "window_slack_lower_s": "0"
+          },
+          "r2": {
+            "possible_occupied_slabs": 101,
+            "window_unproven_slabs": 0,
+            "capacity_unproven_slabs": 0,
+            "window_slack_lower_s": "0"
+          }
+        },
+        "scope": "DECLARED_OUTER_SLAB_DIAGNOSTICS_NOT_PHYSICAL_FAIL"
+      },
+      "failed_slabs": 16,
+      "terminal_accepted": true
+    },
+    {
+      "family": "return",
+      "world": "2",
+      "path": [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "status": "PASS",
+      "margin_components": {
+        "road_lower_m": 0.9705859751184658,
+        "collision_axis_lower_m": 1.947988282773766,
+        "friction_slack_lower": 0.9345024607105166
+      },
+      "constraint_evidence": {
+        "unproven_slabs": {
+          "road": 0,
+          "collision_separation": 0,
+          "friction": 0,
+          "state_control_limits": 0,
+          "resource_window": 0,
+          "resource_capacity": 0
+        },
+        "terminal_axes_uncontained": [],
+        "terminal_axes_disjoint": [],
+        "terminal_resource_clear": true,
+        "resources": {
+          "r1": {
+            "possible_occupied_slabs": 105,
+            "window_unproven_slabs": 0,
+            "capacity_unproven_slabs": 0,
+            "window_slack_lower_s": "0"
+          },
+          "r2": {
+            "possible_occupied_slabs": 89,
+            "window_unproven_slabs": 0,
+            "capacity_unproven_slabs": 0,
+            "window_slack_lower_s": "0"
+          }
+        },
+        "scope": "DECLARED_OUTER_SLAB_DIAGNOSTICS_NOT_PHYSICAL_FAIL"
+      },
+      "failed_slabs": 0,
+      "terminal_accepted": true
+    }
+  ],
+  "unique_paths": 2,
+  "training_allowed": false,
+  "formal_sc": false,
+  "physical_authorization": false
+}

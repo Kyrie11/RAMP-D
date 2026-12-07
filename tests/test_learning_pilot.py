@@ -408,3 +408,16 @@ def test_causal_world_bridge_real_model_fixture(source):
         wrong=candidate.clone();wrong[...,2]+=1
         with pytest.raises(ValueError):bridge(x,wrong,scene_id=f['scenario_id'],actor_ids=ids,world_ids=worlds,context_step=provider)
         with pytest.raises(ValueError):bridge(x,candidate,scene_id=f['scenario_id'],actor_ids=ids,world_ids=worlds,context_step=lambda request,p,v: ({**request,'step':request['step']+1},torch.zeros(1,K,A,6),torch.ones(1,K,A,6,dtype=torch.bool)))
+
+
+def test_indexed_cache_equivalence_and_training(source,tmp_path):
+    from rampd_core.datasets.factual_dataset import load_indexed_cache
+    _,_,reader,decoder,m=source;out=tmp_path/'indexed';prepare(m,out,horizon=5,reader=reader,decoder=decoder)
+    rows,_=load_cache(out);indexed,_=load_indexed_cache(out)
+    assert all(list(indexed[s])==rows[s] for s in rows)
+    assert indexed['training'].identities()[0]['scenario_id']==rows['training'][0]['scenario_id']
+    kw=dict(epochs=1,d=16,modes=2,neighbors=4,batch_size=2,seed=7)
+    _,a=fit(rows['training'],rows['validation'],**kw);_,b=fit(indexed['training'],indexed['validation'],**kw)
+    assert a['checkpoint_validation']==b['checkpoint_validation']
+    with (out/'training.jsonl').open('a') as f:f.write('\n')
+    with pytest.raises(ValueError,match='changed'):indexed['training'][0]

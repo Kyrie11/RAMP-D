@@ -31,8 +31,11 @@ def fit(train,val,*,epochs=10,batch_size=2,seed=7,d=64,modes=3,neighbors=16,lr=.
     if not math.isfinite(mode_quality_weight) or mode_quality_weight<0 or not math.isfinite(mode_quality_temperature) or mode_quality_temperature<=0: raise ValueError('mode quality configuration')
     if objective not in ('gaussian','radial_laplace') or selection not in ('nll','ade') or not math.isfinite(weight_decay) or weight_decay<0: raise ValueError('objective/selection/decay')
     if not train or not val or epochs<1 or batch_size<1 or not math.isfinite(lr) or lr<=0: raise ValueError('training configuration')
-    if any(r['split']!='training' or r.get('training_allowed') is not True for r in train) or any(r['split']!='validation' or r.get('training_allowed') is not False for r in val): raise ValueError('split/authorization')
-    if {r['scenario_id'] for r in train}&{r['scenario_id'] for r in val} or {r['source_digest'] for r in train}&{r['source_digest'] for r in val}: raise ValueError('train/validation overlap')
+    from ..datasets.factual_dataset import IndexedCacheRows
+    tr_ids=train.identities() if isinstance(train,IndexedCacheRows) else train
+    va_ids=val.identities() if isinstance(val,IndexedCacheRows) else val
+    if any(r['split']!='training' or r.get('training_allowed') is not True for r in tr_ids) or any(r['split']!='validation' or r.get('training_allowed') is not False for r in va_ids): raise ValueError('split/authorization')
+    if {r['scenario_id'] for r in tr_ids}&{r['scenario_id'] for r in va_ids} or {r['source_digest'] for r in tr_ids}&{r['source_digest'] for r in va_ids}: raise ValueError('train/validation overlap')
     if diagnostic_overfit: train=train[:1]
     torch.manual_seed(seed); rng=random.Random(seed); model=FactualJointModel(d,modes,neighbors,motion_context=motion_context,soft_gate=soft_gate,query_modes=query_modes,local_history=local_history,anchor_cv=anchor_cv,trajectory_modes=trajectory_modes).to(device)
     if residual_init not in ("cv","legacy"): raise ValueError("residual initialization")

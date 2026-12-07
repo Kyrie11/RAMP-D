@@ -53,6 +53,8 @@ def verify_candidate(task,initial,path,certs,w,offset=0,*,terminal=True,replay=N
         if any(u[1]!=0 for u in path) or (offset==0 and any(z.lo!=0 or z.hi!=0 for z in (state.psi,state.delta))) or (offset>0 and any(not z.contains(0.) for z in (state.psi,state.delta))):raise ValueError('straight center reference only')
     if type(offset)!=int or offset<0 or not path or len(path)!=len(certs) or offset+len(path)>H or (terminal and offset+len(path)!=H):raise ValueError('absolute path clock')
     prev=initial;rows=[];bad=0;minmargin=math.inf
+    blockers=dict(road=0,collision_separation=0,friction=0,state_control_limits=0,resource_window=0,resource_capacity=0)
+    resource_evidence={key:dict(possible_occupied_slabs=0,window_unproven_slabs=0,capacity_unproven_slabs=0,window_slack_lower_s=None) for key,_,_,_ in spec}
     for i,(u,c) in enumerate(zip(path,certs)):
         if (c['initial']!=prev or c['control']!=[[v,v] for v in u] or c['params']!=PARAMS.__dict__ or c['derivative_disturbance']!=DIST or Q(float.fromhex(c['horizon_hex']))!=1 or not (replay(c) if replay else replay_certificate(c).ok)):raise ValueError('native witness linkage')
         for seg in c['segments']:
@@ -65,10 +67,17 @@ def verify_candidate(task,initial,path,certs,w,offset=0,*,terminal=True,replay=N
             for key,r,opening,closing in spec:
                 touch=max(gap(x,y) for x,y in zip(xy,r))<=0
                 other=any(max(gap(x,y) for x,y in zip(ob,r))<=0 for ob in obs)
-                rr.append(dict(id=key,possible_occupied=touch,window_ok=not touch or opening<=a<=b<=closing,capacity_ok=not touch or not other))
+                win=not touch or opening<=a<=b<=closing;cap=not touch or not other
+                rr.append(dict(id=key,possible_occupied=touch,window_ok=win,capacity_ok=cap))
+                re=resource_evidence[key]
+                if touch:
+                    re['possible_occupied_slabs']+=1;slack=min(a-opening,closing-b)
+                    old=re['window_slack_lower_s'];re['window_slack_lower_s']=slack if old is None else min(old,slack)
+                re['window_unproven_slabs']+=int(not win);re['capacity_unproven_slabs']+=int(not cap)
             fr=friction_value_enclosure(s,PARAMS).hi
             limits=s.v.lo>=0 and s.v.hi<=4 and s.a.lo>=-2 and s.a.hi<=2 and max(abs(s.delta.lo),abs(s.delta.hi))<=.2 and abs(u[0])<=1 and abs(u[1])<=.1
             ok=road_m>=0 and sep>0 and fr<=1 and limits and all(r['window_ok'] and r['capacity_ok'] for r in rr)
+            for name,unproven in (('road',road_m<0),('collision_separation',sep<=0),('friction',fr>1),('state_control_limits',not limits),('resource_window',any(not r['window_ok'] for r in rr)),('resource_capacity',any(not r['capacity_ok'] for r in rr))):blockers[name]+=int(unproven)
             bad+=not ok;minmargin=min(minmargin,road_m,sep,1-fr)
             rows.append(dict(start=str(a),end=str(b),road_lower=road_m,collision_lower=sep,friction_upper=fr,limits=limits,resources=rr,safe=ok))
         prev=c['endpoint']
@@ -78,7 +87,11 @@ def verify_candidate(task,initial,path,certs,w,offset=0,*,terminal=True,replay=N
     # Disjoint terminal coordinate is an actual task failure witness only with
     # valid dynamics; unproven physical slab never becomes collision FAIL.
     status='PASS' if not bad and (accepted or not terminal) else 'FAIL' if terminal and not bad and any(x['disjoint'] for x in axes) else 'UNKNOWN'
-    return dict(status=status,physical_prefix_certified=not bad,terminal_accepted=accepted,terminal_axes=axes,endpoint=prev,failed_slabs=bad,margin=minmargin,margin_scope='LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES',margin_components=dict(road_lower_m=min(r['road_lower'] for r in rows),collision_axis_lower_m=min(r['collision_lower'] for r in rows) if z['obstacles'] else None,friction_slack_lower=min(1-r['friction_upper'] for r in rows)),possible_resource_intervals=possible_intervals(rows,expected_start=offset,expected_end=offset+len(path),expected_resources=[r[0] for r in spec]),rows=rows,scope='DECLARED_RECTANGULAR_RESOURCE_TUBE_NOT_GENERAL_SC')
+    # Counts of unproven outer slabs, NOT actual collision or capacity witnesses.
+    for re in resource_evidence.values():
+        if re['window_slack_lower_s'] is not None:re['window_slack_lower_s']=str(re['window_slack_lower_s'])
+    constraint_evidence=dict(unproven_slabs=blockers,terminal_axes_uncontained=[i for i,v in enumerate(axes) if not v['contained']],terminal_axes_disjoint=[i for i,v in enumerate(axes) if v['disjoint']],terminal_resource_clear=foot.x.lo>spec[-1][1][0][1],resources=resource_evidence,scope='DECLARED_OUTER_SLAB_DIAGNOSTICS_NOT_PHYSICAL_FAIL')
+    return dict(status=status,constraint_evidence=constraint_evidence,physical_prefix_certified=not bad,terminal_accepted=accepted,terminal_axes=axes,endpoint=prev,failed_slabs=bad,margin=minmargin,margin_scope='LEGACY_MIXED_UNIT_HEURISTIC_NOT_METRES',margin_components=dict(road_lower_m=min(r['road_lower'] for r in rows),collision_axis_lower_m=min(r['collision_lower'] for r in rows) if z['obstacles'] else None,friction_slack_lower=min(1-r['friction_upper'] for r in rows)),possible_resource_intervals=possible_intervals(rows,expected_start=offset,expected_end=offset+len(path),expected_resources=[r[0] for r in spec]),rows=rows,scope='DECLARED_RECTANGULAR_RESOURCE_TUBE_NOT_GENERAL_SC')
 
 
 def synthesize(task,support,paths,offset=0,epsilon=.01):
@@ -140,11 +153,12 @@ def check_public(task,support,policy,offset):
             if old!=u:raise ValueError('nonpublic control')
 
 
-def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=None,first=True,soft_seconds=None,selector=None,allow_safety_only=False,max_step_s=.03125,cache_aware_selector=None,exact_quality=False,stop_when_no_bundle=False,expand_bank=None,expand_after_seconds=None):
+def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=None,first=True,soft_seconds=None,selector=None,allow_safety_only=False,max_step_s=.03125,cache_aware_selector=None,exact_quality=False,stop_when_no_bundle=False,expand_bank=None,expand_after_seconds=None,expanded_selector=None):
     start=time.perf_counter();H=validate_task(task);support=tuple(support)
     if max_step_s not in (.03125,.015625,.0078125):raise ValueError("supported integration resolution")
     if selector is not None and cache_aware_selector is not None:raise ValueError("choose one selector")
     if expand_bank is not None and (not first or allow_safety_only or soft_seconds is None):raise ValueError('expansion requires finite first-completion budget')
+    if expanded_selector is not None and (expand_bank is None or not callable(expanded_selector)):raise ValueError('expanded selector requires expansion')
     if expand_after_seconds is not None and (expand_bank is None or not math.isfinite(expand_after_seconds) or expand_after_seconds<0):raise ValueError('expansion time')
     if type(stop_when_no_bundle) is not bool or stop_when_no_bundle and (not first or allow_safety_only):raise ValueError('finite stop only for first completion search')
     if type(offset)!=int or not 0<=offset<H or not support or len(set(support))!=len(support) or not set(support)<=set(task['worlds']):raise ValueError('current support')
@@ -229,7 +243,11 @@ def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=
             if not any(p in cache and cache[p] is not None for _,p in remaining):break
         observed=tuple((r['world'],r['path'],r['status']) for r in records)
         t0=time.perf_counter()
-        if expansion is not None and expansion['new_paths']:
+        if expansion is not None and expansion['new_paths'] and expanded_selector is not None:
+            # Explicitly declared selector for the enlarged roster; the old
+            # selector may not know the new paths. Only ordering is changed.
+            cell=expanded_selector(tuple(remaining),observed)
+        elif expansion is not None and expansion['new_paths']:
             # An old selector may only know scores for the original bank.
             # After expansion use observed PASS and a deterministic optimistic
             # bundle order; no score extrapolation to unscored new candidates.
@@ -255,7 +273,7 @@ def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=
         if not room(1+len(support)):
             remaining.insert(0,cell);break
         t0=time.perf_counter();r=verify_candidate(task,initial,p,cert,w,offset,replay=replay);checks+=1;timing['candidate_verify_s']+=time.perf_counter()-t0
-        records.append(dict(world=w,path=p,status=r['status'],physical_prefix_certified=r['physical_prefix_certified'],terminal_accepted=r['terminal_accepted'],terminal_axes=r['terminal_axes'],margin=r['margin'],margin_scope=r['margin_scope'],margin_components=r['margin_components'],possible_resource_intervals=r['possible_resource_intervals'],cached_prefix=cached_prefix,new_integrations=integrations-prior_integrations,cell_seconds=time.perf_counter()-work_start))
+        records.append(dict(world=w,path=p,status=r['status'],physical_prefix_certified=r['physical_prefix_certified'],terminal_accepted=r['terminal_accepted'],terminal_axes=r['terminal_axes'],margin=r['margin'],margin_scope=r['margin_scope'],margin_components=r['margin_components'],constraint_evidence=r['constraint_evidence'],possible_resource_intervals=r['possible_resource_intervals'],cached_prefix=cached_prefix,new_integrations=integrations-prior_integrations,cell_seconds=time.perf_counter()-work_start))
         if r['status']=='PASS':
             passing.append((w,p,r['margin'],float(suffix_effort({w:{'path':p}})) if exact_quality else sum(u[0]**2+u[1]**2 for u in p)))
             if first and set(w for w,_,_,_ in passing)==set(support):

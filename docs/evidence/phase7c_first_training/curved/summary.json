@@ -1,0 +1,4868 @@
+{
+  "scope": "DECLARED_CURVED_TWO_WORLD_FIXED_STRAIGHT_PREFIX_TWO_STEERING_TAILS_POSITION_DISTURBANCE",
+  "receipt": "1",
+  "prefix": {
+    "upper": {
+      "ok": true,
+      "endpoint": [
+        [
+          1.9849609360038083,
+          2.015000001605474
+        ],
+        [
+          -0.027499921494884227,
+          0.027499921494884227
+        ],
+        [
+          -0.005000000714285742,
+          0.005000000714285742
+        ],
+        [
+          1.9999999989999964,
+          2.0000000010000036
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "rows": [
+        {
+          "start": "0",
+          "end": "1/32",
+          "road_lower": 0.9705859751184658,
+          "collision_lower": 5.910449257279887,
+          "friction_upper": 1.9761907181691524e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "1/32",
+          "end": "1/16",
+          "road_lower": 1.032845172282029,
+          "collision_lower": 5.847748890237201,
+          "friction_upper": 1.976190718272771e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "1/16",
+          "end": "3/32",
+          "road_lower": 1.0951043694437093,
+          "collision_lower": 5.785048523192948,
+          "friction_upper": 1.9761907183763887e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "3/32",
+          "end": "1/8",
+          "road_lower": 1.1573635666035065,
+          "collision_lower": 5.722348156147131,
+          "friction_upper": 1.9761907184800062e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "1/8",
+          "end": "5/32",
+          "road_lower": 1.2196227637614205,
+          "collision_lower": 5.659647789099747,
+          "friction_upper": 1.9761907185836239e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "5/32",
+          "end": "3/16",
+          "road_lower": 1.2818819609174519,
+          "collision_lower": 5.596947422050799,
+          "friction_upper": 1.9761907186872425e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "3/16",
+          "end": "7/32",
+          "road_lower": 1.3441411580716,
+          "collision_lower": 5.534247055000284,
+          "friction_upper": 1.9761907187908595e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "7/32",
+          "end": "1/4",
+          "road_lower": 1.4064003552238653,
+          "collision_lower": 5.471546687948204,
+          "friction_upper": 1.976190718894477e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "1/4",
+          "end": "9/32",
+          "road_lower": 1.4686595523742476,
+          "collision_lower": 5.4088463208945585,
+          "friction_upper": 1.9761907189980948e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "9/32",
+          "end": "5/16",
+          "road_lower": 1.530918749522747,
+          "collision_lower": 5.346145953839347,
+          "friction_upper": 1.9761907191017132e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "5/16",
+          "end": "11/32",
+          "road_lower": 1.5931779466693632,
+          "collision_lower": 5.2834455867825705,
+          "friction_upper": 1.9761907192053311e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "11/32",
+          "end": "3/8",
+          "road_lower": 1.6554371438140967,
+          "collision_lower": 5.220745219724228,
+          "friction_upper": 1.9761907193089486e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "3/8",
+          "end": "13/32",
+          "road_lower": 1.7176963409569472,
+          "collision_lower": 5.158044852664321,
+          "friction_upper": 1.9761907194125655e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "13/32",
+          "end": "7/16",
+          "road_lower": 1.7799555380979146,
+          "collision_lower": 5.095344485602847,
+          "friction_upper": 1.976190719516184e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "7/16",
+          "end": "15/32",
+          "road_lower": 1.8422147352369989,
+          "collision_lower": 5.032644118539808,
+          "friction_upper": 1.9761907196198019e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "15/32",
+          "end": "1/2",
+          "road_lower": 1.9044739323742004,
+          "collision_lower": 4.969943751475204,
+          "friction_upper": 1.9761907197234193e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "1/2",
+          "end": "17/32",
+          "road_lower": 1.9578126660768032,
+          "collision_lower": 4.907243384409033,
+          "friction_upper": 1.976190719827037e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "17/32",
+          "end": "9/16",
+          "road_lower": 1.957129075308611,
+          "collision_lower": 4.844543017341297,
+          "friction_upper": 1.9761907199306556e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "9/16",
+          "end": "19/32",
+          "road_lower": 1.9564454845382293,
+          "collision_lower": 4.781842650271996,
+          "friction_upper": 1.976190720034273e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "19/32",
+          "end": "5/8",
+          "road_lower": 1.9557618937656585,
+          "collision_lower": 4.719142283201129,
+          "friction_upper": 1.97619072013789e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "5/8",
+          "end": "21/32",
+          "road_lower": 1.9550783029908982,
+          "collision_lower": 4.6564419161286965,
+          "friction_upper": 1.9761907202415077e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "21/32",
+          "end": "11/16",
+          "road_lower": 1.9543947122139487,
+          "collision_lower": 4.593741549054699,
+          "friction_upper": 1.9761907203451263e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "11/16",
+          "end": "23/32",
+          "road_lower": 1.9537111214348097,
+          "collision_lower": 4.531041181979135,
+          "friction_upper": 1.9761907204487438e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "23/32",
+          "end": "3/4",
+          "road_lower": 1.9530275306534814,
+          "collision_lower": 4.468340814902006,
+          "friction_upper": 1.9761907205523614e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "3/4",
+          "end": "25/32",
+          "road_lower": 1.952343939869964,
+          "collision_lower": 4.405640447823312,
+          "friction_upper": 1.976190720655979e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "25/32",
+          "end": "13/16",
+          "road_lower": 1.951660349084257,
+          "collision_lower": 4.342940080743051,
+          "friction_upper": 1.9761907207595978e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "13/16",
+          "end": "27/32",
+          "road_lower": 1.9509767582963609,
+          "collision_lower": 4.280239713661225,
+          "friction_upper": 1.976190720863215e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "27/32",
+          "end": "7/8",
+          "road_lower": 1.9502931675062753,
+          "collision_lower": 4.217539346577834,
+          "friction_upper": 1.9761907209668324e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "7/8",
+          "end": "29/32",
+          "road_lower": 1.9496095767140005,
+          "collision_lower": 4.154838979492877,
+          "friction_upper": 1.9761907210704498e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "29/32",
+          "end": "15/16",
+          "road_lower": 1.9489259859195365,
+          "collision_lower": 4.092138612406355,
+          "friction_upper": 1.9761907211740687e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "15/16",
+          "end": "31/32",
+          "road_lower": 1.9482423951228829,
+          "collision_lower": 4.029438245318267,
+          "friction_upper": 1.9761907212776862e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "31/32",
+          "end": "1",
+          "road_lower": 1.9475588043240402,
+          "collision_lower": 3.9667378782286127,
+          "friction_upper": 1.9761907213813038e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        }
+      ],
+      "failed_slabs": 0,
+      "accepted": true,
+      "endpoint_collision_proved": false,
+      "body_point_box": [
+        [
+          4.979923456190249,
+          5.019999981486444
+        ],
+        [
+          -1.042499861137793,
+          -0.9574876388846774
+        ]
+      ]
+    },
+    "lower": {
+      "ok": true,
+      "endpoint": [
+        [
+          1.9849609360038083,
+          2.015000001605474
+        ],
+        [
+          -0.027499921494884227,
+          0.027499921494884227
+        ],
+        [
+          -0.005000000714285742,
+          0.005000000714285742
+        ],
+        [
+          1.9999999989999964,
+          2.0000000010000036
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "rows": [
+        {
+          "start": "0",
+          "end": "1/32",
+          "road_lower": 0.9705859751184658,
+          "collision_lower": 5.910449257279887,
+          "friction_upper": 1.9761907181691524e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "1/32",
+          "end": "1/16",
+          "road_lower": 1.032845172282029,
+          "collision_lower": 5.847748890237201,
+          "friction_upper": 1.976190718272771e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "1/16",
+          "end": "3/32",
+          "road_lower": 1.0951043694437093,
+          "collision_lower": 5.785048523192948,
+          "friction_upper": 1.9761907183763887e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "3/32",
+          "end": "1/8",
+          "road_lower": 1.1573635666035065,
+          "collision_lower": 5.722348156147131,
+          "friction_upper": 1.9761907184800062e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "1/8",
+          "end": "5/32",
+          "road_lower": 1.2196227637614205,
+          "collision_lower": 5.659647789099747,
+          "friction_upper": 1.9761907185836239e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "5/32",
+          "end": "3/16",
+          "road_lower": 1.2818819609174519,
+          "collision_lower": 5.596947422050799,
+          "friction_upper": 1.9761907186872425e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "3/16",
+          "end": "7/32",
+          "road_lower": 1.3441411580716,
+          "collision_lower": 5.534247055000284,
+          "friction_upper": 1.9761907187908595e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "7/32",
+          "end": "1/4",
+          "road_lower": 1.4064003552238653,
+          "collision_lower": 5.471546687948204,
+          "friction_upper": 1.976190718894477e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "1/4",
+          "end": "9/32",
+          "road_lower": 1.4686595523742476,
+          "collision_lower": 5.4088463208945585,
+          "friction_upper": 1.9761907189980948e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "9/32",
+          "end": "5/16",
+          "road_lower": 1.530918749522747,
+          "collision_lower": 5.346145953839347,
+          "friction_upper": 1.9761907191017132e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "5/16",
+          "end": "11/32",
+          "road_lower": 1.5931779466693632,
+          "collision_lower": 5.2834455867825705,
+          "friction_upper": 1.9761907192053311e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "11/32",
+          "end": "3/8",
+          "road_lower": 1.6554371438140967,
+          "collision_lower": 5.220745219724228,
+          "friction_upper": 1.9761907193089486e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "3/8",
+          "end": "13/32",
+          "road_lower": 1.7176963409569472,
+          "collision_lower": 5.158044852664321,
+          "friction_upper": 1.9761907194125655e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "13/32",
+          "end": "7/16",
+          "road_lower": 1.7799555380979146,
+          "collision_lower": 5.095344485602847,
+          "friction_upper": 1.976190719516184e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "7/16",
+          "end": "15/32",
+          "road_lower": 1.8422147352369989,
+          "collision_lower": 5.032644118539808,
+          "friction_upper": 1.9761907196198019e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "15/32",
+          "end": "1/2",
+          "road_lower": 1.9044739323742004,
+          "collision_lower": 4.969943751475204,
+          "friction_upper": 1.9761907197234193e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "1/2",
+          "end": "17/32",
+          "road_lower": 1.9578126660768032,
+          "collision_lower": 4.907243384409033,
+          "friction_upper": 1.976190719827037e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "17/32",
+          "end": "9/16",
+          "road_lower": 1.957129075308611,
+          "collision_lower": 4.844543017341297,
+          "friction_upper": 1.9761907199306556e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "9/16",
+          "end": "19/32",
+          "road_lower": 1.9564454845382293,
+          "collision_lower": 4.781842650271996,
+          "friction_upper": 1.976190720034273e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "19/32",
+          "end": "5/8",
+          "road_lower": 1.9557618937656585,
+          "collision_lower": 4.719142283201129,
+          "friction_upper": 1.97619072013789e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "5/8",
+          "end": "21/32",
+          "road_lower": 1.9550783029908982,
+          "collision_lower": 4.6564419161286965,
+          "friction_upper": 1.9761907202415077e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "21/32",
+          "end": "11/16",
+          "road_lower": 1.9543947122139487,
+          "collision_lower": 4.593741549054699,
+          "friction_upper": 1.9761907203451263e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "11/16",
+          "end": "23/32",
+          "road_lower": 1.9537111214348097,
+          "collision_lower": 4.531041181979135,
+          "friction_upper": 1.9761907204487438e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "23/32",
+          "end": "3/4",
+          "road_lower": 1.9530275306534814,
+          "collision_lower": 4.468340814902006,
+          "friction_upper": 1.9761907205523614e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "3/4",
+          "end": "25/32",
+          "road_lower": 1.952343939869964,
+          "collision_lower": 4.405640447823312,
+          "friction_upper": 1.976190720655979e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "25/32",
+          "end": "13/16",
+          "road_lower": 1.951660349084257,
+          "collision_lower": 4.342940080743051,
+          "friction_upper": 1.9761907207595978e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "13/16",
+          "end": "27/32",
+          "road_lower": 1.9509767582963609,
+          "collision_lower": 4.280239713661225,
+          "friction_upper": 1.976190720863215e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "27/32",
+          "end": "7/8",
+          "road_lower": 1.9502931675062753,
+          "collision_lower": 4.217539346577834,
+          "friction_upper": 1.9761907209668324e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "7/8",
+          "end": "29/32",
+          "road_lower": 1.9496095767140005,
+          "collision_lower": 4.154838979492877,
+          "friction_upper": 1.9761907210704498e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "29/32",
+          "end": "15/16",
+          "road_lower": 1.9489259859195365,
+          "collision_lower": 4.092138612406355,
+          "friction_upper": 1.9761907211740687e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "15/16",
+          "end": "31/32",
+          "road_lower": 1.9482423951228829,
+          "collision_lower": 4.029438245318267,
+          "friction_upper": 1.9761907212776862e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        },
+        {
+          "start": "31/32",
+          "end": "1",
+          "road_lower": 1.9475588043240402,
+          "collision_lower": 3.9667378782286127,
+          "friction_upper": 1.9761907213813038e-19,
+          "permission": true,
+          "other_clear": true,
+          "limits": true
+        }
+      ],
+      "failed_slabs": 0,
+      "accepted": true,
+      "endpoint_collision_proved": false,
+      "body_point_box": [
+        [
+          4.979923456190249,
+          5.019999981486444
+        ],
+        [
+          0.9574876388846774,
+          1.042499861137793
+        ]
+      ]
+    }
+  },
+  "checks": {
+    "upper": {
+      "upper": {
+        "ok": true,
+        "endpoint": [
+          [
+            7.962023418299651,
+            8.026067295307508
+          ],
+          [
+            0.13455489350338207,
+            0.31936036753389757
+          ],
+          [
+            0.04996710247471029,
+            0.06444094547099835
+          ],
+          [
+            1.9999999959999855,
+            2.0000000040000145
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -2.0903417885520525e-16,
+            2.211772431870429e-16
+          ]
+        ],
+        "rows": [
+          {
+            "start": "1",
+            "end": "33/32",
+            "road_lower": 1.946875213523008,
+            "collision_lower": 3.9040375111373935,
+            "friction_upper": 1.0491323724981144e-06,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "33/32",
+            "end": "17/16",
+            "road_lower": 1.9459771314017424,
+            "collision_lower": 3.841265646938594,
+            "friction_upper": 3.743249968090689e-06,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "17/16",
+            "end": "35/32",
+            "road_lower": 1.9449064891811203,
+            "collision_lower": 3.7784379753403776,
+            "friction_upper": 8.09543976483522e-06,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "35/32",
+            "end": "9/8",
+            "road_lower": 1.9436597947801346,
+            "collision_lower": 3.715554491696002,
+            "friction_upper": 1.4105919389105242e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "9/8",
+            "end": "37/32",
+            "road_lower": 1.9422335541331746,
+            "collision_lower": 3.6526151905424165,
+            "friction_upper": 2.1774989405661487e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "37/32",
+            "end": "19/16",
+            "road_lower": 1.9406242711770474,
+            "collision_lower": 3.589620065526546,
+            "friction_upper": 3.110303334959304e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "19/16",
+            "end": "39/32",
+            "road_lower": 1.9388284478463023,
+            "collision_lower": 3.5265691093341465,
+            "friction_upper": 4.209051776707993e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "39/32",
+            "end": "5/4",
+            "road_lower": 1.9368425840770165,
+            "collision_lower": 3.4634623136212133,
+            "friction_upper": 5.473799226498483e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "5/4",
+            "end": "41/32",
+            "road_lower": 1.934663177819214,
+            "collision_lower": 3.4002996689479454,
+            "friction_upper": 6.904608956928274e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "41/32",
+            "end": "21/16",
+            "road_lower": 1.932286725058083,
+            "collision_lower": 3.3370811647152676,
+            "friction_upper": 8.501552559233937e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "21/16",
+            "end": "43/32",
+            "road_lower": 1.9297097198441677,
+            "collision_lower": 3.273806789103908,
+            "friction_upper": 0.00010264709950905035,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "43/32",
+            "end": "11/8",
+            "road_lower": 1.926928654332704,
+            "collision_lower": 3.2104765290160193,
+            "friction_upper": 0.00012194169384185562,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "11/8",
+            "end": "45/32",
+            "road_lower": 1.9239400188322755,
+            "collision_lower": 3.147090370019363,
+            "friction_upper": 0.0001429002745546442,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "45/32",
+            "end": "23/16",
+            "road_lower": 1.920740301862964,
+            "collision_lower": 3.0836482962940295,
+            "friction_upper": 0.00016552389115556595,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "23/16",
+            "end": "47/32",
+            "road_lower": 1.9173259902241753,
+            "collision_lower": 3.0201502905817303,
+            "friction_upper": 0.00018981367680877034,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "47/32",
+            "end": "3/2",
+            "road_lower": 1.9136935690723138,
+            "collision_lower": 2.9565963341376227,
+            "friction_upper": 0.00021577084845509197,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "3/2",
+            "end": "49/32",
+            "road_lower": 1.9098395413847398,
+            "collision_lower": 2.8929864661758353,
+            "friction_upper": 0.0002433967069417047,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "49/32",
+            "end": "25/16",
+            "road_lower": 1.9057609084186566,
+            "collision_lower": 2.82932226006601,
+            "friction_upper": 0.00027269263716076815,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "25/16",
+            "end": "51/32",
+            "road_lower": 1.9014544933573454,
+            "collision_lower": 2.7656047819686176,
+            "friction_upper": 0.00030366010819709227,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "51/32",
+            "end": "13/8",
+            "road_lower": 1.8969169323352677,
+            "collision_lower": 2.7018345502775762,
+            "friction_upper": 0.0003363006734848476,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "13/8",
+            "end": "53/32",
+            "road_lower": 1.8921448698095014,
+            "collision_lower": 2.6380121217912906,
+            "friction_upper": 0.0003706159709733486,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "53/32",
+            "end": "27/16",
+            "road_lower": 1.8871349587101243,
+            "collision_lower": 2.574138092381533,
+            "friction_upper": 0.00040660772330194125,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "27/16",
+            "end": "55/32",
+            "road_lower": 1.8818838606021915,
+            "collision_lower": 2.510213097666962,
+            "friction_upper": 0.0004442777379840253,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "55/32",
+            "end": "7/4",
+            "road_lower": 1.8763882458594772,
+            "collision_lower": 2.4462378136912344,
+            "friction_upper": 0.0004836279076002516,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "7/4",
+            "end": "57/32",
+            "road_lower": 1.8706447938501571,
+            "collision_lower": 2.3822129576057094,
+            "friction_upper": 0.0005246602100009185,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "57/32",
+            "end": "29/16",
+            "road_lower": 1.8646501931346036,
+            "collision_lower": 2.3181392883566954,
+            "friction_upper": 0.000567376708517613,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "29/16",
+            "end": "59/32",
+            "road_lower": 1.8527133135048077,
+            "collision_lower": 2.252069516236044,
+            "friction_upper": 0.0006117795521841379,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "59/32",
+            "end": "15/8",
+            "road_lower": 1.846077046705253,
+            "collision_lower": 2.1878974095269976,
+            "friction_upper": 0.0006578709759667556,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "15/8",
+            "end": "61/32",
+            "road_lower": 1.8389671811849515,
+            "collision_lower": 2.1236071969310393,
+            "friction_upper": 0.0007056533010037995,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "61/32",
+            "end": "31/16",
+            "road_lower": 1.8315882034819169,
+            "collision_lower": 2.0592709055977627,
+            "friction_upper": 0.0007551289348546934,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "31/16",
+            "end": "63/32",
+            "road_lower": 1.8239368499645865,
+            "collision_lower": 1.9948894919112101,
+            "friction_upper": 0.0008063003717584243,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "63/32",
+            "end": "2",
+            "road_lower": 1.8160098679651155,
+            "collision_lower": 1.9304639580467047,
+            "friction_upper": 0.0008591701929015252,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "2",
+            "end": "65/32",
+            "road_lower": 1.8078040160832474,
+            "collision_lower": 1.8659953526918072,
+            "friction_upper": 0.0008591702144566073,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "65/32",
+            "end": "33/16",
+            "road_lower": 1.7998623839900085,
+            "collision_lower": 1.801664459820624,
+            "friction_upper": 0.0008063003927554801,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "33/16",
+            "end": "67/32",
+            "road_lower": 1.7919819679848574,
+            "collision_lower": 1.737396756425757,
+            "friction_upper": 0.0007551289552789131,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "67/32",
+            "end": "17/8",
+            "road_lower": 1.7841659183231497,
+            "collision_lower": 1.6731914723637225,
+            "friction_upper": 0.0007056533208411354,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "17/8",
+            "end": "69/32",
+            "road_lower": 1.77641739359433,
+            "collision_lower": 1.6090478496761111,
+            "friction_upper": 0.0006578709952039173,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "69/32",
+            "end": "35/16",
+            "road_lower": 1.7744713593384525,
+            "collision_lower": 1.5470219851183966,
+            "friction_upper": 0.000611779570808592,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "35/16",
+            "end": "71/32",
+            "road_lower": 1.7668325709063706,
+            "collision_lower": 1.482950794351635,
+            "friction_upper": 0.0005673767265175819,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "71/32",
+            "end": "9/4",
+            "road_lower": 1.7592664828211233,
+            "collision_lower": 1.418938999609634,
+            "friction_upper": 0.0005246602273653793,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "9/4",
+            "end": "73/32",
+            "road_lower": 1.7517762894414042,
+            "collision_lower": 1.3549858863389588,
+            "friction_upper": 0.000483627924318935,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "73/32",
+            "end": "37/16",
+            "road_lower": 1.7443651942961653,
+            "collision_lower": 1.2910907552493383,
+            "friction_upper": 0.0004442777540474138,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "37/16",
+            "end": "75/32",
+            "road_lower": 1.7370364102952962,
+            "collision_lower": 1.2272529229269074,
+            "friction_upper": 0.0004066077387012675,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "75/32",
+            "end": "19/8",
+            "road_lower": 1.729793159936822,
+            "collision_lower": 1.1634717224452542,
+            "friction_upper": 0.0003706159857005971,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "19/8",
+            "end": "77/32",
+            "road_lower": 1.7226386755105165,
+            "collision_lower": 1.0997465039743988,
+            "friction_upper": 0.00033630068753275077,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "77/32",
+            "end": "39/16",
+            "road_lower": 1.7155761992978145,
+            "collision_lower": 1.0360766353877686,
+            "friction_upper": 0.0003036601215591316,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "39/16",
+            "end": "79/32",
+            "road_lower": 1.7086089837679082,
+            "collision_lower": 0.9724615028673202,
+            "friction_upper": 0.00027269264983117227,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "79/32",
+            "end": "5/2",
+            "road_lower": 1.7017402917699176,
+            "collision_lower": 0.9089005115068733,
+            "friction_upper": 0.0002433967189154489,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "5/2",
+            "end": "81/32",
+            "road_lower": 1.6949733967210092,
+            "collision_lower": 0.845393085913761,
+            "friction_upper": 0.00021577085972789768,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "81/32",
+            "end": "41/16",
+            "road_lower": 1.6883115827903525,
+            "collision_lower": 0.7819386708089073,
+            "friction_upper": 0.00018981368737710448,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "41/16",
+            "end": "83/32",
+            "road_lower": 1.6817581450787846,
+            "collision_lower": 0.7185367316254005,
+            "friction_upper": 0.00016552390101664004,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "83/32",
+            "end": "21/8",
+            "road_lower": 1.6753163897940708,
+            "collision_lower": 0.655186755105678,
+            "friction_upper": 0.00014290028370641446,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "21/8",
+            "end": "85/32",
+            "road_lower": 1.6689896344216255,
+            "collision_lower": 0.5918882498973819,
+            "friction_upper": 0.00012194170228302186,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "85/32",
+            "end": "43/16",
+            "road_lower": 1.6627812078905777,
+            "collision_lower": 0.5286407471480015,
+            "friction_upper": 0.00010264710723905614,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "43/16",
+            "end": "87/32",
+            "road_lower": 1.6566944507350456,
+            "collision_lower": 0.46544380109835437,
+            "friction_upper": 8.501553261137137e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "87/32",
+            "end": "11/4",
+            "road_lower": 1.6507327152504931,
+            "collision_lower": 0.4022969896750226,
+            "friction_upper": 6.904609587827052e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "11/4",
+            "end": "89/32",
+            "road_lower": 1.6448993656450372,
+            "collision_lower": 0.3391999150817675,
+            "friction_upper": 5.473799786560076e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "89/32",
+            "end": "45/16",
+            "road_lower": 1.6391977781855702,
+            "collision_lower": 0.2761522043900637,
+            "friction_upper": 4.209052266173903e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "45/16",
+            "end": "91/32",
+            "road_lower": 1.633631341338562,
+            "collision_lower": 0.21315351012876782,
+            "friction_upper": 3.1103037541452786e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "91/32",
+            "end": "23/8",
+            "road_lower": 1.628203455905404,
+            "collision_lower": 0.15020351087301975,
+            "friction_upper": 2.1774992898621965e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "23/8",
+            "end": "93/32",
+            "road_lower": 1.6229175351521545,
+            "collision_lower": 0.08730191183243008,
+            "friction_upper": 1.4105922187809075e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "93/32",
+            "end": "47/16",
+            "road_lower": 1.6177770049335427,
+            "collision_lower": 0.06545981266635947,
+            "friction_upper": 8.095441874667728e-06,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "47/16",
+            "end": "95/32",
+            "road_lower": 1.6127853038110869,
+            "collision_lower": 0.06786160704267363,
+            "friction_upper": 3.7432513951800243e-06,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "95/32",
+            "end": "3",
+            "road_lower": 1.6079458831651812,
+            "collision_lower": 0.07032166312574617,
+            "friction_upper": 1.0491331237155417e-06,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "3",
+            "end": "97/32",
+            "road_lower": 1.6032622073009835,
+            "collision_lower": 0.07283648492262373,
+            "friction_upper": 1.9761914574600435e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "97/32",
+            "end": "49/16",
+            "road_lower": 1.5987881739773147,
+            "collision_lower": 0.07550876305909471,
+            "friction_upper": 1.9761914575636621e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "49/16",
+            "end": "99/32",
+            "road_lower": 1.5943141406513723,
+            "collision_lower": 0.0781810411933126,
+            "friction_upper": 1.97619145766728e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "99/32",
+            "end": "25/8",
+            "road_lower": 1.5898401073231565,
+            "collision_lower": 0.08085331932527695,
+            "friction_upper": 1.9761914577708975e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "25/8",
+            "end": "101/32",
+            "road_lower": 1.5853660739926672,
+            "collision_lower": 0.08352559745498822,
+            "friction_upper": 1.9761914578745144e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "101/32",
+            "end": "51/16",
+            "road_lower": 1.5808920406599043,
+            "collision_lower": 0.08619787558244618,
+            "friction_upper": 1.9761914579781333e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "51/16",
+            "end": "103/32",
+            "road_lower": 1.5764180073248677,
+            "collision_lower": 0.08887015370765061,
+            "friction_upper": 1.9761914580817508e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "103/32",
+            "end": "13/4",
+            "road_lower": 1.5719439739875578,
+            "collision_lower": 0.09154243183060196,
+            "friction_upper": 1.9761914581853682e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "13/4",
+            "end": "105/32",
+            "road_lower": 1.5674699406479742,
+            "collision_lower": 0.09421470995129999,
+            "friction_upper": 1.9761914582889861e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "105/32",
+            "end": "53/16",
+            "road_lower": 1.562995907306117,
+            "collision_lower": 0.09688698806974472,
+            "friction_upper": 1.9761914583926048e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "53/16",
+            "end": "107/32",
+            "road_lower": 1.5585218739619868,
+            "collision_lower": 0.09955926618593636,
+            "friction_upper": 1.9761914584962224e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "107/32",
+            "end": "27/8",
+            "road_lower": 1.5540478406155827,
+            "collision_lower": 0.10223154429987447,
+            "friction_upper": 1.97619145859984e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "27/8",
+            "end": "109/32",
+            "road_lower": 1.549573807266905,
+            "collision_lower": 0.10490382241155927,
+            "friction_upper": 1.9761914587034573e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "109/32",
+            "end": "55/16",
+            "road_lower": 1.5450997739159538,
+            "collision_lower": 0.10757610052099076,
+            "friction_upper": 1.9761914588070764e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "55/16",
+            "end": "111/32",
+            "road_lower": 1.540625740562729,
+            "collision_lower": 0.11024837862816916,
+            "friction_upper": 1.9761914589106934e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "111/32",
+            "end": "7/2",
+            "road_lower": 1.536151707207231,
+            "collision_lower": 0.11292065673309426,
+            "friction_upper": 1.9761914590143108e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "7/2",
+            "end": "113/32",
+            "road_lower": 1.5316776738494593,
+            "collision_lower": 0.11559293483576605,
+            "friction_upper": 1.9761914591179283e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "113/32",
+            "end": "57/16",
+            "road_lower": 1.5272036404894138,
+            "collision_lower": 0.11826521293618453,
+            "friction_upper": 1.9761914592215472e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "57/16",
+            "end": "115/32",
+            "road_lower": 1.522729607127095,
+            "collision_lower": 0.12093749103434948,
+            "friction_upper": 1.9761914593251646e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "115/32",
+            "end": "29/8",
+            "road_lower": 1.5182555737625025,
+            "collision_lower": 0.12360976913026134,
+            "friction_upper": 1.9761914594287825e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "29/8",
+            "end": "117/32",
+            "road_lower": 1.513781540395637,
+            "collision_lower": 0.1262820472239201,
+            "friction_upper": 1.9761914595324e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "117/32",
+            "end": "59/16",
+            "road_lower": 1.5093075070264974,
+            "collision_lower": 0.12895432531532536,
+            "friction_upper": 1.9761914596360186e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "59/16",
+            "end": "119/32",
+            "road_lower": 1.5048334736550844,
+            "collision_lower": 0.13162660340447752,
+            "friction_upper": 1.9761914597396363e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "119/32",
+            "end": "15/4",
+            "road_lower": 1.500359440281398,
+            "collision_lower": 0.13429888149137614,
+            "friction_upper": 1.9761914598432535e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "15/4",
+            "end": "121/32",
+            "road_lower": 1.495885406905438,
+            "collision_lower": 0.13697115957602157,
+            "friction_upper": 1.976191459946871e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "121/32",
+            "end": "61/16",
+            "road_lower": 1.4914113735272045,
+            "collision_lower": 0.13964343765841392,
+            "friction_upper": 1.9761914600504898e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "61/16",
+            "end": "123/32",
+            "road_lower": 1.4869373401466972,
+            "collision_lower": 0.1423157157385525,
+            "friction_upper": 1.9761914601541072e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "123/32",
+            "end": "31/8",
+            "road_lower": 1.4824633067639168,
+            "collision_lower": 0.14498799381643834,
+            "friction_upper": 1.9761914602577247e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "31/8",
+            "end": "125/32",
+            "road_lower": 1.4779892733788627,
+            "collision_lower": 0.14766027189207065,
+            "friction_upper": 1.9761914603613424e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "125/32",
+            "end": "63/16",
+            "road_lower": 1.4735152399915348,
+            "collision_lower": 0.15033254996544954,
+            "friction_upper": 1.976191460464961e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "63/16",
+            "end": "127/32",
+            "road_lower": 1.4690412066019338,
+            "collision_lower": 0.15300482803657545,
+            "friction_upper": 1.976191460568579e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "127/32",
+            "end": "4",
+            "road_lower": 1.464567173210059,
+            "collision_lower": 0.1556771061054476,
+            "friction_upper": 1.9761914606721964e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          }
+        ],
+        "failed_slabs": 0,
+        "accepted": true,
+        "endpoint_collision_proved": false,
+        "body_point_box": [
+          [
+            11.005742933200844,
+            11.086719362215337
+          ],
+          [
+            -0.714358072047052,
+            -0.4853749688419834
+          ]
+        ]
+      },
+      "lower": {
+        "ok": false,
+        "endpoint": [
+          [
+            7.962023418299651,
+            8.026067295307508
+          ],
+          [
+            0.13455489350338207,
+            0.31936036753389757
+          ],
+          [
+            0.04996710247471029,
+            0.06444094547099835
+          ],
+          [
+            1.9999999959999855,
+            2.0000000040000145
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -2.0903417885520525e-16,
+            2.211772431870429e-16
+          ]
+        ],
+        "rows": [
+          {
+            "start": "1",
+            "end": "33/32",
+            "road_lower": 1.946875213523008,
+            "collision_lower": 3.9040375111373935,
+            "friction_upper": 1.0491323724981144e-06,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "33/32",
+            "end": "17/16",
+            "road_lower": 1.9459771314017424,
+            "collision_lower": 3.841265646938594,
+            "friction_upper": 3.743249968090689e-06,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "17/16",
+            "end": "35/32",
+            "road_lower": 1.9449064891811203,
+            "collision_lower": 3.7784379753403776,
+            "friction_upper": 8.09543976483522e-06,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "35/32",
+            "end": "9/8",
+            "road_lower": 1.9436597947801346,
+            "collision_lower": 3.715554491696002,
+            "friction_upper": 1.4105919389105242e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "9/8",
+            "end": "37/32",
+            "road_lower": 1.9422335541331746,
+            "collision_lower": 3.6526151905424165,
+            "friction_upper": 2.1774989405661487e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "37/32",
+            "end": "19/16",
+            "road_lower": 1.9406242711770474,
+            "collision_lower": 3.589620065526546,
+            "friction_upper": 3.110303334959304e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "19/16",
+            "end": "39/32",
+            "road_lower": 1.9388284478463023,
+            "collision_lower": 3.5265691093341465,
+            "friction_upper": 4.209051776707993e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "39/32",
+            "end": "5/4",
+            "road_lower": 1.9368425840770165,
+            "collision_lower": 3.4634623136212133,
+            "friction_upper": 5.473799226498483e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "5/4",
+            "end": "41/32",
+            "road_lower": 1.934663177819214,
+            "collision_lower": 3.4002996689479454,
+            "friction_upper": 6.904608956928274e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "41/32",
+            "end": "21/16",
+            "road_lower": 1.932286725058083,
+            "collision_lower": 3.3370811647152676,
+            "friction_upper": 8.501552559233937e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "21/16",
+            "end": "43/32",
+            "road_lower": 1.9297097198441677,
+            "collision_lower": 3.273806789103908,
+            "friction_upper": 0.00010264709950905035,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "43/32",
+            "end": "11/8",
+            "road_lower": 1.926928654332704,
+            "collision_lower": 3.2104765290160193,
+            "friction_upper": 0.00012194169384185562,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "11/8",
+            "end": "45/32",
+            "road_lower": 1.9239400188322755,
+            "collision_lower": 3.147090370019363,
+            "friction_upper": 0.0001429002745546442,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "45/32",
+            "end": "23/16",
+            "road_lower": 1.920740301862964,
+            "collision_lower": 3.0836482962940295,
+            "friction_upper": 0.00016552389115556595,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "23/16",
+            "end": "47/32",
+            "road_lower": 1.9173259902241753,
+            "collision_lower": 3.0201502905817303,
+            "friction_upper": 0.00018981367680877034,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "47/32",
+            "end": "3/2",
+            "road_lower": 1.9136935690723138,
+            "collision_lower": 2.9565963341376227,
+            "friction_upper": 0.00021577084845509197,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "3/2",
+            "end": "49/32",
+            "road_lower": 1.9098395413847398,
+            "collision_lower": 2.8929864661758353,
+            "friction_upper": 0.0002433967069417047,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "49/32",
+            "end": "25/16",
+            "road_lower": 1.9057609084186566,
+            "collision_lower": 2.82932226006601,
+            "friction_upper": 0.00027269263716076815,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "25/16",
+            "end": "51/32",
+            "road_lower": 1.9014544933573454,
+            "collision_lower": 2.7656047819686176,
+            "friction_upper": 0.00030366010819709227,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "51/32",
+            "end": "13/8",
+            "road_lower": 1.8969169323352677,
+            "collision_lower": 2.7018345502775762,
+            "friction_upper": 0.0003363006734848476,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "13/8",
+            "end": "53/32",
+            "road_lower": 1.8921448698095014,
+            "collision_lower": 2.6380121217912906,
+            "friction_upper": 0.0003706159709733486,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "53/32",
+            "end": "27/16",
+            "road_lower": 1.8871349587101243,
+            "collision_lower": 2.574138092381533,
+            "friction_upper": 0.00040660772330194125,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "27/16",
+            "end": "55/32",
+            "road_lower": 1.8818838606021915,
+            "collision_lower": 2.510213097666962,
+            "friction_upper": 0.0004442777379840253,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "55/32",
+            "end": "7/4",
+            "road_lower": 1.8763882458594772,
+            "collision_lower": 2.4462378136912344,
+            "friction_upper": 0.0004836279076002516,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "7/4",
+            "end": "57/32",
+            "road_lower": 1.8706447938501571,
+            "collision_lower": 2.3822129576057094,
+            "friction_upper": 0.0005246602100009185,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "57/32",
+            "end": "29/16",
+            "road_lower": 1.8646501931346036,
+            "collision_lower": 2.3181392883566954,
+            "friction_upper": 0.000567376708517613,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "29/16",
+            "end": "59/32",
+            "road_lower": 1.8527133135048077,
+            "collision_lower": 2.252069516236044,
+            "friction_upper": 0.0006117795521841379,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "59/32",
+            "end": "15/8",
+            "road_lower": 1.846077046705253,
+            "collision_lower": 2.1878974095269976,
+            "friction_upper": 0.0006578709759667556,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "15/8",
+            "end": "61/32",
+            "road_lower": 1.8389671811849515,
+            "collision_lower": 2.1236071969310393,
+            "friction_upper": 0.0007056533010037995,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "61/32",
+            "end": "31/16",
+            "road_lower": 1.8315882034819169,
+            "collision_lower": 2.0592709055977627,
+            "friction_upper": 0.0007551289348546934,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "31/16",
+            "end": "63/32",
+            "road_lower": 1.8239368499645865,
+            "collision_lower": 1.9948894919112101,
+            "friction_upper": 0.0008063003717584243,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "63/32",
+            "end": "2",
+            "road_lower": 1.8160098679651155,
+            "collision_lower": 1.9304639580467047,
+            "friction_upper": 0.0008591701929015252,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "2",
+            "end": "65/32",
+            "road_lower": 1.8078040160832474,
+            "collision_lower": 1.8659953526918072,
+            "friction_upper": 0.0008591702144566073,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "65/32",
+            "end": "33/16",
+            "road_lower": 1.7998623839900085,
+            "collision_lower": 1.801664459820624,
+            "friction_upper": 0.0008063003927554801,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "33/16",
+            "end": "67/32",
+            "road_lower": 1.7919819679848574,
+            "collision_lower": 1.737396756425757,
+            "friction_upper": 0.0007551289552789131,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "67/32",
+            "end": "17/8",
+            "road_lower": 1.7841659183231497,
+            "collision_lower": 1.6731914723637225,
+            "friction_upper": 0.0007056533208411354,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "17/8",
+            "end": "69/32",
+            "road_lower": 1.77641739359433,
+            "collision_lower": 1.6090478496761111,
+            "friction_upper": 0.0006578709952039173,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "69/32",
+            "end": "35/16",
+            "road_lower": 1.7744713593384525,
+            "collision_lower": 1.5470219851183966,
+            "friction_upper": 0.000611779570808592,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "35/16",
+            "end": "71/32",
+            "road_lower": 1.7668325709063706,
+            "collision_lower": 1.482950794351635,
+            "friction_upper": 0.0005673767265175819,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "71/32",
+            "end": "9/4",
+            "road_lower": 1.7592664828211233,
+            "collision_lower": 1.418938999609634,
+            "friction_upper": 0.0005246602273653793,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "9/4",
+            "end": "73/32",
+            "road_lower": 1.7517762894414042,
+            "collision_lower": 1.3549858863389588,
+            "friction_upper": 0.000483627924318935,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "73/32",
+            "end": "37/16",
+            "road_lower": 1.7443651942961653,
+            "collision_lower": 1.2910907552493383,
+            "friction_upper": 0.0004442777540474138,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "37/16",
+            "end": "75/32",
+            "road_lower": 1.7370364102952962,
+            "collision_lower": 1.2272529229269074,
+            "friction_upper": 0.0004066077387012675,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "75/32",
+            "end": "19/8",
+            "road_lower": 1.729793159936822,
+            "collision_lower": 1.1634717224452542,
+            "friction_upper": 0.0003706159857005971,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "19/8",
+            "end": "77/32",
+            "road_lower": 1.7226386755105165,
+            "collision_lower": 1.0997465039743988,
+            "friction_upper": 0.00033630068753275077,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "77/32",
+            "end": "39/16",
+            "road_lower": 1.7155761992978145,
+            "collision_lower": 1.0360766353877686,
+            "friction_upper": 0.0003036601215591316,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "39/16",
+            "end": "79/32",
+            "road_lower": 1.7086089837679082,
+            "collision_lower": 0.9724615028673202,
+            "friction_upper": 0.00027269264983117227,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "79/32",
+            "end": "5/2",
+            "road_lower": 1.7017402917699176,
+            "collision_lower": 0.9089005115068733,
+            "friction_upper": 0.0002433967189154489,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "5/2",
+            "end": "81/32",
+            "road_lower": 1.6949733967210092,
+            "collision_lower": 0.845393085913761,
+            "friction_upper": 0.00021577085972789768,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "81/32",
+            "end": "41/16",
+            "road_lower": 1.6883115827903525,
+            "collision_lower": 0.7819386708089073,
+            "friction_upper": 0.00018981368737710448,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "41/16",
+            "end": "83/32",
+            "road_lower": 1.6817581450787846,
+            "collision_lower": 0.7185367316254005,
+            "friction_upper": 0.00016552390101664004,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "83/32",
+            "end": "21/8",
+            "road_lower": 1.6753163897940708,
+            "collision_lower": 0.655186755105678,
+            "friction_upper": 0.00014290028370641446,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "21/8",
+            "end": "85/32",
+            "road_lower": 1.6689896344216255,
+            "collision_lower": 0.5918882498973819,
+            "friction_upper": 0.00012194170228302186,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "85/32",
+            "end": "43/16",
+            "road_lower": 1.6627812078905777,
+            "collision_lower": 0.5286407471480015,
+            "friction_upper": 0.00010264710723905614,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "43/16",
+            "end": "87/32",
+            "road_lower": 1.6566944507350456,
+            "collision_lower": 0.46544380109835437,
+            "friction_upper": 8.501553261137137e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "87/32",
+            "end": "11/4",
+            "road_lower": 1.6507327152504931,
+            "collision_lower": 0.4022969896750226,
+            "friction_upper": 6.904609587827052e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "11/4",
+            "end": "89/32",
+            "road_lower": 1.6448993656450372,
+            "collision_lower": 0.3391999150817675,
+            "friction_upper": 5.473799786560076e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "89/32",
+            "end": "45/16",
+            "road_lower": 1.6391977781855702,
+            "collision_lower": 0.2761522043900637,
+            "friction_upper": 4.209052266173903e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "45/16",
+            "end": "91/32",
+            "road_lower": 1.633631341338562,
+            "collision_lower": 0.21315351012876782,
+            "friction_upper": 3.1103037541452786e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "91/32",
+            "end": "23/8",
+            "road_lower": 1.628203455905404,
+            "collision_lower": 0.15020351087301975,
+            "friction_upper": 2.1774992898621965e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "23/8",
+            "end": "93/32",
+            "road_lower": 1.6229175351521545,
+            "collision_lower": 0.08730191183243008,
+            "friction_upper": 1.4105922187809075e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "93/32",
+            "end": "47/16",
+            "road_lower": 1.6177770049335427,
+            "collision_lower": 0.024448445438633115,
+            "friction_upper": 8.095441874667728e-06,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "47/16",
+            "end": "95/32",
+            "road_lower": 1.6127853038110869,
+            "collision_lower": -0.038357128067758595,
+            "friction_upper": 3.7432513951800243e-06,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "95/32",
+            "end": "3",
+            "road_lower": 1.6079458831651812,
+            "collision_lower": -0.10111502005073092,
+            "friction_upper": 1.0491331237155417e-06,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "3",
+            "end": "97/32",
+            "road_lower": 1.6032622073009835,
+            "collision_lower": -0.16382541289291908,
+            "friction_upper": 1.9761914574600435e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "97/32",
+            "end": "49/16",
+            "road_lower": 1.5987881739773147,
+            "collision_lower": -0.22646223921840303,
+            "friction_upper": 1.9761914575636621e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "49/16",
+            "end": "99/32",
+            "road_lower": 1.5943141406513723,
+            "collision_lower": -0.27568585934862777,
+            "friction_upper": 1.97619145766728e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "99/32",
+            "end": "25/8",
+            "road_lower": 1.5898401073231565,
+            "collision_lower": -0.2801598926768436,
+            "friction_upper": 1.9761914577708975e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "25/8",
+            "end": "101/32",
+            "road_lower": 1.5853660739926672,
+            "collision_lower": -0.28463392600733295,
+            "friction_upper": 1.9761914578745144e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "101/32",
+            "end": "51/16",
+            "road_lower": 1.5808920406599043,
+            "collision_lower": -0.2891079593400958,
+            "friction_upper": 1.9761914579781333e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "51/16",
+            "end": "103/32",
+            "road_lower": 1.5764180073248677,
+            "collision_lower": -0.2935819926751324,
+            "friction_upper": 1.9761914580817508e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "103/32",
+            "end": "13/4",
+            "road_lower": 1.5719439739875578,
+            "collision_lower": -0.2980560260124423,
+            "friction_upper": 1.9761914581853682e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "13/4",
+            "end": "105/32",
+            "road_lower": 1.5674699406479742,
+            "collision_lower": -0.3025300593520259,
+            "friction_upper": 1.9761914582889861e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "105/32",
+            "end": "53/16",
+            "road_lower": 1.562995907306117,
+            "collision_lower": -0.30700409269388307,
+            "friction_upper": 1.9761914583926048e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "53/16",
+            "end": "107/32",
+            "road_lower": 1.5585218739619868,
+            "collision_lower": -0.3114781260380133,
+            "friction_upper": 1.9761914584962224e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "107/32",
+            "end": "27/8",
+            "road_lower": 1.5540478406155827,
+            "collision_lower": -0.31595215938441745,
+            "friction_upper": 1.97619145859984e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "27/8",
+            "end": "109/32",
+            "road_lower": 1.549573807266905,
+            "collision_lower": -0.32042619273309514,
+            "friction_upper": 1.9761914587034573e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "109/32",
+            "end": "55/16",
+            "road_lower": 1.5450997739159538,
+            "collision_lower": -0.32490022608404634,
+            "friction_upper": 1.9761914588070764e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "55/16",
+            "end": "111/32",
+            "road_lower": 1.540625740562729,
+            "collision_lower": -0.32937425943727106,
+            "friction_upper": 1.9761914589106934e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "111/32",
+            "end": "7/2",
+            "road_lower": 1.536151707207231,
+            "collision_lower": -0.33384829279276906,
+            "friction_upper": 1.9761914590143108e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "7/2",
+            "end": "113/32",
+            "road_lower": 1.5316776738494593,
+            "collision_lower": -0.3383223261505408,
+            "friction_upper": 1.9761914591179283e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "113/32",
+            "end": "57/16",
+            "road_lower": 1.5272036404894138,
+            "collision_lower": -0.3427963595105863,
+            "friction_upper": 1.9761914592215472e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "57/16",
+            "end": "115/32",
+            "road_lower": 1.522729607127095,
+            "collision_lower": -0.34727039287290506,
+            "friction_upper": 1.9761914593251646e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "115/32",
+            "end": "29/8",
+            "road_lower": 1.5182555737625025,
+            "collision_lower": -0.3517444262374976,
+            "friction_upper": 1.9761914594287825e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "29/8",
+            "end": "117/32",
+            "road_lower": 1.513781540395637,
+            "collision_lower": -0.35621845960436316,
+            "friction_upper": 1.9761914595324e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "117/32",
+            "end": "59/16",
+            "road_lower": 1.5093075070264974,
+            "collision_lower": -0.3606924929735027,
+            "friction_upper": 1.9761914596360186e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "59/16",
+            "end": "119/32",
+            "road_lower": 1.5048334736550844,
+            "collision_lower": -0.36516652634491575,
+            "friction_upper": 1.9761914597396363e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "119/32",
+            "end": "15/4",
+            "road_lower": 1.500359440281398,
+            "collision_lower": -0.3696405597186021,
+            "friction_upper": 1.9761914598432535e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "15/4",
+            "end": "121/32",
+            "road_lower": 1.495885406905438,
+            "collision_lower": -0.3741145930945622,
+            "friction_upper": 1.976191459946871e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "121/32",
+            "end": "61/16",
+            "road_lower": 1.4914113735272045,
+            "collision_lower": -0.37858862647279556,
+            "friction_upper": 1.9761914600504898e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "61/16",
+            "end": "123/32",
+            "road_lower": 1.4869373401466972,
+            "collision_lower": -0.3830626598533029,
+            "friction_upper": 1.9761914601541072e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "123/32",
+            "end": "31/8",
+            "road_lower": 1.4824633067639168,
+            "collision_lower": -0.3875366932360833,
+            "friction_upper": 1.9761914602577247e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "31/8",
+            "end": "125/32",
+            "road_lower": 1.4779892733788627,
+            "collision_lower": -0.39201072662113745,
+            "friction_upper": 1.9761914603613424e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "125/32",
+            "end": "63/16",
+            "road_lower": 1.4735152399915348,
+            "collision_lower": -0.39648476000846533,
+            "friction_upper": 1.976191460464961e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "63/16",
+            "end": "127/32",
+            "road_lower": 1.4690412066019338,
+            "collision_lower": -0.4009587933980663,
+            "friction_upper": 1.976191460568579e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "127/32",
+            "end": "4",
+            "road_lower": 1.464567173210059,
+            "collision_lower": -0.4054328267899412,
+            "friction_upper": 1.9761914606721964e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          }
+        ],
+        "failed_slabs": 34,
+        "accepted": true,
+        "endpoint_collision_proved": true,
+        "body_point_box": [
+          [
+            10.891400265597836,
+            10.97237669461233
+          ],
+          [
+            1.2823182326882867,
+            1.5113013358933554
+          ]
+        ]
+      }
+    },
+    "lower": {
+      "upper": {
+        "ok": false,
+        "endpoint": [
+          [
+            7.962023418299651,
+            8.026067295307508
+          ],
+          [
+            -0.31936036753389757,
+            -0.13455489350338207
+          ],
+          [
+            -0.06444094547099835,
+            -0.04996710247471029
+          ],
+          [
+            1.9999999959999855,
+            2.0000000040000145
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -2.211772431870429e-16,
+            2.0903417885520525e-16
+          ]
+        ],
+        "rows": [
+          {
+            "start": "1",
+            "end": "33/32",
+            "road_lower": 1.946875213523008,
+            "collision_lower": 3.9040375111373935,
+            "friction_upper": 1.0491323724981144e-06,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "33/32",
+            "end": "17/16",
+            "road_lower": 1.9459771314017424,
+            "collision_lower": 3.841265646938594,
+            "friction_upper": 3.743249968090689e-06,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "17/16",
+            "end": "35/32",
+            "road_lower": 1.9449064891811203,
+            "collision_lower": 3.7784379753403776,
+            "friction_upper": 8.09543976483522e-06,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "35/32",
+            "end": "9/8",
+            "road_lower": 1.9436597947801346,
+            "collision_lower": 3.715554491696002,
+            "friction_upper": 1.4105919389105242e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "9/8",
+            "end": "37/32",
+            "road_lower": 1.9422335541331746,
+            "collision_lower": 3.6526151905424165,
+            "friction_upper": 2.1774989405661487e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "37/32",
+            "end": "19/16",
+            "road_lower": 1.9406242711770474,
+            "collision_lower": 3.589620065526546,
+            "friction_upper": 3.110303334959304e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "19/16",
+            "end": "39/32",
+            "road_lower": 1.9388284478463023,
+            "collision_lower": 3.5265691093341465,
+            "friction_upper": 4.209051776707993e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "39/32",
+            "end": "5/4",
+            "road_lower": 1.9368425840770165,
+            "collision_lower": 3.4634623136212133,
+            "friction_upper": 5.473799226498483e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "5/4",
+            "end": "41/32",
+            "road_lower": 1.934663177819214,
+            "collision_lower": 3.4002996689479454,
+            "friction_upper": 6.904608956928274e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "41/32",
+            "end": "21/16",
+            "road_lower": 1.932286725058083,
+            "collision_lower": 3.3370811647152676,
+            "friction_upper": 8.501552559233937e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "21/16",
+            "end": "43/32",
+            "road_lower": 1.9297097198441677,
+            "collision_lower": 3.273806789103908,
+            "friction_upper": 0.00010264709950905035,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "43/32",
+            "end": "11/8",
+            "road_lower": 1.926928654332704,
+            "collision_lower": 3.2104765290160193,
+            "friction_upper": 0.00012194169384185562,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "11/8",
+            "end": "45/32",
+            "road_lower": 1.9239400188322755,
+            "collision_lower": 3.147090370019363,
+            "friction_upper": 0.0001429002745546442,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "45/32",
+            "end": "23/16",
+            "road_lower": 1.920740301862964,
+            "collision_lower": 3.0836482962940295,
+            "friction_upper": 0.00016552389115556595,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "23/16",
+            "end": "47/32",
+            "road_lower": 1.9173259902241753,
+            "collision_lower": 3.0201502905817303,
+            "friction_upper": 0.00018981367680877034,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "47/32",
+            "end": "3/2",
+            "road_lower": 1.9136935690723138,
+            "collision_lower": 2.9565963341376227,
+            "friction_upper": 0.00021577084845509197,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "3/2",
+            "end": "49/32",
+            "road_lower": 1.9098395413847398,
+            "collision_lower": 2.8929864661758353,
+            "friction_upper": 0.0002433967069417047,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "49/32",
+            "end": "25/16",
+            "road_lower": 1.9057609084186566,
+            "collision_lower": 2.82932226006601,
+            "friction_upper": 0.00027269263716076815,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "25/16",
+            "end": "51/32",
+            "road_lower": 1.9014544933573454,
+            "collision_lower": 2.7656047819686176,
+            "friction_upper": 0.00030366010819709227,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "51/32",
+            "end": "13/8",
+            "road_lower": 1.8969169323352677,
+            "collision_lower": 2.7018345502775762,
+            "friction_upper": 0.0003363006734848476,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "13/8",
+            "end": "53/32",
+            "road_lower": 1.8921448698095014,
+            "collision_lower": 2.6380121217912906,
+            "friction_upper": 0.0003706159709733486,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "53/32",
+            "end": "27/16",
+            "road_lower": 1.8871349587101243,
+            "collision_lower": 2.574138092381533,
+            "friction_upper": 0.00040660772330194125,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "27/16",
+            "end": "55/32",
+            "road_lower": 1.8818838606021915,
+            "collision_lower": 2.510213097666962,
+            "friction_upper": 0.0004442777379840253,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "55/32",
+            "end": "7/4",
+            "road_lower": 1.8763882458594772,
+            "collision_lower": 2.4462378136912344,
+            "friction_upper": 0.0004836279076002516,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "7/4",
+            "end": "57/32",
+            "road_lower": 1.8706447938501571,
+            "collision_lower": 2.3822129576057094,
+            "friction_upper": 0.0005246602100009185,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "57/32",
+            "end": "29/16",
+            "road_lower": 1.8646501931346036,
+            "collision_lower": 2.3181392883566954,
+            "friction_upper": 0.000567376708517613,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "29/16",
+            "end": "59/32",
+            "road_lower": 1.8527133135048077,
+            "collision_lower": 2.252069516236044,
+            "friction_upper": 0.0006117795521841379,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "59/32",
+            "end": "15/8",
+            "road_lower": 1.846077046705253,
+            "collision_lower": 2.1878974095269976,
+            "friction_upper": 0.0006578709759667556,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "15/8",
+            "end": "61/32",
+            "road_lower": 1.8389671811849515,
+            "collision_lower": 2.1236071969310393,
+            "friction_upper": 0.0007056533010037995,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "61/32",
+            "end": "31/16",
+            "road_lower": 1.8315882034819169,
+            "collision_lower": 2.0592709055977627,
+            "friction_upper": 0.0007551289348546934,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "31/16",
+            "end": "63/32",
+            "road_lower": 1.8239368499645865,
+            "collision_lower": 1.9948894919112101,
+            "friction_upper": 0.0008063003717584243,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "63/32",
+            "end": "2",
+            "road_lower": 1.8160098679651155,
+            "collision_lower": 1.9304639580467047,
+            "friction_upper": 0.0008591701929015252,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "2",
+            "end": "65/32",
+            "road_lower": 1.8078040160832474,
+            "collision_lower": 1.8659953526918072,
+            "friction_upper": 0.0008591702144566073,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "65/32",
+            "end": "33/16",
+            "road_lower": 1.7998623839900085,
+            "collision_lower": 1.801664459820624,
+            "friction_upper": 0.0008063003927554801,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "33/16",
+            "end": "67/32",
+            "road_lower": 1.7919819679848574,
+            "collision_lower": 1.737396756425757,
+            "friction_upper": 0.0007551289552789131,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "67/32",
+            "end": "17/8",
+            "road_lower": 1.7841659183231497,
+            "collision_lower": 1.6731914723637225,
+            "friction_upper": 0.0007056533208411354,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "17/8",
+            "end": "69/32",
+            "road_lower": 1.77641739359433,
+            "collision_lower": 1.6090478496761111,
+            "friction_upper": 0.0006578709952039173,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "69/32",
+            "end": "35/16",
+            "road_lower": 1.7744713593384525,
+            "collision_lower": 1.5470219851183966,
+            "friction_upper": 0.000611779570808592,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "35/16",
+            "end": "71/32",
+            "road_lower": 1.7668325709063706,
+            "collision_lower": 1.482950794351635,
+            "friction_upper": 0.0005673767265175819,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "71/32",
+            "end": "9/4",
+            "road_lower": 1.7592664828211233,
+            "collision_lower": 1.418938999609634,
+            "friction_upper": 0.0005246602273653793,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "9/4",
+            "end": "73/32",
+            "road_lower": 1.7517762894414042,
+            "collision_lower": 1.3549858863389588,
+            "friction_upper": 0.000483627924318935,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "73/32",
+            "end": "37/16",
+            "road_lower": 1.7443651942961653,
+            "collision_lower": 1.2910907552493383,
+            "friction_upper": 0.0004442777540474138,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "37/16",
+            "end": "75/32",
+            "road_lower": 1.7370364102952962,
+            "collision_lower": 1.2272529229269074,
+            "friction_upper": 0.0004066077387012675,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "75/32",
+            "end": "19/8",
+            "road_lower": 1.729793159936822,
+            "collision_lower": 1.1634717224452542,
+            "friction_upper": 0.0003706159857005971,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "19/8",
+            "end": "77/32",
+            "road_lower": 1.7226386755105165,
+            "collision_lower": 1.0997465039743988,
+            "friction_upper": 0.00033630068753275077,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "77/32",
+            "end": "39/16",
+            "road_lower": 1.7155761992978145,
+            "collision_lower": 1.0360766353877686,
+            "friction_upper": 0.0003036601215591316,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "39/16",
+            "end": "79/32",
+            "road_lower": 1.7086089837679082,
+            "collision_lower": 0.9724615028673202,
+            "friction_upper": 0.00027269264983117227,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "79/32",
+            "end": "5/2",
+            "road_lower": 1.7017402917699176,
+            "collision_lower": 0.9089005115068733,
+            "friction_upper": 0.0002433967189154489,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "5/2",
+            "end": "81/32",
+            "road_lower": 1.6949733967210092,
+            "collision_lower": 0.845393085913761,
+            "friction_upper": 0.00021577085972789768,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "81/32",
+            "end": "41/16",
+            "road_lower": 1.6883115827903525,
+            "collision_lower": 0.7819386708089073,
+            "friction_upper": 0.00018981368737710448,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "41/16",
+            "end": "83/32",
+            "road_lower": 1.6817581450787846,
+            "collision_lower": 0.7185367316254005,
+            "friction_upper": 0.00016552390101664004,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "83/32",
+            "end": "21/8",
+            "road_lower": 1.6753163897940708,
+            "collision_lower": 0.655186755105678,
+            "friction_upper": 0.00014290028370641446,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "21/8",
+            "end": "85/32",
+            "road_lower": 1.6689896344216255,
+            "collision_lower": 0.5918882498973819,
+            "friction_upper": 0.00012194170228302186,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "85/32",
+            "end": "43/16",
+            "road_lower": 1.6627812078905777,
+            "collision_lower": 0.5286407471480015,
+            "friction_upper": 0.00010264710723905614,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "43/16",
+            "end": "87/32",
+            "road_lower": 1.6566944507350456,
+            "collision_lower": 0.46544380109835437,
+            "friction_upper": 8.501553261137137e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "87/32",
+            "end": "11/4",
+            "road_lower": 1.6507327152504931,
+            "collision_lower": 0.4022969896750226,
+            "friction_upper": 6.904609587827052e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "11/4",
+            "end": "89/32",
+            "road_lower": 1.6448993656450372,
+            "collision_lower": 0.3391999150817675,
+            "friction_upper": 5.473799786560076e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "89/32",
+            "end": "45/16",
+            "road_lower": 1.6391977781855702,
+            "collision_lower": 0.2761522043900637,
+            "friction_upper": 4.209052266173903e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "45/16",
+            "end": "91/32",
+            "road_lower": 1.633631341338562,
+            "collision_lower": 0.21315351012876782,
+            "friction_upper": 3.1103037541452786e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "91/32",
+            "end": "23/8",
+            "road_lower": 1.628203455905404,
+            "collision_lower": 0.15020351087301975,
+            "friction_upper": 2.1774992898621965e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "23/8",
+            "end": "93/32",
+            "road_lower": 1.6229175351521545,
+            "collision_lower": 0.08730191183243008,
+            "friction_upper": 1.4105922187809075e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "93/32",
+            "end": "47/16",
+            "road_lower": 1.6177770049335427,
+            "collision_lower": 0.024448445438633115,
+            "friction_upper": 8.095441874667728e-06,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "47/16",
+            "end": "95/32",
+            "road_lower": 1.6127853038110869,
+            "collision_lower": -0.038357128067758595,
+            "friction_upper": 3.7432513951800243e-06,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "95/32",
+            "end": "3",
+            "road_lower": 1.6079458831651812,
+            "collision_lower": -0.10111502005073092,
+            "friction_upper": 1.0491331237155417e-06,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "3",
+            "end": "97/32",
+            "road_lower": 1.6032622073009835,
+            "collision_lower": -0.16382541289291908,
+            "friction_upper": 1.9761914574600435e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "97/32",
+            "end": "49/16",
+            "road_lower": 1.5987881739773147,
+            "collision_lower": -0.22646223921840303,
+            "friction_upper": 1.9761914575636621e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "49/16",
+            "end": "99/32",
+            "road_lower": 1.5943141406513723,
+            "collision_lower": -0.27568585934862777,
+            "friction_upper": 1.97619145766728e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "99/32",
+            "end": "25/8",
+            "road_lower": 1.5898401073231565,
+            "collision_lower": -0.2801598926768436,
+            "friction_upper": 1.9761914577708975e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "25/8",
+            "end": "101/32",
+            "road_lower": 1.5853660739926672,
+            "collision_lower": -0.28463392600733295,
+            "friction_upper": 1.9761914578745144e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "101/32",
+            "end": "51/16",
+            "road_lower": 1.5808920406599043,
+            "collision_lower": -0.2891079593400958,
+            "friction_upper": 1.9761914579781333e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "51/16",
+            "end": "103/32",
+            "road_lower": 1.5764180073248677,
+            "collision_lower": -0.2935819926751324,
+            "friction_upper": 1.9761914580817508e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "103/32",
+            "end": "13/4",
+            "road_lower": 1.5719439739875578,
+            "collision_lower": -0.2980560260124423,
+            "friction_upper": 1.9761914581853682e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "13/4",
+            "end": "105/32",
+            "road_lower": 1.5674699406479742,
+            "collision_lower": -0.3025300593520259,
+            "friction_upper": 1.9761914582889861e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "105/32",
+            "end": "53/16",
+            "road_lower": 1.562995907306117,
+            "collision_lower": -0.30700409269388307,
+            "friction_upper": 1.9761914583926048e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "53/16",
+            "end": "107/32",
+            "road_lower": 1.5585218739619868,
+            "collision_lower": -0.3114781260380133,
+            "friction_upper": 1.9761914584962224e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "107/32",
+            "end": "27/8",
+            "road_lower": 1.5540478406155827,
+            "collision_lower": -0.31595215938441745,
+            "friction_upper": 1.97619145859984e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "27/8",
+            "end": "109/32",
+            "road_lower": 1.549573807266905,
+            "collision_lower": -0.32042619273309514,
+            "friction_upper": 1.9761914587034573e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "109/32",
+            "end": "55/16",
+            "road_lower": 1.5450997739159538,
+            "collision_lower": -0.32490022608404634,
+            "friction_upper": 1.9761914588070764e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "55/16",
+            "end": "111/32",
+            "road_lower": 1.540625740562729,
+            "collision_lower": -0.32937425943727106,
+            "friction_upper": 1.9761914589106934e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "111/32",
+            "end": "7/2",
+            "road_lower": 1.536151707207231,
+            "collision_lower": -0.33384829279276906,
+            "friction_upper": 1.9761914590143108e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "7/2",
+            "end": "113/32",
+            "road_lower": 1.5316776738494593,
+            "collision_lower": -0.3383223261505408,
+            "friction_upper": 1.9761914591179283e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "113/32",
+            "end": "57/16",
+            "road_lower": 1.5272036404894138,
+            "collision_lower": -0.3427963595105863,
+            "friction_upper": 1.9761914592215472e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "57/16",
+            "end": "115/32",
+            "road_lower": 1.522729607127095,
+            "collision_lower": -0.34727039287290506,
+            "friction_upper": 1.9761914593251646e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "115/32",
+            "end": "29/8",
+            "road_lower": 1.5182555737625025,
+            "collision_lower": -0.3517444262374976,
+            "friction_upper": 1.9761914594287825e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "29/8",
+            "end": "117/32",
+            "road_lower": 1.513781540395637,
+            "collision_lower": -0.35621845960436316,
+            "friction_upper": 1.9761914595324e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "117/32",
+            "end": "59/16",
+            "road_lower": 1.5093075070264974,
+            "collision_lower": -0.3606924929735027,
+            "friction_upper": 1.9761914596360186e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "59/16",
+            "end": "119/32",
+            "road_lower": 1.5048334736550844,
+            "collision_lower": -0.36516652634491575,
+            "friction_upper": 1.9761914597396363e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "119/32",
+            "end": "15/4",
+            "road_lower": 1.500359440281398,
+            "collision_lower": -0.3696405597186021,
+            "friction_upper": 1.9761914598432535e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "15/4",
+            "end": "121/32",
+            "road_lower": 1.495885406905438,
+            "collision_lower": -0.3741145930945622,
+            "friction_upper": 1.976191459946871e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "121/32",
+            "end": "61/16",
+            "road_lower": 1.4914113735272045,
+            "collision_lower": -0.37858862647279556,
+            "friction_upper": 1.9761914600504898e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "61/16",
+            "end": "123/32",
+            "road_lower": 1.4869373401466972,
+            "collision_lower": -0.3830626598533029,
+            "friction_upper": 1.9761914601541072e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "123/32",
+            "end": "31/8",
+            "road_lower": 1.4824633067639168,
+            "collision_lower": -0.3875366932360833,
+            "friction_upper": 1.9761914602577247e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "31/8",
+            "end": "125/32",
+            "road_lower": 1.4779892733788627,
+            "collision_lower": -0.39201072662113745,
+            "friction_upper": 1.9761914603613424e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "125/32",
+            "end": "63/16",
+            "road_lower": 1.4735152399915348,
+            "collision_lower": -0.39648476000846533,
+            "friction_upper": 1.976191460464961e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "63/16",
+            "end": "127/32",
+            "road_lower": 1.4690412066019338,
+            "collision_lower": -0.4009587933980663,
+            "friction_upper": 1.976191460568579e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "127/32",
+            "end": "4",
+            "road_lower": 1.464567173210059,
+            "collision_lower": -0.4054328267899412,
+            "friction_upper": 1.9761914606721964e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          }
+        ],
+        "failed_slabs": 34,
+        "accepted": true,
+        "endpoint_collision_proved": true,
+        "body_point_box": [
+          [
+            10.891400265597836,
+            10.97237669461233
+          ],
+          [
+            -1.5113013358933554,
+            -1.2823182326882867
+          ]
+        ]
+      },
+      "lower": {
+        "ok": true,
+        "endpoint": [
+          [
+            7.962023418299651,
+            8.026067295307508
+          ],
+          [
+            -0.31936036753389757,
+            -0.13455489350338207
+          ],
+          [
+            -0.06444094547099835,
+            -0.04996710247471029
+          ],
+          [
+            1.9999999959999855,
+            2.0000000040000145
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -2.211772431870429e-16,
+            2.0903417885520525e-16
+          ]
+        ],
+        "rows": [
+          {
+            "start": "1",
+            "end": "33/32",
+            "road_lower": 1.946875213523008,
+            "collision_lower": 3.9040375111373935,
+            "friction_upper": 1.0491323724981144e-06,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "33/32",
+            "end": "17/16",
+            "road_lower": 1.9459771314017424,
+            "collision_lower": 3.841265646938594,
+            "friction_upper": 3.743249968090689e-06,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "17/16",
+            "end": "35/32",
+            "road_lower": 1.9449064891811203,
+            "collision_lower": 3.7784379753403776,
+            "friction_upper": 8.09543976483522e-06,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "35/32",
+            "end": "9/8",
+            "road_lower": 1.9436597947801346,
+            "collision_lower": 3.715554491696002,
+            "friction_upper": 1.4105919389105242e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "9/8",
+            "end": "37/32",
+            "road_lower": 1.9422335541331746,
+            "collision_lower": 3.6526151905424165,
+            "friction_upper": 2.1774989405661487e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "37/32",
+            "end": "19/16",
+            "road_lower": 1.9406242711770474,
+            "collision_lower": 3.589620065526546,
+            "friction_upper": 3.110303334959304e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "19/16",
+            "end": "39/32",
+            "road_lower": 1.9388284478463023,
+            "collision_lower": 3.5265691093341465,
+            "friction_upper": 4.209051776707993e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "39/32",
+            "end": "5/4",
+            "road_lower": 1.9368425840770165,
+            "collision_lower": 3.4634623136212133,
+            "friction_upper": 5.473799226498483e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "5/4",
+            "end": "41/32",
+            "road_lower": 1.934663177819214,
+            "collision_lower": 3.4002996689479454,
+            "friction_upper": 6.904608956928274e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "41/32",
+            "end": "21/16",
+            "road_lower": 1.932286725058083,
+            "collision_lower": 3.3370811647152676,
+            "friction_upper": 8.501552559233937e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "21/16",
+            "end": "43/32",
+            "road_lower": 1.9297097198441677,
+            "collision_lower": 3.273806789103908,
+            "friction_upper": 0.00010264709950905035,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "43/32",
+            "end": "11/8",
+            "road_lower": 1.926928654332704,
+            "collision_lower": 3.2104765290160193,
+            "friction_upper": 0.00012194169384185562,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "11/8",
+            "end": "45/32",
+            "road_lower": 1.9239400188322755,
+            "collision_lower": 3.147090370019363,
+            "friction_upper": 0.0001429002745546442,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "45/32",
+            "end": "23/16",
+            "road_lower": 1.920740301862964,
+            "collision_lower": 3.0836482962940295,
+            "friction_upper": 0.00016552389115556595,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "23/16",
+            "end": "47/32",
+            "road_lower": 1.9173259902241753,
+            "collision_lower": 3.0201502905817303,
+            "friction_upper": 0.00018981367680877034,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "47/32",
+            "end": "3/2",
+            "road_lower": 1.9136935690723138,
+            "collision_lower": 2.9565963341376227,
+            "friction_upper": 0.00021577084845509197,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "3/2",
+            "end": "49/32",
+            "road_lower": 1.9098395413847398,
+            "collision_lower": 2.8929864661758353,
+            "friction_upper": 0.0002433967069417047,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "49/32",
+            "end": "25/16",
+            "road_lower": 1.9057609084186566,
+            "collision_lower": 2.82932226006601,
+            "friction_upper": 0.00027269263716076815,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "25/16",
+            "end": "51/32",
+            "road_lower": 1.9014544933573454,
+            "collision_lower": 2.7656047819686176,
+            "friction_upper": 0.00030366010819709227,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "51/32",
+            "end": "13/8",
+            "road_lower": 1.8969169323352677,
+            "collision_lower": 2.7018345502775762,
+            "friction_upper": 0.0003363006734848476,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "13/8",
+            "end": "53/32",
+            "road_lower": 1.8921448698095014,
+            "collision_lower": 2.6380121217912906,
+            "friction_upper": 0.0003706159709733486,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "53/32",
+            "end": "27/16",
+            "road_lower": 1.8871349587101243,
+            "collision_lower": 2.574138092381533,
+            "friction_upper": 0.00040660772330194125,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "27/16",
+            "end": "55/32",
+            "road_lower": 1.8818838606021915,
+            "collision_lower": 2.510213097666962,
+            "friction_upper": 0.0004442777379840253,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "55/32",
+            "end": "7/4",
+            "road_lower": 1.8763882458594772,
+            "collision_lower": 2.4462378136912344,
+            "friction_upper": 0.0004836279076002516,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "7/4",
+            "end": "57/32",
+            "road_lower": 1.8706447938501571,
+            "collision_lower": 2.3822129576057094,
+            "friction_upper": 0.0005246602100009185,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "57/32",
+            "end": "29/16",
+            "road_lower": 1.8646501931346036,
+            "collision_lower": 2.3181392883566954,
+            "friction_upper": 0.000567376708517613,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "29/16",
+            "end": "59/32",
+            "road_lower": 1.8527133135048077,
+            "collision_lower": 2.252069516236044,
+            "friction_upper": 0.0006117795521841379,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "59/32",
+            "end": "15/8",
+            "road_lower": 1.846077046705253,
+            "collision_lower": 2.1878974095269976,
+            "friction_upper": 0.0006578709759667556,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "15/8",
+            "end": "61/32",
+            "road_lower": 1.8389671811849515,
+            "collision_lower": 2.1236071969310393,
+            "friction_upper": 0.0007056533010037995,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "61/32",
+            "end": "31/16",
+            "road_lower": 1.8315882034819169,
+            "collision_lower": 2.0592709055977627,
+            "friction_upper": 0.0007551289348546934,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "31/16",
+            "end": "63/32",
+            "road_lower": 1.8239368499645865,
+            "collision_lower": 1.9948894919112101,
+            "friction_upper": 0.0008063003717584243,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "63/32",
+            "end": "2",
+            "road_lower": 1.8160098679651155,
+            "collision_lower": 1.9304639580467047,
+            "friction_upper": 0.0008591701929015252,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "2",
+            "end": "65/32",
+            "road_lower": 1.8078040160832474,
+            "collision_lower": 1.8659953526918072,
+            "friction_upper": 0.0008591702144566073,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "65/32",
+            "end": "33/16",
+            "road_lower": 1.7998623839900085,
+            "collision_lower": 1.801664459820624,
+            "friction_upper": 0.0008063003927554801,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "33/16",
+            "end": "67/32",
+            "road_lower": 1.7919819679848574,
+            "collision_lower": 1.737396756425757,
+            "friction_upper": 0.0007551289552789131,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "67/32",
+            "end": "17/8",
+            "road_lower": 1.7841659183231497,
+            "collision_lower": 1.6731914723637225,
+            "friction_upper": 0.0007056533208411354,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "17/8",
+            "end": "69/32",
+            "road_lower": 1.77641739359433,
+            "collision_lower": 1.6090478496761111,
+            "friction_upper": 0.0006578709952039173,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "69/32",
+            "end": "35/16",
+            "road_lower": 1.7744713593384525,
+            "collision_lower": 1.5470219851183966,
+            "friction_upper": 0.000611779570808592,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "35/16",
+            "end": "71/32",
+            "road_lower": 1.7668325709063706,
+            "collision_lower": 1.482950794351635,
+            "friction_upper": 0.0005673767265175819,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "71/32",
+            "end": "9/4",
+            "road_lower": 1.7592664828211233,
+            "collision_lower": 1.418938999609634,
+            "friction_upper": 0.0005246602273653793,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "9/4",
+            "end": "73/32",
+            "road_lower": 1.7517762894414042,
+            "collision_lower": 1.3549858863389588,
+            "friction_upper": 0.000483627924318935,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "73/32",
+            "end": "37/16",
+            "road_lower": 1.7443651942961653,
+            "collision_lower": 1.2910907552493383,
+            "friction_upper": 0.0004442777540474138,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "37/16",
+            "end": "75/32",
+            "road_lower": 1.7370364102952962,
+            "collision_lower": 1.2272529229269074,
+            "friction_upper": 0.0004066077387012675,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "75/32",
+            "end": "19/8",
+            "road_lower": 1.729793159936822,
+            "collision_lower": 1.1634717224452542,
+            "friction_upper": 0.0003706159857005971,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "19/8",
+            "end": "77/32",
+            "road_lower": 1.7226386755105165,
+            "collision_lower": 1.0997465039743988,
+            "friction_upper": 0.00033630068753275077,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "77/32",
+            "end": "39/16",
+            "road_lower": 1.7155761992978145,
+            "collision_lower": 1.0360766353877686,
+            "friction_upper": 0.0003036601215591316,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "39/16",
+            "end": "79/32",
+            "road_lower": 1.7086089837679082,
+            "collision_lower": 0.9724615028673202,
+            "friction_upper": 0.00027269264983117227,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "79/32",
+            "end": "5/2",
+            "road_lower": 1.7017402917699176,
+            "collision_lower": 0.9089005115068733,
+            "friction_upper": 0.0002433967189154489,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "5/2",
+            "end": "81/32",
+            "road_lower": 1.6949733967210092,
+            "collision_lower": 0.845393085913761,
+            "friction_upper": 0.00021577085972789768,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "81/32",
+            "end": "41/16",
+            "road_lower": 1.6883115827903525,
+            "collision_lower": 0.7819386708089073,
+            "friction_upper": 0.00018981368737710448,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "41/16",
+            "end": "83/32",
+            "road_lower": 1.6817581450787846,
+            "collision_lower": 0.7185367316254005,
+            "friction_upper": 0.00016552390101664004,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "83/32",
+            "end": "21/8",
+            "road_lower": 1.6753163897940708,
+            "collision_lower": 0.655186755105678,
+            "friction_upper": 0.00014290028370641446,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "21/8",
+            "end": "85/32",
+            "road_lower": 1.6689896344216255,
+            "collision_lower": 0.5918882498973819,
+            "friction_upper": 0.00012194170228302186,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "85/32",
+            "end": "43/16",
+            "road_lower": 1.6627812078905777,
+            "collision_lower": 0.5286407471480015,
+            "friction_upper": 0.00010264710723905614,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "43/16",
+            "end": "87/32",
+            "road_lower": 1.6566944507350456,
+            "collision_lower": 0.46544380109835437,
+            "friction_upper": 8.501553261137137e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "87/32",
+            "end": "11/4",
+            "road_lower": 1.6507327152504931,
+            "collision_lower": 0.4022969896750226,
+            "friction_upper": 6.904609587827052e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "11/4",
+            "end": "89/32",
+            "road_lower": 1.6448993656450372,
+            "collision_lower": 0.3391999150817675,
+            "friction_upper": 5.473799786560076e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "89/32",
+            "end": "45/16",
+            "road_lower": 1.6391977781855702,
+            "collision_lower": 0.2761522043900637,
+            "friction_upper": 4.209052266173903e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "45/16",
+            "end": "91/32",
+            "road_lower": 1.633631341338562,
+            "collision_lower": 0.21315351012876782,
+            "friction_upper": 3.1103037541452786e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "91/32",
+            "end": "23/8",
+            "road_lower": 1.628203455905404,
+            "collision_lower": 0.15020351087301975,
+            "friction_upper": 2.1774992898621965e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "23/8",
+            "end": "93/32",
+            "road_lower": 1.6229175351521545,
+            "collision_lower": 0.08730191183243008,
+            "friction_upper": 1.4105922187809075e-05,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "93/32",
+            "end": "47/16",
+            "road_lower": 1.6177770049335427,
+            "collision_lower": 0.06545981266635947,
+            "friction_upper": 8.095441874667728e-06,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "47/16",
+            "end": "95/32",
+            "road_lower": 1.6127853038110869,
+            "collision_lower": 0.06786160704267363,
+            "friction_upper": 3.7432513951800243e-06,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "95/32",
+            "end": "3",
+            "road_lower": 1.6079458831651812,
+            "collision_lower": 0.07032166312574617,
+            "friction_upper": 1.0491331237155417e-06,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "3",
+            "end": "97/32",
+            "road_lower": 1.6032622073009835,
+            "collision_lower": 0.07283648492262373,
+            "friction_upper": 1.9761914574600435e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "97/32",
+            "end": "49/16",
+            "road_lower": 1.5987881739773147,
+            "collision_lower": 0.07550876305909471,
+            "friction_upper": 1.9761914575636621e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "49/16",
+            "end": "99/32",
+            "road_lower": 1.5943141406513723,
+            "collision_lower": 0.0781810411933126,
+            "friction_upper": 1.97619145766728e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "99/32",
+            "end": "25/8",
+            "road_lower": 1.5898401073231565,
+            "collision_lower": 0.08085331932527695,
+            "friction_upper": 1.9761914577708975e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "25/8",
+            "end": "101/32",
+            "road_lower": 1.5853660739926672,
+            "collision_lower": 0.08352559745498822,
+            "friction_upper": 1.9761914578745144e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "101/32",
+            "end": "51/16",
+            "road_lower": 1.5808920406599043,
+            "collision_lower": 0.08619787558244618,
+            "friction_upper": 1.9761914579781333e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "51/16",
+            "end": "103/32",
+            "road_lower": 1.5764180073248677,
+            "collision_lower": 0.08887015370765061,
+            "friction_upper": 1.9761914580817508e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "103/32",
+            "end": "13/4",
+            "road_lower": 1.5719439739875578,
+            "collision_lower": 0.09154243183060196,
+            "friction_upper": 1.9761914581853682e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "13/4",
+            "end": "105/32",
+            "road_lower": 1.5674699406479742,
+            "collision_lower": 0.09421470995129999,
+            "friction_upper": 1.9761914582889861e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "105/32",
+            "end": "53/16",
+            "road_lower": 1.562995907306117,
+            "collision_lower": 0.09688698806974472,
+            "friction_upper": 1.9761914583926048e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "53/16",
+            "end": "107/32",
+            "road_lower": 1.5585218739619868,
+            "collision_lower": 0.09955926618593636,
+            "friction_upper": 1.9761914584962224e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "107/32",
+            "end": "27/8",
+            "road_lower": 1.5540478406155827,
+            "collision_lower": 0.10223154429987447,
+            "friction_upper": 1.97619145859984e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "27/8",
+            "end": "109/32",
+            "road_lower": 1.549573807266905,
+            "collision_lower": 0.10490382241155927,
+            "friction_upper": 1.9761914587034573e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "109/32",
+            "end": "55/16",
+            "road_lower": 1.5450997739159538,
+            "collision_lower": 0.10757610052099076,
+            "friction_upper": 1.9761914588070764e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "55/16",
+            "end": "111/32",
+            "road_lower": 1.540625740562729,
+            "collision_lower": 0.11024837862816916,
+            "friction_upper": 1.9761914589106934e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "111/32",
+            "end": "7/2",
+            "road_lower": 1.536151707207231,
+            "collision_lower": 0.11292065673309426,
+            "friction_upper": 1.9761914590143108e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "7/2",
+            "end": "113/32",
+            "road_lower": 1.5316776738494593,
+            "collision_lower": 0.11559293483576605,
+            "friction_upper": 1.9761914591179283e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "113/32",
+            "end": "57/16",
+            "road_lower": 1.5272036404894138,
+            "collision_lower": 0.11826521293618453,
+            "friction_upper": 1.9761914592215472e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "57/16",
+            "end": "115/32",
+            "road_lower": 1.522729607127095,
+            "collision_lower": 0.12093749103434948,
+            "friction_upper": 1.9761914593251646e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "115/32",
+            "end": "29/8",
+            "road_lower": 1.5182555737625025,
+            "collision_lower": 0.12360976913026134,
+            "friction_upper": 1.9761914594287825e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "29/8",
+            "end": "117/32",
+            "road_lower": 1.513781540395637,
+            "collision_lower": 0.1262820472239201,
+            "friction_upper": 1.9761914595324e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "117/32",
+            "end": "59/16",
+            "road_lower": 1.5093075070264974,
+            "collision_lower": 0.12895432531532536,
+            "friction_upper": 1.9761914596360186e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "59/16",
+            "end": "119/32",
+            "road_lower": 1.5048334736550844,
+            "collision_lower": 0.13162660340447752,
+            "friction_upper": 1.9761914597396363e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "119/32",
+            "end": "15/4",
+            "road_lower": 1.500359440281398,
+            "collision_lower": 0.13429888149137614,
+            "friction_upper": 1.9761914598432535e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "15/4",
+            "end": "121/32",
+            "road_lower": 1.495885406905438,
+            "collision_lower": 0.13697115957602157,
+            "friction_upper": 1.976191459946871e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "121/32",
+            "end": "61/16",
+            "road_lower": 1.4914113735272045,
+            "collision_lower": 0.13964343765841392,
+            "friction_upper": 1.9761914600504898e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "61/16",
+            "end": "123/32",
+            "road_lower": 1.4869373401466972,
+            "collision_lower": 0.1423157157385525,
+            "friction_upper": 1.9761914601541072e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "123/32",
+            "end": "31/8",
+            "road_lower": 1.4824633067639168,
+            "collision_lower": 0.14498799381643834,
+            "friction_upper": 1.9761914602577247e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "31/8",
+            "end": "125/32",
+            "road_lower": 1.4779892733788627,
+            "collision_lower": 0.14766027189207065,
+            "friction_upper": 1.9761914603613424e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "125/32",
+            "end": "63/16",
+            "road_lower": 1.4735152399915348,
+            "collision_lower": 0.15033254996544954,
+            "friction_upper": 1.976191460464961e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "63/16",
+            "end": "127/32",
+            "road_lower": 1.4690412066019338,
+            "collision_lower": 0.15300482803657545,
+            "friction_upper": 1.976191460568579e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          },
+          {
+            "start": "127/32",
+            "end": "4",
+            "road_lower": 1.464567173210059,
+            "collision_lower": 0.1556771061054476,
+            "friction_upper": 1.9761914606721964e-19,
+            "permission": true,
+            "other_clear": true,
+            "limits": true
+          }
+        ],
+        "failed_slabs": 0,
+        "accepted": true,
+        "endpoint_collision_proved": false,
+        "body_point_box": [
+          [
+            11.005742933200844,
+            11.086719362215337
+          ],
+          [
+            0.4853749688419834,
+            0.714358072047052
+          ]
+        ]
+      }
+    }
+  },
+  "formal_sc": false,
+  "full_joint_training_allowed": false,
+  "restricted_cross_collision_proved": true,
+  "deferral": {
+    "quantity": "FIXED_PREFIX_BRANCH_DECISION_DEFERRAL_IN_DECLARED_OPTION_FAMILY",
+    "lower": "1",
+    "upper": "1",
+    "observation_separation": "1",
+    "general_continuous": false
+  },
+  "status": "VERIFIED_RESTRICTED_CURVED_CONDITIONAL_POLICY",
+  "execution": {
+    "upper": 0,
+    "lower": 0
+  },
+  "kernel": {
+    "contract_digest": "sc-sha256:6cdbc3434ac7a95fed4098b63be8bf2347904df656c1eb43d4fa1041607d3cb6",
+    "family_by_rank": [
+      [
+        "lower",
+        "upper"
+      ],
+      [
+        "lower",
+        "root",
+        "upper"
+      ]
+    ],
+    "rank_pairs": [
+      [
+        "lower",
+        0
+      ],
+      [
+        "root",
+        1
+      ],
+      [
+        "upper",
+        0
+      ]
+    ],
+    "terminals": [
+      "lower",
+      "upper"
+    ],
+    "policy_steps": [
+      {
+        "cell_id": "root",
+        "rank": 1,
+        "action_id": "STRAIGHT_PREFIX",
+        "controller_ref": null,
+        "observation_children": [
+          [
+            "lower",
+            "lower"
+          ],
+          [
+            "upper",
+            "upper"
+          ]
+        ],
+        "worst_completion_s": "4",
+        "margin_lower": null
+      }
+    ],
+    "completion_upper_pairs": [
+      [
+        "lower",
+        "3"
+      ],
+      [
+        "root",
+        "4"
+      ],
+      [
+        "upper",
+        "3"
+      ]
+    ],
+    "margin_lower_pairs": [],
+    "reasons": [],
+    "support_digest_pairs": [
+      [
+        "lower",
+        "sc-sha256:930ece5a72e930d152dc2635bdbd77adcabc6c772ef5363bfa76743cf5f53882"
+      ],
+      [
+        "root",
+        "sc-sha256:63e55e9a3d5f990ca431f42a05f1ff7ab9ac6acc90c109f154dd4b2cb05bc8d4"
+      ],
+      [
+        "upper",
+        "sc-sha256:d4ee434e6ebce32fff7f172e8d71d10b4a01f6c78db7fb90704349b596edb07e"
+      ]
+    ],
+    "step_s": "1",
+    "status": "CONDITIONAL_FINITE_ABSTRACTION_ONLY",
+    "certified_full_support": false
+  },
+  "late_information_status": "NO_COMMON_TAIL_AT_FIXED_PREFIX",
+  "late_information": {
+    "status": "NO_COMMON_TAIL_AT_FIXED_PREFIX",
+    "deferral": {
+      "quantity": "FIXED_PREFIX_BRANCH_DECISION_DEFERRAL_IN_DECLARED_OPTION_FAMILY",
+      "lower": null,
+      "upper": null
+    },
+    "physical_commitment_upper": "1",
+    "observation_separation": "2"
+  },
+  "certificates_sha256": "ee373f7244d3e85091b02cd529fd72f16ce7b4a087ea8b17aaf9269ba1a98146"
+}

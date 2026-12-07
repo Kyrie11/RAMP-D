@@ -4,7 +4,7 @@ import argparse,json,sys,math
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'python'))
 import torch
-from rampd_core.datasets.factual_dataset import load_cache,file_sha
+from rampd_core.datasets.factual_dataset import load_cache,file_sha,load_indexed_cache
 from rampd_core.datasets.collate import collate
 from rampd_core.learning.joint_decoder import FactualJointModel
 from rampd_core.learning.training import evaluate
@@ -12,7 +12,7 @@ from rampd_core.learning.masked_losses import metric_sums,joint_nll,mode_diagnos
 from rampd_core.learning.rea_encoder import damped_acceleration_baseline
 
 def audit(cache,run):
-    run=Path(run); sets,s=load_cache(cache); report=json.loads((run/'training_report.json').read_text()); settings=report['settings']; w=run/'weights.pt'
+    run=Path(run); report=json.loads((run/'training_report.json').read_text()); sets,s=(load_indexed_cache if report.get('indexed_cache') else load_cache)(cache); settings=report['settings']; w=run/'weights.pt'
     if report['cache_manifest_sha256']!=s['manifest_sha256'] or report['cache_summary_sha256']!=file_sha(Path(cache)/'summary.json') or report['weights_sha256']!=file_sha(w): raise ValueError('checkpoint/cache binding')
     model=FactualJointModel(settings['d'],settings['modes'],settings['neighbors'],**{k:settings.get(k,False) for k in ('motion_context','soft_gate','query_modes','local_history','anchor_cv','trajectory_modes')});model.load_state_dict(torch.load(w,map_location='cpu',weights_only=True));model.eval()
     val=evaluate(model,sets['validation'],settings['batch_size'],include_radial='radial_nll_per_knot' in report['checkpoint_validation']); delta=max(abs(val[k]-report['checkpoint_validation'][k]) for k in val)

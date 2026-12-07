@@ -2,7 +2,7 @@
 """One optimizer, eight scoped terms, separately typed branches and sources.
 Integration diagnostic, NOT full paper joint model nor a training authorization.
 """
-import argparse,json,sys,math
+import argparse,json,sys,math,shutil
 from pathlib import Path
 sys.path[:0]=[str(Path(__file__).resolve().parent),str(Path(__file__).resolve().parents[1]/'python')]
 import torch
@@ -25,9 +25,18 @@ def objective(mod,b,pairs,task):
     for n,t in task_terms(mod['task'],task).items():out[n]=(t.value,t.denominator)
     return out
 
-def run(source,marked,world,task_dir,certificates,out,updates=8):
+def run(source,marked,world,task_dir,certificates,out,updates=8, audit_receipt=None):
     if updates<1:raise ValueError('updates')
-    torch.set_num_threads(2);torch.manual_seed(7);out.mkdir(parents=True,exist_ok=False);audit(source,out/'audit');gate=json.loads((out/'audit/summary.json').read_text());wr=json.loads((world/'summary.json').read_text());mr=json.loads((marked/'summary.json').read_text());cr=json.loads((task_dir/'summary.json').read_text())
+    torch.set_num_threads(2);torch.manual_seed(7);out.mkdir(parents=True,exist_ok=False)
+    if audit_receipt is None:
+        audit(source,out/'audit')
+    else:
+        # Reuse the explicitly supplied local full-replay receipt, never an
+        # unbound summary. This is provenance checking, not a signature.
+        gate=json.loads(audit_receipt.read_text())
+        if gate.get('status')!='DECLARED_LABEL_REPLAY_PASS' or gate.get('domain')!='DECLARED_EXACT_OBSERVATION_COMPLIANT_RESPONSE' or gate.get('formal_sc') is not False or gate.get('real_world_training_allowed') is not False or gate.get('files')!={n:file_sha(source/n) for n in ('source_runs.jsonl','training.jsonl','validation.jsonl')}:raise ValueError('protocol audit receipt mismatch')
+        (out/'audit').mkdir();shutil.copyfile(audit_receipt,out/'audit/summary.json')
+    gate=json.loads((out/'audit/summary.json').read_text());wr=json.loads((world/'summary.json').read_text());mr=json.loads((marked/'summary.json').read_text());cr=json.loads((task_dir/'summary.json').read_text())
     if wr['source_hashes']!=gate['files'] or mr['audit_sha256']!=file_sha(out/'audit/summary.json') or cr['certificate_sha256']!=file_sha(certificates) or cr['label_sha256']!=file_sha(task_dir/'labels.jsonl'):raise ValueError('source identity')
     certs=json.loads(certificates.read_text());rows=list(map(json.loads,(task_dir/'labels.jsonl').open()));replayed=generate(certs)
     if json.dumps(rows,sort_keys=True,allow_nan=False)!=json.dumps(replayed,sort_keys=True,allow_nan=False):raise ValueError('task evidence replay mismatch')
@@ -57,4 +66,4 @@ def run(source,marked,world,task_dir,certificates,out,updates=8):
 if __name__=='__main__':
     p=argparse.ArgumentParser();
     for n in ('source','marked','world','task-dir','certificates','output'):p.add_argument('--'+n,type=Path,required=True)
-    p.add_argument('--updates',type=int,default=8);a=p.parse_args();run(a.source,a.marked,a.world,a.task_dir,a.certificates,a.output,a.updates)
+    p.add_argument('--updates',type=int,default=8);p.add_argument('--audit-receipt',type=Path);a=p.parse_args();run(a.source,a.marked,a.world,a.task_dir,a.certificates,a.output,a.updates,a.audit_receipt)

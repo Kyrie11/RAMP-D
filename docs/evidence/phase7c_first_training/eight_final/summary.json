@@ -1,0 +1,108 @@
+{
+  "scope": "EIGHT_SCOPE_ROUTED_OPTIMIZER_DIAGNOSTIC_SEPARATE_DECLARED_MOTION_MARKED_AND_CURVE_TASK_BRANCHES",
+  "updates": 8,
+  "initial": {
+    "joint": {
+      "value": 0.9777712821960449,
+      "denominator": 387072
+    },
+    "causal": {
+      "value": 0.4542226493358612,
+      "denominator": 1728
+    },
+    "event": {
+      "value": 0.8858744502067566,
+      "denominator": 16128
+    },
+    "observation": {
+      "value": 0.932715117931366,
+      "denominator": 16128
+    },
+    "occupancy": {
+      "value": 0.03846494108438492,
+      "denominator": 516096
+    },
+    "viability": {
+      "value": 0.1319349855184555,
+      "denominator": 44
+    },
+    "margin": {
+      "value": 0.008547595702111721,
+      "denominator": 12
+    },
+    "deadline": {
+      "value": 0.012479602359235287,
+      "denominator": 57
+    }
+  },
+  "final": {
+    "joint": {
+      "value": 0.9779236912727356,
+      "denominator": 387072
+    },
+    "causal": {
+      "value": 0.4492768943309784,
+      "denominator": 1728
+    },
+    "event": {
+      "value": 0.9389862418174744,
+      "denominator": 16128
+    },
+    "observation": {
+      "value": 0.9924909472465515,
+      "denominator": 16128
+    },
+    "occupancy": {
+      "value": 0.03728552907705307,
+      "denominator": 516096
+    },
+    "viability": {
+      "value": 0.13084472715854645,
+      "denominator": 44
+    },
+    "margin": {
+      "value": 0.008549761958420277,
+      "denominator": 12
+    },
+    "deadline": {
+      "value": 0.012269709259271622,
+      "denominator": 57
+    }
+  },
+  "gradient_norms": {
+    "joint": 0.13569994270801544,
+    "causal": 0.2983531951904297,
+    "event": 1.442119836807251,
+    "observation": 1.567094087600708,
+    "occupancy": 0.1196967139840126,
+    "viability": 0.09374482929706573,
+    "margin": 0.011000066995620728,
+    "deadline": 0.06181972473859787
+  },
+  "first_batch_denominators": {
+    "joint": 13056,
+    "causal": 384,
+    "event": 544,
+    "observation": 544,
+    "occupancy": 17408,
+    "viability": 84,
+    "margin": 16,
+    "deadline": 112
+  },
+  "source_hashes": {
+    "source_runs.jsonl": "6e2275bef6179cf891afa30542c154e7d5eabf5905a53373d43dbe4e18ea1b2c",
+    "training.jsonl": "5cba1e7b8605ff5a75a1ba5d70b53b97e683637a28efe71e4d0c2e130891a3a6",
+    "validation.jsonl": "3ef5b8d2475720d2f71a9e18db4208f7b4e6b50295052028e0cb1d16986bcc7b"
+  },
+  "input_checkpoint_hashes": {
+    "world": "2d8a890d08a86d1bad769e21adee507d8e994644a7b78c0e92be9d4886db0f2d",
+    "event": "9d8c02111d2e63f91b1804f2a9dba029396caa8564cbb155d9ca1ce49ed0ccdc",
+    "observation": "dffeccae85f83732939003118c3de64b1a2030eb20588724ca5a9bb03a812ebc",
+    "task": "ab525f05ce64dab31184af475cfa8df345b4518b15ea2edd3e76a55e4281265f"
+  },
+  "certificate_sha256": "ee373f7244d3e85091b02cd529fd72f16ce7b4a087ea8b17aaf9269ba1a98146",
+  "formal_sc": false,
+  "full_joint_training_allowed": false,
+  "release_default_weights_changed": false,
+  "real_world_training_allowed": false
+}

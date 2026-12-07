@@ -10,9 +10,10 @@ from rampd_core.datasets.factual_dataset import iter_cache_rows,file_sha
 from rampd_core.datasets.split_manifest import stream_records,canonical_digest,validate_manifest,geometry_coverage
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--cache',type=Path);g=p.add_mutually_exclusive_group();g.add_argument('--manifest',type=Path);g.add_argument('--inventory',type=Path);p.add_argument('--limit',type=int,default=50);p.add_argument('--all-raw',action='store_true');p.add_argument('--queue-context',action='store_true');p.add_argument('--raw-split',choices=['training','validation']);p.add_argument('--partition-count',type=int,default=1);p.add_argument('--partition-index',type=int,default=0);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--cache',type=Path);g=p.add_mutually_exclusive_group();g.add_argument('--manifest',type=Path);g.add_argument('--inventory',type=Path);p.add_argument('--limit',type=int,default=50);p.add_argument('--all-raw',action='store_true');p.add_argument('--queue-context',action='store_true');p.add_argument('--raw-split',choices=['training','validation']);p.add_argument('--partition-count',type=int,default=1);p.add_argument('--partition-index',type=int,default=0);p.add_argument('--reuse-reviewed-manifest',type=Path);p.add_argument('--reuse-reviewed-source',type=Path);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
  if not 1<=a.partition_count or not 0<=a.partition_index<a.partition_count or a.partition_count>1 and (not a.manifest or not a.all_raw or a.cache):raise ValueError('partition requires all-raw manifest only')
  if not (a.cache or a.manifest or a.inventory) or a.limit<1 or a.queue_context and not (a.manifest or a.inventory):raise ValueError('source/limit')
+ if bool(a.reuse_reviewed_manifest)!=bool(a.reuse_reviewed_source) or a.reuse_reviewed_manifest and (not a.manifest or not a.all_raw or a.cache):raise ValueError('reuse requires both audited inputs and all-raw manifest')
  a.output.mkdir(parents=True,exist_ok=False);summary={}
  if a.cache:
   s=json.loads((a.cache/'summary.json').read_text());summary['cache_manifest']=s['manifest_sha256'];summary['cache_files']=s['files'];counts={k:Counter() for k in ('training','validation')};dc={k:Counter() for k in counts};scenes=Counter()
@@ -28,7 +29,12 @@ def main():
   manifest=json.loads(a.manifest.read_text()) if a.manifest else None
   selected=None;rejected=[]
   if manifest:
-   validate_manifest(manifest);eligible=[r for r in manifest['records'] if a.raw_split is None or r['split']==a.raw_split];shards=sorted({(r['split'],r['shard']) for r in eligible});assigned=set(shards[a.partition_index::a.partition_count]);selected={r['scenario_id'] for r in eligible if (r['split'],r['shard']) in assigned}
+   validate_manifest(manifest);eligible=[r for r in manifest['records'] if a.raw_split is None or r['split']==a.raw_split]
+   if a.reuse_reviewed_manifest:
+    from rampd_core.datasets.review_reuse import reviewed_coverage
+    covered,summary['reused_review']=reviewed_coverage(manifest,a.reuse_reviewed_manifest,a.reuse_reviewed_source,queue_context=a.queue_context)
+    eligible=[r for r in eligible if r['scenario_id'] not in covered]
+   shards=sorted({(r['split'],r['shard']) for r in eligible});assigned=set(shards[a.partition_index::a.partition_count]);selected={r['scenario_id'] for r in eligible if (r['split'],r['shard']) in assigned}
    if not selected:raise ValueError('empty manifest partition')
    def reject(row):
     rejected.append(row);print('GEOMETRY_REJECT',json.dumps(row,allow_nan=False),file=sys.stderr,flush=True)

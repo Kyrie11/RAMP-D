@@ -1,0 +1,54 @@
+{
+  "scope": "DECLARED_PUBLIC_SHARED_MODE_AUXILIARY_PILOT_NOT_PROTOCOL_CONSISTENT_FULL_DECODER",
+  "training_rows": 32256,
+  "validation_rows": 16128,
+  "training_pairs": 144,
+  "validation_pairs": 72,
+  "updates": 512,
+  "initial": {
+    "joint_progress": 2.7299516201019287,
+    "event": 3.203065872192383,
+    "observation": 3.188642978668213,
+    "occupancy": 0.6889496445655823,
+    "causal": 0.47670310735702515,
+    "ADE": 2.039921283721924,
+    "geometry_Brier": 0.1176132932305336,
+    "soft_geometry_gap": 0.014657212421298027
+  },
+  "final": {
+    "joint_progress": 0.9777712821960449,
+    "event": 1.2154970169067383,
+    "observation": 1.259067177772522,
+    "occupancy": 0.03846496343612671,
+    "causal": 0.4542226493358612,
+    "ADE": 0.34555649757385254,
+    "geometry_Brier": 0.013585183769464493,
+    "soft_geometry_gap": 0.011546455323696136
+  },
+  "gradient_norms": {
+    "joint_progress": 0.2763324975967407,
+    "event": 2.65808367729187,
+    "observation": 2.7342307567596436,
+    "occupancy": 0.37723609805107117,
+    "causal": 0.30835041403770447
+  },
+  "active": [
+    "joint_progress",
+    "event",
+    "occupancy",
+    "observation",
+    "causal"
+  ],
+  "inactive": [
+    "viability",
+    "margin",
+    "deadline"
+  ],
+  "source_hashes": {
+    "source_runs.jsonl": "6e2275bef6179cf891afa30542c154e7d5eabf5905a53373d43dbe4e18ea1b2c",
+    "training.jsonl": "5cba1e7b8605ff5a75a1ba5d70b53b97e683637a28efe71e4d0c2e130891a3a6",
+    "validation.jsonl": "3ef5b8d2475720d2f71a9e18db4208f7b4e6b50295052028e0cb1d16986bcc7b"
+  },
+  "formal_sc": false,
+  "full_joint_training_allowed": false
+}

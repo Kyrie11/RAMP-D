@@ -1,0 +1,72 @@
+{
+  "scope": "SCOPED_CURVED_FIXED_CANDIDATE_TASK_SCORES_NOT_GENERAL_SC",
+  "train_rows": 108,
+  "validation_rows": 54,
+  "initial": {
+    "loss": {
+      "viability": 0.6598696112632751,
+      "margin": 0.40150007605552673,
+      "deadline": 1.7052428722381592
+    },
+    "denominators": {
+      "viability": 44,
+      "margin": 12,
+      "deadline": 57
+    },
+    "viability_accuracy": 0.8636363744735718,
+    "positive": 6,
+    "negative": 38,
+    "unknown": 10,
+    "TP": 0,
+    "TN": 38,
+    "margin_overestimates": 2
+  },
+  "final": {
+    "loss": {
+      "viability": 0.1319349855184555,
+      "margin": 0.008547595702111721,
+      "deadline": 0.012479602359235287
+    },
+    "denominators": {
+      "viability": 44,
+      "margin": 12,
+      "deadline": 57
+    },
+    "viability_accuracy": 0.9318181872367859,
+    "positive": 6,
+    "negative": 38,
+    "unknown": 10,
+    "TP": 3,
+    "TN": 38,
+    "margin_overestimates": 6
+  },
+  "training": {
+    "loss": {
+      "viability": 0.11011994630098343,
+      "margin": 0.004044973757117987,
+      "deadline": 0.012650073505938053
+    },
+    "denominators": {
+      "viability": 84,
+      "margin": 16,
+      "deadline": 112
+    },
+    "viability_accuracy": 0.9523809552192688,
+    "positive": 8,
+    "negative": 76,
+    "unknown": 24,
+    "TP": 4,
+    "TN": 76,
+    "margin_overestimates": 8
+  },
+  "gradient_norms": {
+    "viability": 0.09374482929706573,
+    "margin": 0.011000066995620728,
+    "deadline": 0.06181972473859787
+  },
+  "certificate_sha256": "ee373f7244d3e85091b02cd529fd72f16ce7b4a087ea8b17aaf9269ba1a98146",
+  "label_sha256": "13c03a54f5382b0446821b516dabff73bce7855108d25df6d914c20c47dd6edb",
+  "formal_sc": false,
+  "full_joint_training_allowed": false,
+  "general_deferral_authorized": false
+}

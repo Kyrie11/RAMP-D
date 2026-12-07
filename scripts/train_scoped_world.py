@@ -3,7 +3,7 @@
 Exact source replay gates all labels. 1-D progress density, marked marginals,
 geometry-derived soft occupancy and matched initial-prefix marginal response.
 """
-import argparse,sys,json,math
+import argparse,sys,json,math,shutil
 from pathlib import Path
 sys.path[:0]=[str(Path(__file__).resolve().parent),str(Path(__file__).resolve().parents[1]/'python')]
 import torch
@@ -50,7 +50,13 @@ def evaluate(model,b,pairs):
     with torch.no_grad():
         t,r=terms(model,b);return dict(**{k:float(v) for k,v in t.items()},causal=float(paired(model,b,pairs)),ADE=float((r['top'][:,1:]-b[2][:,1:]).abs().mean()),geometry_Brier=float((r['exact']-b[4].float()).square().mean()),soft_geometry_gap=float((r['soft']-r['exact']).abs().mean()))
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--epochs',type=int,default=8);a=p.parse_args();torch.set_num_threads(2);torch.manual_seed(7);a.output.mkdir(parents=True,exist_ok=False);audit(a.source,a.output/'audit');runs={r['digest']:r for r in map(json.loads,(a.source/'source_runs.jsonl').open())};tr,pt,H=load(a.source,'training',runs);va,pv,H2=load(a.source,'validation',runs);assert H==H2
+    p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--epochs',type=int,default=8);p.add_argument('--audit-receipt',type=Path);a=p.parse_args();torch.set_num_threads(2);torch.manual_seed(7);a.output.mkdir(parents=True,exist_ok=False)
+    if a.audit_receipt is None:audit(a.source,a.output/'audit')
+    else:
+        g=json.loads(a.audit_receipt.read_text())
+        if g.get('status')!='DECLARED_LABEL_REPLAY_PASS' or g.get('domain')!='DECLARED_EXACT_OBSERVATION_COMPLIANT_RESPONSE' or g.get('formal_sc') is not False or g.get('real_world_training_allowed') is not False or g.get('files')!={n:file_sha(a.source/n) for n in ('source_runs.jsonl','training.jsonl','validation.jsonl')}:raise ValueError('protocol audit receipt mismatch')
+        (a.output/'audit').mkdir();shutil.copyfile(a.audit_receipt,a.output/'audit/summary.json')
+    runs={r['digest']:r for r in map(json.loads,(a.source/'source_runs.jsonl').open())};tr,pt,H=load(a.source,'training',runs);va,pv,H2=load(a.source,'validation',runs);assert H==H2
     model=World(tr[0].shape[1],H);opt=torch.optim.AdamW(model.parameters(),lr=.003);before=evaluate(model,va,pv);grads={};updates=0
     for ep in range(a.epochs):
         for idx in torch.randperm(len(tr[0])).split(512):

@@ -1,0 +1,209 @@
+{
+  "scope": "EXACT_FINITE_SAFE_WAIT_AND_DECLARED_TAIL_NOT_CONTINUOUS_CCG",
+  "cases": {
+    "clear": {
+      "viable": true,
+      "root_actions": {
+        "('SILENCE',)": [
+          "A",
+          "WAIT"
+        ]
+      },
+      "replay": {
+        "w0": {
+          "accepted": true,
+          "resource": "shared",
+          "clear": "2",
+          "arrival": "4",
+          "goal": "destination",
+          "path": [
+            [
+              "0",
+              "A"
+            ]
+          ]
+        }
+      },
+      "independent": {
+        "viable": true,
+        "cells": 5,
+        "grid_size": 5,
+        "formal_sc": false
+      },
+      "deadline": null
+    },
+    "downstream_blocked": {
+      "viable": false,
+      "root_actions": {
+        "('SILENCE',)": []
+      },
+      "replay": {
+        "w0": {
+          "accepted": false,
+          "reason": "NO_PUBLIC_POLICY",
+          "path": []
+        }
+      },
+      "independent": {
+        "viable": false,
+        "cells": 3,
+        "grid_size": 3,
+        "formal_sc": false
+      },
+      "deadline": null
+    },
+    "early_receipt": {
+      "viable": true,
+      "root_actions": {
+        "('SILENCE',)": [
+          "WAIT"
+        ]
+      },
+      "replay": {
+        "w0": {
+          "accepted": true,
+          "resource": "shared",
+          "clear": "4",
+          "arrival": "6",
+          "goal": "destination",
+          "path": [
+            [
+              "0",
+              "WAIT"
+            ],
+            [
+              "2",
+              "A"
+            ]
+          ]
+        },
+        "w1": {
+          "accepted": true,
+          "resource": "alternative",
+          "clear": "4",
+          "arrival": "6",
+          "goal": "destination",
+          "path": [
+            [
+              "0",
+              "WAIT"
+            ],
+            [
+              "2",
+              "B"
+            ]
+          ]
+        }
+      },
+      "independent": {
+        "viable": true,
+        "cells": 12,
+        "grid_size": 7,
+        "formal_sc": false
+      },
+      "deadline": {
+        "D_defer_reference": "4",
+        "T_sep_reference": "2",
+        "T_unbounded": false,
+        "ICG_reference": "-2",
+        "ICG_positive": false,
+        "physical_margin": null,
+        "formal_sc": false,
+        "training_allowed": false,
+        "scope": "FIXED_SAFE_WAIT_PREFIX_DESIGNATED_BRANCHES_ONLY"
+      }
+    },
+    "late_receipt": {
+      "viable": false,
+      "root_actions": {
+        "('SILENCE',)": []
+      },
+      "replay": {
+        "w0": {
+          "accepted": false,
+          "reason": "NO_PUBLIC_POLICY",
+          "path": []
+        },
+        "w1": {
+          "accepted": false,
+          "reason": "NO_PUBLIC_POLICY",
+          "path": []
+        }
+      },
+      "independent": {
+        "viable": false,
+        "cells": 10,
+        "grid_size": 7,
+        "formal_sc": false
+      },
+      "deadline": {
+        "D_defer_reference": "4",
+        "T_sep_reference": "5",
+        "T_unbounded": false,
+        "ICG_reference": "1",
+        "ICG_positive": true,
+        "physical_margin": null,
+        "formal_sc": false,
+        "training_allowed": false,
+        "scope": "FIXED_SAFE_WAIT_PREFIX_DESIGNATED_BRANCHES_ONLY"
+      }
+    },
+    "late_with_detour": {
+      "viable": true,
+      "root_actions": {
+        "('SILENCE',)": [
+          "DETOUR",
+          "WAIT"
+        ]
+      },
+      "replay": {
+        "w0": {
+          "accepted": true,
+          "resource": "common_detour",
+          "clear": "4",
+          "arrival": "7",
+          "goal": "destination",
+          "path": [
+            [
+              "0",
+              "DETOUR"
+            ]
+          ]
+        },
+        "w1": {
+          "accepted": true,
+          "resource": "common_detour",
+          "clear": "4",
+          "arrival": "7",
+          "goal": "destination",
+          "path": [
+            [
+              "0",
+              "DETOUR"
+            ]
+          ]
+        }
+      },
+      "independent": {
+        "viable": true,
+        "cells": 12,
+        "grid_size": 9,
+        "formal_sc": false
+      },
+      "deadline": {
+        "D_defer_reference": "4",
+        "T_sep_reference": "5",
+        "T_unbounded": false,
+        "ICG_reference": "1",
+        "ICG_positive": true,
+        "physical_margin": null,
+        "formal_sc": false,
+        "training_allowed": false,
+        "scope": "FIXED_SAFE_WAIT_PREFIX_DESIGNATED_BRANCHES_ONLY"
+      }
+    }
+  },
+  "training_allowed": false,
+  "formal_sc": false,
+  "physical_authorization": false
+}

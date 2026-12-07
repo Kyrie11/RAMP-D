@@ -89,7 +89,7 @@ def direct_geometry(record, row):
     return compared, diffs
 
 
-def run(source, manifest, n=20, seed=7, *, scenario_ids=None, check_direct=False):
+def run(source, manifest, n=20, seed=7, *, scenario_ids=None, check_direct=False,reuse_reviewed_manifest=None,reuse_reviewed_source=None):
     if n < 2: raise ValueError('sample size')
     s = json.loads((source/'summary.json').read_text()); m = json.loads(manifest.read_text())
     validate_manifest(m)
@@ -115,6 +115,13 @@ def run(source, manifest, n=20, seed=7, *, scenario_ids=None, check_direct=False
         requested=set(admission['requested_ids']); rejected=admission['rejected']
         if s.get('raw_all_requested_records_accounted'):
             part=s['partition']; eligible=[r for r in m['records'] if part['split'] is None or r['split']==part['split']]
+            if s.get('reused_review') is not None:
+                if reuse_reviewed_manifest is None or reuse_reviewed_source is None:raise ValueError('incremental review requires prior source and manifest')
+                from rampd_core.datasets.review_reuse import reviewed_coverage
+                covered,receipt=reviewed_coverage(m,reuse_reviewed_manifest,reuse_reviewed_source)
+                if receipt!=s['reused_review']:raise ValueError('prior reuse receipt mismatch')
+                eligible=[r for r in eligible if r['scenario_id'] not in covered]
+            elif reuse_reviewed_manifest is not None or reuse_reviewed_source is not None:raise ValueError('unexpected prior reuse inputs')
             shards=sorted({(r['split'],r['shard']) for r in eligible})
             assigned=set(shards[part['index']::part['count']]); full={r['scenario_id'] for r in eligible if (r['split'],r['shard']) in assigned}
             if requested!=full:raise ValueError('requested manifest partition mismatch')
@@ -193,11 +200,13 @@ def main():
     p.add_argument('--seed', type=int, default=7)
     p.add_argument('--scenario-id', action='append', help='Explicit diagnostic ID; repeatable; overrides sampler')
     p.add_argument('--check-direct-geometry', action='store_true')
+    p.add_argument('--reuse-reviewed-manifest',type=Path)
+    p.add_argument('--reuse-reviewed-source',type=Path)
     p.add_argument('--output', type=Path, required=True)
     a = p.parse_args()
     if a.output.exists(): p.error('refusing to overwrite evidence: '+str(a.output))
     try:
-        r = run(a.source,a.manifest,a.samples,a.seed,scenario_ids=a.scenario_id,check_direct=a.check_direct_geometry)
+        r = run(a.source,a.manifest,a.samples,a.seed,scenario_ids=a.scenario_id,check_direct=a.check_direct_geometry,reuse_reviewed_manifest=a.reuse_reviewed_manifest,reuse_reviewed_source=a.reuse_reviewed_source)
     except Exception as exc:
         r = dict(scope=SCOPE,status='ERROR',error_type=type(exc).__name__,error=str(exc),training_allowed=False,formal_sc=False)
         with a.output.open('x') as f: json.dump(r,f,indent=2,allow_nan=False)

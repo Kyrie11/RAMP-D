@@ -1107,6 +1107,17 @@
     "real_womd_adapter_trained": false,
     "status": "LOCAL_SCOPED_TESTS_PASS_SERVER_RECHECK_REQUIRED"
   },
+  "phase7c_first_training": {
+    "eight_updates": 8,
+    "full_joint_training_allowed": false,
+    "local_tests": 96,
+    "native_sc_worlds_completed": 4,
+    "physical_authorization": false,
+    "protocol_rows": 48384,
+    "sc_work_heldout_gain": false,
+    "server_basis": "Pipeline Join 875 hashes, 372 passed",
+    "status": "SCOPED_EIGHT_LOSS_TRAINING_AND_RANK_ONLY_NATIVE_JOIN"
+  },
   "phase7c_persistent_worlds": {
     "formal_sc": false,
     "fresh_native_build": false,
@@ -1119,18 +1130,6 @@
     "status": "BOUNDED_PROPOSAL_AND_EVIDENCE_REVIEW_NOT_FULL_REA_OR_SC",
     "sumo_pairs_audited": 3,
     "temporal_cells": 4964
-  },
-  "phase7c_pipeline_join": {
-    "formal_sc": false,
-    "full_learning_regression": false,
-    "managed_hard_completed_worlds": 4,
-    "new_tests": 9,
-    "physical_authorization": false,
-    "post_root_checks": 0,
-    "post_root_integrations": 0,
-    "related_tests": 54,
-    "status": "LOCAL_STAGED_DECLARED_PIPELINE_PASS_SERVER_V2_PENDING",
-    "training_allowed": false
   },
   "phase7c_planner_evidence": {
     "carla_calibration_pending": true,
@@ -1264,6 +1263,20 @@
     "search_teacher_rows": 240,
     "status": "DECLARED_MULTISTAGE_VELOCITY_EXECUTION_AND_LOGGED_CARLA_SHADOW_NOT_FULL_SC"
   },
+  "phase7c_task_join": {
+    "base_release": "0.9.26",
+    "formal_sc": false,
+    "full_learning": "NOT_RUN_NEW_RELEASE",
+    "hard_overlay_completed_worlds": 4,
+    "physical_authorization": false,
+    "return_fine_completed_worlds": 4,
+    "same_resolution_bank_expansion": true,
+    "status": "DECLARED_STAGED_MANAGED_TASK_JOIN_NOT_FULL_REA",
+    "targeted_passed": 38,
+    "training_allowed": false,
+    "uploaded_task_value_learning_passed": 363,
+    "uploaded_v2_order_comparisons": 80
+  },
   "phase7c_task_readiness": {
     "formal_training": false,
     "matrix_certified": 2,
@@ -1321,7 +1334,7 @@
     "status": "BOUNDED_REAL_PROPOSAL_REVIEW_AND_FINITE_PLANNER_INTEGRATION_NOT_FULL_REA_SC",
     "sumo_pairs_audited": 9
   },
-  "release": "0.9.26",
+  "release": "0.9.27",
   "requires_carla": false,
   "requires_dataset": false,
   "requires_sumo": false,

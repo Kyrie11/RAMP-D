@@ -12,8 +12,8 @@ from replay_curved_execution import plant
 from scipy.optimize import minimize
 
 
-def root_proposer(task):
-    if task['horizon']!=6 or tuple(task['worlds'])!=('0','1','2','3') or task.get('geometry') is not None or any(z['obstacles'] for z in task['worlds'].values()):raise ValueError('historical straight root proposal only')
+def root_proposer(task, *, allow_declared_obstacles=False):
+    if task['horizon']!=6 or tuple(task['worlds'])!=('0','1','2','3') or task.get('geometry') is not None or (not allow_declared_obstacles and any(z['obstacles'] for z in task['worlds'].values())):raise ValueError('historical straight root proposal only')
     def run(deadline,checks,integrations):
         c=i=0
         def ret(paths=(),status='PROPOSAL_ONLY'):return dict(paths=list(paths),checks=c,integrations=i,status=status)
@@ -37,14 +37,42 @@ def root_proposer(task):
     return run
 
 
-def run(source,out,seconds=30.,max_checks=64):
+def run(source,out,seconds=30.,max_checks=64,family=0,dynamic_family=None,ranking="fixed",cycle=None,weights=None,sc_work_run=None):
     out.mkdir(parents=True,exist_ok=False)
-    row=next(r for r in json.loads((source/'rows.json').read_text()) if r['family']==0);task=row['task'];bank=task_and_bank()[1];ws=tuple(task['worlds']);pt=[sum(x)/2 for x in INITIAL]
+    row=next(r for r in json.loads((source/'rows.json').read_text()) if r['family']==family);task=copy.deepcopy(row['task']);
+    if dynamic_family is not None:
+        from probe_dynamic_task_value import families
+        overlay=next(t for n,t,_ in families(True) if n==dynamic_family)
+        for w in task['worlds']:task['worlds'][w]['obstacles']=copy.deepcopy(overlay['worlds'][w]['obstacles'])
+    bank=task_and_bank()[1];ws=tuple(task['worlds']);pt=[sum(x)/2 for x in INITIAL]
     baseline=search(task,INITIAL,ws,0,bank,first=True,max_step_s=.0078125,stop_when_no_bundle=True,soft_seconds=seconds,max_checks=max_checks)
-    base={k:baseline[k] for k in ('status','checks','integrations','elapsed_s','completion_certified','finite_stop_reason')}
+    base={k:baseline[k] for k in ('status','checks','integrations','elapsed_s','completion_certified','finite_stop_reason','timing_breakdown')}
     e=ResourceExecution(task,INITIAL,pt,require_commit=True)
-    r=e.managed_cycle(bank,soft_seconds=seconds,max_checks=max_checks,staged_refinement=dict(reuse_fine=True,coarse_max_checks=8,proposal_min_seconds=2.,verification_reserve_seconds=2.,proposer=root_proposer(task)))
-    result=dict(scope='HISTORICAL_STRAIGHT_HARD_FAMILY_MANAGED_INTEGRATION_NOT_DYNAMIC_REA_OR_PHYSICAL_AUTHORIZATION',baseline=base,managed={k:v for k,v in r.items() if k not in ('certificate','policy')},task_digest=digest(task),episodes=[],training_allowed=False,formal_sc=False,physical_authorization=False)
+    opts=dict(reuse_fine=True,coarse_max_checks=8,proposal_min_seconds=2.,verification_reserve_seconds=2.,proposer=root_proposer(task,allow_declared_obstacles=dynamic_family is not None));ranker=None
+    if ranking!='fixed':
+        from probe_multistage_search_value import nominal_penalty
+        from rampd_core.learning.multistage_search_value import budget_selector
+        opts['selector']=budget_selector(task,ws,{(w,p):nominal_penalty(task,w,p) for w in ws for p in bank})
+        # Match the cheap part of the learned enlarged-bank selector.
+        opts['expanded_selector']=lambda remaining,observed: budget_selector(task,ws,{(w,p):nominal_penalty(task,w,p) for w,p in remaining})(remaining,observed)
+    if ranking=='sc_work':
+        from rampd_core.learning.sc_work_pilot import WorkRanker
+        from rampd_core.datasets.factual_dataset import file_sha
+        if sc_work_run is None:raise ValueError('SC pilot checkpoint required')
+        model=json.loads((sc_work_run/'model.json').read_text());receipt=json.loads((sc_work_run/'summary.json').read_text())
+        if receipt['model_sha256']!=file_sha(sc_work_run/'model.json'):raise ValueError('SC model binding')
+        ranker=WorkRanker(task,ws,lambda w,p:nominal_penalty(task,w,p),model);opts.update(fine_selector=ranker,expanded_selector=ranker)
+    elif ranking not in ('fixed','cheap'):
+        if dynamic_family is None or ranking!='cv' and cycle is None:raise ValueError('dynamic overlay and bound model required')
+        from rampd_core.learning.adaptive_bank_ranker import AdaptiveBankRanker
+        from probe_dynamic_task_value import forecast
+        def predict(paths,end):
+            scores,work,_=forecast(task,paths,cycle,ranking,0.,end,prefix_v2=True)
+            return {p:max(0.,-q['score']) for p,q in scores.items()},work
+        ranker=AdaptiveBankRanker(task,ws,lambda w,p:nominal_penalty(task,w,p),predict,deadline=time.perf_counter()+seconds-.1)
+        opts.update(fine_selector=ranker,expanded_selector=ranker.expanded)
+    r=e.managed_cycle(bank,soft_seconds=seconds,max_checks=max_checks,staged_refinement=opts)
+    result=dict(scope='DECLARED_STRAIGHT_HARD_FAMILY_MANAGED_INTEGRATION_NOT_LEARNED_REA_OR_PHYSICAL_AUTHORIZATION',family=family,dynamic_overlay=dynamic_family,ranking=ranking,weights=weights,ranking_work=[] if ranker is None else ranker.work,task=task,baseline=base,managed={k:v for k,v in r.items() if k not in ('certificate','policy')},task_digest=digest(task),episodes=[],training_allowed=False,formal_sc=False,physical_authorization=False)
     def save():(out/'summary.json').write_text(json.dumps(result,indent=2,allow_nan=False))
     save()
     if r['commit'] is not None:
@@ -61,4 +89,11 @@ def run(source,out,seconds=30.,max_checks=64):
     print(json.dumps({**{k:v for k,v in result.items() if k!='episodes'},'completed':sum(x['completed'] for x in result['episodes'])},indent=2))
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--budget',type=float,default=30.);p.add_argument('--max-checks',type=int,default=64);a=p.parse_args();run(a.source,a.output,a.budget,a.max_checks)
+    p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--budget',type=float,default=30.);p.add_argument('--max-checks',type=int,default=64);p.add_argument('--family',type=int,choices=[0,1,2],default=0);p.add_argument('--dynamic-family',choices=['start','slow','direction_change','return']);p.add_argument('--ranking',choices=['fixed','cheap','cv','base','persistent_pre','feedback','sc_work'],default='fixed');p.add_argument('--persistent-run',type=Path);p.add_argument('--feedback-run',type=Path);p.add_argument('--factual-run',type=Path);p.add_argument('--sc-work-run',type=Path);a=p.parse_args();cycle=weights=None
+    if a.ranking not in ('fixed','cheap','cv','sc_work'):
+        if not all((a.persistent_run,a.feedback_run,a.factual_run)):raise ValueError('bound model checkpoints required')
+        import torch
+        from probe_prediction_resource_planner import load_models
+        from rampd_core.learning.planning_resource_score import ResourcePredictionCycle
+        torch.set_num_threads(1);b,pm,f,weights,groups=load_models(a.persistent_run,a.feedback_run,a.factual_run);cycle=ResourcePredictionCycle(b,pm,f,groups=groups)
+    run(a.source,a.output,a.budget,a.max_checks,a.family,a.dynamic_family,a.ranking,cycle,weights,a.sc_work_run)

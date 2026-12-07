@@ -1,0 +1,1552 @@
+{
+  "scope": "DECLARED_STRAIGHT_HARD_FAMILY_MANAGED_INTEGRATION_NOT_LEARNED_REA_OR_PHYSICAL_AUTHORIZATION",
+  "family": 0,
+  "dynamic_overlay": "start",
+  "ranking": "sc_work",
+  "weights": null,
+  "ranking_work": [
+    {
+      "observed": 0,
+      "remaining": 20,
+      "selected_world": "0",
+      "selected_path": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "estimated_targets": [
+        0.0,
+        0.0,
+        0.02852870208290556
+      ]
+    },
+    {
+      "observed": 1,
+      "remaining": 19,
+      "selected_world": "0",
+      "selected_path": [
+        [
+          -0.5,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ],
+        [
+          -0.5,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "estimated_targets": [
+        0.12585014917069817,
+        0.054953121085476606,
+        0.16455975513382523
+      ]
+    },
+    {
+      "observed": 2,
+      "remaining": 18,
+      "selected_world": "0",
+      "selected_path": [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "estimated_targets": [
+        0.32539010070370034,
+        0.120600141571079,
+        0.3086069914480177
+      ]
+    },
+    {
+      "observed": 3,
+      "remaining": 17,
+      "selected_world": "2",
+      "selected_path": [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "estimated_targets": [
+        0.2213443922989818,
+        0.12447529236701034,
+        0.11640991837932764
+      ]
+    },
+    {
+      "observed": 4,
+      "remaining": 16,
+      "selected_world": "0",
+      "selected_path": [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "estimated_targets": [
+        0.34118710035390964,
+        0.15153004297094605,
+        0.24217045394559353
+      ]
+    },
+    {
+      "observed": 5,
+      "remaining": 15,
+      "selected_world": "2",
+      "selected_path": [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "estimated_targets": [
+        0.2245824257427083,
+        0.15067834808232056,
+        0.09709292675806601
+      ]
+    },
+    {
+      "observed": 6,
+      "remaining": 14,
+      "selected_world": "1",
+      "selected_path": [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "estimated_targets": [
+        0.1514524830254106,
+        0.14565077927361,
+        0.07903113735906314
+      ]
+    },
+    {
+      "observed": 7,
+      "remaining": 13,
+      "selected_world": "3",
+      "selected_path": [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "estimated_targets": [
+        0.14898920913181063,
+        0.14473069120228,
+        0.07925343585680983
+      ]
+    },
+    {
+      "observed": 8,
+      "remaining": 12,
+      "selected_world": "0",
+      "selected_path": [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "estimated_targets": [
+        0.11768908365067948,
+        0.15576131459818382,
+        0.1373108629332626
+      ]
+    },
+    {
+      "observed": 9,
+      "remaining": 19,
+      "selected_world": "0",
+      "selected_path": [
+        [
+          -0.2491707163294247,
+          0.0
+        ],
+        [
+          0.2491707163294247,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.255406886799577,
+          0.0
+        ],
+        [
+          -0.255406886799577,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "estimated_targets": [
+        0.48051533433574634,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "observed": 10,
+      "remaining": 18,
+      "selected_world": "2",
+      "selected_path": [
+        [
+          -0.2491707163294247,
+          0.0
+        ],
+        [
+          0.2491707163294247,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.255406886799577,
+          0.0
+        ],
+        [
+          -0.255406886799577,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "estimated_targets": [
+        0.3792908976033381,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "observed": 11,
+      "remaining": 17,
+      "selected_world": "1",
+      "selected_path": [
+        [
+          -0.2491707163294247,
+          0.0
+        ],
+        [
+          0.2491707163294247,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.255406886799577,
+          0.0
+        ],
+        [
+          -0.255406886799577,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "estimated_targets": [
+        0.34595987908598336,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "observed": 12,
+      "remaining": 16,
+      "selected_world": "3",
+      "selected_path": [
+        [
+          -0.2491707163294247,
+          0.0
+        ],
+        [
+          0.2491707163294247,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.255406886799577,
+          0.0
+        ],
+        [
+          -0.255406886799577,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "estimated_targets": [
+        0.3631050525855555,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "task": {
+    "horizon": 6,
+    "worlds": {
+      "0": {
+        "observations": [
+          "SILENCE",
+          "late",
+          "leaf0",
+          "SILENCE",
+          "SILENCE",
+          "SILENCE"
+        ],
+        "obstacles": [
+          {
+            "obstacle": [
+              [
+                5.15,
+                5.55
+              ],
+              [
+                2.3,
+                4.3
+              ]
+            ],
+            "motion_segments": [
+              {
+                "start": "0",
+                "end": "0.25",
+                "velocity": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              },
+              {
+                "start": "0.25",
+                "end": "6",
+                "velocity": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1.0,
+                    1.0
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "resource_windows": [
+          {
+            "id": "r1",
+            "x": [
+              5.2,
+              5.5
+            ],
+            "open": "0",
+            "close": "6"
+          },
+          {
+            "id": "r2",
+            "x": [
+              7.0,
+              7.4
+            ],
+            "open": "0",
+            "close": "6"
+          }
+        ]
+      },
+      "1": {
+        "observations": [
+          "SILENCE",
+          "late",
+          "leaf1",
+          "SILENCE",
+          "SILENCE",
+          "SILENCE"
+        ],
+        "obstacles": [
+          {
+            "obstacle": [
+              [
+                5.15,
+                5.55
+              ],
+              [
+                2.3,
+                4.3
+              ]
+            ],
+            "motion_segments": [
+              {
+                "start": "0",
+                "end": "0.25",
+                "velocity": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              },
+              {
+                "start": "0.25",
+                "end": "6",
+                "velocity": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1.0,
+                    1.0
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "resource_windows": [
+          {
+            "id": "r1",
+            "x": [
+              5.2,
+              5.5
+            ],
+            "open": "0",
+            "close": "6"
+          },
+          {
+            "id": "r2",
+            "x": [
+              7.0,
+              7.4
+            ],
+            "open": "0",
+            "close": "6"
+          }
+        ]
+      },
+      "2": {
+        "observations": [
+          "SILENCE",
+          "early",
+          "leaf2",
+          "SILENCE",
+          "SILENCE",
+          "SILENCE"
+        ],
+        "obstacles": [
+          {
+            "obstacle": [
+              [
+                5.15,
+                5.55
+              ],
+              [
+                2.3,
+                4.3
+              ]
+            ],
+            "motion_segments": [
+              {
+                "start": "0",
+                "end": "0.25",
+                "velocity": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              },
+              {
+                "start": "0.25",
+                "end": "6",
+                "velocity": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2.0,
+                    2.0
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "resource_windows": [
+          {
+            "id": "r1",
+            "x": [
+              5.2,
+              5.5
+            ],
+            "open": "0",
+            "close": "6"
+          },
+          {
+            "id": "r2",
+            "x": [
+              7.0,
+              7.4
+            ],
+            "open": "0",
+            "close": "6"
+          }
+        ]
+      },
+      "3": {
+        "observations": [
+          "SILENCE",
+          "early",
+          "leaf3",
+          "SILENCE",
+          "SILENCE",
+          "SILENCE"
+        ],
+        "obstacles": [
+          {
+            "obstacle": [
+              [
+                5.15,
+                5.55
+              ],
+              [
+                2.3,
+                4.3
+              ]
+            ],
+            "motion_segments": [
+              {
+                "start": "0",
+                "end": "0.25",
+                "velocity": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              },
+              {
+                "start": "0.25",
+                "end": "6",
+                "velocity": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2.0,
+                    2.0
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "resource_windows": [
+          {
+            "id": "r1",
+            "x": [
+              5.2,
+              5.5
+            ],
+            "open": "0",
+            "close": "6"
+          },
+          {
+            "id": "r2",
+            "x": [
+              7.0,
+              7.4
+            ],
+            "open": "0",
+            "close": "6"
+          }
+        ]
+      }
+    },
+    "road": [
+      [
+        -2,
+        16
+      ],
+      [
+        -3,
+        3
+      ]
+    ],
+    "goal": [
+      [
+        11.15,
+        11.6
+      ],
+      [
+        -0.5,
+        0.5
+      ],
+      [
+        -0.1,
+        0.1
+      ],
+      [
+        1.94,
+        2.06
+      ],
+      [
+        -0.01,
+        0.01
+      ],
+      [
+        -0.01,
+        0.01
+      ]
+    ],
+    "declared_complete": true
+  },
+  "baseline": {
+    "status": "UNKNOWN",
+    "checks": 17,
+    "integrations": 25,
+    "elapsed_s": 9.807183790999943,
+    "completion_certified": false,
+    "finite_stop_reason": "NO_OPTIMISTIC_BUNDLE_FIXED_BANK_RESOLUTION",
+    "timing_breakdown": {
+      "preparation_s": 0.0011545249999471707,
+      "integration_s": 1.0015034099999411,
+      "candidate_verify_s": 8.79781973299987,
+      "selector_s": 0.005769325999835928,
+      "synthesis_s": 0.0,
+      "final_verify_s": 0.0,
+      "safety_verify_s": 0.0,
+      "unattributed_s": 0.0009367970003495429
+    }
+  },
+  "managed": {
+    "status": "COMMITTED_DECLARED_POLICY",
+    "control": [
+      -0.2491707163294247,
+      0.0
+    ],
+    "commit": {
+      "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+      "offset": 0,
+      "control": [
+        -0.2491707163294247,
+        0.0
+      ],
+      "certificate_digest": "afd3ddbbf90a47a8e75dfa0df0d7f4a03010ccac64a4b3bc8176f0718cd2573e"
+    },
+    "completion_certified": true,
+    "initial_status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+    "stages": [
+      {
+        "stage": "CHEAP_COARSE",
+        "result": "UNKNOWN",
+        "checks": 4,
+        "integrations": 18,
+        "seconds": 0.7247829549999096,
+        "overrun": false,
+        "finite_stop_reason": null,
+        "timing": {
+          "preparation_s": 0.0005820349999794416,
+          "integration_s": 0.1332997110002907,
+          "candidate_verify_s": 0.5893806459999951,
+          "selector_s": 0.001395427999796084,
+          "synthesis_s": 0.0,
+          "final_verify_s": 0.0,
+          "safety_verify_s": 0.0,
+          "unattributed_s": 0.00012513499984834198
+        }
+      },
+      {
+        "stage": "FINE_EXTENSIBLE_BANK",
+        "result": "CERTIFIED_DECLARED_TASK_SUFFIX",
+        "checks": 19,
+        "integrations": 43,
+        "seconds": 12.62179633300002,
+        "overrun": false,
+        "expansion": {
+          "trigger": "NO_OPTIMISTIC_BUNDLE_FIXED_BANK_RESOLUTION",
+          "checks": 2,
+          "integrations": 12,
+          "seconds": 1.8699482469999111,
+          "new_paths": 2,
+          "prior_pass_cells": 0,
+          "prior_candidate_checks": 9,
+          "status": "PROPOSAL_ONLY"
+        },
+        "finite_stop_reason": null,
+        "timing": {
+          "preparation_s": 0.000417372000015348,
+          "integration_s": 1.0472607650001464,
+          "candidate_verify_s": 7.102302924000014,
+          "selector_s": 0.10402619799981494,
+          "synthesis_s": 0.0003781149999895206,
+          "final_verify_s": 2.4840498989998423,
+          "safety_verify_s": 0.0,
+          "proposal_s": 1.8699482469999111,
+          "unattributed_s": 0.013412813000286405
+        }
+      }
+    ],
+    "refinement": null,
+    "elapsed_s": 13.522065381000061,
+    "checks": 23,
+    "integrations": 61
+  },
+  "task_digest": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+  "episodes": [
+    {
+      "world": "0",
+      "completed": true,
+      "trace": [
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "checks": 23,
+          "integrations": 61,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 0,
+            "control": [
+              -0.2491707163294247,
+              0.0
+            ],
+            "certificate_digest": "afd3ddbbf90a47a8e75dfa0df0d7f4a03010ccac64a4b3bc8176f0718cd2573e"
+          },
+          "post": {
+            "offset": 1,
+            "support": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ],
+            "remaining_steps": 5,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 1,
+            "control": [
+              0.2491707163294247,
+              0.0
+            ],
+            "certificate_digest": "41e50a3bdeacf52e9b4c1c089946ca3cd05c9d690bd6ab1b2343eb228b60bd8a"
+          },
+          "post": {
+            "offset": 2,
+            "support": [
+              "0",
+              "1"
+            ],
+            "remaining_steps": 4,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 2,
+            "control": [
+              0.0,
+              0.0
+            ],
+            "certificate_digest": "dcc99a8b2f5562696a65753ce7d519051634cc0e9ba4924d0a00fef048d8e63b"
+          },
+          "post": {
+            "offset": 3,
+            "support": [
+              "0"
+            ],
+            "remaining_steps": 3,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 3,
+            "control": [
+              0.255406886799577,
+              0.0
+            ],
+            "certificate_digest": "a3c432060c8a81be8ecc1bf76b3cc217f4b4dbc0f66b1ed8f540708fdfb1a767"
+          },
+          "post": {
+            "offset": 4,
+            "support": [
+              "0"
+            ],
+            "remaining_steps": 2,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 4,
+            "control": [
+              -0.255406886799577,
+              0.0
+            ],
+            "certificate_digest": "71503d5d7c4a4ce86eaf64a916156d940e1a670537a9e353fe7645406c7a723c"
+          },
+          "post": {
+            "offset": 5,
+            "support": [
+              "0"
+            ],
+            "remaining_steps": 1,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 5,
+            "control": [
+              0.0,
+              0.0
+            ],
+            "certificate_digest": "9cc55b8e72a6b8b08eac9f293718af0dca09fd02908033cf14ce21fb6f1cdb72"
+          },
+          "post": {
+            "offset": 6,
+            "support": [
+              "0"
+            ],
+            "remaining_steps": 0,
+            "completion_certificate_preserved": true,
+            "task_completed": true,
+            "prior_completion_interrupted": false
+          }
+        }
+      ]
+    },
+    {
+      "world": "1",
+      "completed": true,
+      "trace": [
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "checks": 23,
+          "integrations": 61,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 0,
+            "control": [
+              -0.2491707163294247,
+              0.0
+            ],
+            "certificate_digest": "afd3ddbbf90a47a8e75dfa0df0d7f4a03010ccac64a4b3bc8176f0718cd2573e"
+          },
+          "post": {
+            "offset": 1,
+            "support": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ],
+            "remaining_steps": 5,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 1,
+            "control": [
+              0.2491707163294247,
+              0.0
+            ],
+            "certificate_digest": "41e50a3bdeacf52e9b4c1c089946ca3cd05c9d690bd6ab1b2343eb228b60bd8a"
+          },
+          "post": {
+            "offset": 2,
+            "support": [
+              "0",
+              "1"
+            ],
+            "remaining_steps": 4,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 2,
+            "control": [
+              0.0,
+              0.0
+            ],
+            "certificate_digest": "dcc99a8b2f5562696a65753ce7d519051634cc0e9ba4924d0a00fef048d8e63b"
+          },
+          "post": {
+            "offset": 3,
+            "support": [
+              "1"
+            ],
+            "remaining_steps": 3,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 3,
+            "control": [
+              0.255406886799577,
+              0.0
+            ],
+            "certificate_digest": "a3c432060c8a81be8ecc1bf76b3cc217f4b4dbc0f66b1ed8f540708fdfb1a767"
+          },
+          "post": {
+            "offset": 4,
+            "support": [
+              "1"
+            ],
+            "remaining_steps": 2,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 4,
+            "control": [
+              -0.255406886799577,
+              0.0
+            ],
+            "certificate_digest": "71503d5d7c4a4ce86eaf64a916156d940e1a670537a9e353fe7645406c7a723c"
+          },
+          "post": {
+            "offset": 5,
+            "support": [
+              "1"
+            ],
+            "remaining_steps": 1,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 5,
+            "control": [
+              0.0,
+              0.0
+            ],
+            "certificate_digest": "9cc55b8e72a6b8b08eac9f293718af0dca09fd02908033cf14ce21fb6f1cdb72"
+          },
+          "post": {
+            "offset": 6,
+            "support": [
+              "1"
+            ],
+            "remaining_steps": 0,
+            "completion_certificate_preserved": true,
+            "task_completed": true,
+            "prior_completion_interrupted": false
+          }
+        }
+      ]
+    },
+    {
+      "world": "2",
+      "completed": true,
+      "trace": [
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "checks": 23,
+          "integrations": 61,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 0,
+            "control": [
+              -0.2491707163294247,
+              0.0
+            ],
+            "certificate_digest": "afd3ddbbf90a47a8e75dfa0df0d7f4a03010ccac64a4b3bc8176f0718cd2573e"
+          },
+          "post": {
+            "offset": 1,
+            "support": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ],
+            "remaining_steps": 5,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 1,
+            "control": [
+              0.2491707163294247,
+              0.0
+            ],
+            "certificate_digest": "41e50a3bdeacf52e9b4c1c089946ca3cd05c9d690bd6ab1b2343eb228b60bd8a"
+          },
+          "post": {
+            "offset": 2,
+            "support": [
+              "2",
+              "3"
+            ],
+            "remaining_steps": 4,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 2,
+            "control": [
+              0.0,
+              0.0
+            ],
+            "certificate_digest": "dcc99a8b2f5562696a65753ce7d519051634cc0e9ba4924d0a00fef048d8e63b"
+          },
+          "post": {
+            "offset": 3,
+            "support": [
+              "2"
+            ],
+            "remaining_steps": 3,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 3,
+            "control": [
+              0.255406886799577,
+              0.0
+            ],
+            "certificate_digest": "a3c432060c8a81be8ecc1bf76b3cc217f4b4dbc0f66b1ed8f540708fdfb1a767"
+          },
+          "post": {
+            "offset": 4,
+            "support": [
+              "2"
+            ],
+            "remaining_steps": 2,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 4,
+            "control": [
+              -0.255406886799577,
+              0.0
+            ],
+            "certificate_digest": "71503d5d7c4a4ce86eaf64a916156d940e1a670537a9e353fe7645406c7a723c"
+          },
+          "post": {
+            "offset": 5,
+            "support": [
+              "2"
+            ],
+            "remaining_steps": 1,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 5,
+            "control": [
+              0.0,
+              0.0
+            ],
+            "certificate_digest": "9cc55b8e72a6b8b08eac9f293718af0dca09fd02908033cf14ce21fb6f1cdb72"
+          },
+          "post": {
+            "offset": 6,
+            "support": [
+              "2"
+            ],
+            "remaining_steps": 0,
+            "completion_certificate_preserved": true,
+            "task_completed": true,
+            "prior_completion_interrupted": false
+          }
+        }
+      ]
+    },
+    {
+      "world": "3",
+      "completed": true,
+      "trace": [
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "checks": 23,
+          "integrations": 61,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 0,
+            "control": [
+              -0.2491707163294247,
+              0.0
+            ],
+            "certificate_digest": "afd3ddbbf90a47a8e75dfa0df0d7f4a03010ccac64a4b3bc8176f0718cd2573e"
+          },
+          "post": {
+            "offset": 1,
+            "support": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ],
+            "remaining_steps": 5,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 1,
+            "control": [
+              0.2491707163294247,
+              0.0
+            ],
+            "certificate_digest": "41e50a3bdeacf52e9b4c1c089946ca3cd05c9d690bd6ab1b2343eb228b60bd8a"
+          },
+          "post": {
+            "offset": 2,
+            "support": [
+              "2",
+              "3"
+            ],
+            "remaining_steps": 4,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 2,
+            "control": [
+              0.0,
+              0.0
+            ],
+            "certificate_digest": "dcc99a8b2f5562696a65753ce7d519051634cc0e9ba4924d0a00fef048d8e63b"
+          },
+          "post": {
+            "offset": 3,
+            "support": [
+              "3"
+            ],
+            "remaining_steps": 3,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 3,
+            "control": [
+              0.255406886799577,
+              0.0
+            ],
+            "certificate_digest": "a3c432060c8a81be8ecc1bf76b3cc217f4b4dbc0f66b1ed8f540708fdfb1a767"
+          },
+          "post": {
+            "offset": 4,
+            "support": [
+              "3"
+            ],
+            "remaining_steps": 2,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 4,
+            "control": [
+              -0.255406886799577,
+              0.0
+            ],
+            "certificate_digest": "71503d5d7c4a4ce86eaf64a916156d940e1a670537a9e353fe7645406c7a723c"
+          },
+          "post": {
+            "offset": 5,
+            "support": [
+              "3"
+            ],
+            "remaining_steps": 1,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 5,
+            "control": [
+              0.0,
+              0.0
+            ],
+            "certificate_digest": "9cc55b8e72a6b8b08eac9f293718af0dca09fd02908033cf14ce21fb6f1cdb72"
+          },
+          "post": {
+            "offset": 6,
+            "support": [
+              "3"
+            ],
+            "remaining_steps": 0,
+            "completion_certificate_preserved": true,
+            "task_completed": true,
+            "prior_completion_interrupted": false
+          }
+        }
+      ]
+    }
+  ],
+  "training_allowed": false,
+  "formal_sc": false,
+  "physical_authorization": false
+}

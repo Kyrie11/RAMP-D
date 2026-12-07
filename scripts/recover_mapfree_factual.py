@@ -28,10 +28,9 @@ def run(source,manifest,output,*,stream=stream_records):
     if file_sha(manifest)!=d['raw_source_sha256']:raise ValueError('manifest byte identity')
     a=d['geometry_admission'];accepted=set(a['accepted_ids']);bad={r['scenario_id'] for r in a['rejected']}
     if geometry_coverage(m,a['requested_ids'],accepted,a['rejected'])!=a:raise ValueError('admission identity')
-    if not bad:raise ValueError('nothing to recover')
     output.mkdir(parents=True,exist_ok=False);seen=set();counts=Counter();p=output/'mapfree_motion.jsonl'
     with p.open('x') as f:
-        for rec in stream(m,selected_ids=bad,factual_without_map=True):
+        for rec in (stream(m,selected_ids=bad,factual_without_map=True) if bad else ()):
             meta=rec['scene']['manifest'];sid=meta['scenario_id']
             if sid not in bad or sid in seen:raise ValueError('recovery roster')
             seen.add(sid)

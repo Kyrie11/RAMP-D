@@ -1,0 +1,71 @@
+{
+  "seed": 7,
+  "epochs": 8,
+  "train_rows": 32256,
+  "validation_rows": 16128,
+  "horizon": 8,
+  "audit_sha256": "6e9356e78c333f12541249338083ad56b5bf052aa2eea6b7b15f415c455a3bcb",
+  "scope": "DECLARED_PUBLIC_HISTORY_ONLY_NO_HIDDEN_FUTURE_INPUT",
+  "results": {
+    "event": {
+      "signal_age": {
+        "joint_NLL": 1.461737036705017,
+        "ambiguous_NLL": 1.899459719657898,
+        "time_NLL": 1.3606832027435303,
+        "change_Brier": 0.200935959815979,
+        "change_time_MAE_ticks": 1.9097343683242798,
+        "joint_accuracy": 0.5989583134651184,
+        "ambiguous_rows": 1290
+      },
+      "direct": {
+        "joint_NLL": 0.8858744502067566,
+        "ambiguous_NLL": 1.442160964012146,
+        "time_NLL": 0.8855997920036316,
+        "change_Brier": 0.08951228857040405,
+        "change_time_MAE_ticks": 1.253504753112793,
+        "joint_accuracy": 0.655009925365448,
+        "ambiguous_rows": 1290
+      },
+      "factor": {
+        "joint_NLL": 1.208374261856079,
+        "ambiguous_NLL": 2.0149598121643066,
+        "time_NLL": 1.207016944885254,
+        "change_Brier": 0.12692447006702423,
+        "change_time_MAE_ticks": 1.7259299755096436,
+        "joint_accuracy": 0.5842013955116272,
+        "ambiguous_rows": 1290
+      }
+    },
+    "observation": {
+      "signal_age": {
+        "joint_NLL": 1.536097526550293,
+        "ambiguous_NLL": 2.611285924911499,
+        "time_NLL": 1.419474720954895,
+        "change_Brier": 0.20539447665214539,
+        "change_time_MAE_ticks": 1.9752894639968872,
+        "joint_accuracy": 0.5837053656578064,
+        "ambiguous_rows": 2034
+      },
+      "direct": {
+        "joint_NLL": 0.932715117931366,
+        "ambiguous_NLL": 1.9066404104232788,
+        "time_NLL": 0.932258129119873,
+        "change_Brier": 0.07031220942735672,
+        "change_time_MAE_ticks": 1.393414855003357,
+        "joint_accuracy": 0.6396329402923584,
+        "ambiguous_rows": 2034
+      },
+      "factor": {
+        "joint_NLL": 1.1125389337539673,
+        "ambiguous_NLL": 1.9804039001464844,
+        "time_NLL": 1.1116596460342407,
+        "change_Brier": 0.09415394067764282,
+        "change_time_MAE_ticks": 1.555271029472351,
+        "joint_accuracy": 0.5952380895614624,
+        "ambiguous_rows": 2034
+      }
+    }
+  },
+  "formal_sc": false,
+  "real_world_training_allowed": false
+}

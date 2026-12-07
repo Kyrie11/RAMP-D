@@ -30,7 +30,7 @@ def families(prefix_v2=False):
         yield name,task,bank
 
 
-def forecast(task,bank,cycle,mode,delay,deadline,*,prefix_v2=False):
+def forecast(task,bank,cycle,mode,delay,deadline,*,prefix_v2=False,return_history=False,history_on=False):
     import torch
     from rampd_core.learning.public_track_inputs import delivered_track_frames,build_estimated_anchor_inputs,estimated_anchor_extra,local_candidate
     from rampd_core.learning.persistent_public_tracks import PublicTrackRegistry
@@ -46,21 +46,45 @@ def forecast(task,bank,cycle,mode,delay,deadline,*,prefix_v2=False):
         vv=next(iter(velocities));vx,vy=(v[0] for v in vv)
         if any(v[0]!=v[1] for v in vv):raise ValueError('v2 deterministic public prefix')
         yaw=math.pi/2;l,w=w,l
+    if return_history and (not prefix_v2 or (vx,vy)!=(0.,-.5)):raise ValueError('return history requires declared V2 returning prefix')
+    if history_on and not return_history:raise ValueError('paired return history only')
     for i in range(-25,1):
-        t=i/10;a=dict(id='ego',category='vehicle',state=[2*t+GEOM.center_offset_x_m,GEOM.center_offset_y_m,0.,2.,0.,GEOM.length_m,GEOM.width_m]);b=dict(id='other',category='vehicle',state=[ox+vx*t,oy+vy*t,yaw,vx,vy,l,w])
+        t=i/10;a=dict(id='ego',category='vehicle',state=[2*t+GEOM.center_offset_x_m,GEOM.center_offset_y_m,0.,2.,0.,GEOM.length_m,GEOM.width_m]);by=oy+vy*t;bv=vy
+        if return_history and t<-.5:by=oy+.25+1.125*(t+.5);bv=1.125
+        b=dict(id='other',category='vehicle',state=[ox+vx*t,by,yaw,vx,bv,l,w])
         for actor,d,channel in [(a,0.,'EGO_LOCALIZATION'),(b,delay,'DECLARED_VISIBILITY')]:packets.append(dict(source_time_s=t,received_time_s=t+d,actor=actor,channel=channel))
     reg=PublicTrackRegistry();reg.update(packets,0.);frames=delivered_track_frames(packets,0.,ego_id='ego',history_steps=26)
     maps=[dict(id='lane',kind='lane',start=[-6.,0.],end=[16.,0.],successors=0,predecessors=0)]
     x,m=build_estimated_anchor_inputs(frames,'ego',maps,reg.snapshot(),cutoff_time_s=0.,horizon=30,mode='DECLARED_HYPOTHESIS');extra=estimated_anchor_extra(frames,m,x);ex,ey=m['origin']
     polys={r['id']:[[a-ex,b-ey] for a,b in [(r['x'][0],task['road'][1][0]),(r['x'][1],task['road'][1][0]),(r['x'][1],task['road'][1][1]),(r['x'][0],task['road'][1][1])]] for r in next(iter(task['worlds'].values()))['resource_windows']}
+    history=None
+    if history_on:
+        from probe_integrated_state_cycle import sampled_contacts
+        from rampd_core.learning.rolling_resource_history import PublicSampledResourceRegistry
+        global_polys={r:[(a+ex,b+ey) for a,b in pts] for r,pts in polys.items()}
+        memory=PublicSampledResourceRegistry('return_root',('ego','other'),polys)
+        for tick,i in enumerate(range(-25,1)):
+            # At root only already delivered measurements are available. No future data.
+            memory.advance(tick,sampled_contacts(packets,i/10,global_polys,('ego','other'),delivery_cutoff=0.))
+        history=memory.snapshot()
     candidates={p:local_candidate(nominal_centers([sum(v)/2 for v in INITIAL],p,30),m,x['dt']) for p in bank}
     if mode=='cv' and cycle is None:
         a=current_anchor(x);scores={}
         for p,c in candidates.items():
             if time.perf_counter()>=deadline:break
-            xy=(a[:,:,None,:2]+a[:,:,None,4:6]*x['dt'][:,None,:,None])[:,None].clone();xy[:,:,0]=c[:,None,:,:2];ev=sampled_resource_events(xy,x,polys,[0,1],heading_policy='velocity_proxy');bits=[any(ev[f'resource:{rid}:0']['sampled_occupancy'][0][j] and ev[f'resource:{rid}:1']['sampled_occupancy'][0][j] for rid in polys) for j in range(1,31)];prox=float(torch.exp(-(xy[:,:,1:]-c[:,None,None,:,:2]).norm(dim=-1).min()/3));scores[p]=dict(score=-sum(bits)/30-.25*any(bits)-.1*prox)
+            xy=(a[:,:,None,:2]+a[:,:,None,4:6]*x['dt'][:,None,:,None])[:,None].clone();xy[:,:,0]=c[:,None,:,:2];ev=sampled_resource_events(xy,x,polys,[0,1],heading_policy='velocity_proxy');bits=[any(ev[f'resource:{rid}:0']['sampled_occupancy'][0][j] and ev[f'resource:{rid}:1']['sampled_occupancy'][0][j] for rid in polys) for j in range(1,31)];prox=float(torch.exp(-(xy[:,:,1:]-c[:,None,None,:,:2]).norm(dim=-1).min()/3));
+            reentry=0.
+            if history is not None:
+                from rampd_core.learning.rolling_resource_history import sampled_reentry_bounds
+                for row in history['rows']:
+                    _,aid,rid=row['key']
+                    if aid!='other':continue
+                    eb=ev[f'resource:{rid}:0']['sampled_occupancy'][0][1:];fb=ev[f'resource:{rid}:1']['sampled_occupancy'][0][1:]
+                    times=sampled_reentry_bounds(row['joint_states'],fb)['first_reentry_allowed'];reentry=max(reentry,float(any(j>0 and any(a and b for a,b in zip(eb[j-1:],fb[j-1:])) for j in times)))
+            scores[p]=dict(score=-sum(bits)/30-.25*any(bits)-.1*prox-.25*reentry,cooccupancy_fraction=sum(bits)/30,any_cooccupancy=float(any(bits)),proximity=prox,reentry_overlap_upper=reentry,history_used=history is not None)
         work=dict(encoder_calls=0,candidates=len(scores))
-    else:scores,work=cycle.score(x,candidates,polys,improved=mode=='feedback',deadline=deadline,forecast={'cv':'cv','anchor':'anchor','adapter':'adapter','persistent_pre':'persistent_pre'}.get(mode),stale_extra=extra)
+    else:scores,work=cycle.score(x,candidates,polys,improved=mode=='feedback',deadline=deadline,forecast={'cv':'cv','anchor':'anchor','adapter':'adapter','persistent_pre':'persistent_pre'}.get(mode),stale_extra=extra,resource_history=history,actor_ids=m['actor_ids'] if history is not None else None)
+    if history is not None:work['resource_history']=history
     return scores,work,m
 
 

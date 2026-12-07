@@ -1,0 +1,10 @@
+{
+  "training_runs": 288,
+  "training_rows": 32256,
+  "training_event_changes": 13434,
+  "training_observation_changes": 14030,
+  "validation_runs": 144,
+  "validation_rows": 16128,
+  "validation_event_changes": 6468,
+  "validation_observation_changes": 6714
+}
