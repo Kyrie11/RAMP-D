@@ -92,3 +92,40 @@ def scene_mode_quality_loss(logits, xy, target, valid, *, temperature_m=.2, tie_
         q=(-ade[active]/temperature_m).softmax(-1)
     if not torch.isfinite(logits[active]).all() or not torch.isfinite(q).all():raise ValueError('nonfinite mode quality')
     return -(q*logits[active].log_softmax(-1)).sum(-1).mean()
+
+
+def public_query_relevance(inputs,candidate,*,scale_m=8.):
+    """A detached proximity proxy under CV and explicit ego query, not a true
+    task-critical label or a complete resource support. Never uses targets.
+    """
+    if not math.isfinite(scale_m) or scale_m<=0:raise ValueError('relevance scale')
+    with torch.no_grad():
+        cur=inputs['history'][:,:,-1];dt=inputs['dt'];cv=cur[:,:,None,:2]+cur[:,:,None,4:6]*dt[:,None,:,None]
+        if candidate.shape!=(*dt.shape,3) or not torch.allclose(candidate[...,2],dt):raise ValueError('query clock')
+        distance=(cv-candidate[:,None,:,:2]).norm(dim=-1).amin(-1)
+        w=torch.exp(-distance/scale_m)*inputs['actor_mask'];w[:,0]=0
+        return w
+
+
+def weak_motion_event_aux(pred,inputs,candidate,target,valid,*,relevance_weight=0.):
+    """Differentiable soft *mode-mean* event vote for factual weak targets.
+    Not a full-density event likelihood or a causal response target. Masks
+    exclude incomplete future windows. One shared scene mode distribution.
+    """
+    if not math.isfinite(relevance_weight) or relevance_weight<0:raise ValueError('relevance weight')
+    labels,mask=weak_motion_targets(inputs,target,valid)
+    xy=pred['xy'];cur=inputs['history'][:,:,-1];dt=inputs['dt']
+    if xy.ndim!=5 or xy.shape[2:]!=target.shape[1:] or xy.shape[0]!=target.shape[0] or pred['logits'].shape!=xy.shape[:2]:raise ValueError('weak event shape')
+    displacement=(xy-cur[:,None,:,None,:2]).norm(dim=-1).amax(-1)
+    end_speed=(xy[:,:,:,-1]-xy[:,:,:,-6]).norm(dim=-1)/(dt[:,-1]-dt[:,-6])[:,None,None]
+    speed=cur[...,4:6].norm(dim=-1)
+    probs=torch.stack((torch.sigmoid((displacement-.5)/.15),torch.sigmoid((speed[:,None]-1.-end_speed)/.3)),-1)
+    p=(probs*pred['logits'].softmax(-1)[:,:,None,None]).sum(1)
+    if not torch.isfinite(p[mask]).all():raise ValueError('weak event nonfinite')
+    w=1.+relevance_weight*public_query_relevance(inputs,candidate)
+    terms=[]
+    for j in range(2):
+        m=mask[...,j]
+        if m.any():
+            loss=torch.nn.functional.binary_cross_entropy(p[...,j][m].clamp(1e-6,1-1e-6),labels[...,j][m].float(),reduction='none');terms.append((loss*w[m]).sum()/w[m].sum())
+    return (torch.stack(terms).mean() if terms else None),[int(mask[...,j].sum()) for j in range(2)]

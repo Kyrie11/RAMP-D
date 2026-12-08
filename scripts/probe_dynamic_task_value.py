@@ -37,7 +37,13 @@ def forecast(task,bank,cycle,mode,delay,deadline,*,prefix_v2=False,return_histor
     from probe_prediction_resource_planner import nominal_centers
     from rampd_core.learning.rea_encoder import current_anchor
     from rampd_core.learning.task_world_selection import sampled_resource_events
-    z=next(iter(task['worlds'].values()))['obstacles'][0]['obstacle'];ox,oy=[sum(v)/2 for v in z];l,w=[v[1]-v[0] for v in z];packets=[]
+    worlds=list(task['worlds'].values())
+    if not worlds or any(len(w['obstacles'])!=1 for w in worlds):raise ValueError('dynamic forecast requires exactly one declared obstacle per world')
+    z=worlds[0]['obstacles'][0]['obstacle']
+    if any(w['obstacles'][0]['obstacle']!=z for w in worlds):raise ValueError('no shared public root footprint; cannot use first hidden world as observation')
+    geom=lambda w:{r['id']:r['x'] for r in w['resource_windows']}
+    if any(geom(w)!=geom(worlds[0]) for w in worlds):raise ValueError('dynamic forecast requires common resource geometry')
+    ox,oy=[sum(v)/2 for v in z];l,w=[v[1]-v[0] for v in z];packets=[]
     # V2 worlds have a shared public root velocity; no realized future.
     vx=vy=0.;yaw=0.
     if prefix_v2:
@@ -82,7 +88,7 @@ def forecast(task,bank,cycle,mode,delay,deadline,*,prefix_v2=False,return_histor
                     eb=ev[f'resource:{rid}:0']['sampled_occupancy'][0][1:];fb=ev[f'resource:{rid}:1']['sampled_occupancy'][0][1:]
                     bits2=sampled_reentry_overlap_bits(row['joint_states'],fb,eb);overlap=[a or b for a,b in zip(overlap,bits2)]
                 reentry=float(any(overlap))
-            scores[p]=dict(score=-sum(bits)/30-.25*any(bits)-.1*prox-.25*(sum(overlap)/30 if history_timing else reentry),cooccupancy_fraction=sum(bits)/30,any_cooccupancy=float(any(bits)),proximity=prox,reentry_overlap_upper=reentry,reentry_overlap_fraction_upper=sum(overlap)/30,history_timing=history_timing,history_used=history is not None)
+            scores[p]=dict(score=-sum(bits)/30-.25*any(bits)-.1*prox-.25*(sum(overlap)/30 if history_timing else reentry),cooccupancy_fraction=sum(bits)/30,any_cooccupancy=float(any(bits)),proximity=prox,reentry_overlap_upper=reentry,reentry_overlap_fraction_upper=sum(overlap)/30,history_timing=history_timing,history_used=history is not None,other_occupancy_by_resource={rid:[float(v) for v in ev[f'resource:{rid}:1']['sampled_occupancy'][0][1:]] for rid in polys},forecast_times_s=x['dt'][0].tolist())
         work=dict(encoder_calls=0,candidates=len(scores))
     else:scores,work=cycle.score(x,candidates,polys,improved=mode=='feedback',deadline=deadline,forecast={'cv':'cv','anchor':'anchor','adapter':'adapter','persistent_pre':'persistent_pre'}.get(mode),stale_extra=extra,resource_history=history,actor_ids=m['actor_ids'] if history is not None else None,history_timing=history_timing)
     if history is not None:work['resource_history']=history

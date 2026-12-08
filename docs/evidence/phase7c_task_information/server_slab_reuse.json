@@ -1,0 +1,58 @@
+{
+  "scope": "SAME_CERTIFICATES_CANDIDATE_CHECK_ONLY_NOT_END_TO_END",
+  "task_digest": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+  "worlds": 4,
+  "repeats": 3,
+  "all_evidence_equal": true,
+  "rows": [
+    {
+      "false": {
+        "seconds": 2.7804676685482264,
+        "certificate_replays": 6,
+        "memo": null
+      },
+      "true": {
+        "seconds": 1.9321761019527912,
+        "certificate_replays": 6,
+        "memo": {
+          "hits": 18,
+          "misses": 6,
+          "segments": 768
+        }
+      }
+    },
+    {
+      "true": {
+        "seconds": 1.9350634589791298,
+        "certificate_replays": 6,
+        "memo": {
+          "hits": 18,
+          "misses": 6,
+          "segments": 768
+        }
+      },
+      "false": {
+        "seconds": 2.739924816414714,
+        "certificate_replays": 6,
+        "memo": null
+      }
+    },
+    {
+      "false": {
+        "seconds": 2.7444691732525826,
+        "certificate_replays": 6,
+        "memo": null
+      },
+      "true": {
+        "seconds": 1.946736266836524,
+        "certificate_replays": 6,
+        "memo": {
+          "hits": 18,
+          "misses": 6,
+          "segments": 768
+        }
+      }
+    }
+  ],
+  "formal_sc": false
+}

@@ -1263,6 +1263,22 @@
     "search_teacher_rows": 240,
     "status": "DECLARED_MULTISTAGE_VELOCITY_EXECUTION_AND_LOGGED_CARLA_SHADOW_NOT_FULL_SC"
   },
+  "phase7c_task_information": {
+    "changed_mixed_orders": 0,
+    "checks": 23,
+    "common_raw_womd_evaluated": false,
+    "full_rea_online": false,
+    "hard_proposal_completed_worlds": 4,
+    "integrations": 61,
+    "local_related_passed_before_last_smoke": 111,
+    "mixed_window_groups": 1584,
+    "new_tests_passed": 5,
+    "physical_authorization": false,
+    "public_history_groups": 7764,
+    "selected_variant_worlds": 0,
+    "server_previous_learning_passed": 388,
+    "status": "SCOPED_INFORMATION_BRIDGE_AND_NOMINAL_PROPOSAL_PASS_NO_LEARNED_PLANNING_GAIN"
+  },
   "phase7c_task_join": {
     "base_release": "0.9.26",
     "formal_sc": false,

@@ -1,0 +1,49 @@
+{
+  "scope": "REPLAY_BOUND_FIXED_QUERY_RESOURCE_WINDOW_DIAGNOSTIC_NOT_FULL_REA_CCG_NATIVE_OR_CAUSAL",
+  "groups": 7764,
+  "ambiguous_mark_groups": 132,
+  "mixed_window_groups": 1584,
+  "changed_window_order_mixed_groups": 0,
+  "results": {
+    "prior": {
+      "mean_residual": 0.0,
+      "row_weighted_residual": 0.0,
+      "mean_brier_outer_bounds": [
+        4.80442907027142e-05,
+        4.80442907027142e-05
+      ],
+      "mean_first_clear_checks": 1.0,
+      "first_clear_count": 1584
+    },
+    "independent": {
+      "mean_residual": 0.5274570420028243,
+      "row_weighted_residual": 0.5344555683072065,
+      "mean_brier_outer_bounds": [
+        1.1261012718324967e-05,
+        0.47054080318464
+      ],
+      "mean_first_clear_checks": 1.0,
+      "first_clear_count": 1584
+    },
+    "coupled": {
+      "mean_residual": 0.45331527287546514,
+      "row_weighted_residual": 0.4450803262934912,
+      "mean_brier_outer_bounds": [
+        3.206091025935071e-05,
+        0.3621409116224605
+      ],
+      "mean_first_clear_checks": 1.0,
+      "first_clear_count": 1584
+    }
+  },
+  "examples": [],
+  "source_hashes": {
+    "source_runs.jsonl": "6e2275bef6179cf891afa30542c154e7d5eabf5905a53373d43dbe4e18ea1b2c",
+    "training.jsonl": "5cba1e7b8605ff5a75a1ba5d70b53b97e683637a28efe71e4d0c2e130891a3a6",
+    "validation.jsonl": "3ef5b8d2475720d2f71a9e18db4208f7b4e6b50295052028e0cb1d16986bcc7b"
+  },
+  "coupling_sha256": "51745911b341a787890c4b5929a789fcb8afd7705ba50ecbfcfd35695c3b9753",
+  "online_allowed": false,
+  "formal_sc": false,
+  "physical_authorization": false
+}

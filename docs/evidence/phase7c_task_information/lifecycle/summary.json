@@ -1,0 +1,53 @@
+{
+  "scope": "DECLARED_CLOCK_LEDGER_REUSE_NO_NEW_EVENTS_OR_HUMAN_RECEIPT_LABELS",
+  "counts": {
+    "runs": 432,
+    "command_versions": 3430,
+    "perception_changes": 11612,
+    "versions_with_entry_authorization": 1612
+  },
+  "issue_to_authorization_ticks": {
+    "1": 854,
+    "3": 758
+  },
+  "authorization_to_positive_perception_ticks": {
+    "0": 4838,
+    "2": 776,
+    "1": 782
+  },
+  "paired": {
+    "8": {
+      "pairs": 216,
+      "command_changed": 0,
+      "entry_authorization_changed": 0,
+      "ego_perception_changed": 0,
+      "other_perception_changed": 0
+    },
+    "30": {
+      "pairs": 216,
+      "command_changed": 0,
+      "entry_authorization_changed": 0,
+      "ego_perception_changed": 0,
+      "other_perception_changed": 0
+    },
+    "60": {
+      "pairs": 216,
+      "command_changed": 188,
+      "entry_authorization_changed": 188,
+      "ego_perception_changed": 188,
+      "other_perception_changed": 188
+    },
+    "119": {
+      "pairs": 216,
+      "command_changed": 192,
+      "entry_authorization_changed": 192,
+      "ego_perception_changed": 192,
+      "other_perception_changed": 192
+    }
+  },
+  "source_sha256": "6e2275bef6179cf891afa30542c154e7d5eabf5905a53373d43dbe4e18ea1b2c",
+  "audit_sha256": "6e9356e78c333f12541249338083ad56b5bf052aa2eea6b7b15f415c455a3bcb",
+  "versions_sha256": "bf3d56924cd49b4f6ce0afad2ad2599d59742ce6e4b6c8de6f41a9b66f7469ef",
+  "training_allowed": false,
+  "formal_sc": false
+}

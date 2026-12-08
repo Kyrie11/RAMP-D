@@ -67,12 +67,15 @@ class ResourcePredictionCycle:
                 p=self.base.decode_candidate(x,z,c)
                 if forecast=='adapter':p=self.stale_adapter.correct(x,stale_extra,p)
                 xy=p['xy'].clone();xy[:,:,0]=c[:,None,:,:2];weights=p['logits'][0].double().softmax(-1).tolist()
-            unique_worlds+=len(weights);ev=sampled_resource_events(xy,x,polygons,[0]+actors,heading_policy='velocity_proxy');H=c.shape[1];risk=0.;peak=0.;event=0.;reentry_upper=0.;reentry_fraction=0.
+            unique_worlds+=len(weights);ev=sampled_resource_events(xy,x,polygons,[0]+actors,heading_policy='velocity_proxy');H=c.shape[1];risk=0.;peak=0.;event=0.;reentry_upper=0.;reentry_fraction=0.;other_occupancy={rid:[0.]*H for rid in polygons}
             for k,w in enumerate(weights):
                 # Union across resources and other actors at each knot, no sum of
                 # marginal probabilities and no independence assumption.
                 bits=[any(ev[f'resource:{rid}:0']['sampled_occupancy'][k][j] and any(ev[f'resource:{rid}:{i}']['sampled_occupancy'][k][j] for i in actors) for rid in polygons) for j in range(1,H+1)]
                 risk+=w*sum(bits)/H;event+=w*any(bits)
+                for rid in polygons:
+                    for j in range(1,H+1):
+                        other_occupancy[rid][j-1]+=w*any(ev[f'resource:{rid}:{i}']['sampled_occupancy'][k][j] for i in actors)
                 if resource_history is not None:
                     # Upper possibility of a sampled future re-entry coinciding
                     # with ego use; public history, not estimated current contact.
@@ -85,5 +88,5 @@ class ResourcePredictionCycle:
                             overlap=[a or b for a,b in zip(overlap,bits2)]
                     reentry_upper+=w*any(overlap);reentry_fraction+=w*sum(overlap)/H
             # Time aligned sampled center distance proxy (not collision).
-            dist=(xy[:,:,1:]-c[:,None,None,:,:2]).norm(dim=-1);mask=x['actor_mask'][0,1:];dist=dist[:,:,mask];d=dist.amin(dim=(-1,-2))[0].double();proximity=float((torch.exp(-d/3)*torch.tensor(weights,dtype=torch.double,device=d.device)).sum());results[key]=dict(cooccupancy_fraction=risk,any_cooccupancy=event,proximity=proximity,reentry_overlap_upper=reentry_upper,reentry_overlap_fraction_upper=reentry_fraction,history_timing=history_timing,history_used=resource_history is not None,assignment_receipt=assignment_receipt,score=-risk-.25*event-.1*proximity-.25*(reentry_fraction if history_timing else reentry_upper))
+            dist=(xy[:,:,1:]-c[:,None,None,:,:2]).norm(dim=-1);mask=x['actor_mask'][0,1:];dist=dist[:,:,mask];d=dist.amin(dim=(-1,-2))[0].double();proximity=float((torch.exp(-d/3)*torch.tensor(weights,dtype=torch.double,device=d.device)).sum());results[key]=dict(cooccupancy_fraction=risk,any_cooccupancy=event,proximity=proximity,reentry_overlap_upper=reentry_upper,reentry_overlap_fraction_upper=reentry_fraction,history_timing=history_timing,history_used=resource_history is not None,assignment_receipt=assignment_receipt,other_occupancy_by_resource=other_occupancy,forecast_times_s=x['dt'][0].tolist(),score=-risk-.25*event-.1*proximity-.25*(reentry_fraction if history_timing else reentry_upper))
         return results,dict(encoder_calls=encoded,candidates=len(results),unique_worlds=unique_worlds,elapsed_s=time.perf_counter()-start,budget_exhausted=expired(),scope='DECLARED_HYPOTHESIS_SAMPLED_PREDICTION_RANKING_ONLY')

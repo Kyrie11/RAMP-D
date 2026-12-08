@@ -1,0 +1,63 @@
+{
+  "scope": "FIXED_TWO_TAIL_PREFIX_EXISTENCE_DIAGNOSTIC_NOT_GENERAL_VIABILITY_OR_PUBLIC_ONLINE_INPUT",
+  "rows": 54,
+  "training_known": 28,
+  "validation_known": 16,
+  "training_unknown": 8,
+  "validation_unknown": 2,
+  "results": {
+    "constant": {
+      "AP": 0.375,
+      "Brier": 0.2423469364947204,
+      "positive": 6,
+      "negative": 10,
+      "TP": 0,
+      "TN": 10,
+      "NLL": 0.6800812554860861
+    },
+    "unweighted": {
+      "AP": 1.0,
+      "Brier": 0.04797129599383779,
+      "positive": 6,
+      "negative": 10,
+      "TP": 6,
+      "TN": 10,
+      "NLL": 0.18703884632209886,
+      "uncorrected_threshold_metrics": {
+        "AP": 1.0,
+        "Brier": 0.04797129599383779,
+        "positive": 6,
+        "negative": 10,
+        "TP": 6,
+        "TN": 10,
+        "NLL": 0.18703884632209886
+      }
+    },
+    "positive_weighted": {
+      "AP": 0.9761904761904763,
+      "Brier": 0.05090180761669681,
+      "positive": 6,
+      "negative": 10,
+      "TP": 5,
+      "TN": 10,
+      "NLL": 0.18593902657525516,
+      "uncorrected_threshold_metrics": {
+        "AP": 0.9761904761904763,
+        "Brier": 0.05764206586339691,
+        "positive": 6,
+        "negative": 10,
+        "TP": 6,
+        "TN": 9,
+        "NLL": 0.2044669701953735
+      }
+    }
+  },
+  "source_sha256": "23e0c06c3f1d7ad42d466aae60d949d576b13361315afb0076845e56879c0cec",
+  "weights": {
+    "unweighted": "393172419243d0f1b7f8e3f62abfe219eb8c6ce535e8d84016ba043bb947efbe",
+    "positive_weighted": "2b994ee107025792f69ef1c4be0274dc0ad89271b3369863b7706378d4514133"
+  },
+  "epochs": 200,
+  "formal_sc": false,
+  "online_allowed": false
+}

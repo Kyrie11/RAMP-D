@@ -14,6 +14,7 @@ def file_sha(path):
     return h.hexdigest()
 
 def prepare(manifest, output, *, horizon=10, history_steps=11, max_agents=128,max_map=256, closest_map_crop=False, reader=None, decoder=None, strict_geometry=False):
+    if manifest.get('evaluation_only'):raise ValueError('evaluation-only roster cannot generate training cache')
     validate_manifest(manifest); out=Path(output); out.mkdir(parents=True,exist_ok=False)
     settings=dict(horizon=horizon,history_steps=history_steps,max_agents=max_agents,max_map=max_map)
     if closest_map_crop:settings['closest_map_crop']=True
