@@ -1,0 +1,142 @@
+{
+  "scope": "RECEIPT_AUDIT_NOT_NEW_RAW_CACHE_REPLAY",
+  "runs": {
+    "base17": {
+      "weights_sha256": "eeabcfb91f7f6ceb6fe52eded7367fbd4a91dab26afd50c7792d0082987a3832",
+      "signals_weights_sha256": "eeabcfb91f7f6ceb6fe52eded7367fbd4a91dab26afd50c7792d0082987a3832",
+      "signals_binding_match": true,
+      "signals_cache_match": true,
+      "signals_metric_match": true,
+      "signals_admitted": true,
+      "device": "cpu",
+      "best_epoch": 9,
+      "validation": {
+        "valid_knots": 491836,
+        "valid_actors": 18771,
+        "scenes": 561,
+        "joint_nll_per_knot": 2.432078095389306,
+        "top1_ADE_m": 0.3604805836315228,
+        "joint_minADE_m": 0.332645340041209,
+        "cv_ADE_m": 0.5184323544828361,
+        "top1_last_valid_FDE_m": 0.8414619017356079,
+        "radial_nll_per_knot": 2.1717071649931454
+      },
+      "mode_gap": 0.027835243590313807,
+      "signals": {
+        "all": {
+          "knots": 491836,
+          "top1_ADE_m": 0.36048058958088647,
+          "global_joint_oracle_ADE_m": 0.33264535841089327
+        },
+        "near_proxy": {
+          "knots": 14040,
+          "top1_ADE_m": 0.6599304862124076,
+          "global_joint_oracle_ADE_m": 0.6044913410390873
+        },
+        "far_proxy": {
+          "knots": 477796,
+          "top1_ADE_m": 0.35168127331622206,
+          "global_joint_oracle_ADE_m": 0.32465718350631195
+        }
+      },
+      "start_vs_cv": {
+        "step": 30,
+        "lower": -0.003430027948878599,
+        "upper": -0.0009610968981794359,
+        "known": 8634,
+        "known_delta": -0.002435322735983595
+      },
+      "zero_allowed_mass": 484
+    },
+    "mode17": {
+      "weights_sha256": "561cd456425d67ac7736d910049b819178033b19853d5c5a387bae65d70c596d",
+      "signals_weights_sha256": "6d5a015fc63dd5b6a6296c71732b237cc27e1d5cd3d55c3665fa90f26895d507",
+      "signals_binding_match": false,
+      "signals_cache_match": true,
+      "signals_metric_match": false,
+      "signals_admitted": false,
+      "device": "cpu",
+      "best_epoch": 9,
+      "validation": {
+        "valid_knots": 491836,
+        "valid_actors": 18771,
+        "scenes": 561,
+        "joint_nll_per_knot": 2.438887049504167,
+        "top1_ADE_m": 0.3703030415447027,
+        "joint_minADE_m": 0.33837071963088505,
+        "cv_ADE_m": 0.5184323544828361,
+        "top1_last_valid_FDE_m": 0.8669993099194153,
+        "radial_nll_per_knot": 2.177439370311541
+      },
+      "mode_gap": 0.031932321913817674,
+      "controlled_config_match": true
+    },
+    "start17": {
+      "weights_sha256": "93e78921f3b77fc68ae21fca6092c316c81d97f8d42fadff79c6068d666179dd",
+      "signals_weights_sha256": "93e78921f3b77fc68ae21fca6092c316c81d97f8d42fadff79c6068d666179dd",
+      "signals_binding_match": true,
+      "signals_cache_match": true,
+      "signals_metric_match": true,
+      "signals_admitted": true,
+      "device": "cuda",
+      "best_epoch": 10,
+      "validation": {
+        "valid_knots": 491836,
+        "valid_actors": 18771,
+        "scenes": 561,
+        "joint_nll_per_knot": 2.4407218349526363,
+        "top1_ADE_m": 0.3823326412378975,
+        "joint_minADE_m": 0.33495517514598727,
+        "cv_ADE_m": 0.5184323509383281,
+        "top1_last_valid_FDE_m": 0.8955845624267195,
+        "radial_nll_per_knot": 2.1740638360650526
+      },
+      "mode_gap": 0.047377466091910236,
+      "signals": {
+        "all": {
+          "knots": 491836,
+          "top1_ADE_m": 0.3823326351927953,
+          "global_joint_oracle_ADE_m": 0.3349551678919131
+        },
+        "near_proxy": {
+          "knots": 14040,
+          "top1_ADE_m": 0.7230888524005173,
+          "global_joint_oracle_ADE_m": 0.6090344996974296
+        },
+        "far_proxy": {
+          "knots": 477796,
+          "top1_ADE_m": 0.372319540266338,
+          "global_joint_oracle_ADE_m": 0.32690136573342293
+        }
+      },
+      "start_vs_cv": {
+        "step": 30,
+        "lower": -0.0022555913979934394,
+        "upper": -0.0013917009070701562,
+        "known": 8634,
+        "known_delta": -0.002418933563492094
+      },
+      "zero_allowed_mass": 480,
+      "controlled_config_match": false
+    }
+  },
+  "setting_differences": {
+    "mode17": {
+      "mode_quality_weight": [
+        0.0,
+        0.1
+      ]
+    },
+    "start17": {
+      "device": [
+        "cpu",
+        "cuda"
+      ],
+      "partial_start_weight": [
+        0.0,
+        0.1
+      ]
+    }
+  },
+  "final_admission": false
+}

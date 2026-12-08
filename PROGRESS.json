@@ -1138,6 +1138,17 @@
     "source_runs": 432,
     "status": "DECLARED_RESPONSE_REPLAY_TRAIN_TEST_PASS_RAW_SERVER_LABEL_AUDITS_PENDING"
   },
+  "phase7c_label_advancement": {
+    "final_admission": false,
+    "mode_signals_binding_match": false,
+    "native_changed": false,
+    "planner_default_changed": false,
+    "related_tests": 134,
+    "start_training_device_matches_base": false,
+    "status": "LOCAL_RECEIPT_AUDIT_AND_SCOPED_TRANSITION_PILOT_PASS_SERVER_CACHE_PENDING",
+    "sumo_review_dev_pairs": 1,
+    "sumo_review_train_pairs": 6
+  },
   "phase7c_label_completion": {
     "actual_sumo_pairs": 0,
     "final_generation_allowed": false,

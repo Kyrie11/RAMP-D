@@ -12,6 +12,7 @@ sys.path[:0]=[str(Path(__file__).resolve().parents[1]/'python'),str(Path(__file_
 from rampd_core.datasets.factual_dataset import iter_cache_rows,cache_metadata,file_sha
 from rampd_core.datasets.split_manifest import stream_records
 from rampd_core.datasets.collate import collate
+from rampd_core.datasets.feature_contract import CATEGORIES
 from rampd_core.datasets.sampled_label_contract import first_sample_support
 from rampd_core.learning.factual_event_views import start_support,speed_views
 from rampd_core.scoped_factual_labels import state
@@ -26,6 +27,20 @@ def compare(row,record):
     for j,actor in enumerate(row['actor_ids'][1:],1):
         z=tracks[str(actor)];cur=state(z['states'][k]);future=[state(v) for v in z['states'][k+1:k+h+1]];v=[x is not None for x in future];
         if cur is None or v!=row['targets']['valid'][j]:raise ValueError('raw/cached validity mismatch')
+        # Audit all categories before selecting vehicles; previous implementation
+        # silently skipped raw nonvehicles mapped to vehicle by a bad cache.
+        expected_cat=CATEGORIES.index(z['category']) if z['category'] in CATEGORIES else len(CATEGORIES)-1
+        cached_cat=b['inputs']['category'][0,j].tolist();expected=[float(i==expected_cat) for i in range(len(CATEGORIES))]
+        if cached_cat!=expected:issues.append(dict(actor_id=actor,kind='category_mismatch',raw=z['category'],cached=cached_cat));continue
+        # Independently reconstruct local coordinates and current speed from raw
+        # records. Use a numerical representation tolerance, NOT a relaxed event threshold.
+        ex,ey=row['frame']['origin'];yaw=row['frame']['yaw'];cs,sn=math.cos(yaw),math.sin(yaw)
+        xy=lambda p:np.array([cs*(p[0]-ex)+sn*(p[1]-ey),-sn*(p[0]-ex)+cs*(p[1]-ey)])
+        hrow=np.asarray(row['inputs']['history'][j][-1]);error=float(np.max(np.abs(xy(cur)-hrow[:2])))
+        verr=abs(math.hypot(*cur[3:5])-np.linalg.norm(hrow[4:6]))
+        future_error=max([float(np.max(np.abs(xy(p)-q))) for p,q in zip(future,row['targets']['xy'][j]) if p is not None]+[0.])
+        counts['coordinate_rows_checked']+=1
+        if max(error,verr,future_error)>2e-4:issues.append(dict(actor_id=actor,kind='coordinate_or_speed_mismatch',current_error_m=error,future_error_m=future_error,speed_error_mps=float(verr)));continue
         if z['category']!='vehicle':continue
         counts['vehicles']+=1;v0=math.hypot(*cur[3:5]);low=v0<.3
         if low!=bool(c[0,j]):issues.append(dict(actor_id=actor,kind='initial_speed_cohort_threshold',raw_speed=v0));continue
