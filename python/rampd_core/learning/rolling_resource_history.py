@@ -116,3 +116,15 @@ def sampled_reentry_bounds(joint_states,future):
     if not joint_states or any(len(v)!=2 or any(type(b) is not bool for b in v) for v in joint_states):raise ValueError('history states')
     h=ResourceHistory(('diagnostic','actor','resource'),Fraction(1),Fraction(0),frozenset(tuple(v) for v in joint_states))
     return h.future_reentry_support(future)
+
+
+def sampled_reentry_overlap_bits(joint_states,future,ego):
+    """Sampled overlap AFTER possible first re-entry; candidate time-sensitive.
+    Only for deterministic statistical bit paths, never continuous clearance.
+    """
+    future=list(future);ego=list(ego)
+    if not future or len(future)!=len(ego) or any(type(v) is not bool for v in future+ego):raise ValueError('sampled overlap clock or bits')
+    times=sampled_reentry_bounds(joint_states,future)['first_reentry_allowed']
+    first=min((j for j in times if j>0),default=len(future)+1)
+    upper=[j>=first and a and b for j,(a,b) in enumerate(zip(future,ego),1)]
+    return upper

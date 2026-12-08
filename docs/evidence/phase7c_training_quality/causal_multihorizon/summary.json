@@ -1,0 +1,76 @@
+{
+  "scope": "MULTIHORIZON_SOURCE_REUSE_NOT_NEW_RUNS",
+  "rows": 864,
+  "unique_pairs": 216,
+  "source_sha256": "6e2275bef6179cf891afa30542c154e7d5eabf5905a53373d43dbe4e18ea1b2c",
+  "audit_sha256": "6e9356e78c333f12541249338083ad56b5bf052aa2eea6b7b15f415c455a3bcb",
+  "pairs_sha256": "5edd1363f67bd550244949c88aa4ece0fcd922f17d07265046ee15fc8d1e1ae2",
+  "counts": {
+    "training:8": {
+      "pairs": 144,
+      "motion_changed": 144,
+      "command_changed": 0,
+      "observation_changed": 0,
+      "sum_abs_mean_motion_delta": 68.49999999999996,
+      "mean_abs_motion_delta": 0.47569444444444414
+    },
+    "training:30": {
+      "pairs": 144,
+      "motion_changed": 144,
+      "command_changed": 0,
+      "observation_changed": 0,
+      "sum_abs_mean_motion_delta": 166.6222222222223,
+      "mean_abs_motion_delta": 1.1570987654320992
+    },
+    "training:60": {
+      "pairs": 144,
+      "motion_changed": 144,
+      "command_changed": 124,
+      "observation_changed": 124,
+      "sum_abs_mean_motion_delta": 285.44444444444474,
+      "mean_abs_motion_delta": 1.9822530864197552
+    },
+    "training:119": {
+      "pairs": 144,
+      "motion_changed": 144,
+      "command_changed": 128,
+      "observation_changed": 128,
+      "sum_abs_mean_motion_delta": 349.13725490196083,
+      "mean_abs_motion_delta": 2.424564270152506
+    },
+    "validation:8": {
+      "pairs": 72,
+      "motion_changed": 72,
+      "command_changed": 0,
+      "observation_changed": 0,
+      "sum_abs_mean_motion_delta": 34.250000000000014,
+      "mean_abs_motion_delta": 0.47569444444444464
+    },
+    "validation:30": {
+      "pairs": 72,
+      "motion_changed": 72,
+      "command_changed": 0,
+      "observation_changed": 0,
+      "sum_abs_mean_motion_delta": 79.15555555555554,
+      "mean_abs_motion_delta": 1.0993827160493825
+    },
+    "validation:60": {
+      "pairs": 72,
+      "motion_changed": 72,
+      "command_changed": 64,
+      "observation_changed": 64,
+      "sum_abs_mean_motion_delta": 119.27777777777783,
+      "mean_abs_motion_delta": 1.6566358024691366
+    },
+    "validation:119": {
+      "pairs": 72,
+      "motion_changed": 72,
+      "command_changed": 64,
+      "observation_changed": 64,
+      "sum_abs_mean_motion_delta": 133.91596638655466,
+      "mean_abs_motion_delta": 1.859943977591037
+    }
+  },
+  "training_allowed": false,
+  "formal_sc": false
+}

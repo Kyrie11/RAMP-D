@@ -8,17 +8,19 @@ from .sampled_joint_worlds import sample_joint_assignments
 from .task_world_selection import sampled_resource_events
 
 class ResourcePredictionCycle:
-    def __init__(self,base,persistent,feedback,*,draws=16,seed=11,groups=('speed','gap','queue','conflict'),feedback_groups=None,stale_adapter=None):
+    def __init__(self,base,persistent=None,feedback=None,*,draws=16,seed=11,groups=('speed','gap','queue','conflict'),feedback_groups=None,stale_adapter=None):
         if type(draws)!=int or draws<1:raise ValueError('draw budget')
-        for model in (base,persistent.base,feedback.base):model.require_prefix_consistent_mode_prior()
+        attached=[model for model in (persistent,feedback) if model is not None]
+        if feedback is not None and persistent is None:raise ValueError("feedback requires persistent modes")
+        for model in (base,*(m.base for m in attached)):model.require_prefix_consistent_mode_prior()
         state=base.state_dict()
-        for model in (persistent.base,feedback.base):
+        for model in (m.base for m in attached):
             s=model.state_dict()
             if set(s)!=set(state) or any(not torch.equal(s[k],state[k]) for k in state):raise ValueError('base weight identity')
             if (model.encoder.aa.k,model.local_history,model.soft_gate,model.anchor_cv,model.encoder.motion_context)!=(base.encoder.aa.k,base.local_history,base.soft_gate,base.anchor_cv,base.encoder.motion_context):raise ValueError('base architecture identity')
-        self.base=base.eval();self.persistent=persistent.eval();self.feedback=feedback.eval();self.draws=draws;self.seed=seed;self.groups=groups;self.feedback_groups=feedback_groups;self.stale_adapter=stale_adapter
+        self.base=base.eval();self.persistent=None if persistent is None else persistent.eval();self.feedback=None if feedback is None else feedback.eval();self.draws=draws;self.seed=seed;self.groups=groups;self.feedback_groups=feedback_groups;self.stale_adapter=stale_adapter
     @torch.no_grad()
-    def score(self,inputs,candidates,polygons,*,improved,deadline=None,forecast=None,stale_extra=None,resource_history=None,actor_ids=None):
+    def score(self,inputs,candidates,polygons,*,improved,deadline=None,forecast=None,stale_extra=None,resource_history=None,actor_ids=None,history_timing=False):
         """One scene hypothesis; all paths on the identical forecast clock.
         Return expected any-agent co-occupancy at sampled knots and temporal risk.
         Probability law is finite mean paths or empirical draws, not safety support.
@@ -30,6 +32,8 @@ class ResourcePredictionCycle:
             return results,dict(encoder_calls=0,candidates=0,unique_worlds=0,elapsed_s=time.perf_counter()-start,budget_exhausted=expired(),scope='DECLARED_HYPOTHESIS_SAMPLED_PREDICTION_RANKING_ONLY')
         x={k:v.detach().clone() for k,v in inputs.items()}
         if forecast not in (None,'cv','anchor','adapter','persistent_pre') or forecast is not None and improved:raise ValueError('forecast mode')
+        if (improved or forecast=='persistent_pre') and self.persistent is None:raise ValueError('persistent checkpoint required')
+        if improved and self.feedback is None:raise ValueError('feedback checkpoint required')
         if forecast=='adapter' and (self.stale_adapter is None or stale_extra is None):raise ValueError('adapter checkpoint/features required')
         z=None if forecast=='cv' else self.base.encode_scene(x);encoded=int(z is not None)
         if x['history'].shape[0]!=1 or not x['actor_mask'][0,0] or not polygons:raise ValueError('scene/resource roster')
@@ -43,7 +47,7 @@ class ResourcePredictionCycle:
                 if context!=resource_history['context_id'] or row['cutoff']!=str(resource_history['tick']) or (aid,rid) in history:raise ValueError('history binding')
                 history[aid,rid]=row['joint_states']
             if any((actor_ids[i],rid) not in history for i in actors for rid in polygons):raise ValueError('history roster')
-            from .rolling_resource_history import sampled_reentry_bounds
+            from .rolling_resource_history import sampled_reentry_overlap_bits
         for key,c in candidates.items():
             assignment_receipt=None
             if expired():break
@@ -63,7 +67,7 @@ class ResourcePredictionCycle:
                 p=self.base.decode_candidate(x,z,c)
                 if forecast=='adapter':p=self.stale_adapter.correct(x,stale_extra,p)
                 xy=p['xy'].clone();xy[:,:,0]=c[:,None,:,:2];weights=p['logits'][0].double().softmax(-1).tolist()
-            unique_worlds+=len(weights);ev=sampled_resource_events(xy,x,polygons,[0]+actors,heading_policy='velocity_proxy');H=c.shape[1];risk=0.;peak=0.;event=0.;reentry_upper=0.
+            unique_worlds+=len(weights);ev=sampled_resource_events(xy,x,polygons,[0]+actors,heading_policy='velocity_proxy');H=c.shape[1];risk=0.;peak=0.;event=0.;reentry_upper=0.;reentry_fraction=0.
             for k,w in enumerate(weights):
                 # Union across resources and other actors at each knot, no sum of
                 # marginal probabilities and no independence assumption.
@@ -72,14 +76,14 @@ class ResourcePredictionCycle:
                 if resource_history is not None:
                     # Upper possibility of a sampled future re-entry coinciding
                     # with ego use; public history, not estimated current contact.
-                    possible=False
+                    overlap=[False]*H
                     for rid in polygons:
                         ego_bits=ev[f'resource:{rid}:0']['sampled_occupancy'][k][1:]
                         for i in actors:
                             future=ev[f'resource:{rid}:{i}']['sampled_occupancy'][k][1:]
-                            times=sampled_reentry_bounds(history[actor_ids[i],rid],future)['first_reentry_allowed']
-                            possible|=any(j>0 and any(a and b for a,b in zip(ego_bits[j-1:],future[j-1:])) for j in times)
-                    reentry_upper+=w*possible
+                            bits2=sampled_reentry_overlap_bits(history[actor_ids[i],rid],future,ego_bits)
+                            overlap=[a or b for a,b in zip(overlap,bits2)]
+                    reentry_upper+=w*any(overlap);reentry_fraction+=w*sum(overlap)/H
             # Time aligned sampled center distance proxy (not collision).
-            dist=(xy[:,:,1:]-c[:,None,None,:,:2]).norm(dim=-1);mask=x['actor_mask'][0,1:];dist=dist[:,:,mask];d=dist.amin(dim=(-1,-2))[0].double();proximity=float((torch.exp(-d/3)*torch.tensor(weights,dtype=torch.double,device=d.device)).sum());results[key]=dict(cooccupancy_fraction=risk,any_cooccupancy=event,proximity=proximity,reentry_overlap_upper=reentry_upper,history_used=resource_history is not None,assignment_receipt=assignment_receipt,score=-risk-.25*event-.1*proximity-.25*reentry_upper)
+            dist=(xy[:,:,1:]-c[:,None,None,:,:2]).norm(dim=-1);mask=x['actor_mask'][0,1:];dist=dist[:,:,mask];d=dist.amin(dim=(-1,-2))[0].double();proximity=float((torch.exp(-d/3)*torch.tensor(weights,dtype=torch.double,device=d.device)).sum());results[key]=dict(cooccupancy_fraction=risk,any_cooccupancy=event,proximity=proximity,reentry_overlap_upper=reentry_upper,reentry_overlap_fraction_upper=reentry_fraction,history_timing=history_timing,history_used=resource_history is not None,assignment_receipt=assignment_receipt,score=-risk-.25*event-.1*proximity-.25*(reentry_fraction if history_timing else reentry_upper))
         return results,dict(encoder_calls=encoded,candidates=len(results),unique_worlds=unique_worlds,elapsed_s=time.perf_counter()-start,budget_exhausted=expired(),scope='DECLARED_HYPOTHESIS_SAMPLED_PREDICTION_RANKING_ONLY')

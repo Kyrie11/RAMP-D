@@ -30,7 +30,7 @@ def families(prefix_v2=False):
         yield name,task,bank
 
 
-def forecast(task,bank,cycle,mode,delay,deadline,*,prefix_v2=False,return_history=False,history_on=False):
+def forecast(task,bank,cycle,mode,delay,deadline,*,prefix_v2=False,return_history=False,history_on=False,history_timing=False):
     import torch
     from rampd_core.learning.public_track_inputs import delivered_track_frames,build_estimated_anchor_inputs,estimated_anchor_extra,local_candidate
     from rampd_core.learning.persistent_public_tracks import PublicTrackRegistry
@@ -73,17 +73,18 @@ def forecast(task,bank,cycle,mode,delay,deadline,*,prefix_v2=False,return_histor
         for p,c in candidates.items():
             if time.perf_counter()>=deadline:break
             xy=(a[:,:,None,:2]+a[:,:,None,4:6]*x['dt'][:,None,:,None])[:,None].clone();xy[:,:,0]=c[:,None,:,:2];ev=sampled_resource_events(xy,x,polys,[0,1],heading_policy='velocity_proxy');bits=[any(ev[f'resource:{rid}:0']['sampled_occupancy'][0][j] and ev[f'resource:{rid}:1']['sampled_occupancy'][0][j] for rid in polys) for j in range(1,31)];prox=float(torch.exp(-(xy[:,:,1:]-c[:,None,None,:,:2]).norm(dim=-1).min()/3));
-            reentry=0.
+            reentry=0.;overlap=[False]*30
             if history is not None:
-                from rampd_core.learning.rolling_resource_history import sampled_reentry_bounds
+                from rampd_core.learning.rolling_resource_history import sampled_reentry_overlap_bits
                 for row in history['rows']:
                     _,aid,rid=row['key']
                     if aid!='other':continue
                     eb=ev[f'resource:{rid}:0']['sampled_occupancy'][0][1:];fb=ev[f'resource:{rid}:1']['sampled_occupancy'][0][1:]
-                    times=sampled_reentry_bounds(row['joint_states'],fb)['first_reentry_allowed'];reentry=max(reentry,float(any(j>0 and any(a and b for a,b in zip(eb[j-1:],fb[j-1:])) for j in times)))
-            scores[p]=dict(score=-sum(bits)/30-.25*any(bits)-.1*prox-.25*reentry,cooccupancy_fraction=sum(bits)/30,any_cooccupancy=float(any(bits)),proximity=prox,reentry_overlap_upper=reentry,history_used=history is not None)
+                    bits2=sampled_reentry_overlap_bits(row['joint_states'],fb,eb);overlap=[a or b for a,b in zip(overlap,bits2)]
+                reentry=float(any(overlap))
+            scores[p]=dict(score=-sum(bits)/30-.25*any(bits)-.1*prox-.25*(sum(overlap)/30 if history_timing else reentry),cooccupancy_fraction=sum(bits)/30,any_cooccupancy=float(any(bits)),proximity=prox,reentry_overlap_upper=reentry,reentry_overlap_fraction_upper=sum(overlap)/30,history_timing=history_timing,history_used=history is not None)
         work=dict(encoder_calls=0,candidates=len(scores))
-    else:scores,work=cycle.score(x,candidates,polys,improved=mode=='feedback',deadline=deadline,forecast={'cv':'cv','anchor':'anchor','adapter':'adapter','persistent_pre':'persistent_pre'}.get(mode),stale_extra=extra,resource_history=history,actor_ids=m['actor_ids'] if history is not None else None)
+    else:scores,work=cycle.score(x,candidates,polys,improved=mode=='feedback',deadline=deadline,forecast={'cv':'cv','anchor':'anchor','adapter':'adapter','persistent_pre':'persistent_pre'}.get(mode),stale_extra=extra,resource_history=history,actor_ids=m['actor_ids'] if history is not None else None,history_timing=history_timing)
     if history is not None:work['resource_history']=history
     return scores,work,m
 

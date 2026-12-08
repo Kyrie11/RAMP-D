@@ -1,0 +1,40 @@
+{
+  "scope": "DECLARED_PAIRED_FIRST_MARKS_NOT_EVENT_ID_ALIGNMENT_OR_PROTOCOL_SUPPORT",
+  "train_rows": 32256,
+  "validation_rows": 16128,
+  "epochs": 6,
+  "source_hashes": {
+    "source_runs.jsonl": "6e2275bef6179cf891afa30542c154e7d5eabf5905a53373d43dbe4e18ea1b2c",
+    "training.jsonl": "5cba1e7b8605ff5a75a1ba5d70b53b97e683637a28efe71e4d0c2e130891a3a6",
+    "validation.jsonl": "3ef5b8d2475720d2f71a9e18db4208f7b4e6b50295052028e0cb1d16986bcc7b"
+  },
+  "input_checkpoint_hashes": {
+    "event": "a776cc92c3e30f24e4c10857646d0f141b289b9631c78835d680c31b7d368c38",
+    "observation": "07f21e3a7fe578da1fde3c619df86d749ee352a63715ace0c809057f50a9b0b7"
+  },
+  "weights_sha256": "de4b727d702585826ba3556984f19020a90706bcbd64cbc13d0f5c790c06b678",
+  "baseline": {
+    "paired_NLL": 1.8185895681381226,
+    "event_NLL": 0.8858745268412999,
+    "observation_NLL": 0.9327150337279789,
+    "event_change_Brier": 0.08951232842509708,
+    "observation_change_Brier": 0.07031219736451194
+  },
+  "initial": {
+    "paired_NLL": 1.8185895681381226,
+    "event_NLL": 0.8858745249490889,
+    "observation_NLL": 0.932715031835768,
+    "event_change_Brier": 0.08951232795204435,
+    "observation_change_Brier": 0.07031219736451194
+  },
+  "final": {
+    "paired_NLL": 1.0772010296110124,
+    "event_NLL": 0.8858745296796163,
+    "observation_NLL": 0.9078971402985709,
+    "event_change_Brier": 0.08951232641462296,
+    "observation_change_Brier": 0.07347976747486326
+  },
+  "formal_sc": false,
+  "physical_authorization": false,
+  "online_allowed": false
+}

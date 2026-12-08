@@ -8,7 +8,7 @@ from .multistage_resource_planner import search
 
 def refine_under_budget(task,initial,support,offset,paths,*,seconds,proposer=None,
                         coarse_fraction=.30,fine_fraction=.30,max_checks=None,
-                        max_integrations=None,selector=None,proposal_min_seconds=0.,verification_reserve_seconds=0.,reuse_fine=False,coarse_max_checks=None,fine_selector=None,expanded_selector=None):
+                        max_integrations=None,selector=None,proposal_min_seconds=0.,verification_reserve_seconds=0.,reuse_fine=False,coarse_max_checks=None,fine_selector=None,expanded_selector=None,memoize_slabs=False):
     if not math.isfinite(seconds) or seconds<0 or not 0<coarse_fraction<1 or not 0<fine_fraction<1 or coarse_fraction+fine_fraction>=1:raise ValueError('refinement budget')
     if any(v is not None and (type(v) is not int or v<0) for v in (max_checks,max_integrations)):raise ValueError('work budget')
     if any(not math.isfinite(v) or v<0 for v in (proposal_min_seconds,verification_reserve_seconds)):raise ValueError('proposal admission budget')
@@ -23,11 +23,12 @@ def refine_under_budget(task,initial,support,offset,paths,*,seconds,proposer=Non
         if remaining<=0:return False
         cap=left(max_checks,checks)
         if name=='CHEAP_COARSE' and coarse_max_checks is not None:cap=coarse_max_checks if cap is None else min(cap,coarse_max_checks)
-        r=search(task,initial,support,offset,bank,first=True,soft_seconds=remaining,max_step_s=step,max_checks=cap,max_integrations=left(max_integrations,integrations),selector=sel,**extra)
+        r=search(task,initial,support,offset,bank,first=True,soft_seconds=remaining,max_step_s=step,max_checks=cap,max_integrations=left(max_integrations,integrations),selector=sel,memoize_slabs=memoize_slabs,**extra)
         checks+=r['checks'];integrations+=r['integrations'];stages.append(dict(stage=name,result=r['status'],checks=r['checks'],integrations=r['integrations'],seconds=r['elapsed_s'],overrun=r['soft_budget_overrun']))
         if r.get('expansion') is not None:stages[-1]['expansion']=r['expansion']
         stages[-1]['finite_stop_reason']=r.get('finite_stop_reason')
         stages[-1]['timing']=r.get('timing_breakdown',{})
+        stages[-1]['slab_memo']=r.get('slab_memo')
         # Discard any late candidate even if local timing rounded differently.
         if r['completion_certified'] and time.perf_counter()<=deadline:
             result=r;return True

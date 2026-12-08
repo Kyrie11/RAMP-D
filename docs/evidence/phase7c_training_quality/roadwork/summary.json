@@ -1,0 +1,38 @@
+{
+  "scope": "VISUAL_MECHANISM_SAMPLE_NOT_METRIC_RULE_OR_CAUSAL_LABEL",
+  "source_hashes": {
+    "train_visual_semantics.jsonl": "be3ce048a91c402cc5a3c3cec471b31fc7f874bb25782b02f0cb524c198ab203",
+    "val_visual_semantics.jsonl": "55f6060ef7d17e6a688f47ed39206af1f4efff6b132fb363a9e5f98b2b819dac"
+  },
+  "reference_sha256": "96b52b10baef9030534c0fa2a6adf31341b83f7d4ef57042a4d1f8d60575a230",
+  "templates_sha256": "0c7ae0ddbc15979a83c97d565697b20de4ff172552894c9585ad5f83e923d2ea",
+  "source_images": 7416,
+  "counts": {
+    "training:CLOSURE_OR_ALTERNATIVE": 6,
+    "training:DIRECTION_CUE": 6,
+    "training:HUMAN_CONTROL_CUE": 6,
+    "training:NARROW_OR_SHIFT": 6,
+    "validation:CLOSURE_OR_ALTERNATIVE": 6,
+    "validation:DIRECTION_CUE": 6,
+    "validation:HUMAN_CONTROL_CUE": 6,
+    "validation:NARROW_OR_SHIFT": 6
+  },
+  "candidate_images": {
+    "training:NARROW_OR_SHIFT": 3804,
+    "training:CLOSURE_OR_ALTERNATIVE": 821,
+    "validation:NARROW_OR_SHIFT": 1140,
+    "training:DIRECTION_CUE": 420,
+    "training:HUMAN_CONTROL_CUE": 1145,
+    "validation:HUMAN_CONTROL_CUE": 304,
+    "validation:CLOSURE_OR_ALTERNATIVE": 241,
+    "validation:DIRECTION_CUE": 145
+  },
+  "invalid_boxes": {
+    "validation:NARROW_OR_SHIFT": 1,
+    "validation:HUMAN_CONTROL_CUE": 1
+  },
+  "unique_images": 38,
+  "rows": 48,
+  "training_allowed": false,
+  "formal_rule_labels": false
+}

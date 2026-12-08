@@ -1,0 +1,794 @@
+{
+  "scope": "DECLARED_RETURN_PREFIX_CV_HISTORY_RANKING_NOT_LEARNED_REA_OR_CLEARANCE",
+  "task_digest": "46f21cb2fe683af04f7e7611698d5e09bfe24754315a7a5bef684fd9c940e7a1",
+  "rows": {
+    "off": {
+      "scoring": {
+        "encoder_calls": 0,
+        "candidates": 5
+      },
+      "scores": [
+        {
+          "path": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "score": -0.9498323122660318,
+          "cooccupancy_fraction": 0.6666666666666666,
+          "any_cooccupancy": 1.0,
+          "proximity": 0.33165645599365234,
+          "reentry_overlap_upper": 0.0,
+          "reentry_overlap_fraction_upper": 0.0,
+          "history_timing": true,
+          "history_used": false
+        },
+        {
+          "path": [
+            [
+              -0.5,
+              0.0
+            ],
+            [
+              0.5,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.5,
+              0.0
+            ],
+            [
+              -0.5,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "score": -0.9192775120337804,
+          "cooccupancy_fraction": 0.6333333333333333,
+          "any_cooccupancy": 1.0,
+          "proximity": 0.3594417870044708,
+          "reentry_overlap_upper": 0.0,
+          "reentry_overlap_fraction_upper": 0.0,
+          "history_timing": true,
+          "history_used": false
+        },
+        {
+          "path": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "score": -0.8865392744541168,
+          "cooccupancy_fraction": 0.6,
+          "any_cooccupancy": 1.0,
+          "proximity": 0.3653927445411682,
+          "reentry_overlap_upper": 0.0,
+          "reentry_overlap_fraction_upper": 0.0,
+          "history_timing": true,
+          "history_used": false
+        },
+        {
+          "path": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "score": -0.8865392744541168,
+          "cooccupancy_fraction": 0.6,
+          "any_cooccupancy": 1.0,
+          "proximity": 0.3653927445411682,
+          "reentry_overlap_upper": 0.0,
+          "reentry_overlap_fraction_upper": 0.0,
+          "history_timing": true,
+          "history_used": false
+        },
+        {
+          "path": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "score": -0.8867193758487701,
+          "cooccupancy_fraction": 0.6,
+          "any_cooccupancy": 1.0,
+          "proximity": 0.3671937584877014,
+          "reentry_overlap_upper": 0.0,
+          "reentry_overlap_fraction_upper": 0.0,
+          "history_timing": true,
+          "history_used": false
+        }
+      ],
+      "status": "UNKNOWN",
+      "certified": false,
+      "checks": 5,
+      "integrations": 22,
+      "elapsed_s": 2.870280016000038,
+      "order": [
+        {
+          "world": "0",
+          "path": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "world": "0",
+          "path": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "world": "2",
+          "path": [
+            [
+              -0.5,
+              0.0
+            ],
+            [
+              0.5,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.5,
+              0.0
+            ],
+            [
+              -0.5,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "world": "1",
+          "path": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "world": "2",
+          "path": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "status": "UNKNOWN"
+        }
+      ]
+    },
+    "on": {
+      "scoring": {
+        "encoder_calls": 0,
+        "candidates": 5,
+        "resource_history": {
+          "context_id": "return_root",
+          "tick": 25,
+          "rows": [
+            {
+              "key": [
+                "return_root",
+                "ego",
+                "r1"
+              ],
+              "cutoff": "25",
+              "contact_allowed": [
+                false
+              ],
+              "past_exit_allowed": [
+                false
+              ],
+              "joint_states": [
+                [
+                  false,
+                  false
+                ]
+              ],
+              "scope": "SAMPLED_HISTORY_NOT_CLEARANCE"
+            },
+            {
+              "key": [
+                "return_root",
+                "ego",
+                "r2"
+              ],
+              "cutoff": "25",
+              "contact_allowed": [
+                false
+              ],
+              "past_exit_allowed": [
+                false
+              ],
+              "joint_states": [
+                [
+                  false,
+                  false
+                ]
+              ],
+              "scope": "SAMPLED_HISTORY_NOT_CLEARANCE"
+            },
+            {
+              "key": [
+                "return_root",
+                "other",
+                "r1"
+              ],
+              "cutoff": "25",
+              "contact_allowed": [
+                false
+              ],
+              "past_exit_allowed": [
+                true
+              ],
+              "joint_states": [
+                [
+                  false,
+                  true
+                ]
+              ],
+              "scope": "SAMPLED_HISTORY_NOT_CLEARANCE"
+            },
+            {
+              "key": [
+                "return_root",
+                "other",
+                "r2"
+              ],
+              "cutoff": "25",
+              "contact_allowed": [
+                false
+              ],
+              "past_exit_allowed": [
+                false
+              ],
+              "joint_states": [
+                [
+                  false,
+                  false
+                ]
+              ],
+              "scope": "SAMPLED_HISTORY_NOT_CLEARANCE"
+            }
+          ],
+          "scope": "PUBLIC_SAMPLED_MEMORY_NOT_CLEARANCE_OR_ROSTER_PROOF",
+          "support_update_allowed": false
+        }
+      },
+      "scores": [
+        {
+          "path": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "score": -1.1164989789326984,
+          "cooccupancy_fraction": 0.6666666666666666,
+          "any_cooccupancy": 1.0,
+          "proximity": 0.33165645599365234,
+          "reentry_overlap_upper": 1.0,
+          "reentry_overlap_fraction_upper": 0.6666666666666666,
+          "history_timing": true,
+          "history_used": true
+        },
+        {
+          "path": [
+            [
+              -0.5,
+              0.0
+            ],
+            [
+              0.5,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.5,
+              0.0
+            ],
+            [
+              -0.5,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "score": -1.0776108453671136,
+          "cooccupancy_fraction": 0.6333333333333333,
+          "any_cooccupancy": 1.0,
+          "proximity": 0.3594417870044708,
+          "reentry_overlap_upper": 1.0,
+          "reentry_overlap_fraction_upper": 0.6333333333333333,
+          "history_timing": true,
+          "history_used": true
+        },
+        {
+          "path": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "score": -1.0365392744541169,
+          "cooccupancy_fraction": 0.6,
+          "any_cooccupancy": 1.0,
+          "proximity": 0.3653927445411682,
+          "reentry_overlap_upper": 1.0,
+          "reentry_overlap_fraction_upper": 0.6,
+          "history_timing": true,
+          "history_used": true
+        },
+        {
+          "path": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "score": -1.0365392744541169,
+          "cooccupancy_fraction": 0.6,
+          "any_cooccupancy": 1.0,
+          "proximity": 0.3653927445411682,
+          "reentry_overlap_upper": 1.0,
+          "reentry_overlap_fraction_upper": 0.6,
+          "history_timing": true,
+          "history_used": true
+        },
+        {
+          "path": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "score": -1.03671937584877,
+          "cooccupancy_fraction": 0.6,
+          "any_cooccupancy": 1.0,
+          "proximity": 0.3671937584877014,
+          "reentry_overlap_upper": 1.0,
+          "reentry_overlap_fraction_upper": 0.6,
+          "history_timing": true,
+          "history_used": true
+        }
+      ],
+      "status": "UNKNOWN",
+      "certified": false,
+      "checks": 5,
+      "integrations": 22,
+      "elapsed_s": 1.3908903910000845,
+      "order": [
+        {
+          "world": "0",
+          "path": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "world": "0",
+          "path": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "world": "2",
+          "path": [
+            [
+              -0.5,
+              0.0
+            ],
+            [
+              0.5,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.5,
+              0.0
+            ],
+            [
+              -0.5,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "world": "1",
+          "path": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "world": "2",
+          "path": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "status": "UNKNOWN"
+        }
+      ]
+    }
+  },
+  "temporal": true,
+  "nonzero_history": 5,
+  "same_order": true,
+  "training_allowed": false,
+  "formal_sc": false,
+  "physical_authorization": false
+}

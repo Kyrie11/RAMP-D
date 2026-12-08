@@ -37,7 +37,7 @@ def root_proposer(task, *, allow_declared_obstacles=False):
     return run
 
 
-def run(source,out,seconds=30.,max_checks=64,family=0,dynamic_family=None,ranking="fixed",cycle=None,weights=None,sc_work_run=None):
+def run(source,out,seconds=30.,max_checks=64,family=0,dynamic_family=None,ranking="fixed",cycle=None,weights=None,sc_work_run=None,memoize_slabs=False,skip_baseline=False):
     out.mkdir(parents=True,exist_ok=False)
     row=next(r for r in json.loads((source/'rows.json').read_text()) if r['family']==family);task=copy.deepcopy(row['task']);
     if dynamic_family is not None:
@@ -45,10 +45,10 @@ def run(source,out,seconds=30.,max_checks=64,family=0,dynamic_family=None,rankin
         overlay=next(t for n,t,_ in families(True) if n==dynamic_family)
         for w in task['worlds']:task['worlds'][w]['obstacles']=copy.deepcopy(overlay['worlds'][w]['obstacles'])
     bank=task_and_bank()[1];ws=tuple(task['worlds']);pt=[sum(x)/2 for x in INITIAL]
-    baseline=search(task,INITIAL,ws,0,bank,first=True,max_step_s=.0078125,stop_when_no_bundle=True,soft_seconds=seconds,max_checks=max_checks)
-    base={k:baseline[k] for k in ('status','checks','integrations','elapsed_s','completion_certified','finite_stop_reason','timing_breakdown')}
+    baseline=None if skip_baseline else search(task,INITIAL,ws,0,bank,first=True,max_step_s=.0078125,stop_when_no_bundle=True,soft_seconds=seconds,max_checks=max_checks)
+    base=None if baseline is None else {k:baseline[k] for k in ('status','checks','integrations','elapsed_s','completion_certified','finite_stop_reason','timing_breakdown')}
     e=ResourceExecution(task,INITIAL,pt,require_commit=True)
-    opts=dict(reuse_fine=True,coarse_max_checks=8,proposal_min_seconds=2.,verification_reserve_seconds=2.,proposer=root_proposer(task,allow_declared_obstacles=dynamic_family is not None));ranker=None
+    opts=dict(reuse_fine=True,memoize_slabs=memoize_slabs,coarse_max_checks=8,proposal_min_seconds=2.,verification_reserve_seconds=2.,proposer=root_proposer(task,allow_declared_obstacles=dynamic_family is not None));ranker=None
     if ranking!='fixed':
         from probe_multistage_search_value import nominal_penalty
         from rampd_core.learning.multistage_search_value import budget_selector
@@ -89,11 +89,16 @@ def run(source,out,seconds=30.,max_checks=64,family=0,dynamic_family=None,rankin
     print(json.dumps({**{k:v for k,v in result.items() if k!='episodes'},'completed':sum(x['completed'] for x in result['episodes'])},indent=2))
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--budget',type=float,default=30.);p.add_argument('--max-checks',type=int,default=64);p.add_argument('--family',type=int,choices=[0,1,2],default=0);p.add_argument('--dynamic-family',choices=['start','slow','direction_change','return']);p.add_argument('--ranking',choices=['fixed','cheap','cv','base','persistent_pre','feedback','sc_work'],default='fixed');p.add_argument('--persistent-run',type=Path);p.add_argument('--feedback-run',type=Path);p.add_argument('--factual-run',type=Path);p.add_argument('--sc-work-run',type=Path);a=p.parse_args();cycle=weights=None
+    p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--budget',type=float,default=30.);p.add_argument('--max-checks',type=int,default=64);p.add_argument('--family',type=int,choices=[0,1,2],default=0);p.add_argument('--dynamic-family',choices=['start','slow','direction_change','return']);p.add_argument('--ranking',choices=['fixed','cheap','cv','base','persistent_pre','feedback','sc_work'],default='fixed');p.add_argument('--persistent-run',type=Path);p.add_argument('--feedback-run',type=Path);p.add_argument('--factual-run',type=Path);p.add_argument('--sc-work-run',type=Path);p.add_argument('--memoize-slabs',action='store_true');p.add_argument('--skip-baseline',action='store_true',help='reuse separately audited same-task baseline, not a new baseline claim');a=p.parse_args();cycle=weights=None
     if a.ranking not in ('fixed','cheap','cv','sc_work'):
-        if not all((a.persistent_run,a.feedback_run,a.factual_run)):raise ValueError('bound model checkpoints required')
         import torch
-        from probe_prediction_resource_planner import load_models
+        from probe_prediction_resource_planner import load_models,load_factual_only
         from rampd_core.learning.planning_resource_score import ResourcePredictionCycle
-        torch.set_num_threads(1);b,pm,f,weights,groups=load_models(a.persistent_run,a.feedback_run,a.factual_run);cycle=ResourcePredictionCycle(b,pm,f,groups=groups)
-    run(a.source,a.output,a.budget,a.max_checks,a.family,a.dynamic_family,a.ranking,cycle,weights,a.sc_work_run)
+        torch.set_num_threads(1)
+        if a.ranking=='base':
+            if a.factual_run is None:raise ValueError('factual checkpoint required')
+            b,weights=load_factual_only(a.factual_run);cycle=ResourcePredictionCycle(b)
+        else:
+            if not all((a.persistent_run,a.feedback_run,a.factual_run)):raise ValueError('bound model checkpoints required')
+            b,pm,f,weights,groups=load_models(a.persistent_run,a.feedback_run,a.factual_run);cycle=ResourcePredictionCycle(b,pm,f,groups=groups)
+    run(a.source,a.output,a.budget,a.max_checks,a.family,a.dynamic_family,a.ranking,cycle,weights,a.sc_work_run,a.memoize_slabs,a.skip_baseline)

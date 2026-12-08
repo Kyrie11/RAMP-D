@@ -42,7 +42,35 @@ def validate_task(task):
     return H
 
 
-def verify_candidate(task,initial,path,certs,w,offset=0,*,terminal=True,replay=None):
+class _SlabMemo:
+    """Per-search bounded memo of exact world-independent computations.
+    Keys include full certificate digest, absolute clock, control, geometry
+    and road. No certificate validity or world-dependent decision is cached.
+    Final replay never uses this memo.
+    """
+    def __init__(self, max_segments=32000):
+        self.limit=max_segments; self.data={}; self.segments=0; self.hits=0; self.misses=0
+    def get(self,c,t,u,geom,road):
+        key=(digest(c),t,tuple(u),geom,tuple(tuple(r) for r in road))
+        if key in self.data:
+            self.hits+=1;return self.data[key]
+        self.misses+=1
+        result=tuple(_ego_slab(seg,t,u,geom,road) for seg in c['segments'])
+        if self.segments+len(result)<=self.limit:
+            self.data[key]=result;self.segments+=len(result)
+        return result
+
+
+def _ego_slab(seg,t,u,geom,road):
+    a,b=(Q(t)+Q(*map(int,seg[k])) for k in ('start_time_exact','end_time_exact'))
+    s=box(seg['tube']);f=SweptFootprint(s,geom,a,b).aabb;xy=((f.x.lo,f.x.hi),(f.y.lo,f.y.hi))
+    road_m=min(min((Interval.point(x[0])-Interval.point(r[0])).lo,(Interval.point(r[1])-Interval.point(x[1])).lo) for x,r in zip(xy,road))
+    fr=friction_value_enclosure(s,PARAMS).hi
+    limits=s.v.lo>=0 and s.v.hi<=4 and s.a.lo>=-2 and s.a.hi<=2 and max(abs(s.delta.lo),abs(s.delta.hi))<=.2 and abs(u[0])<=1 and abs(u[1])<=.1
+    return a,b,xy,road_m,fr,limits
+
+
+def verify_candidate(task,initial,path,certs,w,offset=0,*,terminal=True,replay=None,_slab_memo=None):
     H=validate_task(task);z=task['worlds'][w];road=task['road'];spec=resource_specs(z,road);geom=geometry_for(task)
     if task.get('center_reference_straight_only'):
         # The declared straight center-reference plant has exact zero yaw and
@@ -57,10 +85,8 @@ def verify_candidate(task,initial,path,certs,w,offset=0,*,terminal=True,replay=N
     resource_evidence={key:dict(possible_occupied_slabs=0,window_unproven_slabs=0,capacity_unproven_slabs=0,window_slack_lower_s=None) for key,_,_,_ in spec}
     for i,(u,c) in enumerate(zip(path,certs)):
         if (c['initial']!=prev or c['control']!=[[v,v] for v in u] or c['params']!=PARAMS.__dict__ or c['derivative_disturbance']!=DIST or Q(float.fromhex(c['horizon_hex']))!=1 or not (replay(c) if replay else replay_certificate(c).ok)):raise ValueError('native witness linkage')
-        for seg in c['segments']:
-            a,b=(Q(offset+i)+Q(*map(int,seg[k])) for k in ('start_time_exact','end_time_exact'))
-            s=box(seg['tube']);f=SweptFootprint(s,geom,a,b).aabb;xy=((f.x.lo,f.x.hi),(f.y.lo,f.y.hi))
-            road_m=min(min((Interval.point(x[0])-Interval.point(r[0])).lo,(Interval.point(r[1])-Interval.point(x[1])).lo) for x,r in zip(xy,road))
+        slabs=(_ego_slab(seg,offset+i,u,geom,road) for seg in c['segments']) if _slab_memo is None else _slab_memo.get(c,offset+i,u,geom,road)
+        for a,b,xy,road_m,fr,limits in slabs:
             obs=[actor_outer(ob,a,b) for ob in z['obstacles']]
             sep=min((max(gap(x,y) for x,y in zip(xy,ob)) for ob in obs),default=100.)
             rr=[]
@@ -74,8 +100,6 @@ def verify_candidate(task,initial,path,certs,w,offset=0,*,terminal=True,replay=N
                     re['possible_occupied_slabs']+=1;slack=min(a-opening,closing-b)
                     old=re['window_slack_lower_s'];re['window_slack_lower_s']=slack if old is None else min(old,slack)
                 re['window_unproven_slabs']+=int(not win);re['capacity_unproven_slabs']+=int(not cap)
-            fr=friction_value_enclosure(s,PARAMS).hi
-            limits=s.v.lo>=0 and s.v.hi<=4 and s.a.lo>=-2 and s.a.hi<=2 and max(abs(s.delta.lo),abs(s.delta.hi))<=.2 and abs(u[0])<=1 and abs(u[1])<=.1
             ok=road_m>=0 and sep>0 and fr<=1 and limits and all(r['window_ok'] and r['capacity_ok'] for r in rr)
             for name,unproven in (('road',road_m<0),('collision_separation',sep<=0),('friction',fr>1),('state_control_limits',not limits),('resource_window',any(not r['window_ok'] for r in rr)),('resource_capacity',any(not r['capacity_ok'] for r in rr))):blockers[name]+=int(unproven)
             bad+=not ok;minmargin=min(minmargin,road_m,sep,1-fr)
@@ -153,7 +177,7 @@ def check_public(task,support,policy,offset):
             if old!=u:raise ValueError('nonpublic control')
 
 
-def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=None,first=True,soft_seconds=None,selector=None,allow_safety_only=False,max_step_s=.03125,cache_aware_selector=None,exact_quality=False,stop_when_no_bundle=False,expand_bank=None,expand_after_seconds=None,expanded_selector=None):
+def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=None,first=True,soft_seconds=None,selector=None,allow_safety_only=False,max_step_s=.03125,cache_aware_selector=None,exact_quality=False,stop_when_no_bundle=False,expand_bank=None,expand_after_seconds=None,expanded_selector=None,memoize_slabs=False):
     start=time.perf_counter();H=validate_task(task);support=tuple(support)
     if max_step_s not in (.03125,.015625,.0078125):raise ValueError("supported integration resolution")
     if selector is not None and cache_aware_selector is not None:raise ValueError("choose one selector")
@@ -173,6 +197,7 @@ def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=
     paths=list(dict.fromkeys(tuple(tuple(float(v) for v in u) for u in p) for p in paths))
     if any(len(p)!=H-offset or any(len(u)!=2 or not all(math.isfinite(v) for v in u) for u in p) for p in paths):raise ValueError('candidate shape')
     checks=0;integrations=0;hits=0;records=[];passing=[];cache={():[]};replayed={};chosen=None;remaining=[(w,p) for p in paths for w in support]
+    slab_memo=_SlabMemo() if memoize_slabs else None
     timing=dict(preparation_s=time.perf_counter()-start,integration_s=0.,candidate_verify_s=0.,selector_s=0.,synthesis_s=0.,final_verify_s=0.,safety_verify_s=0.)
     def expired():return soft_seconds is not None and time.perf_counter()-start>=soft_seconds
     def room(n):return not expired() and (max_checks is None or checks+n<=max_checks)
@@ -272,7 +297,7 @@ def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=
             records.append(dict(world=w,path=p,status='UNKNOWN',reason='INTEGRATION_OR_BUDGET',cached_prefix=cached_prefix,new_integrations=integrations-prior_integrations,cell_seconds=time.perf_counter()-work_start));continue
         if not room(1+len(support)):
             remaining.insert(0,cell);break
-        t0=time.perf_counter();r=verify_candidate(task,initial,p,cert,w,offset,replay=replay);checks+=1;timing['candidate_verify_s']+=time.perf_counter()-t0
+        t0=time.perf_counter();r=verify_candidate(task,initial,p,cert,w,offset,replay=replay,_slab_memo=slab_memo);checks+=1;timing['candidate_verify_s']+=time.perf_counter()-t0
         records.append(dict(world=w,path=p,status=r['status'],physical_prefix_certified=r['physical_prefix_certified'],terminal_accepted=r['terminal_accepted'],terminal_axes=r['terminal_axes'],margin=r['margin'],margin_scope=r['margin_scope'],margin_components=r['margin_components'],constraint_evidence=r['constraint_evidence'],possible_resource_intervals=r['possible_resource_intervals'],cached_prefix=cached_prefix,new_integrations=integrations-prior_integrations,cell_seconds=time.perf_counter()-work_start))
         if r['status']=='PASS':
             passing.append((w,p,r['margin'],float(suffix_effort({w:{'path':p}})) if exact_quality else sum(u[0]**2+u[1]**2 for u in p)))
@@ -312,6 +337,7 @@ def search(task,initial,support,offset,paths,*,max_checks=None,max_integrations=
     # A certified policy is not a global optimum, even after exhausting the bank:
     # UNKNOWN cells can hide better policies. Report the evaluated domain.
     result.update(bank_exhausted=not remaining,all_cells_verified=not remaining and len(records)==len(paths)*len(support) and all('reason' not in r for r in records),unknown_cells=sum(r['status']=='UNKNOWN' for r in records),checks=checks,integrations=integrations,cache_hits=hits,elapsed_s=time.perf_counter()-start,soft_budget_overrun=overrun,task_digest=digest(task))
+    result['slab_memo']=None if slab_memo is None else dict(hits=slab_memo.hits,misses=slab_memo.misses,stored_segments=slab_memo.segments)
     timing['unattributed_s']=max(0.,result['elapsed_s']-sum(timing.values()));result['timing_breakdown']=timing
     return result
 
