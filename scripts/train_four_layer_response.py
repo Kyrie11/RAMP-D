@@ -129,7 +129,7 @@ def plots(out,results,truth,paths):
 
 
 def run(source,receipt,labels,out,epochs=20,prior_epochs=40,seed=7):
-    if min(epochs,prior_epochs)<1:raise ValueError('epochs')
+    if epochs<1 or prior_epochs<0:raise ValueError('epochs')
     torch.set_num_threads(1);torch.manual_seed(seed);groups=source_runs(source,receipt);episodes,pairs=verify_export(source,receipt,labels,groups);out.mkdir(parents=True,exist_ok=False)
     tr=[e for e in episodes if e['split']=='training'];va=[e for e in episodes if e['split']=='validation'];x,y=episode_data(tr);v,t=episode_data(va);table,counts=empirical_table(tr);model=ConditionalREAResponse();opt=torch.optim.AdamW(model.hazard.parameters(),lr=.01);curve=[]
     before=hazard_metrics(model(v).sigmoid().detach(),t)
@@ -151,13 +151,13 @@ def run(source,receipt,labels,out,epochs=20,prior_epochs=40,seed=7):
     opt=torch.optim.AdamW(model.world_prior.parameters(),lr=.01);prior_log=[];grad={}
     for _ in range(prior_epochs):
         p=model.weights(public[idx]);q=prior_terms(neural,truth,p,idx);loss=sum(q.values());opt.zero_grad();loss.backward();torch.nn.utils.clip_grad_norm_(model.world_prior.parameters(),5,error_if_nonfinite=True);opt.step();prior_log.append({k:float(v.detach()) for k,v in q.items()})
-    for k in q:
+    for k in (q if prior_epochs else {}):
         model.zero_grad();a=prior_terms(neural,truth,model.weights(public[idx]),idx)[k];a.backward();grad[k]=float(sum(p.grad.square().sum() for p in model.world_prior.parameters() if p.grad is not None).sqrt())
-    with torch.no_grad():result['neural_fitted_prior']=evaluate(neural,truth,model.weights(public[held]),held)
+    with torch.no_grad():result['neural_fitted_prior' if prior_epochs else 'neural_frozen_uniform_prior']=evaluate(neural,truth,model.weights(public[held]),held)
     torch.save(dict(state=model.state_dict(),empirical=table,source_hashes={n:file_sha(source/n) for n in ('source_runs.jsonl','training.jsonl','validation.jsonl')},scope='DECLARED_CONDITIONAL_REA_ONLY'),out/'weights.pt');reloaded=ConditionalREAResponse();reloaded.load_state_dict(torch.load(out/'weights.pt',weights_only=True)['state']);replay=torch.equal(reloaded.weights(public),model.weights(public)) and torch.equal(reloaded(v),model(v))
     if not replay:raise RuntimeError('checkpoint replay mismatch')
     plots(out,result,truth,neural)
-    q=dict(scope='DECLARED_CONDITIONAL_REA_HAZARD_AND_PAIRED_PUBLIC_PRIOR_NOT_FULL_2D_REA',seed=seed,train_families=list(range(6)),validation_families=list(range(6,9)),train_episodes=len(tr),validation_episodes=len(va),train_pairs=sum(p['split']=='training' for p in pairs),validation_pairs=sum(p['split']=='validation' for p in pairs),dt_s=DT,horizons_ticks=list(HORIZONS),hazard=haz,results=result,hazard_training_curve=curve,prior_training=prior_log,prior_gradient_norms=grad,empirical_risk_counts=counts.tolist(),source_label_summary_sha256=file_sha(labels/'summary.json'),weights_sha256=file_sha(out/'weights.pt'),checkpoint_replay_match=replay,formal_sc=False,real_world_training_allowed=False,online_allowed=False,physical_authorization=False)
+    q=dict(scope='DECLARED_CONDITIONAL_REA_HAZARD_AND_PAIRED_PUBLIC_PRIOR_NOT_FULL_2D_REA',seed=seed,train_families=list(range(6)),validation_families=list(range(6,9)),train_episodes=len(tr),validation_episodes=len(va),train_pairs=sum(p['split']=='training' for p in pairs),validation_pairs=sum(p['split']=='validation' for p in pairs),dt_s=DT,horizons_ticks=list(HORIZONS),hazard=haz,results=result,hazard_training_curve=curve,prior_training=prior_log,prior_training_mode='FITTED' if prior_epochs else 'FROZEN_UNIFORM',prior_gradient_norms=grad,empirical_risk_counts=counts.tolist(),source_label_summary_sha256=file_sha(labels/'summary.json'),weights_sha256=file_sha(out/'weights.pt'),checkpoint_replay_match=replay,formal_sc=False,real_world_training_allowed=False,online_allowed=False,physical_authorization=False)
     (out/'summary.json').write_text(json.dumps(q,indent=2,allow_nan=False));return q
 
 if __name__=='__main__':

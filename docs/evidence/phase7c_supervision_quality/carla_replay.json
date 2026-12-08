@@ -1,0 +1,48 @@
+{
+  "scope": "STATIC_SEMANTIC_RECEIPT_REVIEW",
+  "frames": 24,
+  "aligned": 24,
+  "AA_byte_matches": 8,
+  "arm_counts": {
+    "A": {
+      "frames": 8,
+      "target_hits": 32,
+      "positive_frames": 8,
+      "zero_return_frames": 0,
+      "blocker_hits": 0,
+      "unique_raw_hashes": 1
+    },
+    "AA": {
+      "frames": 8,
+      "target_hits": 32,
+      "positive_frames": 8,
+      "zero_return_frames": 0,
+      "blocker_hits": 0,
+      "unique_raw_hashes": 1
+    },
+    "B": {
+      "frames": 8,
+      "target_hits": 0,
+      "positive_frames": 0,
+      "zero_return_frames": 8,
+      "blocker_hits": 520,
+      "unique_raw_hashes": 1
+    }
+  },
+  "independent_families": 1,
+  "raw_aligned": 24,
+  "raw_points": 36665,
+  "raw_unique_hashes_by_arm": {
+    "A": 8,
+    "AA": 8,
+    "B": 8
+  },
+  "detection_labels": 0,
+  "free_space_labels": 0,
+  "occlusion_labels": 0,
+  "source_sha256": "f35e118426c728792a4ab1280410ddff6cc4ad4d2ed0672cde1318e2e8d66a32",
+  "training_allowed": false,
+  "formal_sc": false,
+  "online_allowed": false,
+  "rows_sha256": "33b13d79f7b019d0db7c5ce38179c71aaf7f51b3df3dac55471b84d1201ff569"
+}

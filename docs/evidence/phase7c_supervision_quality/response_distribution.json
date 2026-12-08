@@ -1,0 +1,588 @@
+{
+  "scope": "DECLARED_STOCHASTIC_CONDITIONAL_AUDIT_NOT_REAL_WORLD_OR_PUBLIC_PREDICTOR",
+  "draws": 8,
+  "seed": 701,
+  "pairs": 72,
+  "dt_s": 0.5,
+  "source_label_summary_sha256": "dc1538a31fc60f11b2cb561eaa9d66f560cf0dad881cb9d5eebac6bc95dc1504",
+  "weights_sha256": "00d8d00946c7a856e0ffa905e0e8027efdc33dc65b2409d8408645e27a1e3002",
+  "episode_counts": {
+    "training:MOVE_OBSERVED": 1800,
+    "validation:MOVE_OBSERVED": 894
+  },
+  "episode_scope": {
+    "counts": {
+      "training:episodes": 1800,
+      "training:entry_gate_at_onset": 300,
+      "training:outside_no_entry_at_onset": 1500,
+      "training:occupied_at_onset": 0,
+      "training:previous_move_at_onset": 0,
+      "training:perceived_own_release_at_onset": 732,
+      "validation:episodes": 894,
+      "validation:entry_gate_at_onset": 144,
+      "validation:outside_no_entry_at_onset": 750,
+      "validation:occupied_at_onset": 0,
+      "validation:previous_move_at_onset": 0,
+      "validation:perceived_own_release_at_onset": 360
+    },
+    "risk_duration_ticks": {
+      "training:1": 672,
+      "training:2": 384,
+      "training:3": 564,
+      "training:4": 180,
+      "validation:1": 336,
+      "validation:2": 192,
+      "validation:3": 280,
+      "validation:4": 86
+    },
+    "scope": "DECLARED_ELIGIBILITY_NOT_HUMAN_RULE_REACTION"
+  },
+  "metrics": {
+    "neural_sample": {
+      "8": {
+        "draw_ADE_m": 0.023546006944444444,
+        "mean_ADE_m": 0.020363136574074073,
+        "draw_pair_delta_MAE_m": 0.008608217592592594,
+        "mean_pair_delta_MAE_m": 0.007884837962962963,
+        "exact_pair_path_fraction": 0.8454861111111112,
+        "pair_delta_energy_m": 0.0013653790509259257,
+        "occupancy_Brier": 0.0,
+        "swept_Brier": 0.0,
+        "entry_Brier": 0.0,
+        "exit_Brier": 0.0,
+        "command_knot_error": 0.0,
+        "permit_knot_error": 0.0,
+        "observation_knot_error": 0.0,
+        "command_paired_effect_Brier": 0.0,
+        "command_true_effect_fraction": 0.0,
+        "command_predicted_effect_fraction": 0.0,
+        "command_full_path_exact_fraction": 1.0,
+        "permit_paired_effect_Brier": 0.0,
+        "permit_true_effect_fraction": 0.0,
+        "permit_predicted_effect_fraction": 0.0,
+        "permit_full_path_exact_fraction": 1.0,
+        "observation_paired_effect_Brier": 0.0,
+        "observation_true_effect_fraction": 0.0,
+        "observation_predicted_effect_fraction": 0.0,
+        "observation_full_path_exact_fraction": 1.0,
+        "joint_first_signature_hit_fraction": 1.0,
+        "paired_signature_hit_fraction": 1.0
+      },
+      "30": {
+        "draw_ADE_m": 0.022511574074074073,
+        "mean_ADE_m": 0.019502314814814813,
+        "draw_pair_delta_MAE_m": 0.028124999999999997,
+        "mean_pair_delta_MAE_m": 0.020833333333333332,
+        "exact_pair_path_fraction": 0.7430555555555556,
+        "pair_delta_energy_m": 0.005531442901234567,
+        "occupancy_Brier": 0.00011574074074074072,
+        "swept_Brier": 0.00011574074074074072,
+        "entry_Brier": 0.00024233217592592592,
+        "exit_Brier": 0.0,
+        "command_knot_error": 0.0,
+        "permit_knot_error": 0.0,
+        "observation_knot_error": 0.0,
+        "command_paired_effect_Brier": 0.0,
+        "command_true_effect_fraction": 0.0,
+        "command_predicted_effect_fraction": 0.0,
+        "command_full_path_exact_fraction": 1.0,
+        "permit_paired_effect_Brier": 0.0,
+        "permit_true_effect_fraction": 0.0,
+        "permit_predicted_effect_fraction": 0.0,
+        "permit_full_path_exact_fraction": 1.0,
+        "observation_paired_effect_Brier": 0.0,
+        "observation_true_effect_fraction": 0.0,
+        "observation_predicted_effect_fraction": 0.0,
+        "observation_full_path_exact_fraction": 1.0,
+        "joint_first_signature_hit_fraction": 1.0,
+        "paired_signature_hit_fraction": 1.0
+      },
+      "60": {
+        "draw_ADE_m": 0.03786651234567901,
+        "mean_ADE_m": 0.030883487654320987,
+        "draw_pair_delta_MAE_m": 0.05777391975308643,
+        "mean_pair_delta_MAE_m": 0.03937114197530864,
+        "exact_pair_path_fraction": 0.5989583333333334,
+        "pair_delta_energy_m": 0.012020158179012346,
+        "occupancy_Brier": 0.0003309461805555555,
+        "swept_Brier": 0.0003309461805555555,
+        "entry_Brier": 0.0005538375289351851,
+        "exit_Brier": 0.00012116608796296296,
+        "command_knot_error": 0.0012442129629629628,
+        "permit_knot_error": 0.0012442129629629628,
+        "observation_knot_error": 0.002488425925925926,
+        "command_paired_effect_Brier": 0.0005063657407407407,
+        "command_true_effect_fraction": 0.06666666666666667,
+        "command_predicted_effect_fraction": 0.06695601851851851,
+        "command_full_path_exact_fraction": 0.9279513888888888,
+        "permit_paired_effect_Brier": 0.0005063657407407407,
+        "permit_true_effect_fraction": 0.06666666666666667,
+        "permit_predicted_effect_fraction": 0.06695601851851851,
+        "permit_full_path_exact_fraction": 0.9279513888888888,
+        "observation_paired_effect_Brier": 0.0006293402777777778,
+        "observation_true_effect_fraction": 0.08148148148148149,
+        "observation_predicted_effect_fraction": 0.0818287037037037,
+        "observation_full_path_exact_fraction": 0.9279513888888888,
+        "joint_first_signature_hit_fraction": 1.0,
+        "paired_signature_hit_fraction": 1.0
+      },
+      "119": {
+        "draw_ADE_m": 0.059480042016806726,
+        "mean_ADE_m": 0.04456504824151883,
+        "draw_pair_delta_MAE_m": 0.0947517896047308,
+        "mean_pair_delta_MAE_m": 0.0585609243697479,
+        "exact_pair_path_fraction": 0.5989583333333334,
+        "pair_delta_energy_m": 0.021219946311858074,
+        "occupancy_Brier": 0.00032369718720821655,
+        "swept_Brier": 0.00032369718720821655,
+        "entry_Brier": 0.00035424325980392156,
+        "exit_Brier": 0.00035424325980392156,
+        "command_knot_error": 0.005755427170868348,
+        "permit_knot_error": 0.005295868347338936,
+        "observation_knot_error": 0.008126167133520075,
+        "command_paired_effect_Brier": 0.002120900443510738,
+        "command_true_effect_fraction": 0.15476190476190477,
+        "command_predicted_effect_fraction": 0.15579773576097106,
+        "command_full_path_exact_fraction": 0.8194444444444444,
+        "permit_paired_effect_Brier": 0.002024247198879552,
+        "permit_true_effect_fraction": 0.15359477124183007,
+        "permit_predicted_effect_fraction": 0.15470354808590103,
+        "permit_full_path_exact_fraction": 0.8194444444444444,
+        "observation_paired_effect_Brier": 0.0021847280578898226,
+        "observation_true_effect_fraction": 0.1727357609710551,
+        "observation_predicted_effect_fraction": 0.17366946778711484,
+        "observation_full_path_exact_fraction": 0.8194444444444444,
+        "joint_first_signature_hit_fraction": 1.0,
+        "paired_signature_hit_fraction": 1.0
+      }
+    },
+    "profile_age_sample": {
+      "8": {
+        "draw_ADE_m": 0.00972945601851852,
+        "mean_ADE_m": 0.00972945601851852,
+        "draw_pair_delta_MAE_m": 0.0016637731481481482,
+        "mean_pair_delta_MAE_m": 0.0016637731481481482,
+        "exact_pair_path_fraction": 0.96875,
+        "pair_delta_energy_m": 0.00020797164351851855,
+        "occupancy_Brier": 0.0,
+        "swept_Brier": 0.0,
+        "entry_Brier": 0.0,
+        "exit_Brier": 0.0,
+        "command_knot_error": 0.0,
+        "permit_knot_error": 0.0,
+        "observation_knot_error": 0.0,
+        "command_paired_effect_Brier": 0.0,
+        "command_true_effect_fraction": 0.0,
+        "command_predicted_effect_fraction": 0.0,
+        "command_full_path_exact_fraction": 1.0,
+        "permit_paired_effect_Brier": 0.0,
+        "permit_true_effect_fraction": 0.0,
+        "permit_predicted_effect_fraction": 0.0,
+        "permit_full_path_exact_fraction": 1.0,
+        "observation_paired_effect_Brier": 0.0,
+        "observation_true_effect_fraction": 0.0,
+        "observation_predicted_effect_fraction": 0.0,
+        "observation_full_path_exact_fraction": 1.0,
+        "joint_first_signature_hit_fraction": 1.0,
+        "paired_signature_hit_fraction": 1.0
+      },
+      "30": {
+        "draw_ADE_m": 0.008236882716049382,
+        "mean_ADE_m": 0.00787037037037037,
+        "draw_pair_delta_MAE_m": 0.007561728395061729,
+        "mean_pair_delta_MAE_m": 0.006828703703703704,
+        "exact_pair_path_fraction": 0.9427083333333334,
+        "pair_delta_energy_m": 0.0011236496913580247,
+        "occupancy_Brier": 2.893518518518519e-05,
+        "swept_Brier": 2.893518518518519e-05,
+        "entry_Brier": 4.15943287037037e-05,
+        "exit_Brier": 0.0,
+        "command_knot_error": 0.0,
+        "permit_knot_error": 0.0,
+        "observation_knot_error": 0.0,
+        "command_paired_effect_Brier": 0.0,
+        "command_true_effect_fraction": 0.0,
+        "command_predicted_effect_fraction": 0.0,
+        "command_full_path_exact_fraction": 1.0,
+        "permit_paired_effect_Brier": 0.0,
+        "permit_true_effect_fraction": 0.0,
+        "permit_predicted_effect_fraction": 0.0,
+        "permit_full_path_exact_fraction": 1.0,
+        "observation_paired_effect_Brier": 0.0,
+        "observation_true_effect_fraction": 0.0,
+        "observation_predicted_effect_fraction": 0.0,
+        "observation_full_path_exact_fraction": 1.0,
+        "joint_first_signature_hit_fraction": 1.0,
+        "paired_signature_hit_fraction": 1.0
+      },
+      "60": {
+        "draw_ADE_m": 0.012080439814814815,
+        "mean_ADE_m": 0.011144868827160493,
+        "draw_pair_delta_MAE_m": 0.015557484567901236,
+        "mean_pair_delta_MAE_m": 0.013879243827160496,
+        "exact_pair_path_fraction": 0.9045138888888888,
+        "pair_delta_energy_m": 0.0023280767746913585,
+        "occupancy_Brier": 6.781684027777778e-05,
+        "swept_Brier": 6.781684027777778e-05,
+        "entry_Brier": 7.866753472222221e-05,
+        "exit_Brier": 2.079716435185185e-05,
+        "command_knot_error": 0.00043402777777777775,
+        "permit_knot_error": 0.00043402777777777775,
+        "observation_knot_error": 0.0006944444444444445,
+        "command_paired_effect_Brier": 0.00011574074074074076,
+        "command_true_effect_fraction": 0.06666666666666667,
+        "command_predicted_effect_fraction": 0.06689814814814815,
+        "command_full_path_exact_fraction": 0.9817708333333334,
+        "permit_paired_effect_Brier": 0.00011574074074074076,
+        "permit_true_effect_fraction": 0.06666666666666667,
+        "permit_predicted_effect_fraction": 0.06689814814814815,
+        "permit_full_path_exact_fraction": 0.9817708333333334,
+        "observation_paired_effect_Brier": 0.00013020833333333336,
+        "observation_true_effect_fraction": 0.08148148148148149,
+        "observation_predicted_effect_fraction": 0.08171296296296296,
+        "observation_full_path_exact_fraction": 0.9817708333333334,
+        "joint_first_signature_hit_fraction": 1.0,
+        "paired_signature_hit_fraction": 1.0
+      },
+      "119": {
+        "draw_ADE_m": 0.019685652038593213,
+        "mean_ADE_m": 0.01685049019607843,
+        "draw_pair_delta_MAE_m": 0.030491363211951443,
+        "mean_pair_delta_MAE_m": 0.02628968253968254,
+        "exact_pair_path_fraction": 0.9045138888888888,
+        "pair_delta_energy_m": 0.004724459228135697,
+        "occupancy_Brier": 7.38576680672269e-05,
+        "swept_Brier": 7.38576680672269e-05,
+        "entry_Brier": 5.4709383753501396e-05,
+        "exit_Brier": 5.4709383753501396e-05,
+        "command_knot_error": 0.001736111111111111,
+        "permit_knot_error": 0.0016485760971055089,
+        "observation_knot_error": 0.002268615779645191,
+        "command_paired_effect_Brier": 0.0004650297619047619,
+        "command_true_effect_fraction": 0.15476190476190477,
+        "command_predicted_effect_fraction": 0.1556810224089636,
+        "command_full_path_exact_fraction": 0.9609375,
+        "permit_paired_effect_Brier": 0.00046138246965452847,
+        "permit_true_effect_fraction": 0.15359477124183007,
+        "permit_predicted_effect_fraction": 0.15454306722689073,
+        "permit_full_path_exact_fraction": 0.9609375,
+        "observation_paired_effect_Brier": 0.00048508986928104576,
+        "observation_true_effect_fraction": 0.1727357609710551,
+        "observation_predicted_effect_fraction": 0.17358193277310924,
+        "observation_full_path_exact_fraction": 0.9609375,
+        "joint_first_signature_hit_fraction": 1.0,
+        "paired_signature_hit_fraction": 1.0
+      }
+    },
+    "exact": {
+      "8": {
+        "draw_ADE_m": 0.0,
+        "mean_ADE_m": 0.0,
+        "draw_pair_delta_MAE_m": 0.0,
+        "mean_pair_delta_MAE_m": 0.0,
+        "exact_pair_path_fraction": 1.0,
+        "pair_delta_energy_m": 0.0,
+        "occupancy_Brier": 0.0,
+        "swept_Brier": 0.0,
+        "entry_Brier": 0.0,
+        "exit_Brier": 0.0,
+        "command_knot_error": 0.0,
+        "permit_knot_error": 0.0,
+        "observation_knot_error": 0.0,
+        "command_paired_effect_Brier": 0.0,
+        "command_true_effect_fraction": 0.0,
+        "command_predicted_effect_fraction": 0.0,
+        "command_full_path_exact_fraction": 1.0,
+        "permit_paired_effect_Brier": 0.0,
+        "permit_true_effect_fraction": 0.0,
+        "permit_predicted_effect_fraction": 0.0,
+        "permit_full_path_exact_fraction": 1.0,
+        "observation_paired_effect_Brier": 0.0,
+        "observation_true_effect_fraction": 0.0,
+        "observation_predicted_effect_fraction": 0.0,
+        "observation_full_path_exact_fraction": 1.0,
+        "joint_first_signature_hit_fraction": 1.0,
+        "paired_signature_hit_fraction": 1.0
+      },
+      "30": {
+        "draw_ADE_m": 0.0,
+        "mean_ADE_m": 0.0,
+        "draw_pair_delta_MAE_m": 0.0,
+        "mean_pair_delta_MAE_m": 0.0,
+        "exact_pair_path_fraction": 1.0,
+        "pair_delta_energy_m": 0.0,
+        "occupancy_Brier": 0.0,
+        "swept_Brier": 0.0,
+        "entry_Brier": 0.0,
+        "exit_Brier": 0.0,
+        "command_knot_error": 0.0,
+        "permit_knot_error": 0.0,
+        "observation_knot_error": 0.0,
+        "command_paired_effect_Brier": 0.0,
+        "command_true_effect_fraction": 0.0,
+        "command_predicted_effect_fraction": 0.0,
+        "command_full_path_exact_fraction": 1.0,
+        "permit_paired_effect_Brier": 0.0,
+        "permit_true_effect_fraction": 0.0,
+        "permit_predicted_effect_fraction": 0.0,
+        "permit_full_path_exact_fraction": 1.0,
+        "observation_paired_effect_Brier": 0.0,
+        "observation_true_effect_fraction": 0.0,
+        "observation_predicted_effect_fraction": 0.0,
+        "observation_full_path_exact_fraction": 1.0,
+        "joint_first_signature_hit_fraction": 1.0,
+        "paired_signature_hit_fraction": 1.0
+      },
+      "60": {
+        "draw_ADE_m": 0.0,
+        "mean_ADE_m": 0.0,
+        "draw_pair_delta_MAE_m": 0.0,
+        "mean_pair_delta_MAE_m": 0.0,
+        "exact_pair_path_fraction": 1.0,
+        "pair_delta_energy_m": 0.0,
+        "occupancy_Brier": 0.0,
+        "swept_Brier": 0.0,
+        "entry_Brier": 0.0,
+        "exit_Brier": 0.0,
+        "command_knot_error": 0.0,
+        "permit_knot_error": 0.0,
+        "observation_knot_error": 0.0,
+        "command_paired_effect_Brier": 0.0,
+        "command_true_effect_fraction": 0.06666666666666667,
+        "command_predicted_effect_fraction": 0.06666666666666667,
+        "command_full_path_exact_fraction": 1.0,
+        "permit_paired_effect_Brier": 0.0,
+        "permit_true_effect_fraction": 0.06666666666666667,
+        "permit_predicted_effect_fraction": 0.06666666666666667,
+        "permit_full_path_exact_fraction": 1.0,
+        "observation_paired_effect_Brier": 0.0,
+        "observation_true_effect_fraction": 0.08148148148148149,
+        "observation_predicted_effect_fraction": 0.08148148148148149,
+        "observation_full_path_exact_fraction": 1.0,
+        "joint_first_signature_hit_fraction": 1.0,
+        "paired_signature_hit_fraction": 1.0
+      },
+      "119": {
+        "draw_ADE_m": 0.0,
+        "mean_ADE_m": 0.0,
+        "draw_pair_delta_MAE_m": 0.0,
+        "mean_pair_delta_MAE_m": 0.0,
+        "exact_pair_path_fraction": 1.0,
+        "pair_delta_energy_m": 0.0,
+        "occupancy_Brier": 0.0,
+        "swept_Brier": 0.0,
+        "entry_Brier": 0.0,
+        "exit_Brier": 0.0,
+        "command_knot_error": 0.0,
+        "permit_knot_error": 0.0,
+        "observation_knot_error": 0.0,
+        "command_paired_effect_Brier": 0.0,
+        "command_true_effect_fraction": 0.15476190476190477,
+        "command_predicted_effect_fraction": 0.15476190476190477,
+        "command_full_path_exact_fraction": 1.0,
+        "permit_paired_effect_Brier": 0.0,
+        "permit_true_effect_fraction": 0.15359477124183007,
+        "permit_predicted_effect_fraction": 0.15359477124183007,
+        "permit_full_path_exact_fraction": 1.0,
+        "observation_paired_effect_Brier": 0.0,
+        "observation_true_effect_fraction": 0.1727357609710551,
+        "observation_predicted_effect_fraction": 0.1727357609710551,
+        "observation_full_path_exact_fraction": 1.0,
+        "joint_first_signature_hit_fraction": 1.0,
+        "paired_signature_hit_fraction": 1.0
+      }
+    }
+  },
+  "public_proxy_partitions": [
+    {
+      "family": 6,
+      "wait": 0,
+      "cutoffs": {
+        "0": {
+          "classes": 1,
+          "mean_remaining_hypotheses": 24.0,
+          "mean_entropy_nats": 3.1780538303479458
+        },
+        "8": {
+          "classes": 12,
+          "mean_remaining_hypotheses": 2.0,
+          "mean_entropy_nats": 0.6931471805599453
+        },
+        "30": {
+          "classes": 12,
+          "mean_remaining_hypotheses": 2.0,
+          "mean_entropy_nats": 0.6931471805599453
+        },
+        "60": {
+          "classes": 12,
+          "mean_remaining_hypotheses": 2.0,
+          "mean_entropy_nats": 0.6931471805599453
+        },
+        "119": {
+          "classes": 12,
+          "mean_remaining_hypotheses": 2.0,
+          "mean_entropy_nats": 0.6931471805599453
+        }
+      }
+    },
+    {
+      "family": 6,
+      "wait": 8,
+      "cutoffs": {
+        "0": {
+          "classes": 1,
+          "mean_remaining_hypotheses": 24.0,
+          "mean_entropy_nats": 3.1780538303479458
+        },
+        "8": {
+          "classes": 12,
+          "mean_remaining_hypotheses": 2.0,
+          "mean_entropy_nats": 0.6931471805599453
+        },
+        "30": {
+          "classes": 12,
+          "mean_remaining_hypotheses": 2.0,
+          "mean_entropy_nats": 0.6931471805599453
+        },
+        "60": {
+          "classes": 12,
+          "mean_remaining_hypotheses": 2.0,
+          "mean_entropy_nats": 0.6931471805599453
+        },
+        "119": {
+          "classes": 12,
+          "mean_remaining_hypotheses": 2.0,
+          "mean_entropy_nats": 0.6931471805599453
+        }
+      }
+    },
+    {
+      "family": 7,
+      "wait": 0,
+      "cutoffs": {
+        "0": {
+          "classes": 1,
+          "mean_remaining_hypotheses": 24.0,
+          "mean_entropy_nats": 3.1780538303479458
+        },
+        "8": {
+          "classes": 12,
+          "mean_remaining_hypotheses": 2.0,
+          "mean_entropy_nats": 0.6931471805599453
+        },
+        "30": {
+          "classes": 12,
+          "mean_remaining_hypotheses": 2.0,
+          "mean_entropy_nats": 0.6931471805599453
+        },
+        "60": {
+          "classes": 12,
+          "mean_remaining_hypotheses": 2.0,
+          "mean_entropy_nats": 0.6931471805599453
+        },
+        "119": {
+          "classes": 12,
+          "mean_remaining_hypotheses": 2.0,
+          "mean_entropy_nats": 0.6931471805599453
+        }
+      }
+    },
+    {
+      "family": 7,
+      "wait": 8,
+      "cutoffs": {
+        "0": {
+          "classes": 1,
+          "mean_remaining_hypotheses": 24.0,
+          "mean_entropy_nats": 3.1780538303479458
+        },
+        "8": {
+          "classes": 12,
+          "mean_remaining_hypotheses": 2.0,
+          "mean_entropy_nats": 0.6931471805599453
+        },
+        "30": {
+          "classes": 12,
+          "mean_remaining_hypotheses": 2.0,
+          "mean_entropy_nats": 0.6931471805599453
+        },
+        "60": {
+          "classes": 12,
+          "mean_remaining_hypotheses": 2.0,
+          "mean_entropy_nats": 0.6931471805599453
+        },
+        "119": {
+          "classes": 12,
+          "mean_remaining_hypotheses": 2.0,
+          "mean_entropy_nats": 0.6931471805599453
+        }
+      }
+    },
+    {
+      "family": 8,
+      "wait": 0,
+      "cutoffs": {
+        "0": {
+          "classes": 1,
+          "mean_remaining_hypotheses": 24.0,
+          "mean_entropy_nats": 3.1780538303479458
+        },
+        "8": {
+          "classes": 12,
+          "mean_remaining_hypotheses": 2.0,
+          "mean_entropy_nats": 0.6931471805599453
+        },
+        "30": {
+          "classes": 12,
+          "mean_remaining_hypotheses": 2.0,
+          "mean_entropy_nats": 0.6931471805599453
+        },
+        "60": {
+          "classes": 12,
+          "mean_remaining_hypotheses": 2.0,
+          "mean_entropy_nats": 0.6931471805599453
+        },
+        "119": {
+          "classes": 12,
+          "mean_remaining_hypotheses": 2.0,
+          "mean_entropy_nats": 0.6931471805599453
+        }
+      }
+    },
+    {
+      "family": 8,
+      "wait": 8,
+      "cutoffs": {
+        "0": {
+          "classes": 1,
+          "mean_remaining_hypotheses": 24.0,
+          "mean_entropy_nats": 3.1780538303479458
+        },
+        "8": {
+          "classes": 12,
+          "mean_remaining_hypotheses": 2.0,
+          "mean_entropy_nats": 0.6931471805599453
+        },
+        "30": {
+          "classes": 12,
+          "mean_remaining_hypotheses": 2.0,
+          "mean_entropy_nats": 0.6931471805599453
+        },
+        "60": {
+          "classes": 12,
+          "mean_remaining_hypotheses": 2.0,
+          "mean_entropy_nats": 0.6931471805599453
+        },
+        "119": {
+          "classes": 12,
+          "mean_remaining_hypotheses": 2.0,
+          "mean_entropy_nats": 0.6931471805599453
+        }
+      }
+    }
+  ],
+  "training_allowed": false,
+  "formal_sc": false,
+  "online_allowed": false,
+  "physical_authorization": false
+}

@@ -1264,6 +1264,19 @@
     "sumo_resource_windows": 144,
     "targeted_local_pass": 34
   },
+  "phase7c_supervision_quality": {
+    "draws_per_pair": 8,
+    "formal_sc": false,
+    "full_joint_training_allowed": false,
+    "new_general_deferral": 0,
+    "new_labels": 0,
+    "paper_edited": false,
+    "raw_lidar_replayed": 24,
+    "semantic_replayed": 24,
+    "server_checkpoint_conditional_pairs": 72,
+    "status": "SCOPED_RESPONSE_DISTRIBUTION_AND_RAW_SENSOR_AUDIT_NOT_PRODUCTION",
+    "targeted_tests": 120
+  },
   "phase7c_task_execution": {
     "actual_carla_planner_actuation_run": false,
     "carla_real_sample_contacts": 1200,
