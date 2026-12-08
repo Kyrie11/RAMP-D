@@ -1036,6 +1036,15 @@
     "real_time_certified": false,
     "scope": "DECLARED_NUMERIC_INTEGRATION_AND_DERIVED_DIAGNOSTICS_NOT_PHYSICAL_SC"
   },
+  "phase7c_common_factual_fix": {
+    "feature_policy": "STRICT_DEFAULT_EXPLICIT_SHARED_MAP_ABLATION",
+    "new_tests_passed": 3,
+    "physical_authorization": false,
+    "raw_womd_evaluation": false,
+    "related_tests_passed": 69,
+    "status": "LOCAL_SYNTHETIC_REGRESSION_PASS_SERVER_WOMD_PENDING",
+    "training_allowed": false
+  },
   "phase7c_consolidation": {
     "anytime_native_diagnostic": true,
     "full_joint_training_allowed": false,
