@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""Compare raw WOMD and cached motion-event semantics for matched actor IDs,
+cutoffs and horizons. Direct sampled speed is a distinct target, not secant truth.
+No labels are generated for actors dropped by the original cache.
+"""
+import argparse,json,sys,math,random
+from pathlib import Path
+from collections import Counter
+import numpy as np
+import torch
+sys.path[:0]=[str(Path(__file__).resolve().parents[1]/'python'),str(Path(__file__).resolve().parent)]
+from rampd_core.datasets.factual_dataset import iter_cache_rows,cache_metadata,file_sha
+from rampd_core.datasets.split_manifest import stream_records
+from rampd_core.datasets.collate import collate
+from rampd_core.datasets.sampled_label_contract import first_sample_support
+from rampd_core.learning.factual_event_views import start_support,speed_views
+from rampd_core.scoped_factual_labels import state
+
+
+def compare(row,record):
+    m=record['scene']['manifest'];k=m['current_time_index'];t=m['timestamps'];h=len(row['targets']['xy'][0]);
+    if (m['scenario_id'],m['source_digest'],m['split'])!=(row['scenario_id'],row['source_digest'],row['split']) or abs(t[k]-row['context']['decision_time_s'])>1e-8 or len(t)<k+h+1:raise ValueError('scene/cutoff/horizon mismatch')
+    actual=np.array(t[k+1:k+h+1])-t[k]
+    if 'actual_dt' not in row['targets'] or not np.allclose(actual,row['targets']['actual_dt'],atol=1e-8,rtol=0):raise ValueError('actual sample clock mismatch')
+    tracks={str(a['track_id']):a for a in record['scene']['tracks']};b=collate([row]);a,c=start_support(b['inputs'],b['target'],b['valid']);s=speed_views(b['inputs'],b['target'],b['valid'],torch.tensor(actual[None],dtype=b['target'].dtype));counts=Counter();issues=[];samples=[]
+    for j,actor in enumerate(row['actor_ids'][1:],1):
+        z=tracks[str(actor)];cur=state(z['states'][k]);future=[state(v) for v in z['states'][k+1:k+h+1]];v=[x is not None for x in future];
+        if cur is None or v!=row['targets']['valid'][j]:raise ValueError('raw/cached validity mismatch')
+        if z['category']!='vehicle':continue
+        counts['vehicles']+=1;v0=math.hypot(*cur[3:5]);low=v0<.3
+        if low!=bool(c[0,j]):issues.append(dict(actor_id=actor,kind='initial_speed_cohort_threshold',raw_speed=v0));continue
+        if low:
+            counts['start_cohort']+=1;d=[None if x is None else math.dist(cur[:2],x[:2]) for x in future];q=first_sample_support([None if x is None else x>=.5 for x in d])['allowed']
+            if q!=a[0,j].tolist():issues.append(dict(actor_id=actor,kind='start_support_mismatch',raw=q,cached=a[0,j].tolist(),min_distance_to_threshold_m=min([abs(x-.5) for x in d if x is not None]+[1e9])))
+            else:counts['start_support_exact_match']+=1
+        if v0>=1 and future[-1] is not None and bool(s['mask'][0,j]):
+            counts['speed_comparable']+=1;end=math.hypot(*future[-1][3:5]);direct=end<=v0-1;chord=bool(s['chord_drop'][0,j]);poly=bool(s['polyline_drop'][0,j]);counts['raw_velocity_vs_chord_disagree']+=direct!=chord;counts['raw_velocity_vs_polyline_disagree']+=direct!=poly
+            if direct!=chord or direct!=poly:samples.append(dict(actor_id=actor,raw_terminal_speed_mps=end,initial_speed_mps=v0,chord_speed_mps=float(s['chord'][0,j]),polyline_speed_mps=float(s['polyline'][0,j]),direct_drop=direct,chord_drop=chord,polyline_drop=poly))
+    return dict(scenario_id=row['scenario_id'],split=row['split'],counts=dict(counts),issues=issues,speed_definition_disagreements=samples)
+
+
+def run(cache,out,per_split=15,seed=811,**stream_kwargs):
+    if per_split<1:raise ValueError('positive replay size')
+    manifest,summary,accepted=cache_metadata(cache);rng=random.Random(seed);selected=set()
+    for split in ('training','validation'):
+        ids=sorted(x for x,v in accepted.items() if v['split']==split);selected.update(rng.sample(ids,min(per_split,len(ids))))
+    cached={r['scenario_id']:r for _,r in iter_cache_rows(cache) if r['scenario_id'] in selected}
+    rows=[compare(cached[r['scene']['manifest']['scenario_id']],r) for r in stream_records(manifest,selected_ids=selected,**stream_kwargs)]
+    if len(rows)!=len(selected) or {r['scenario_id'] for r in rows}!=selected:raise ValueError('raw replay roster')
+    counts=Counter();issues=0
+    for r in rows:counts.update(r['counts']);issues+=len(r['issues'])
+    result=dict(scope='MATCHED_RAW_CACHE_SAMPLED_EVENT_REVIEW_NOT_INTENT',scenes=len(rows),seed=seed,counts=dict(counts),start_threshold_or_support_mismatches=issues,status='SAMPLED_START_REPLAY_MATCH' if not issues else 'REVIEW_START_THRESHOLD_OR_MASK',cache_summary_sha256=file_sha(cache/'summary.json'),training_allowed=False,formal_sc=False)
+    out.mkdir(parents=True,exist_ok=False);(out/'rows.json').write_text(json.dumps(rows,indent=2,allow_nan=False));(out/'summary.json').write_text(json.dumps(result,indent=2,allow_nan=False));return result
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--cache',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--per-split',type=int,default=15);p.add_argument('--seed',type=int,default=811);a=p.parse_args();print(run(a.cache,a.output,a.per_split,a.seed))

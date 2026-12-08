@@ -1,0 +1,121 @@
+{
+  "scope": "MECHANISM_COVERAGE_NOT_NEW_REAL_DRIVER_TRUTH",
+  "results": {
+    "DECLARED_MECHANISM_STRESS_NOT_TRAINING:blocked_after_release": {
+      "actor_arm_records": 18,
+      "windows": {
+        "episodes": 68,
+        "MOVE_OBSERVED": 68,
+        "onset_known": 68,
+        "left_truncated": 0,
+        "risk_steps": 485,
+        "longer_than_10_ticks": 12
+      },
+      "path_counts": {
+        "entries": 12,
+        "exits": 9,
+        "reentries": 0,
+        "moving_to_stopped": 62
+      },
+      "capped_age_risk_steps": 316
+    },
+    "DECLARED_MECHANISM_STRESS_NOT_TRAINING:entry_gate_wait": {
+      "actor_arm_records": 18,
+      "windows": {
+        "episodes": 53,
+        "MOVE_OBSERVED": 23,
+        "onset_known": 53,
+        "left_truncated": 0,
+        "risk_steps": 479,
+        "longer_than_10_ticks": 24,
+        "ELIGIBILITY_INTERRUPTED": 24,
+        "HORIZON_END": 6
+      },
+      "path_counts": {
+        "entries": 0,
+        "exits": 0,
+        "reentries": 0,
+        "moving_to_stopped": 23
+      },
+      "capped_age_risk_steps": 237
+    },
+    "DECLARED_MECHANISM_STRESS_NOT_TRAINING:long_wait": {
+      "actor_arm_records": 18,
+      "windows": {
+        "episodes": 30,
+        "MOVE_OBSERVED": 30,
+        "onset_known": 30,
+        "left_truncated": 0,
+        "risk_steps": 558,
+        "longer_than_10_ticks": 30
+      },
+      "path_counts": {
+        "entries": 12,
+        "exits": 12,
+        "reentries": 0,
+        "moving_to_stopped": 24
+      },
+      "capped_age_risk_steps": 288
+    },
+    "DECLARED_MECHANISM_STRESS_NOT_TRAINING:no_move": {
+      "actor_arm_records": 18,
+      "windows": {
+        "episodes": 18,
+        "HORIZON_END": 18,
+        "onset_known": 18,
+        "left_truncated": 0,
+        "risk_steps": 2142,
+        "longer_than_10_ticks": 18
+      },
+      "path_counts": {
+        "entries": 0,
+        "exits": 0,
+        "reentries": 0,
+        "moving_to_stopped": 0
+      },
+      "capped_age_risk_steps": 1980
+    },
+    "DECLARED_MECHANISM_STRESS_NOT_TRAINING:pause_restart": {
+      "actor_arm_records": 18,
+      "windows": {
+        "episodes": 112,
+        "MOVE_OBSERVED": 100,
+        "onset_known": 112,
+        "left_truncated": 0,
+        "risk_steps": 589,
+        "longer_than_10_ticks": 0,
+        "HORIZON_END": 12
+      },
+      "path_counts": {
+        "entries": 16,
+        "exits": 6,
+        "reentries": 0,
+        "moving_to_stopped": 100
+      },
+      "capped_age_risk_steps": 478
+    },
+    "DECLARED_MECHANISM_STRESS_NOT_TRAINING:reference": {
+      "actor_arm_records": 18,
+      "windows": {
+        "episodes": 35,
+        "MOVE_OBSERVED": 35,
+        "onset_known": 35,
+        "left_truncated": 0,
+        "risk_steps": 71,
+        "longer_than_10_ticks": 0
+      },
+      "path_counts": {
+        "entries": 18,
+        "exits": 18,
+        "reentries": 0,
+        "moving_to_stopped": 35
+      },
+      "capped_age_risk_steps": 0
+    }
+  },
+  "actual_sumo_pairs": 0,
+  "rows_sha256": "ea14d7d21b28eb03eee683908097dde36823c1473be62253f88b67a84cf76672",
+  "training_allowed": false,
+  "formal_sc": false,
+  "online_allowed": false
+}

@@ -1,0 +1,12 @@
+{
+  "scope": "FINITE_GRID_DIAGNOSTIC_ONLY",
+  "cases": 33,
+  "branch_feasible": 25,
+  "full_viable": 29,
+  "common_recovers": 4,
+  "known_start_but_no_dynamic_deferral": 8,
+  "unbounded_separation": 2,
+  "general_deferral_labels": 0,
+  "training_allowed": false,
+  "formal_sc": false
+}

@@ -1,0 +1,10 @@
+{
+  "scope": "UPLOADED_SELECTED_EXAMPLE_NUMERIC_REVIEW_NOT_DATASET_REPLAY",
+  "examples": 48,
+  "formula_mismatch": [],
+  "minimum_absolute_threshold_margin": {
+    "start": 0.3593772194573639,
+    "deceleration": 0.006515536421038526
+  },
+  "source_summary_sha256": "57485599f1e96d0faec8460ae6f29c232b4edb01e4d6f7b9ee611775cad45a8c"
+}

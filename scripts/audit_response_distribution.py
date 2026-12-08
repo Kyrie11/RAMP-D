@@ -48,17 +48,51 @@ def sample_rollout(c,wait,prob,noise):
     return rollout(**c,wait=wait,policy=policy)
 
 
+def fair_binary(draws,target):
+    """Finite-ensemble Brier correction. With iid draws, plug-in Brier has
+    extra MC variance p(1-p)/D. A single known deterministic draw is exact.
+    Individual corrected values can be negative; aggregate without clipping.
+    """
+    x=np.asarray(draws,dtype=float);y=np.asarray(target,dtype=float)
+    if x.ndim<1 or x.shape[1:]!=y.shape or not len(x):raise ValueError('ensemble shape')
+    q=x.mean(0);plugin=np.square(q-y);fair=plugin-(x.var(0,ddof=1)/len(x) if len(x)>1 else 0.)
+    return plugin,fair
+
+
+def joint_energy(draws,target):
+    """RMS-scaled Euclidean joint vector energy score; U-statistic spread.
+    Unlike the old coordinatewise score, tests joint path dependence.
+    """
+    x=np.asarray(draws,dtype=float);y=np.asarray(target,dtype=float)
+    if x.shape[1:]!=y.shape or not len(x) or not y.size:raise ValueError('joint energy shape')
+    x=x.reshape(len(x),-1);y=y.reshape(-1);scale=np.sqrt(len(y))
+    acc=np.linalg.norm(x-y,axis=1).mean()/scale
+    if len(x)>1:
+        spread=sum(np.linalg.norm(x[i]-x[j]) for i in range(len(x)) for j in range(i))/ (len(x)*(len(x)-1)*scale)
+        acc-=spread
+    return float(acc)
+
+
+def score_binary_into(r,k,draws,target):
+    plugin,fair=fair_binary(draws,target);target=np.asarray(target,bool)
+    r[k+'_Brier']=float(plugin.mean());r[k+'_fair_Brier']=float(fair.mean())
+    for name,m in [('positive',target),('negative',~target)]:
+        r[k+'_'+name+'_count']=int(m.sum());r[k+'_'+name+'_error_sum']=float(plugin[m].sum())
+
+
 def scores(ts,ds,h):
     y=np.stack([t['motion'][:h] for t in ts]);x=np.array([[t['motion'][:h] for t in a] for a in ds]);dy=y[1]-y[0];dx=x[:,1]-x[:,0]
     r=dict(draw_ADE_m=float(np.abs(x-y).mean()),mean_ADE_m=float(np.abs(x.mean(0)-y).mean()),draw_pair_delta_MAE_m=float(np.abs(dx-dy).mean()),mean_pair_delta_MAE_m=float(np.abs(dx.mean(0)-dy).mean()),exact_pair_path_fraction=float(np.mean(np.all(x==y,axis=(1,2,3)))),pair_delta_energy_m=float(np.abs(dx-dy).mean()-.5*np.abs(dx[:,None]-dx[None,:]).mean()))
+    r['pair_delta_joint_energy_m']=joint_energy(dx,dy)
     for k in ('occupancy','swept','entry','exit'):
-        q=np.array([[t[k][:h] for t in a] for a in ds]).mean(0);target=np.stack([t[k][:h] for t in ts]);r[k+'_Brier']=float(np.square(q-target).mean())
+        draw=np.array([[t[k][:h] for t in a] for a in ds]);target=np.stack([t[k][:h] for t in ts]);score_binary_into(r,k,draw,target)
+        score_binary_into(r,k+'_non_ego',draw[...,1:],target[...,1:])
     for k in ('command','permit','observation'):
         r[k+'_knot_error']=float(np.mean([a[j][k][i]!=ts[j][k][i] for a in ds for j in range(2) for i in range(h)]))
     for k in ('command','permit','observation'):
         # Pair effect is whether the two arms disagree at each knot, not just first mark.
-        target=np.array([x!=y for x,y in zip(ts[0][k][:h],ts[1][k][:h])]);q=np.array([[x!=y for x,y in zip(a[0][k][:h],a[1][k][:h])] for a in ds]).mean(0)
-        r[k+'_paired_effect_Brier']=float(np.square(q-target).mean());r[k+'_true_effect_fraction']=float(target.mean());r[k+'_predicted_effect_fraction']=float(q.mean())
+        target=np.array([x!=y for x,y in zip(ts[0][k][:h],ts[1][k][:h])]);draw=np.array([[x!=y for x,y in zip(a[0][k][:h],a[1][k][:h])] for a in ds]);q=draw.mean(0)
+        score_binary_into(r,k+'_paired_effect',draw,target);r[k+'_true_effect_fraction']=float(target.mean());r[k+'_predicted_effect_fraction']=float(q.mean())
         r[k+'_full_path_exact_fraction']=float(np.mean([a[j][k][:h]==ts[j][k][:h] for a in ds for j in range(2)]))
     r['joint_first_signature_hit_fraction']=float(np.mean([marks(a[j],h)==marks(ts[j],h) for a in ds for j in range(2)]));r['paired_signature_hit_fraction']=float(np.mean([tuple(marks(t,h) for t in a)==tuple(marks(t,h) for t in ts) for a in ds]));return r
 
@@ -105,8 +139,15 @@ def run(source,receipt,labels,fit,out,draws=8,seed=701):
             for name,prob in [('neural_sample',neural),('profile_age_sample',empirical)]:
                 ds=[[trace(sample_rollout(c,w,prob,z)) for w in (0,8)] for z in noise];q['metrics'][name]={str(h):scores(ts,ds,h) for h in HORIZONS}
             exact=[[trace(model.generate_world(c,w,policy='exact')) for w in (0,8)]];q['metrics']['exact']={str(h):scores(ts,exact,h) for h in HORIZONS};rows.append(q)
-    avg={n:{str(h):{k:float(np.mean([r['metrics'][n][str(h)][k] for r in rows])) for k in rows[0]['metrics'][n][str(h)]} for h in HORIZONS} for n in rows[0]['metrics']}
-    result=dict(scope='DECLARED_STOCHASTIC_CONDITIONAL_AUDIT_NOT_REAL_WORLD_OR_PUBLIC_PREDICTOR',draws=draws,seed=seed,pairs=len(rows),dt_s=DT,source_label_summary_sha256=file_sha(labels/'summary.json'),weights_sha256=file_sha(ckpath),episode_counts=dict(Counter(e['split']+':'+e['termination'] for e in es)),episode_scope=episode_scope(es),metrics=avg,public_proxy_partitions=partitions,training_allowed=False,formal_sc=False,online_allowed=False,physical_authorization=False)
+    avg={n:{str(h):{k:float((np.sum if k.endswith(('_count','_error_sum')) else np.mean)([r['metrics'][n][str(h)][k] for r in rows])) for k in rows[0]['metrics'][n][str(h)]} for h in HORIZONS} for n in rows[0]['metrics']}
+    for by_h in avg.values():
+        for z in by_h.values():
+            for key in list(z):
+                if key.endswith('_positive_count'):
+                    prefix=key[:-len('_positive_count')];p=z[key];n=z[prefix+'_negative_count']
+                    z[prefix+'_positive_Brier']=z[prefix+'_positive_error_sum']/p if p else None
+                    z[prefix+'_negative_Brier']=z[prefix+'_negative_error_sum']/n if n else None
+    result=dict(score_version='V2_FINITE_ENSEMBLE_FAIR_AND_JOINT_ENERGY',scope='DECLARED_STOCHASTIC_CONDITIONAL_AUDIT_NOT_REAL_WORLD_OR_PUBLIC_PREDICTOR',draws=draws,seed=seed,pairs=len(rows),dt_s=DT,source_label_summary_sha256=file_sha(labels/'summary.json'),weights_sha256=file_sha(ckpath),episode_counts=dict(Counter(e['split']+':'+e['termination'] for e in es)),episode_scope=episode_scope(es),metrics=avg,public_proxy_partitions=partitions,training_allowed=False,formal_sc=False,online_allowed=False,physical_authorization=False)
     out.mkdir(parents=True,exist_ok=False);(out/'per_pair.jsonl').write_text(''.join(json.dumps(r,allow_nan=False)+'\n' for r in rows));(out/'summary.json').write_text(json.dumps(result,indent=2,allow_nan=False));return result
 
 if __name__=='__main__':
