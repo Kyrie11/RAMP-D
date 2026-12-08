@@ -1,0 +1,49 @@
+{
+  "scope": "ADMINISTRATIVE_VIEWS_OF_EXISTING_VALIDATION_NOT_NEW_DATA_OR_NATURAL_CENSORING",
+  "stats": {
+    "1": {
+      "episodes": 894,
+      "observed_event": 336,
+      "administrative_or_end_censored": 558,
+      "eligibility_interrupted": 0,
+      "episode_mean_NLL": {
+        "neural": 0.015871007011264,
+        "profile_age": 0.004958424623430576
+      }
+    },
+    "2": {
+      "episodes": 894,
+      "observed_event": 528,
+      "administrative_or_end_censored": 366,
+      "eligibility_interrupted": 0,
+      "episode_mean_NLL": {
+        "neural": 0.03976849603646521,
+        "profile_age": 0.008250567124493971
+      }
+    },
+    "4": {
+      "episodes": 894,
+      "observed_event": 894,
+      "administrative_or_end_censored": 0,
+      "eligibility_interrupted": 0,
+      "episode_mean_NLL": {
+        "neural": 0.05945808414194808,
+        "profile_age": 0.010962827377004644
+      }
+    },
+    "8": {
+      "episodes": 894,
+      "observed_event": 894,
+      "administrative_or_end_censored": 0,
+      "eligibility_interrupted": 0,
+      "episode_mean_NLL": {
+        "neural": 0.05945808414194808,
+        "profile_age": 0.010962827377004644
+      }
+    }
+  },
+  "source_sha256": "537c5de3663e50fbbfc13b215b2a088cf23bcd5acbf22f7a60fd5db852038fa2",
+  "weights_sha256": "695913babeb86f31eb912fc17e9bc476bf1ebfcb30c7096a9c0a007e2820394b",
+  "training_allowed": false,
+  "formal_sc": false
+}

@@ -1,0 +1,50 @@
+{
+  "status": "DECLARED_RESPONSE_EPISODES_AND_PAIRS_REPLAY_PASS",
+  "source_hashes": {
+    "source_runs.jsonl": "6e2275bef6179cf891afa30542c154e7d5eabf5905a53373d43dbe4e18ea1b2c",
+    "training.jsonl": "5cba1e7b8605ff5a75a1ba5d70b53b97e683637a28efe71e4d0c2e130891a3a6",
+    "validation.jsonl": "3ef5b8d2475720d2f71a9e18db4208f7b4e6b50295052028e0cb1d16986bcc7b"
+  },
+  "audit_sha256": "6e9356e78c333f12541249338083ad56b5bf052aa2eea6b7b15f415c455a3bcb",
+  "files": {
+    "episodes.jsonl": "537c5de3663e50fbbfc13b215b2a088cf23bcd5acbf22f7a60fd5db852038fa2",
+    "pairs.jsonl": "7a10bf6770a922f34dec4c633b5ea5c74bf093e805d7419e110ac061240a42e6"
+  },
+  "counts": {
+    "training:MOVE_OBSERVED": 1800,
+    "training:risk_steps": 3852,
+    "validation:MOVE_OBSERVED": 894,
+    "validation:risk_steps": 1904
+  },
+  "pair_counts": {
+    "training:8:pairs": 144,
+    "training:8:motion_changed": 144,
+    "training:8:command_changed": 0,
+    "training:30:pairs": 144,
+    "training:30:motion_changed": 144,
+    "training:30:command_changed": 0,
+    "training:60:pairs": 144,
+    "training:60:motion_changed": 144,
+    "training:60:command_changed": 124,
+    "training:119:pairs": 144,
+    "training:119:motion_changed": 144,
+    "training:119:command_changed": 128,
+    "validation:8:pairs": 72,
+    "validation:8:motion_changed": 72,
+    "validation:8:command_changed": 0,
+    "validation:30:pairs": 72,
+    "validation:30:motion_changed": 72,
+    "validation:30:command_changed": 0,
+    "validation:60:pairs": 72,
+    "validation:60:motion_changed": 72,
+    "validation:60:command_changed": 64,
+    "validation:119:pairs": 72,
+    "validation:119:motion_changed": 72,
+    "validation:119:command_changed": 64
+  },
+  "dt_s": 0.5,
+  "source_runs": 432,
+  "formal_sc": false,
+  "real_world_training_allowed": false,
+  "online_allowed": false
+}

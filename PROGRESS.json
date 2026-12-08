@@ -1127,6 +1127,17 @@
     "server_basis": "Pipeline Join 875 hashes, 372 passed",
     "status": "SCOPED_EIGHT_LOSS_TRAINING_AND_RANK_ONLY_NATIVE_JOIN"
   },
+  "phase7c_four_layer_supervision": {
+    "full_rea_ready": false,
+    "local_regression_passed": 116,
+    "pairs": 216,
+    "physical_authorization": false,
+    "production_weights_changed": false,
+    "risk_episodes": 2694,
+    "runbook": "docs/PHASE7C_FOUR_LAYER_RUNBOOK.md",
+    "source_runs": 432,
+    "status": "DECLARED_RESPONSE_REPLAY_TRAIN_TEST_PASS_RAW_SERVER_LABEL_AUDITS_PENDING"
+  },
   "phase7c_persistent_worlds": {
     "formal_sc": false,
     "fresh_native_build": false,
