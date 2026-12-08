@@ -1,0 +1,44 @@
+{
+  "scope": "FINITE_SAFE_WAIT_CELL_LEARNING_DIAGNOSTIC_NOT_TRAINING_RELEASE",
+  "source": {
+    "kind": "finite",
+    "path": "/mnt/data/production_evidence/finite_task_views",
+    "summary_sha256": "a49f1491b0634dfb479a396e92125fe02b2cb5eee8a3e24a91fad378b5bae31f",
+    "files": {
+      "families.jsonl": "d9ce33e58e3677a539dde745e201a2c9a6b81d1e7b69ea7a917f335b00cd2852",
+      "cells.jsonl": "c0191f7d50c22cc7a46ca853299411076ed7fc26e75ea9d85a171d4b8bab5d93"
+    },
+    "targets": {
+      "viability": "complete declared safe-staging route class at a public information cell",
+      "deadline": "restricted forced wait deadline and common option start intervals only"
+    },
+    "permission": "REVIEW_ONLY",
+    "consumer": null,
+    "replay": "INDEPENDENT_REFINED_GRID_FINITE_CLASS",
+    "online_allowed": false
+  },
+  "train_cells": 3720,
+  "dev_cells": 1244,
+  "train_families": 180,
+  "dev_families": 60,
+  "train_deadline_known": 1727,
+  "dev_deadline_known": 560,
+  "epochs": 25,
+  "seed": 7,
+  "training_loss_first": 0.7057097115824299,
+  "training_loss_last": 0.3138656596983633,
+  "results": {
+    "learned_AP": 0.8900966818306392,
+    "prior_AP": 0.45016077160835266,
+    "learned_Brier": 0.12842701375484467,
+    "prior_Brier": 0.24771447479724884,
+    "learned_deadline_MAE_s": 0.936546802520752,
+    "constant_deadline_MAE_s": 1.5381929874420166,
+    "learned_deadline_overestimate": 283,
+    "exact_structure_Brier": 0.0,
+    "exact_structure_deadline_MAE_s": 0.0
+  },
+  "online_allowed": false,
+  "training_allowed": false,
+  "formal_sc": false
+}

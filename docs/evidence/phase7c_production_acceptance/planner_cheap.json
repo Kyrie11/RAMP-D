@@ -1,0 +1,1096 @@
+{
+  "scope": "DECLARED_STRAIGHT_HARD_FAMILY_MANAGED_INTEGRATION_NOT_LEARNED_REA_OR_PHYSICAL_AUTHORIZATION",
+  "family": 0,
+  "dynamic_overlay": "start",
+  "ranking": "cheap",
+  "weights": null,
+  "task_proposal": false,
+  "proposal_receipts": [],
+  "ranking_work": [],
+  "task": {
+    "horizon": 6,
+    "worlds": {
+      "0": {
+        "observations": [
+          "SILENCE",
+          "late",
+          "leaf0",
+          "SILENCE",
+          "SILENCE",
+          "SILENCE"
+        ],
+        "obstacles": [
+          {
+            "obstacle": [
+              [
+                5.15,
+                5.55
+              ],
+              [
+                2.3,
+                4.3
+              ]
+            ],
+            "motion_segments": [
+              {
+                "start": "0",
+                "end": "0.25",
+                "velocity": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              },
+              {
+                "start": "0.25",
+                "end": "6",
+                "velocity": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1.0,
+                    1.0
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "resource_windows": [
+          {
+            "id": "r1",
+            "x": [
+              5.2,
+              5.5
+            ],
+            "open": "0",
+            "close": "6"
+          },
+          {
+            "id": "r2",
+            "x": [
+              7.0,
+              7.4
+            ],
+            "open": "0",
+            "close": "6"
+          }
+        ]
+      },
+      "1": {
+        "observations": [
+          "SILENCE",
+          "late",
+          "leaf1",
+          "SILENCE",
+          "SILENCE",
+          "SILENCE"
+        ],
+        "obstacles": [
+          {
+            "obstacle": [
+              [
+                5.15,
+                5.55
+              ],
+              [
+                2.3,
+                4.3
+              ]
+            ],
+            "motion_segments": [
+              {
+                "start": "0",
+                "end": "0.25",
+                "velocity": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              },
+              {
+                "start": "0.25",
+                "end": "6",
+                "velocity": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1.0,
+                    1.0
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "resource_windows": [
+          {
+            "id": "r1",
+            "x": [
+              5.2,
+              5.5
+            ],
+            "open": "0",
+            "close": "6"
+          },
+          {
+            "id": "r2",
+            "x": [
+              7.0,
+              7.4
+            ],
+            "open": "0",
+            "close": "6"
+          }
+        ]
+      },
+      "2": {
+        "observations": [
+          "SILENCE",
+          "early",
+          "leaf2",
+          "SILENCE",
+          "SILENCE",
+          "SILENCE"
+        ],
+        "obstacles": [
+          {
+            "obstacle": [
+              [
+                5.15,
+                5.55
+              ],
+              [
+                2.3,
+                4.3
+              ]
+            ],
+            "motion_segments": [
+              {
+                "start": "0",
+                "end": "0.25",
+                "velocity": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              },
+              {
+                "start": "0.25",
+                "end": "6",
+                "velocity": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2.0,
+                    2.0
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "resource_windows": [
+          {
+            "id": "r1",
+            "x": [
+              5.2,
+              5.5
+            ],
+            "open": "0",
+            "close": "6"
+          },
+          {
+            "id": "r2",
+            "x": [
+              7.0,
+              7.4
+            ],
+            "open": "0",
+            "close": "6"
+          }
+        ]
+      },
+      "3": {
+        "observations": [
+          "SILENCE",
+          "early",
+          "leaf3",
+          "SILENCE",
+          "SILENCE",
+          "SILENCE"
+        ],
+        "obstacles": [
+          {
+            "obstacle": [
+              [
+                5.15,
+                5.55
+              ],
+              [
+                2.3,
+                4.3
+              ]
+            ],
+            "motion_segments": [
+              {
+                "start": "0",
+                "end": "0.25",
+                "velocity": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              },
+              {
+                "start": "0.25",
+                "end": "6",
+                "velocity": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2.0,
+                    2.0
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "resource_windows": [
+          {
+            "id": "r1",
+            "x": [
+              5.2,
+              5.5
+            ],
+            "open": "0",
+            "close": "6"
+          },
+          {
+            "id": "r2",
+            "x": [
+              7.0,
+              7.4
+            ],
+            "open": "0",
+            "close": "6"
+          }
+        ]
+      }
+    },
+    "road": [
+      [
+        -2,
+        16
+      ],
+      [
+        -3,
+        3
+      ]
+    ],
+    "goal": [
+      [
+        11.15,
+        11.6
+      ],
+      [
+        -0.5,
+        0.5
+      ],
+      [
+        -0.1,
+        0.1
+      ],
+      [
+        1.94,
+        2.06
+      ],
+      [
+        -0.01,
+        0.01
+      ],
+      [
+        -0.01,
+        0.01
+      ]
+    ],
+    "declared_complete": true
+  },
+  "baseline": {
+    "status": "UNKNOWN",
+    "checks": 17,
+    "integrations": 25,
+    "elapsed_s": 15.776319960132241,
+    "completion_certified": false,
+    "finite_stop_reason": "NO_OPTIMISTIC_BUNDLE_FIXED_BANK_RESOLUTION",
+    "timing_breakdown": {
+      "preparation_s": 0.0019688475877046585,
+      "integration_s": 1.4627835657447577,
+      "candidate_verify_s": 14.303827043622732,
+      "selector_s": 0.006737524643540382,
+      "synthesis_s": 0.0,
+      "final_verify_s": 0.0,
+      "safety_verify_s": 0.0,
+      "unattributed_s": 0.0010029785335063934
+    }
+  },
+  "managed": {
+    "status": "COMMITTED_DECLARED_POLICY",
+    "control": [
+      -0.249170716332699,
+      0.0
+    ],
+    "commit": {
+      "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+      "offset": 0,
+      "control": [
+        -0.249170716332699,
+        0.0
+      ],
+      "certificate_digest": "33f0564f870b32dff9edd908907fc3fdb932c11d3be30faa303ac6a857a8958a"
+    },
+    "completion_certified": true,
+    "initial_status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+    "stages": [
+      {
+        "stage": "CHEAP_COARSE",
+        "result": "UNKNOWN",
+        "checks": 4,
+        "integrations": 18,
+        "seconds": 1.1954402662813663,
+        "overrun": false,
+        "finite_stop_reason": null,
+        "timing": {
+          "preparation_s": 0.0007973778992891312,
+          "integration_s": 0.25121613778173923,
+          "candidate_verify_s": 0.9413673281669617,
+          "selector_s": 0.0018973592668771744,
+          "synthesis_s": 0.0,
+          "final_verify_s": 0.0,
+          "safety_verify_s": 0.0,
+          "unattributed_s": 0.00016206316649913788
+        },
+        "slab_memo": {
+          "hits": 6,
+          "misses": 18,
+          "stored_segments": 576
+        }
+      },
+      {
+        "stage": "FINE_EXTENSIBLE_BANK",
+        "result": "CERTIFIED_DECLARED_TASK_SUFFIX",
+        "checks": 19,
+        "integrations": 43,
+        "seconds": 18.388058369979262,
+        "overrun": false,
+        "expansion": {
+          "trigger": "NO_OPTIMISTIC_BUNDLE_FIXED_BANK_RESOLUTION",
+          "checks": 2,
+          "integrations": 12,
+          "seconds": 2.9628279116004705,
+          "new_paths": 2,
+          "prior_pass_cells": 0,
+          "prior_candidate_checks": 9,
+          "status": "PROPOSAL_ONLY"
+        },
+        "finite_stop_reason": null,
+        "timing": {
+          "preparation_s": 0.0008486080914735794,
+          "integration_s": 1.9191211331635714,
+          "candidate_verify_s": 9.01624320819974,
+          "selector_s": 0.03598250634968281,
+          "synthesis_s": 0.0006191637367010117,
+          "final_verify_s": 4.43145302310586,
+          "safety_verify_s": 0.0,
+          "proposal_s": 2.9628279116004705,
+          "unattributed_s": 0.02096281573176384
+        },
+        "slab_memo": {
+          "hits": 47,
+          "misses": 31,
+          "stored_segments": 3968
+        }
+      }
+    ],
+    "refinement": null,
+    "elapsed_s": 19.83025505952537,
+    "checks": 23,
+    "integrations": 61
+  },
+  "task_digest": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+  "episodes": [
+    {
+      "world": "0",
+      "completed": true,
+      "trace": [
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "checks": 23,
+          "integrations": 61,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 0,
+            "control": [
+              -0.249170716332699,
+              0.0
+            ],
+            "certificate_digest": "33f0564f870b32dff9edd908907fc3fdb932c11d3be30faa303ac6a857a8958a"
+          },
+          "post": {
+            "offset": 1,
+            "support": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ],
+            "remaining_steps": 5,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 1,
+            "control": [
+              0.249170716332699,
+              0.0
+            ],
+            "certificate_digest": "eaff32257e3f4e197667e01edb92971b675b42f76a89e85cf1461195c70ff9cd"
+          },
+          "post": {
+            "offset": 2,
+            "support": [
+              "0",
+              "1"
+            ],
+            "remaining_steps": 4,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 2,
+            "control": [
+              0.0,
+              0.0
+            ],
+            "certificate_digest": "405e5df6da288247089c68cb35f9f127524830fce5d757cf5d866f139f6d4142"
+          },
+          "post": {
+            "offset": 3,
+            "support": [
+              "0"
+            ],
+            "remaining_steps": 3,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 3,
+            "control": [
+              0.25540688677672935,
+              0.0
+            ],
+            "certificate_digest": "7ae6c2eb6e9bf12331a1cb425e39614876039c0d9eac67e48d8c22a83fa90e1c"
+          },
+          "post": {
+            "offset": 4,
+            "support": [
+              "0"
+            ],
+            "remaining_steps": 2,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 4,
+            "control": [
+              -0.25540688677672935,
+              0.0
+            ],
+            "certificate_digest": "00fa69dc73b34f7025a2be82a87959f4cd12dd2792fdc31706bd7e2ca71d71ea"
+          },
+          "post": {
+            "offset": 5,
+            "support": [
+              "0"
+            ],
+            "remaining_steps": 1,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 5,
+            "control": [
+              0.0,
+              0.0
+            ],
+            "certificate_digest": "cd3430e2027d138bedd7f5d43b1274631407d301c62425d001237274f480141e"
+          },
+          "post": {
+            "offset": 6,
+            "support": [
+              "0"
+            ],
+            "remaining_steps": 0,
+            "completion_certificate_preserved": true,
+            "task_completed": true,
+            "prior_completion_interrupted": false
+          }
+        }
+      ]
+    },
+    {
+      "world": "1",
+      "completed": true,
+      "trace": [
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "checks": 23,
+          "integrations": 61,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 0,
+            "control": [
+              -0.249170716332699,
+              0.0
+            ],
+            "certificate_digest": "33f0564f870b32dff9edd908907fc3fdb932c11d3be30faa303ac6a857a8958a"
+          },
+          "post": {
+            "offset": 1,
+            "support": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ],
+            "remaining_steps": 5,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 1,
+            "control": [
+              0.249170716332699,
+              0.0
+            ],
+            "certificate_digest": "eaff32257e3f4e197667e01edb92971b675b42f76a89e85cf1461195c70ff9cd"
+          },
+          "post": {
+            "offset": 2,
+            "support": [
+              "0",
+              "1"
+            ],
+            "remaining_steps": 4,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 2,
+            "control": [
+              0.0,
+              0.0
+            ],
+            "certificate_digest": "405e5df6da288247089c68cb35f9f127524830fce5d757cf5d866f139f6d4142"
+          },
+          "post": {
+            "offset": 3,
+            "support": [
+              "1"
+            ],
+            "remaining_steps": 3,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 3,
+            "control": [
+              0.25540688677672935,
+              0.0
+            ],
+            "certificate_digest": "7ae6c2eb6e9bf12331a1cb425e39614876039c0d9eac67e48d8c22a83fa90e1c"
+          },
+          "post": {
+            "offset": 4,
+            "support": [
+              "1"
+            ],
+            "remaining_steps": 2,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 4,
+            "control": [
+              -0.25540688677672935,
+              0.0
+            ],
+            "certificate_digest": "00fa69dc73b34f7025a2be82a87959f4cd12dd2792fdc31706bd7e2ca71d71ea"
+          },
+          "post": {
+            "offset": 5,
+            "support": [
+              "1"
+            ],
+            "remaining_steps": 1,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 5,
+            "control": [
+              0.0,
+              0.0
+            ],
+            "certificate_digest": "cd3430e2027d138bedd7f5d43b1274631407d301c62425d001237274f480141e"
+          },
+          "post": {
+            "offset": 6,
+            "support": [
+              "1"
+            ],
+            "remaining_steps": 0,
+            "completion_certificate_preserved": true,
+            "task_completed": true,
+            "prior_completion_interrupted": false
+          }
+        }
+      ]
+    },
+    {
+      "world": "2",
+      "completed": true,
+      "trace": [
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "checks": 23,
+          "integrations": 61,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 0,
+            "control": [
+              -0.249170716332699,
+              0.0
+            ],
+            "certificate_digest": "33f0564f870b32dff9edd908907fc3fdb932c11d3be30faa303ac6a857a8958a"
+          },
+          "post": {
+            "offset": 1,
+            "support": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ],
+            "remaining_steps": 5,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 1,
+            "control": [
+              0.249170716332699,
+              0.0
+            ],
+            "certificate_digest": "eaff32257e3f4e197667e01edb92971b675b42f76a89e85cf1461195c70ff9cd"
+          },
+          "post": {
+            "offset": 2,
+            "support": [
+              "2",
+              "3"
+            ],
+            "remaining_steps": 4,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 2,
+            "control": [
+              0.0,
+              0.0
+            ],
+            "certificate_digest": "405e5df6da288247089c68cb35f9f127524830fce5d757cf5d866f139f6d4142"
+          },
+          "post": {
+            "offset": 3,
+            "support": [
+              "2"
+            ],
+            "remaining_steps": 3,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 3,
+            "control": [
+              0.25540688677672935,
+              0.0
+            ],
+            "certificate_digest": "7ae6c2eb6e9bf12331a1cb425e39614876039c0d9eac67e48d8c22a83fa90e1c"
+          },
+          "post": {
+            "offset": 4,
+            "support": [
+              "2"
+            ],
+            "remaining_steps": 2,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 4,
+            "control": [
+              -0.25540688677672935,
+              0.0
+            ],
+            "certificate_digest": "00fa69dc73b34f7025a2be82a87959f4cd12dd2792fdc31706bd7e2ca71d71ea"
+          },
+          "post": {
+            "offset": 5,
+            "support": [
+              "2"
+            ],
+            "remaining_steps": 1,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 5,
+            "control": [
+              0.0,
+              0.0
+            ],
+            "certificate_digest": "cd3430e2027d138bedd7f5d43b1274631407d301c62425d001237274f480141e"
+          },
+          "post": {
+            "offset": 6,
+            "support": [
+              "2"
+            ],
+            "remaining_steps": 0,
+            "completion_certificate_preserved": true,
+            "task_completed": true,
+            "prior_completion_interrupted": false
+          }
+        }
+      ]
+    },
+    {
+      "world": "3",
+      "completed": true,
+      "trace": [
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "CERTIFIED_DECLARED_TASK_SUFFIX",
+          "checks": 23,
+          "integrations": 61,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 0,
+            "control": [
+              -0.249170716332699,
+              0.0
+            ],
+            "certificate_digest": "33f0564f870b32dff9edd908907fc3fdb932c11d3be30faa303ac6a857a8958a"
+          },
+          "post": {
+            "offset": 1,
+            "support": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ],
+            "remaining_steps": 5,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 1,
+            "control": [
+              0.249170716332699,
+              0.0
+            ],
+            "certificate_digest": "eaff32257e3f4e197667e01edb92971b675b42f76a89e85cf1461195c70ff9cd"
+          },
+          "post": {
+            "offset": 2,
+            "support": [
+              "2",
+              "3"
+            ],
+            "remaining_steps": 4,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 2,
+            "control": [
+              0.0,
+              0.0
+            ],
+            "certificate_digest": "405e5df6da288247089c68cb35f9f127524830fce5d757cf5d866f139f6d4142"
+          },
+          "post": {
+            "offset": 3,
+            "support": [
+              "3"
+            ],
+            "remaining_steps": 3,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 3,
+            "control": [
+              0.25540688677672935,
+              0.0
+            ],
+            "certificate_digest": "7ae6c2eb6e9bf12331a1cb425e39614876039c0d9eac67e48d8c22a83fa90e1c"
+          },
+          "post": {
+            "offset": 4,
+            "support": [
+              "3"
+            ],
+            "remaining_steps": 2,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 4,
+            "control": [
+              -0.25540688677672935,
+              0.0
+            ],
+            "certificate_digest": "00fa69dc73b34f7025a2be82a87959f4cd12dd2792fdc31706bd7e2ca71d71ea"
+          },
+          "post": {
+            "offset": 5,
+            "support": [
+              "3"
+            ],
+            "remaining_steps": 1,
+            "completion_certificate_preserved": true,
+            "task_completed": false,
+            "prior_completion_interrupted": false
+          }
+        },
+        {
+          "status": "COMMITTED_DECLARED_POLICY",
+          "initial_status": "INHERITED_DECLARED_TASK_SUFFIX",
+          "checks": 0,
+          "integrations": 0,
+          "commit": {
+            "context": "8af46c8ccc85f05ab13a2100c0ab69a084ad2d45032f8bc642c1b0a1d7f711b6",
+            "offset": 5,
+            "control": [
+              0.0,
+              0.0
+            ],
+            "certificate_digest": "cd3430e2027d138bedd7f5d43b1274631407d301c62425d001237274f480141e"
+          },
+          "post": {
+            "offset": 6,
+            "support": [
+              "3"
+            ],
+            "remaining_steps": 0,
+            "completion_certificate_preserved": true,
+            "task_completed": true,
+            "prior_completion_interrupted": false
+          }
+        }
+      ]
+    }
+  ],
+  "training_allowed": false,
+  "formal_sc": false,
+  "physical_authorization": false,
+  "selected_variant_worlds": []
+}

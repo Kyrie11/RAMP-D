@@ -1210,6 +1210,20 @@
     "status": "DECLARED_PREDICTION_GUIDED_NUMERIC_ROLLING_AND_SCOPED_PRETRAINING_PASS_NOT_FORMAL_SC",
     "targeted_pass": 29
   },
+  "phase7c_production_acceptance": {
+    "declared_episodes": 2694,
+    "declared_pairs": 216,
+    "finite_cells": 4964,
+    "finite_families": 240,
+    "formal_sc": false,
+    "full_joint_training_allowed": false,
+    "local_related_tests": 144,
+    "physical_authorization": false,
+    "real_crossing_capture": false,
+    "server_factual_full_replay": false,
+    "status": "SCOPED_REPLAY_AND_FINITE_TEACHER_LOCAL_PASS_SERVER_FULL_ROSTER_PENDING",
+    "sumo_transition_intervals": 4480
+  },
   "phase7c_resource_bridge": {
     "formal_training_allowed": false,
     "general_continuous_deferral": false,
@@ -1269,6 +1283,20 @@
     "native_primitive_replayed": 80,
     "scoped_review_rows": 825,
     "status": "REVIEW_ONLY_NOT_FULL_SC_OR_TRAINING_AUTHORIZATION"
+  },
+  "phase7c_scoped_production": {
+    "default_model_changed": false,
+    "final_scope": "final/scoped_v1 staged admitted sources only",
+    "formal_sc": false,
+    "full_joint_training_allowed": false,
+    "full_raw_womd_replay_executed_locally": false,
+    "native_run_executed_locally": false,
+    "raw_sample_replay_start": 1106,
+    "status": "SCOPED_ROSTER_PRODUCTION_READY_SERVER_FULL_RAW_REPLAY_PENDING",
+    "sumo_review_pairs": 7,
+    "sumo_transition_intervals": 4480,
+    "task_banks": 54,
+    "tests_passed": 139
   },
   "phase7c_state_search": {
     "formal_sc": false,
@@ -1427,19 +1455,5 @@
     "python": "3.10",
     "simulator_mode": "headless",
     "sumo": "1.20"
-  },
-  "phase7c_scoped_production": {
-    "status": "SCOPED_ROSTER_PRODUCTION_READY_SERVER_FULL_RAW_REPLAY_PENDING",
-    "tests_passed": 139,
-    "raw_sample_replay_start": 1106,
-    "sumo_review_pairs": 7,
-    "sumo_transition_intervals": 4480,
-    "task_banks": 54,
-    "default_model_changed": false,
-    "formal_sc": false,
-    "full_joint_training_allowed": false,
-    "full_raw_womd_replay_executed_locally": false,
-    "native_run_executed_locally": false,
-    "final_scope": "final/scoped_v1 staged admitted sources only"
   }
 }

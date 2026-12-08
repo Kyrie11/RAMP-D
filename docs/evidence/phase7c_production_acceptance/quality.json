@@ -1,0 +1,204 @@
+{
+  "scope": "PRODUCTION_CALCULATION_AND_COVERAGE_AUDIT_NOT_MODEL_OR_PLANNER_AUTHORIZATION",
+  "sources": [
+    {
+      "kind": "declared",
+      "source_path": "/mnt/data/production_evidence/declared_response",
+      "summary_sha256": "dc1538a31fc60f11b2cb561eaa9d66f560cf0dad881cb9d5eebac6bc95dc1504",
+      "files": {
+        "episodes.jsonl": "537c5de3663e50fbbfc13b215b2a088cf23bcd5acbf22f7a60fd5db852038fa2",
+        "pairs.jsonl": "7a10bf6770a922f34dec4c633b5ea5c74bf093e805d7419e110ac061240a42e6"
+      },
+      "calculation": "FULL_DECLARED_SOURCE_REPLAY",
+      "coverage": {
+        "training:pairs": 144,
+        "training:occupancy_positive": 25056,
+        "training:occupancy_knots": 102816,
+        "training:entry": 864,
+        "training:exit": 862,
+        "training:command_changes": 2016,
+        "validation:pairs": 72,
+        "validation:occupancy_positive": 12528,
+        "validation:occupancy_knots": 51408,
+        "validation:entry": 432,
+        "validation:exit": 432,
+        "validation:command_changes": 982,
+        "training:episodes": 1800,
+        "training:risk_steps": 3852,
+        "training:MOVE_OBSERVED": 1800,
+        "training:max_risk_steps": 4,
+        "validation:episodes": 894,
+        "validation:risk_steps": 1904,
+        "validation:MOVE_OBSERVED": 894,
+        "validation:max_risk_steps": 4
+      },
+      "learning": "SEPARATE_MODEL_EXPERIMENT_REQUIRED",
+      "planning": "SEPARATE_FIXED_SUPPORT_EXPERIMENT_REQUIRED",
+      "permission": "EXISTING_DECLARED_TRAIN_SPLIT_ONLY"
+    },
+    {
+      "kind": "sumo",
+      "source_path": "/mnt/data/production_evidence/sumo_views",
+      "summary_sha256": "1d75e8d46820c12465ca657a56671ff6d01782662a6fdb0a27704c8b33130c47",
+      "files": {
+        "pairs.jsonl": "2ed82e15d20262be2d17bcb827fde43ced2360613cdae0090194f68157b3ac0c"
+      },
+      "calculation": "FULL_EXPORTED_RECEIPT_REPLAY_NOT_RAW_SIMULATOR",
+      "coverage": {
+        "training:pairs": 6,
+        "training:min_gap_bound_pairs": 6,
+        "training:intervals": 3840,
+        "training:sampled_entry": 19,
+        "training:sampled_exit": 16,
+        "training:resource_positive_knots": 439,
+        "training:resource_knots": 3864,
+        "training:speed_up_cross": 22,
+        "training:speed_down_cross": 22,
+        "training:negative_gap_knots": 0,
+        "training:low_speed_MOVE_OBSERVED": 22,
+        "validation:pairs": 1,
+        "validation:min_gap_bound_pairs": 1,
+        "validation:intervals": 640,
+        "validation:sampled_entry": 3,
+        "validation:sampled_exit": 2,
+        "validation:resource_positive_knots": 111,
+        "validation:resource_knots": 644,
+        "validation:speed_up_cross": 2,
+        "validation:speed_down_cross": 2,
+        "validation:negative_gap_knots": 0,
+        "validation:low_speed_MOVE_OBSERVED": 2
+      },
+      "learning": "SEPARATE_MODEL_EXPERIMENT_REQUIRED",
+      "planning": "SEPARATE_FIXED_SUPPORT_EXPERIMENT_REQUIRED",
+      "permission": "REVIEW_ONLY"
+    },
+    {
+      "kind": "ray",
+      "source_path": "/mnt/data/production_evidence/ray_views",
+      "summary_sha256": "0cfa0c42a3dbe800e32cdee75d67bd70be221c66a35d2a30a5357fb81a36515a",
+      "files": {
+        "rows.jsonl": "33b13d79f7b019d0db7c5ce38179c71aaf7f51b3df3dac55471b84d1201ff569"
+      },
+      "calculation": "FULL_RAW_SENSOR_REPLAY_NOT_DETECTION",
+      "coverage": {
+        "scope": "STATIC_SEMANTIC_RECEIPT_REVIEW",
+        "frames": 24,
+        "aligned": 24,
+        "AA_byte_matches": 8,
+        "arm_counts": {
+          "A": {
+            "frames": 8,
+            "target_hits": 32,
+            "positive_frames": 8,
+            "zero_return_frames": 0,
+            "blocker_hits": 0,
+            "unique_raw_hashes": 1
+          },
+          "AA": {
+            "frames": 8,
+            "target_hits": 32,
+            "positive_frames": 8,
+            "zero_return_frames": 0,
+            "blocker_hits": 0,
+            "unique_raw_hashes": 1
+          },
+          "B": {
+            "frames": 8,
+            "target_hits": 0,
+            "positive_frames": 0,
+            "zero_return_frames": 8,
+            "blocker_hits": 520,
+            "unique_raw_hashes": 1
+          }
+        },
+        "independent_families": 1,
+        "raw_aligned": 24,
+        "raw_points": 36665,
+        "raw_unique_hashes_by_arm": {
+          "A": 8,
+          "AA": 8,
+          "B": 8
+        },
+        "detection_labels": 0,
+        "free_space_labels": 0,
+        "occlusion_labels": 0,
+        "source_sha256": "f35e118426c728792a4ab1280410ddff6cc4ad4d2ed0672cde1318e2e8d66a32",
+        "training_allowed": false,
+        "formal_sc": false,
+        "online_allowed": false,
+        "rows_sha256": "33b13d79f7b019d0db7c5ce38179c71aaf7f51b3df3dac55471b84d1201ff569"
+      },
+      "learning": "SEPARATE_MODEL_EXPERIMENT_REQUIRED",
+      "planning": "SEPARATE_FIXED_SUPPORT_EXPERIMENT_REQUIRED",
+      "permission": "REVIEW_ONLY"
+    },
+    {
+      "kind": "task",
+      "source_path": "/mnt/data/production_evidence/task_banks_archive",
+      "summary_sha256": "c5d11dc0b043edbb504e426f0a8909f1ee40b9959a6dc7ca390335630ce4e4a1",
+      "files": {
+        "banks.jsonl": "c01caaccbb73a8f1696aa63ffe39c1d001c02633bf3d2b4ca64fc03c1c42490a"
+      },
+      "calculation": "ARCHIVED_TASK_LABEL_REPLAY_ONLY",
+      "coverage": {
+        "training:banks": 36,
+        "training:bank_0": 20,
+        "training:candidate_0": 76,
+        "training:margin_components": 16,
+        "training:fixed_decision": 4,
+        "training:bank_-1": 8,
+        "training:candidate_-1": 24,
+        "validation:banks": 18,
+        "validation:bank_0": 10,
+        "validation:candidate_0": 38,
+        "validation:margin_components": 12,
+        "validation:fixed_decision": 3,
+        "validation:bank_1": 6,
+        "validation:candidate_1": 6,
+        "training:bank_1": 8,
+        "training:candidate_1": 8,
+        "validation:candidate_-1": 10,
+        "validation:bank_-1": 2
+      },
+      "learning": "SEPARATE_MODEL_EXPERIMENT_REQUIRED",
+      "planning": "SEPARATE_FIXED_SUPPORT_EXPERIMENT_REQUIRED",
+      "permission": "REVIEW_ONLY"
+    },
+    {
+      "kind": "finite",
+      "source_path": "/mnt/data/production_evidence/finite_task_views",
+      "summary_sha256": "a49f1491b0634dfb479a396e92125fe02b2cb5eee8a3e24a91fad378b5bae31f",
+      "files": {
+        "families.jsonl": "d9ce33e58e3677a539dde745e201a2c9a6b81d1e7b69ea7a917f335b00cd2852",
+        "cells.jsonl": "c0191f7d50c22cc7a46ca853299411076ed7fc26e75ea9d85a171d4b8bab5d93"
+      },
+      "calculation": "INDEPENDENT_FINITE_CLASS_REPLAY",
+      "coverage": {
+        "training:families": 180,
+        "training:root_positive": 105,
+        "training:cells": 3720,
+        "training:positive": 1727,
+        "training:forced_wait_known": 1727,
+        "training:common_option_intervals": 2280,
+        "validation:families": 60,
+        "validation:root_positive": 36,
+        "validation:cells": 1244,
+        "validation:positive": 560,
+        "validation:forced_wait_known": 560,
+        "validation:common_option_intervals": 744
+      },
+      "learning": "SEPARATE_MODEL_EXPERIMENT_REQUIRED",
+      "planning": "SEPARATE_FIXED_SUPPORT_EXPERIMENT_REQUIRED",
+      "permission": "REVIEW_ONLY"
+    }
+  ],
+  "missing_sources": [
+    "factual",
+    "geometry",
+    "projected",
+    "crossing"
+  ],
+  "full_joint_training_allowed": false,
+  "physical_authorization": false,
+  "formal_sc": false
+}

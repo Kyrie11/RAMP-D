@@ -47,6 +47,12 @@ def register(path,kind):
     elif kind=='task':
         if s['scope']!='ARCHIVED_CERTIFICATE_LABEL_BANK_SHADOW_NOT_LIVE_VERIFIER' or s['general_deferral_labels']!=0 or s['training_allowed'] is not False:raise ValueError('task scope')
         p={'banks.jsonl':s['output_sha256']};targets={'viability':'fixed candidate and complete enumerated candidate bank only','margin':'road/collision lower bounds for positive fixed candidates','deadline':'fixed candidate and public observation clocks, general deferral unavailable'};replay='CERTIFICATE_REDERIVED' if s['certificate_rederived'] else 'ARCHIVED_LABELS_ONLY'
+    elif kind=='crossing':
+        if s['scope']!='SUMO_CROSSING_PAIR_REVIEW_ONLY' or s['training_allowed'] is not False:raise ValueError('crossing scope')
+        p={'pairs.jsonl':s['labels_sha256']};targets={'joint':'sampled 2D motion and speed transitions','occupancy':'sampled oriented rectangle and junction polygon contact','causal':'matched SUMO ego-release intervention only'};replay='RAW_CROSSING_CAPTURE_REPLAY_ONLY'
+    elif kind=='finite':
+        if s['scope']!='FULL_EXISTING_DECLARED_SAFE_WAIT_ROSTER_NOT_CONTINUOUS_SC' or s['general_deferral_labels']!=0 or s['physical_margin_labels']!=0 or s['training_allowed'] is not False or s['independent_refined_grid_all_cells'] is not True:raise ValueError('finite task scope')
+        p=s['files'];targets={'viability':'complete declared safe-staging route class at a public information cell','deadline':'restricted forced wait deadline and common option start intervals only'};replay='INDEPENDENT_REFINED_GRID_FINITE_CLASS'
     else:raise ValueError('unknown kind')
     if s.get('formal_sc') is not False or not p or any(Path(n).name!=n or file_sha(d/n)!=h for n,h in p.items()):raise ValueError('source integrity/scope')
     return dict(kind=kind,path=str(d),summary_sha256=file_sha(d/'summary.json'),files=p,targets=targets,permission=permissions,consumer=consumer,replay=replay,online_allowed=False)
@@ -62,5 +68,5 @@ def run(out,**sources):
     return result
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--factual',type=Path,required=True)
-    for k in ('geometry','declared','sumo','projected','ray','task'):p.add_argument('--'+k,type=Path)
+    for k in ('geometry','declared','sumo','projected','ray','task','finite','crossing'):p.add_argument('--'+k,type=Path)
     a=p.parse_args();print(run(a.output,**{k:v for k,v in vars(a).items() if k!='output'}))

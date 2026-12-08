@@ -1,0 +1,75 @@
+{
+  "scope": "FROZEN_PATH_LOGIT_ONLY_TRAIN_SPLIT_DIAGNOSTIC_NOT_NEW_DEFAULT",
+  "binding": {
+    "base_binding": "eeabcfb91f7f6ceb6fe52eded7367fbd4a91dab26afd50c7792d0082987a3832",
+    "settings": {
+      "d": 64,
+      "modes": 3,
+      "neighbors": 16,
+      "motion_context": true,
+      "local_history": true,
+      "soft_gate": false,
+      "query_modes": false,
+      "anchor_cv": false,
+      "trajectory_modes": false
+    },
+    "cache_manifest_sha256": "6270ab912ccbf7f8be65292ad0c1823859d89bb1ad7e49424b11a292214885ed",
+    "original_file_verified": true,
+    "scope": "FACTUAL_ONLY_NO_RESPONSE_CHECKPOINT"
+  },
+  "epochs": 5,
+  "results": {
+    "frozen": {
+      "training": {
+        "ADE": 0.38317346572875977,
+        "oracle_ADE": 0.35578805208206177,
+        "mode_gap": 0.027385413646697998,
+        "radial_NLL": 2.19490385055542,
+        "scenes": 1141
+      },
+      "validation": {
+        "ADE": 0.3604806065559387,
+        "oracle_ADE": 0.33264532685279846,
+        "mode_gap": 0.02783527970314026,
+        "radial_NLL": 2.1717071533203125,
+        "scenes": 561
+      }
+    },
+    "likelihood_only": {
+      "training": {
+        "ADE": 0.3797324001789093,
+        "oracle_ADE": 0.35578805208206177,
+        "mode_gap": 0.023944348096847534,
+        "radial_NLL": 2.1948580741882324,
+        "scenes": 1141
+      },
+      "validation": {
+        "ADE": 0.35855215787887573,
+        "oracle_ADE": 0.33264532685279846,
+        "mode_gap": 0.02590683102607727,
+        "radial_NLL": 2.171679735183716,
+        "scenes": 561
+      }
+    },
+    "likelihood_plus_mode_quality": {
+      "training": {
+        "ADE": 0.38110437989234924,
+        "oracle_ADE": 0.35578805208206177,
+        "mode_gap": 0.025316327810287476,
+        "radial_NLL": 2.1948938369750977,
+        "scenes": 1141
+      },
+      "validation": {
+        "ADE": 0.35813355445861816,
+        "oracle_ADE": 0.33264532685279846,
+        "mode_gap": 0.025488227605819702,
+        "radial_NLL": 2.171698570251465,
+        "scenes": 561
+      }
+    }
+  },
+  "train_only": true,
+  "trajectory_paths_unchanged": true,
+  "online_allowed": false,
+  "formal_sc": false
+}

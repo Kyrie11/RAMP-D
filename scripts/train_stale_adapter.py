@@ -24,6 +24,7 @@ def run(a):
     if min(a.epochs,a.batch_size,a.threads,a.train_cap,a.validation_cap)<1:raise ValueError('training budget')
     torch.set_num_threads(a.threads);torch.manual_seed(a.seed);rng=random.Random(a.seed)
     m=json.loads(a.manifest.read_text());old=json.loads((a.base_cache/'manifest.json').read_text());validate_manifest(m);validate_manifest(old)
+    if m.get('evaluation_only') or m.get('stale_evaluation_only'):raise ValueError('evaluation-only roster cannot train adapter')
     report=json.loads((a.base_run/'training_report.json').read_text());ck=a.base_run/'weights.pt';base_hash=file_sha(ck)
     if base_hash!=report['weights_sha256'] or file_sha(a.base_cache/'summary.json')!=report['cache_summary_sha256'] or canonical_digest(old)!=report['cache_manifest_sha256']:raise ValueError('base data/weight identity')
     prior=old['records']+old.get('excluded_validation_records',[]);prior_ids={r['scenario_id'] for r in prior};prior_hash={r['record_sha256'] for r in prior};prior_val={r['scenario_id'] for r in prior if r['split']=='validation'}
