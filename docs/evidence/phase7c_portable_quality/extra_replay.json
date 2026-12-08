@@ -1,0 +1,30 @@
+{
+  "declared_raw_replay": "PASS",
+  "declared_source_runs": 432,
+  "declared_source_hashes": {
+    "source_runs.jsonl": "6e2275bef6179cf891afa30542c154e7d5eabf5905a53373d43dbe4e18ea1b2c",
+    "training.jsonl": "5cba1e7b8605ff5a75a1ba5d70b53b97e683637a28efe71e4d0c2e130891a3a6",
+    "validation.jsonl": "3ef5b8d2475720d2f71a9e18db4208f7b4e6b50295052028e0cb1d16986bcc7b"
+  },
+  "stale_report_manifest_binding": true,
+  "fresh_count": 600,
+  "selected": 300,
+  "excluded_validation_records": 1410,
+  "ray_raw_replay": {
+    "rows_exact": true,
+    "summary_source_sha256": "f35e118426c728792a4ab1280410ddff6cc4ad4d2ed0672cde1318e2e8d66a32",
+    "raw_aligned": 24,
+    "raw_points": 36665
+  },
+  "sumo_old_receipt_replay": {
+    "rows_exact": true,
+    "source_receipt_hashes": {
+      "training": "600a00c38cc329f59440581d7f0feaadf409e2a79d6f568cf2cfba57a49eab12",
+      "validation": "e4c3759683458cc0a06232e5f2d92043ddc80caaf17026f54cf6bcf135e9c8bd"
+    },
+    "uploaded_source_receipt_hashes": {
+      "training": "600a00c38cc329f59440581d7f0feaadf409e2a79d6f568cf2cfba57a49eab12",
+      "validation": "e4c3759683458cc0a06232e5f2d92043ddc80caaf17026f54cf6bcf135e9c8bd"
+    }
+  }
+}

@@ -69,6 +69,8 @@ def test_sumo_crossing_footprint_and_replay(tmp_path):
         s=dict(scope='SUMO_PERPENDICULAR_CROSSING_RAW_REVIEW',seed=seed,steps=3,dt_s=.1,release_ticks=[1,2],hashes={p.name:file_sha(p) for p in d.iterdir()},training_allowed=False,online_allowed=False,formal_sc=False);(d/'summary.json').write_text(json.dumps(s));return d
     a=fixture(tmp_path/'a',1);b=fixture(tmp_path/'b',2);r=replay(a);assert r['paired_non_ego_position_delta_m'][2][0][1]!=0
     out=tmp_path/'labels';s=crossing_export([a],[b],out);assert s['pairs']==2 and s['counts']['validation:effect_pairs']==1
+    from audit_portable_scoped import crossing_stats
+    v2=tmp_path/'v2';crossing_export([a],[b],v2,retain_footprints=True);assert crossing_stats(v2)['counts']['training:bound_geometry_arms']==2
     with pytest.raises(ValueError,match='family split'):crossing_export([a],[a],tmp_path/'bad')
     (a/'B.json').write_text('[]')
     with pytest.raises(ValueError,match='source binding'):replay(a)

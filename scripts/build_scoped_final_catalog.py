@@ -26,6 +26,10 @@ def register(path,kind):
                 seen.add(sid)
         if seen!=set(expected):raise ValueError('incomplete factual views')
         targets={'joint':'existing logged-action factual trajectory; derived sampled motion and speed views audit-only'};consumer='scripts/train_factual.py --cache '+str(cache);permissions='EXISTING_FACTUAL_CACHE_RIGHTS_ONLY';replay='FULL_ACCEPTED_ROSTER_FEATURE_AND_EVENT_REPLAY'
+    elif kind=='raw_motion':
+        from export_raw_motion_evidence import audit
+        audit(d,cache=Path(s['cache_path']))
+        p={'rows.jsonl':s['rows_sha256']};targets={'joint':'raw observed vehicle motion, actual clocks and derived motion events; overlaps existing roster; not extra independent examples'};replay='FULL_REQUESTED_MAPFREE_RAW_MOTION_REVIEW'
     elif kind=='geometry':
         if s['scope']!='SOURCE_REFERENCES_NOT_A_UNIFIED_FEATURE_TENSOR_OR_TRAINING_RELEASE' or s['training_allowed'] is not False:raise ValueError('geometry scope')
         p={'references.jsonl':s['index_sha256']};targets={'occupancy':'sampled footprint/declared swept geometry with masks','joint':'sampled motion proxies only'}
@@ -68,5 +72,5 @@ def run(out,**sources):
     return result
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--factual',type=Path,required=True)
-    for k in ('geometry','declared','sumo','projected','ray','task','finite','crossing'):p.add_argument('--'+k,type=Path)
+    for k in ('geometry','declared','sumo','projected','ray','task','finite','crossing','raw_motion'):p.add_argument('--'+k.replace('_','-'),type=Path)
     a=p.parse_args();print(run(a.output,**{k:v for k,v in vars(a).items() if k!='output'}))

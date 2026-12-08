@@ -1,0 +1,445 @@
+{
+  "scope": "PORTABLE_ARTIFACT_AUDIT_NOT_RAW_SOURCE_OR_TRAINING_AUTHORIZATION",
+  "sources": {
+    "factual": {
+      "registered": true,
+      "permission": "EXISTING_FACTUAL_CACHE_RIGHTS_ONLY",
+      "source_replay": "MATERIALIZED_SEMANTIC_CHECK_ONLY_EXTERNAL_RAW_NOT_REPLAYED",
+      "statistics": {
+        "labels": {
+          "training:scenes": 1141,
+          "training:terminal_speed": 7566,
+          "training:terminal_drop": 2647,
+          "training:path_speed": 7417,
+          "training:path_drop": 2539,
+          "training:path_chord_disagree": 16,
+          "training:terminal_path_disagree": 175,
+          "training:start_negative": 15606,
+          "training:start_all_bins": 194,
+          "training:start_exact_time": 16352,
+          "training:start_unknown": 6342,
+          "training:start_positive": 777,
+          "validation:scenes": 561,
+          "validation:start_negative": 8303,
+          "validation:start_all_bins": 91,
+          "validation:start_exact_time": 8620,
+          "validation:start_unknown": 3282,
+          "validation:terminal_speed": 3668,
+          "validation:terminal_drop": 1314,
+          "validation:path_speed": 3596,
+          "validation:path_drop": 1266,
+          "validation:path_chord_disagree": 9,
+          "validation:terminal_path_disagree": 78,
+          "validation:start_positive": 331
+        },
+        "roster": {
+          "max_record_query_difference_s": 0.019689999999999763,
+          "accepted": 1702,
+          "rejected": 1298,
+          "rejected_reasons": {
+            "STRICT_GEOMETRY_REJECTION": 1273,
+            "future samples outside nominal query tolerance": 25
+          },
+          "fresh_manifest_exact_id_disjoint": true
+        }
+      }
+    },
+    "declared": {
+      "registered": true,
+      "permission": "EXISTING_DECLARED_TRAIN_SPLIT_ONLY",
+      "source_replay": "MATERIALIZED_SEMANTIC_CHECK_ONLY_EXTERNAL_RAW_NOT_REPLAYED",
+      "statistics": {
+        "training:pairs": 144,
+        "training:occupancy_positive": 25056,
+        "training:occupancy_knots": 102816,
+        "training:entry": 864,
+        "training:exit": 862,
+        "training:command_changes": 2016,
+        "validation:pairs": 72,
+        "validation:occupancy_positive": 12528,
+        "validation:occupancy_knots": 51408,
+        "validation:entry": 432,
+        "validation:exit": 432,
+        "validation:command_changes": 982,
+        "training:episodes": 1800,
+        "training:risk_steps": 3852,
+        "training:MOVE_OBSERVED": 1800,
+        "training:max_risk_steps": 4,
+        "validation:episodes": 894,
+        "validation:risk_steps": 1904,
+        "validation:MOVE_OBSERVED": 894,
+        "validation:max_risk_steps": 4
+      }
+    },
+    "sumo": {
+      "registered": true,
+      "permission": "REVIEW_ONLY",
+      "source_replay": "MATERIALIZED_SEMANTIC_CHECK_ONLY_EXTERNAL_RAW_NOT_REPLAYED",
+      "statistics": {
+        "training:pairs": 6,
+        "training:min_gap_bound_pairs": 6,
+        "training:intervals": 3840,
+        "training:sampled_entry": 19,
+        "training:sampled_exit": 16,
+        "training:resource_positive_knots": 439,
+        "training:resource_knots": 3864,
+        "training:speed_up_cross": 22,
+        "training:speed_down_cross": 22,
+        "training:negative_gap_knots": 0,
+        "training:low_speed_MOVE_OBSERVED": 22,
+        "validation:pairs": 1,
+        "validation:min_gap_bound_pairs": 1,
+        "validation:intervals": 640,
+        "validation:sampled_entry": 3,
+        "validation:sampled_exit": 2,
+        "validation:resource_positive_knots": 111,
+        "validation:resource_knots": 644,
+        "validation:speed_up_cross": 2,
+        "validation:speed_down_cross": 2,
+        "validation:negative_gap_knots": 0,
+        "validation:low_speed_MOVE_OBSERVED": 2
+      }
+    },
+    "ray": {
+      "registered": true,
+      "permission": "REVIEW_ONLY",
+      "source_replay": "MATERIALIZED_SEMANTIC_CHECK_ONLY_EXTERNAL_RAW_NOT_REPLAYED",
+      "statistics": {
+        "counts": {
+          "A:frames": 8,
+          "A:hits": 32,
+          "AA:frames": 8,
+          "AA:hits": 32,
+          "B:frames": 8,
+          "B:hits": 0
+        },
+        "families": 1
+      }
+    },
+    "task": {
+      "registered": true,
+      "permission": "REVIEW_ONLY",
+      "source_replay": "MATERIALIZED_SEMANTIC_CHECK_ONLY_EXTERNAL_RAW_NOT_REPLAYED",
+      "statistics": {
+        "training:banks": 36,
+        "training:bank_0": 20,
+        "training:candidate_0": 76,
+        "training:margin_components": 16,
+        "training:fixed_decision": 4,
+        "training:bank_-1": 8,
+        "training:candidate_-1": 24,
+        "validation:banks": 18,
+        "validation:bank_0": 10,
+        "validation:candidate_0": 38,
+        "validation:margin_components": 12,
+        "validation:fixed_decision": 3,
+        "validation:bank_1": 6,
+        "validation:candidate_1": 6,
+        "training:bank_1": 8,
+        "training:candidate_1": 8,
+        "validation:candidate_-1": 10,
+        "validation:bank_-1": 2
+      }
+    },
+    "finite": {
+      "registered": true,
+      "permission": "REVIEW_ONLY",
+      "source_replay": "EXACT_FINITE_REGENERATION",
+      "statistics": {
+        "counts": {
+          "training:families": 180,
+          "training:root_positive": 105,
+          "training:cells": 3720,
+          "training:positive": 1727,
+          "training:forced_wait_known": 1727,
+          "training:common_option_intervals": 2280,
+          "validation:families": 60,
+          "validation:root_positive": 36,
+          "validation:cells": 1244,
+          "validation:positive": 560,
+          "validation:forced_wait_known": 560,
+          "validation:common_option_intervals": 744
+        },
+        "independent_regeneration": true
+      }
+    },
+    "crossing": {
+      "registered": false,
+      "permission": "NOT_REGISTERED",
+      "source_replay": "MATERIALIZED_SEMANTIC_CHECK_ONLY_EXTERNAL_RAW_NOT_REPLAYED",
+      "statistics": {
+        "counts": {
+          "training:pairs_arms": 4,
+          "training:intervals": 1600,
+          "training:entry": 8,
+          "training:exit": 8,
+          "training:occupancy_positive": 233,
+          "training:occupancy_knots": 1608,
+          "training:speed_up": 11,
+          "training:speed_down": 3,
+          "training:nominal_or_bound_geometry_mismatches": 0,
+          "training:nominal_or_bound_overlap_knots": 0,
+          "training:bound_geometry_arms": 0,
+          "training:reentry": 0,
+          "training:pairs": 2,
+          "training:effect_pairs": 2,
+          "validation:pairs_arms": 2,
+          "validation:intervals": 800,
+          "validation:entry": 4,
+          "validation:exit": 4,
+          "validation:occupancy_positive": 125,
+          "validation:occupancy_knots": 804,
+          "validation:speed_up": 6,
+          "validation:speed_down": 2,
+          "validation:nominal_or_bound_geometry_mismatches": 0,
+          "validation:nominal_or_bound_overlap_knots": 0,
+          "validation:bound_geometry_arms": 0,
+          "validation:reentry": 0,
+          "validation:pairs": 1,
+          "validation:effect_pairs": 1
+        },
+        "details": [
+          {
+            "seed": 211,
+            "split": "training",
+            "horizon_s": 20.0,
+            "max_delta_m": [
+              19.73291960057432,
+              19.66756495475238
+            ],
+            "mean_delta_m": [
+              12.13681905602488,
+              11.108688267694719
+            ],
+            "arms": {
+              "A": {
+                "entry_ticks": [
+                  [
+                    38
+                  ],
+                  [
+                    43
+                  ],
+                  [
+                    80
+                  ]
+                ],
+                "exit_ticks": [
+                  [
+                    58
+                  ],
+                  [
+                    86
+                  ],
+                  [
+                    103
+                  ]
+                ],
+                "occupancy_knots": [
+                  20,
+                  43,
+                  23
+                ],
+                "geometry_inputs_bound": false
+              },
+              "B": {
+                "entry_ticks": [
+                  [
+                    68
+                  ],
+                  [
+                    72
+                  ],
+                  [
+                    105
+                  ]
+                ],
+                "exit_ticks": [
+                  [
+                    88
+                  ],
+                  [
+                    111
+                  ],
+                  [
+                    127
+                  ]
+                ],
+                "occupancy_knots": [
+                  20,
+                  39,
+                  22
+                ],
+                "geometry_inputs_bound": false
+              }
+            }
+          },
+          {
+            "seed": 223,
+            "split": "training",
+            "horizon_s": 20.0,
+            "max_delta_m": [
+              21.848333333333386,
+              21.801951151796175
+            ],
+            "mean_delta_m": [
+              15.262364289662813,
+              13.963531803212526
+            ],
+            "arms": {
+              "A": {
+                "entry_ticks": [
+                  [
+                    43
+                  ],
+                  [
+                    48
+                  ],
+                  [
+                    85
+                  ]
+                ],
+                "exit_ticks": [
+                  [
+                    63
+                  ],
+                  [
+                    91
+                  ],
+                  [
+                    108
+                  ]
+                ],
+                "occupancy_knots": [
+                  20,
+                  43,
+                  23
+                ],
+                "geometry_inputs_bound": false
+              },
+              "B": {
+                "entry_ticks": [
+                  [
+                    93
+                  ],
+                  [
+                    44
+                  ],
+                  [
+                    62
+                  ]
+                ],
+                "exit_ticks": [
+                  [
+                    113
+                  ],
+                  [
+                    64
+                  ],
+                  [
+                    82
+                  ]
+                ],
+                "occupancy_knots": [
+                  20,
+                  20,
+                  20
+                ],
+                "geometry_inputs_bound": false
+              }
+            }
+          },
+          {
+            "seed": 307,
+            "split": "validation",
+            "horizon_s": 20.0,
+            "max_delta_m": [
+              21.772294117647164,
+              13.792990416076805
+            ],
+            "mean_delta_m": [
+              14.555082235879464,
+              7.222873652668878
+            ],
+            "arms": {
+              "A": {
+                "entry_ticks": [
+                  [
+                    49
+                  ],
+                  [
+                    54
+                  ],
+                  [
+                    91
+                  ]
+                ],
+                "exit_ticks": [
+                  [
+                    69
+                  ],
+                  [
+                    97
+                  ],
+                  [
+                    114
+                  ]
+                ],
+                "occupancy_knots": [
+                  20,
+                  43,
+                  23
+                ],
+                "geometry_inputs_bound": false
+              },
+              "B": {
+                "entry_ticks": [
+                  [
+                    89
+                  ],
+                  [
+                    50
+                  ],
+                  [
+                    93
+                  ]
+                ],
+                "exit_ticks": [
+                  [
+                    109
+                  ],
+                  [
+                    70
+                  ],
+                  [
+                    132
+                  ]
+                ],
+                "occupancy_knots": [
+                  20,
+                  20,
+                  39
+                ],
+                "geometry_inputs_bound": false
+              }
+            }
+          }
+        ],
+        "geometry_scope": "v1 nominal dimensions 4.5m x 1.8m only; v2 row inputs if present; not independent raw simulator replay"
+      }
+    }
+  },
+  "external_unavailable": [
+    "geometry"
+  ],
+  "unregistered_present": [
+    "crossing"
+  ],
+  "missing_sources": [
+    "projected",
+    "raw_motion"
+  ],
+  "full_joint_training_allowed": false,
+  "physical_authorization": false,
+  "formal_sc": false
+}

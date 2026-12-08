@@ -12,7 +12,7 @@ from rampd_core.datasets.factual_dataset import file_sha
 from rampd_core.datasets.split_manifest import canonical_digest
 from build_scoped_final_catalog import register
 
-KINDS=('factual','geometry','declared','sumo','ray','projected','task','finite','crossing')
+KINDS=('factual','geometry','declared','sumo','ray','projected','task','finite','crossing','raw_motion')
 
 def rows(p):
     with Path(p).open() as f:
@@ -89,6 +89,9 @@ def audit(kind,path,entry,args,tmp):
         coverage=factual_stats(d)
         from export_frozen_factual_views import run
         run(Path(s['cache_path']),p);same_files(entry,p);status='FULL_RAW_FEATURE_AND_TARGET_REPLAY'
+    elif kind=='raw_motion':
+        from export_raw_motion_evidence import run, audit as raw_audit
+        coverage=raw_audit(d,cache=Path(s['cache_path']));run(Path(s['cache_path']),p);same_files(entry,p);status='FULL_MAPFREE_RAW_MOTION_REPLAY_NOT_MAP_ADMISSION'
     elif kind=='geometry' and args.geometry_raw and args.recovery_raw:
         from audit_consolidated_index import run
         r=run(d,args.geometry_raw,args.recovery_raw);coverage=r;status='FULL_INDEX_REFERENCE_REPLAY_NOT_INDEPENDENT_GEOMETRY'
@@ -115,7 +118,7 @@ def audit(kind,path,entry,args,tmp):
             result=run(args.task_source,p,args.certificates,args.score_receipt);same_files(entry,p);demand(result['certificate_rederived']==s['certificate_rederived'],'task certificate scope mismatch');status='CERTIFICATE_REDERIVED_NOT_LIVE_VERIFIER' if result['certificate_rederived'] else 'ARCHIVED_TASK_LABEL_REPLAY_ONLY'
     elif kind=='crossing':
         from export_sumo_crossing_views import run
-        coverage=run([Path(x) for x in s['source_roster']['training']],[Path(x) for x in s['source_roster']['validation']],p)['counts'];same_files(entry,p);status='RAW_2D_CROSSING_REPLAY_NOT_CONTINUOUS'
+        coverage=run([Path(x) for x in s['source_roster']['training']],[Path(x) for x in s['source_roster']['validation']],p,retain_footprints=s.get('retain_footprints',False))['counts'];same_files(entry,p);from audit_portable_scoped import crossing_stats;coverage=crossing_stats(d);status='RAW_2D_CROSSING_REPLAY_NOT_CONTINUOUS'
     elif kind=='finite':
         from export_finite_task_views import run
         coverage=run(p)['counts'];same_files(entry,p);status='INDEPENDENT_FINITE_CLASS_REPLAY'

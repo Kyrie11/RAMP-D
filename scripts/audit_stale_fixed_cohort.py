@@ -19,13 +19,17 @@ DELAYS=(0,2,5,10,15)
 @torch.no_grad()
 def run(manifest,cache,fit,out,cap=300,seed=7,overlap_policy="error",**kwargs):
     if cap<1:raise ValueError('positive cap')
-    m=json.loads(Path(manifest).read_text());validate_manifest(m);old,_,_=cache_metadata(cache);r=json.loads((Path(fit)/'training_report.json').read_text());model,bind=load_factual_only(fit)
+    m=json.loads(Path(manifest).read_text());validate_manifest(m);old,_,_=cache_metadata(cache);r=json.loads((Path(fit)/'training_report.json').read_text())
+    if m.get('stale_evaluation_only') and m.get('base_manifest_sha256')!=canonical_digest(old):raise ValueError('fresh evaluation manifest belongs to another base cache')
+    model,bind=load_factual_only(fit)
     if r['cache_summary_sha256']!=file_sha(Path(cache)/'summary.json') or bind['cache_manifest_sha256']!=canonical_digest(old):raise ValueError('cache binding')
     val,overlaps=validation_partition(old,m)
     if overlap_policy not in ('error','exclude'):raise ValueError('invalid overlap policy')
     if overlaps and overlap_policy=='error':
         raise ValueError(f'fresh validation required: {len(overlaps)} overlapping validation records, {len(val)} fresh; examples={[(x["record"]["scenario_id"],list(x["matched_by"])) for x in overlaps[:5]]}. Use --overlap-policy exclude only for a fresh subset, or build_stale_eval_manifest.py.')
-    if len(val)<cap:raise ValueError(f'insufficient fresh validation: {len(val)} < requested {cap}; build a fresh manifest or explicitly reduce cap')
+    if len(val)<cap:
+        hint='No fresh records remain; reducing cap cannot help. Reuse a successful stale_fresh_manifest.json or run build_stale_eval_manifest.py.' if not val else 'Build a fresh manifest or explicitly reduce cap.'
+        raise ValueError(f'insufficient fresh validation: {len(val)} < requested {cap}; overlaps={len(overlaps)}; {hint}')
     chosen=set(random.Random(seed).sample(sorted(x['scenario_id'] for x in val),cap));groups={d:Counter() for d in DELAYS};rejected=[];scenes=0;cohort_scenes=0;seen=set();strata={d:{} for d in DELAYS}
     def bad(r):
         sid=r['scenario_id'];seen.add(sid);rejected.append(dict(scenario_id=sid,reason='GEOMETRY_REJECT',issues=r['issues']))

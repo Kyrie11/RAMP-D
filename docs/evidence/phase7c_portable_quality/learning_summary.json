@@ -1,0 +1,93 @@
+{
+  "scope": "MATERIALIZED_LABEL_SIGNAL_DIAGNOSTIC_NO_TRAINING_RELEASE",
+  "factual_speed": {
+    "terminal_recorded": {
+      "train": 7417,
+      "dev": 3596,
+      "train_positives": 2596,
+      "dev_positives": 1296,
+      "prior": {
+        "AP": 0.3604004449388209,
+        "Brier": 0.23061999330267488,
+        "NLL": 0.6538846141523506
+      },
+      "initial_speed": {
+        "AP": 0.36734663232224135,
+        "Brier": 0.23045723845682473,
+        "NLL": 0.6535036043132979
+      }
+    },
+    "path_average": {
+      "train": 7417,
+      "dev": 3596,
+      "train_positives": 2539,
+      "dev_positives": 1266,
+      "prior": {
+        "AP": 0.3520578420467186,
+        "Brier": 0.2282079104904603,
+        "NLL": 0.6489208107616165
+      },
+      "initial_speed": {
+        "AP": 0.35963624583614795,
+        "Brier": 0.22803976195128767,
+        "NLL": 0.648535098066707
+      }
+    }
+  },
+  "crossing": {
+    "scope": "TWO_TRAIN_SEEDS_ONE_DEV_SEED_STRAIGHT_AXES_CONDITIONAL_QUERY_DIAGNOSTIC_ONLY",
+    "train_seeds": [
+      211,
+      223
+    ],
+    "dev_seeds": [
+      307
+    ],
+    "max_dev_lateral_change_m": 9.067897224286572e-15,
+    "metrics": {
+      "CV": [
+        {
+          "seed": 307,
+          "one_step_speed_MAE": 0.09951436702461568,
+          "rollout_position_MAE": 55.17862386319674,
+          "paired_delta_MAE": 10.888977944274163,
+          "sampled_occupancy_error_nominal_geometry": 0.15547263681592038
+        }
+      ],
+      "free_accel": [
+        {
+          "seed": 307,
+          "one_step_speed_MAE": 0.09456749739530941,
+          "rollout_position_MAE": 13.539087579589292,
+          "paired_delta_MAE": 10.888977944274163,
+          "sampled_occupancy_error_nominal_geometry": 0.17039800995024876
+        }
+      ],
+      "ridge_no_ego": [
+        {
+          "seed": 307,
+          "one_step_speed_MAE": 0.08665448397547948,
+          "rollout_position_MAE": 7.554174136112424,
+          "paired_delta_MAE": 10.888977944274163,
+          "sampled_occupancy_error_nominal_geometry": 0.09825870646766169
+        }
+      ],
+      "ridge_with_ego": [
+        {
+          "seed": 307,
+          "one_step_speed_MAE": 0.07168852868764963,
+          "rollout_position_MAE": 6.265899266277785,
+          "paired_delta_MAE": 10.34977031640077,
+          "sampled_occupancy_error_nominal_geometry": 0.06343283582089553
+        }
+      ]
+    }
+  },
+  "source_hashes": {
+    "factual_views": "74f3c6384ca2c20004f927dc23bf963d035c722ce6992aeb2e10d74873578eb7",
+    "crossing": "20b1f8774c75912106a20e89c7990a562cbea6f75a57c3411aff3bc950fa5772"
+  },
+  "training_allowed": false,
+  "online_allowed": false,
+  "formal_sc": false
+}

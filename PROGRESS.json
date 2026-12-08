@@ -1191,6 +1191,17 @@
     "status": "LOCAL_PYTHON_AND_DECLARED_NATIVE_EVIDENCE_PASS_REAL_INTEGRATION_PENDING",
     "training_allowed": false
   },
+  "phase7c_portable_quality": {
+    "actual_crossing_non_ego_intervals": 2400,
+    "actual_crossing_pairs": 3,
+    "formal_sc": false,
+    "full_joint_training_allowed": false,
+    "full_raw_motion_export_server_pending": true,
+    "related_regression": 147,
+    "server_factual_accepted": 1702,
+    "server_factual_start_replays": 34641,
+    "status": "MATERIALIZED_SCOPED_AUDIT_AND_RAW_EVIDENCE_EXPORT_SERVER_PENDING"
+  },
   "phase7c_prediction_planner": {
     "carla_live_paired_run": false,
     "cycles": 32,
