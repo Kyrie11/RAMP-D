@@ -1304,6 +1304,19 @@
     "uploaded_learning_passed": 355,
     "v2_partial_families_completed": 3
   },
+  "phase7c_training_quality": {
+    "formal_sc": false,
+    "fresh_native_build": false,
+    "local_targeted_pass": 62,
+    "new_base_declared_worlds": 4,
+    "new_tests": 5,
+    "paired_protocol_pairs": 216,
+    "paper_edited": false,
+    "physical_authorization": false,
+    "prefix_groups": 54,
+    "prior_server_learning_pass": 383,
+    "status": "SCOPED_PAIRED_MARKS_AND_EVIDENCE_REUSE_NOT_FULL_REA"
+  },
   "phase7c_typed_integration": {
     "formal_sc": false,
     "full_suffix_replays": 44,
