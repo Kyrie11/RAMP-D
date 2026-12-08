@@ -1427,5 +1427,19 @@
     "python": "3.10",
     "simulator_mode": "headless",
     "sumo": "1.20"
+  },
+  "phase7c_scoped_production": {
+    "status": "SCOPED_ROSTER_PRODUCTION_READY_SERVER_FULL_RAW_REPLAY_PENDING",
+    "tests_passed": 139,
+    "raw_sample_replay_start": 1106,
+    "sumo_review_pairs": 7,
+    "sumo_transition_intervals": 4480,
+    "task_banks": 54,
+    "default_model_changed": false,
+    "formal_sc": false,
+    "full_joint_training_allowed": false,
+    "full_raw_womd_replay_executed_locally": false,
+    "native_run_executed_locally": false,
+    "final_scope": "final/scoped_v1 staged admitted sources only"
   }
 }

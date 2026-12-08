@@ -1,0 +1,41 @@
+{
+  "scope": "OBSERVABLE_TRANSITION_VIEWS_REVIEW_ONLY",
+  "pairs": 7,
+  "train_seeds": [
+    131,
+    137
+  ],
+  "dev_seeds": [
+    149
+  ],
+  "counts": {
+    "training": {
+      "MOVE_OBSERVED": 22,
+      "intervals": 3840,
+      "up": 22,
+      "down": 22,
+      "entry": 19,
+      "exit": 16
+    },
+    "validation": {
+      "intervals": 640,
+      "up": 2,
+      "down": 2,
+      "entry": 3,
+      "exit": 2,
+      "MOVE_OBSERVED": 2
+    }
+  },
+  "source_receipt_hashes": {
+    "training": "59f1ff0576cb522e9cc8b808c3800135e7264d647abce898cdc5b7c4d794fd35",
+    "validation": "6e0cef9facdc461336659e2a2670a1d73cf90552130bf18d53eeb848650aa6aa"
+  },
+  "source_summary_hashes": {
+    "training": "4bfd9a14567f73a0d618caf9458d60e8481bb750c57631f99be50e62d3439a68",
+    "validation": "d5ecea1c806ed9996f6a0c7bc28a785e641d765c354a5a387ef3f23116c96225"
+  },
+  "labels_sha256": "399b7e304671b05bfca43039490687ffaa955d4acbf63956ca5f387ae3a24d33",
+  "eligibility_labels": 0,
+  "training_allowed": false,
+  "formal_sc": false
+}

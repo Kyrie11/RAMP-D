@@ -36,10 +36,11 @@ def run(cache,fits,out,device='cpu'):
         r=json.loads((p/'training_report.json').read_text());model,bind=load_factual_only(p)
         if r['cache_summary_sha256']!=cache_hash or bind['cache_manifest_sha256']!=meta['manifest_sha256']:raise ValueError('cache binding')
         models[p.name]=model.to(device);bindings[p.name]=bind
-    mass={k:{'hard':[],'soft':[]} for k in models};supports=[];scenes=[];counts=[];near_counts=[];total={k:[] for k in models};near={k:[] for k in models};oracle={k:[] for k in models};clock=[];cv_mass=[]
+    mass={k:{'hard':[],'soft':[]} for k in models};supports=[];scenes=[];counts=[];near_counts=[];total={k:[] for k in models};near={k:[] for k in models};oracle={k:[] for k in models};clock=[];cv_mass={"hard":[],"soft":[]}
     for split,row in iter_cache_rows(cache):
         if split!='validation':continue
-        b=collate([row]);b={k:({n:v.to(device) for n,v in z.items()} if isinstance(z,dict) else z.to(device)) for k,z in b.items()};i,y,v=b['inputs'],b['target'],b['valid'];a,c=start_support(i,y,v);rel=public_query_relevance(i,b['candidate']);m=v&(rel>=.5)[...,None];scenes.append(row['scenario_id']);counts.append(int(v.sum()));near_counts.append(int(m.sum()));supports.extend(a[c].cpu().tolist());cv_mass.extend(start_mode_mass(dict(xy=b['cv'][:,None],logits=torch.zeros((1,1),device=device)),i)[c].cpu().tolist())
+        b=collate([row]);b={k:({n:v.to(device) for n,v in z.items()} if isinstance(z,dict) else z.to(device)) for k,z in b.items()};i,y,v=b['inputs'],b['target'],b['valid'];a,c=start_support(i,y,v);rel=public_query_relevance(i,b['candidate']);m=v&(rel>=.5)[...,None];scenes.append(row['scenario_id']);counts.append(int(v.sum()));near_counts.append(int(m.sum()));supports.extend(a[c].cpu().tolist());
+        for typ in ('hard','soft'):cv_mass[typ].extend(start_mode_mass(dict(xy=b['cv'][:,None],logits=torch.zeros((1,1),device=device)),i,soft=typ=='soft')[c].cpu().tolist())
         actual=np.asarray(row['targets']['actual_dt'],float);nominal=np.asarray(row['inputs']['forecast_dt'],float)
         if actual.shape!=nominal.shape or not np.isfinite(actual).all() or np.any(np.diff(actual)<=0) or actual[0]<=0 or np.max(np.abs(actual-nominal))>.02000001:raise ValueError('recorded/query clock mismatch')
         clock.append(float(np.max(np.abs(actual-nominal))))
@@ -49,7 +50,7 @@ def run(cache,fits,out,device='cpu'):
     if not supports or len(scenes)!=len(set(scenes)):raise ValueError('empty/duplicate validation')
     base=next(iter(models));results={};a=np.asarray(supports,bool)
     for k in models:
-        results[k]=dict(ADE=sum(total[k])/sum(counts),oracle_ADE=sum(oracle[k])/sum(counts),near_ADE=sum(near[k])/sum(near_counts) if sum(near_counts) else None,paired_ADE=paired_scene_bootstrap(total[k],total[base],counts),paired_near=paired_scene_bootstrap(near[k],near[base],near_counts),event={typ:dict(review=distribution_review(z,a),known=known_event_scores(z,a),paired_vs_base=paired_brier_delta_bounds(z,mass[base][typ],a),paired_vs_CV=paired_brier_delta_bounds(z,cv_mass,a)) for typ,z in mass[k].items()})
+        results[k]=dict(ADE=sum(total[k])/sum(counts),oracle_ADE=sum(oracle[k])/sum(counts),near_ADE=sum(near[k])/sum(near_counts) if sum(near_counts) else None,paired_ADE=paired_scene_bootstrap(total[k],total[base],counts),paired_near=paired_scene_bootstrap(near[k],near[base],near_counts),event={typ:dict(review=distribution_review(z,a),known=known_event_scores(z,a),paired_vs_base=paired_brier_delta_bounds(z,mass[base][typ],a),paired_vs_CV=paired_brier_delta_bounds(z,cv_mass[typ],a)) for typ,z in mass[k].items()})
     out.mkdir(parents=True,exist_ok=False);r=dict(scope='MATCHED_FROZEN_FACTUAL_ABLATION_NOT_PLANNER',bindings=bindings,cache_sha256=cache_hash,scenes=len(scenes),near_knots=sum(near_counts),knots=sum(counts),max_clock_alignment_error_s=max(clock),base=base,results=results,final_admission=False);(out/'summary.json').write_text(json.dumps(r,indent=2,allow_nan=False));return r
 
 if __name__=='__main__':

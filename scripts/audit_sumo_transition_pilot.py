@@ -20,6 +20,7 @@ def load(directory):
     if len(rows)!=len(reports):raise ValueError('receipt roster')
     for r,report in zip(rows,reports):
         if canonical_digest({k:v for k,v in r.items() if k!='digest'})!=r['digest'] or r['schema']!='rampd.sumo_pair_evidence.v1' or r['training_allowed'] is not False or r['formal_sc'] is not False or report['seed']!=r['seed'] or any(report['collision_samples'].values()):raise ValueError('review receipt contract')
+        if 'min_gap_m' in r and r['min_gap_m']!=report['min_gap_m']:raise ValueError('min_gap receipt binding')
         if r['dt']<=0 or r['vehicle_length_m']<=0:raise ValueError('clock/geometry')
         arms={k:np.stack([r['arms'][k]['trajectory'][i] for i in ('ego','B','C')],axis=1).astype(float) for k in ('A','B')}
         a,b=arms.values();d=r['intervention']['A_release_tick'];L=r['vehicle_length_m'];lo,hi=r['region']['interval_m']

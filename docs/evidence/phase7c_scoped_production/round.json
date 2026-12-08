@@ -1,0 +1,241 @@
+{
+  "scope": "SERVER_RECEIPT_RECONCILIATION_NOT_NEW_WOMD_EVALUATION",
+  "paired_sha256": "8607c5a4bcc72ab15ec36b7b8bd6e2561fd378ebc3a6dd1fc039c30e6a61a921",
+  "raw_summary_sha256": "57d7557b4f0756b3e661752f0323e8751951554b3581920cd500d2cae80f73d3",
+  "raw_rows_sha256": "c6b12d63b9fa3bfe55bbe4fdb0b21aab8b1d2d5b121bfab285040100feb9bc05",
+  "raw_counts": {
+    "coordinate_rows_checked": 1846,
+    "vehicles": 1675,
+    "speed_comparable": 404,
+    "raw_velocity_vs_chord_disagree": 15,
+    "raw_velocity_vs_polyline_disagree": 15,
+    "start_cohort": 1106,
+    "start_support_exact_match": 1106
+  },
+  "raw_issues": 0,
+  "results": {
+    "base17": {
+      "ADE": 0.36048058958088647,
+      "oracle_ADE": 0.33264535841089327,
+      "mode_gap": 0.027835231169993202,
+      "near_ADE": 0.6599304862124076,
+      "radial_NLL": 2.1717071649931454,
+      "paired_ADE": {
+        "delta": 0.0,
+        "scene_bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "scenes": 561,
+        "scope": "VALIDATION_SCENE_RESAMPLING_NOT_FAMILY_OR_SEED_GENERALIZATION"
+      },
+      "paired_near": {
+        "delta": 0.0,
+        "scene_bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "scenes": 302,
+        "scope": "VALIDATION_SCENE_RESAMPLING_NOT_FAMILY_OR_SEED_GENERALIZATION"
+      },
+      "event": {
+        "hard": {
+          "known": {
+            "known": 8634,
+            "positive": 331,
+            "AP": 0.1851746168505639,
+            "positive_brier": 0.6298334983276005,
+            "negative_brier": 0.01884843256065059,
+            "zero_prediction_known_positive": 201
+          },
+          "zero_allowed_mass": 484,
+          "support_NLL": null,
+          "horizon_delta_vs_base": {
+            "step": 30,
+            "lower": 0.0,
+            "upper": 0.0,
+            "known": 8634,
+            "known_delta": 0.0
+          }
+        },
+        "soft": {
+          "known": {
+            "known": 8634,
+            "positive": 331,
+            "AP": 0.40083713850222363,
+            "positive_brier": 0.4490482151705938,
+            "negative_brier": 0.016094831644010574,
+            "zero_prediction_known_positive": 0
+          },
+          "zero_allowed_mass": 0,
+          "support_NLL": 0.2113882981264197,
+          "horizon_delta_vs_base": {
+            "step": 30,
+            "lower": 0.0,
+            "upper": 0.0,
+            "known": 8634,
+            "known_delta": 0.0
+          }
+        }
+      },
+      "weights_sha256": "eeabcfb91f7f6ceb6fe52eded7367fbd4a91dab26afd50c7792d0082987a3832"
+    },
+    "mode17": {
+      "ADE": 0.37030305715735895,
+      "oracle_ADE": 0.33837070053916235,
+      "mode_gap": 0.0319323566181966,
+      "near_ADE": 0.6975286268992641,
+      "radial_NLL": 2.177439370311541,
+      "paired_ADE": {
+        "delta": 0.009822467576472508,
+        "scene_bootstrap_95": [
+          0.005269620740105075,
+          0.01451002675122855
+        ],
+        "scenes": 561,
+        "scope": "VALIDATION_SCENE_RESAMPLING_NOT_FAMILY_OR_SEED_GENERALIZATION"
+      },
+      "paired_near": {
+        "delta": 0.037598140686856546,
+        "scene_bootstrap_95": [
+          -0.0002691199356407933,
+          0.07241621011743801
+        ],
+        "scenes": 302,
+        "scope": "VALIDATION_SCENE_RESAMPLING_NOT_FAMILY_OR_SEED_GENERALIZATION"
+      },
+      "event": {
+        "hard": {
+          "known": {
+            "known": 8634,
+            "positive": 331,
+            "AP": 0.200542029347103,
+            "positive_brier": 0.6197148879116816,
+            "negative_brier": 0.019241535195151597,
+            "zero_prediction_known_positive": 196
+          },
+          "zero_allowed_mass": 483,
+          "support_NLL": null,
+          "horizon_delta_vs_base": {
+            "step": 30,
+            "lower": -0.0011952541176022127,
+            "upper": 0.0005202381732304322,
+            "known": 8634,
+            "known_delta": -9.882890132884652e-06
+          }
+        },
+        "soft": {
+          "known": {
+            "known": 8634,
+            "positive": 331,
+            "AP": 0.39184833005642966,
+            "positive_brier": 0.4454450788159572,
+            "negative_brier": 0.016701883029783572,
+            "zero_prediction_known_positive": 0
+          },
+          "zero_allowed_mass": 0,
+          "support_NLL": 0.21072470525057255,
+          "horizon_delta_vs_base": {
+            "step": 30,
+            "lower": -0.0018336681792192491,
+            "upper": 0.0010263237709765317,
+            "known": 8634,
+            "known_delta": 0.0004456462268575907
+          }
+        }
+      },
+      "weights_sha256": "561cd456425d67ac7736d910049b819178033b19853d5c5a387bae65d70c596d",
+      "settings_differences": {
+        "mode_quality_weight": [
+          0.0,
+          0.1
+        ]
+      },
+      "controlled_config_match": true,
+      "top1_delta_decomposition": {
+        "oracle_change_m": 0.005725342128269084,
+        "mode_gap_change_m": 0.004097125448203398
+      }
+    },
+    "start17_cpu": {
+      "ADE": 0.3781640697213825,
+      "oracle_ADE": 0.3379421003015557,
+      "mode_gap": 0.04022196941982681,
+      "near_ADE": 0.7004099244331448,
+      "radial_NLL": 2.1770351414906512,
+      "paired_ADE": {
+        "delta": 0.01768348014049603,
+        "scene_bootstrap_95": [
+          0.012327743495506594,
+          0.023219004243939217
+        ],
+        "scenes": 561,
+        "scope": "VALIDATION_SCENE_RESAMPLING_NOT_FAMILY_OR_SEED_GENERALIZATION"
+      },
+      "paired_near": {
+        "delta": 0.04047943822073716,
+        "scene_bootstrap_95": [
+          0.0026061784198576667,
+          0.08037354947772525
+        ],
+        "scenes": 302,
+        "scope": "VALIDATION_SCENE_RESAMPLING_NOT_FAMILY_OR_SEED_GENERALIZATION"
+      },
+      "event": {
+        "hard": {
+          "known": {
+            "known": 8634,
+            "positive": 331,
+            "AP": 0.21645875110264448,
+            "positive_brier": 0.5724430836845268,
+            "negative_brier": 0.019834955616596168,
+            "zero_prediction_known_positive": 170
+          },
+          "zero_allowed_mass": 473,
+          "support_NLL": null,
+          "horizon_delta_vs_base": {
+            "step": 30,
+            "lower": -0.0019005860614751105,
+            "upper": 0.0001265221159025079,
+            "known": 8634,
+            "known_delta": -0.0012514623944106201
+          }
+        },
+        "soft": {
+          "known": {
+            "known": 8634,
+            "positive": 331,
+            "AP": 0.3988016021261034,
+            "positive_brier": 0.40813338702650137,
+            "negative_brier": 0.017819827750212507,
+            "zero_prediction_known_positive": 0
+          },
+          "zero_allowed_mass": 0,
+          "support_NLL": 0.207177099848827,
+          "horizon_delta_vs_base": {
+            "step": 30,
+            "lower": -0.0012579660230554123,
+            "upper": 0.0013510068774633098,
+            "known": 8634,
+            "known_delta": 9.032135210794982e-05
+          }
+        }
+      },
+      "weights_sha256": "5ebed03851dede16f93a7fb2489664f2d3e5ab7b2b6ef818b2eee9cd3ecef0af",
+      "settings_differences": {
+        "partial_start_weight": [
+          0.0,
+          0.1
+        ]
+      },
+      "controlled_config_match": true,
+      "top1_delta_decomposition": {
+        "oracle_change_m": 0.005296741890662426,
+        "mode_gap_change_m": 0.012386738249833606
+      }
+    }
+  },
+  "base_retained": true,
+  "soft_cv_comparator_historical": "SOFT_MODEL_VS_HARD_CV_NOT_LIKE_FOR_LIKE",
+  "final_admission": false
+}

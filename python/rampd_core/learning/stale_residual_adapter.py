@@ -7,7 +7,17 @@ from torch import nn
 from .rea_encoder import current_anchor
 
 
-def controlled_stale(inputs, delay, *, history_steps=11):
+def common_stale_cohort(inputs, delays=(2,5,10,15)):
+    """Offline common mask, not an online detection roster."""
+    h=inputs["history"];T=h.shape[2];m=inputs["actor_mask"].clone() & (h[:,:,-1,9]==1)
+    for d in delays:
+        if type(d) is not int or not 0<d<T:raise ValueError("common stale delay")
+        m &= h[:,:,T-1-d,9]==1
+    m[:,0]=False
+    return m
+
+
+def controlled_stale(inputs, delay, *, history_steps=11, actor_selection=None):
     """Withhold a suffix of known tracks. Selection is conditional on the
     factual roster (offline experiment), not a deployable detection policy.
     Earlier history only is used for the estimate; actors lacking an earlier
@@ -19,6 +29,9 @@ def controlled_stale(inputs, delay, *, history_steps=11):
     cur=x['history'][:,:,-1];anchor=cur.clone();m=torch.zeros_like(inputs['actor_mask']);age=torch.zeros_like(cur[...,0]);extra=torch.zeros_like(cur[...,:2])
     if delay:
         j=T-1-delay;v=h[:,:,j];m=inputs['actor_mask'] & (v[...,9]==1) & (cur[...,9]==1);m[:,0]=False
+        if actor_selection is not None:
+            if actor_selection.shape!=m.shape or actor_selection.dtype!=torch.bool or (actor_selection&~m).any():raise ValueError("invalid offline common actor selection")
+            m &= actor_selection
         age=torch.where(m,-v[...,8],age)
         if (age[m]<=0).any():raise ValueError('nonpositive stale age')
         a=v.clone();a[...,:2]+=a[...,4:6]*age[...,None];a[...,8:]=0.

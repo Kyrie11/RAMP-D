@@ -1,0 +1,54 @@
+{
+  "scope": "ARCHIVED_CERTIFICATE_LABEL_BANK_SHADOW_NOT_LIVE_VERIFIER",
+  "certificate_rederived": false,
+  "score_receipt_sha256": "7d7bc9305219dac69548ea4c03ec37533e2785e44d01c7819a931b1816c5dbf7",
+  "certificate_sha256": "a0368a4d361c1b91bef5780d0c73c64a453e8401b3e9e6b948a7235887d9c783",
+  "label_sha256": "23e0c06c3f1d7ad42d466aae60d949d576b13361315afb0076845e56879c0cec",
+  "weights_sha256": "46d59b581b0014eee8e3cb9bf05aa14838a08ccf7abd604289fe760c76be46b8",
+  "banks": 54,
+  "counts": {
+    "training:0": 20,
+    "training:-1": 8,
+    "validation:0": 10,
+    "validation:1": 6,
+    "training:1": 8,
+    "validation:-1": 2
+  },
+  "validation_shadow": {
+    "fixed": {
+      "groups": 18,
+      "positive_groups": 6,
+      "found_by_budget": {
+        "1": 0,
+        "2": 6,
+        "4": 6
+      },
+      "checks_until_found_or_exhausted": 42
+    },
+    "public_structure": {
+      "groups": 18,
+      "positive_groups": 6,
+      "found_by_budget": {
+        "1": 6,
+        "2": 6,
+        "4": 6
+      },
+      "checks_until_found_or_exhausted": 36
+    },
+    "learned": {
+      "groups": 18,
+      "positive_groups": 6,
+      "found_by_budget": {
+        "1": 6,
+        "2": 6,
+        "4": 6
+      },
+      "checks_until_found_or_exhausted": 36
+    }
+  },
+  "output_sha256": "c01caaccbb73a8f1696aa63ffe39c1d001c02633bf3d2b4ca64fc03c1c42490a",
+  "general_deferral_labels": 0,
+  "training_allowed": false,
+  "online_allowed": false,
+  "formal_sc": false
+}
