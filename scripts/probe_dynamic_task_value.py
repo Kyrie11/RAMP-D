@@ -30,7 +30,8 @@ def families(prefix_v2=False):
         yield name,task,bank
 
 
-def forecast(task,bank,cycle,mode,delay,deadline,*,prefix_v2=False,return_history=False,history_on=False,history_timing=False):
+def forecast(task,bank,cycle,mode,delay,deadline,*,prefix_v2=False,return_history=False,history_on=False,history_timing=False,forecast_knots=30):
+    if type(forecast_knots) is not int or forecast_knots not in (30,60):raise ValueError("matched forecast horizon")
     import torch
     from rampd_core.learning.public_track_inputs import delivered_track_frames,build_estimated_anchor_inputs,estimated_anchor_extra,local_candidate
     from rampd_core.learning.persistent_public_tracks import PublicTrackRegistry
@@ -61,7 +62,7 @@ def forecast(task,bank,cycle,mode,delay,deadline,*,prefix_v2=False,return_histor
         for actor,d,channel in [(a,0.,'EGO_LOCALIZATION'),(b,delay,'DECLARED_VISIBILITY')]:packets.append(dict(source_time_s=t,received_time_s=t+d,actor=actor,channel=channel))
     reg=PublicTrackRegistry();reg.update(packets,0.);frames=delivered_track_frames(packets,0.,ego_id='ego',history_steps=26)
     maps=[dict(id='lane',kind='lane',start=[-6.,0.],end=[16.,0.],successors=0,predecessors=0)]
-    x,m=build_estimated_anchor_inputs(frames,'ego',maps,reg.snapshot(),cutoff_time_s=0.,horizon=30,mode='DECLARED_HYPOTHESIS');extra=estimated_anchor_extra(frames,m,x);ex,ey=m['origin']
+    x,m=build_estimated_anchor_inputs(frames,'ego',maps,reg.snapshot(),cutoff_time_s=0.,horizon=forecast_knots,mode='DECLARED_HYPOTHESIS');extra=estimated_anchor_extra(frames,m,x);ex,ey=m['origin']
     polys={r['id']:[[a-ex,b-ey] for a,b in [(r['x'][0],task['road'][1][0]),(r['x'][1],task['road'][1][0]),(r['x'][1],task['road'][1][1]),(r['x'][0],task['road'][1][1])]] for r in next(iter(task['worlds'].values()))['resource_windows']}
     history=None
     if history_on:
@@ -73,13 +74,13 @@ def forecast(task,bank,cycle,mode,delay,deadline,*,prefix_v2=False,return_histor
             # At root only already delivered measurements are available. No future data.
             memory.advance(tick,sampled_contacts(packets,i/10,global_polys,('ego','other'),delivery_cutoff=0.))
         history=memory.snapshot()
-    candidates={p:local_candidate(nominal_centers([sum(v)/2 for v in INITIAL],p,30),m,x['dt']) for p in bank}
+    candidates={p:local_candidate(nominal_centers([sum(v)/2 for v in INITIAL],p,forecast_knots),m,x['dt']) for p in bank}
     if mode=='cv' and cycle is None:
         a=current_anchor(x);scores={}
         for p,c in candidates.items():
             if time.perf_counter()>=deadline:break
-            xy=(a[:,:,None,:2]+a[:,:,None,4:6]*x['dt'][:,None,:,None])[:,None].clone();xy[:,:,0]=c[:,None,:,:2];ev=sampled_resource_events(xy,x,polys,[0,1],heading_policy='velocity_proxy');bits=[any(ev[f'resource:{rid}:0']['sampled_occupancy'][0][j] and ev[f'resource:{rid}:1']['sampled_occupancy'][0][j] for rid in polys) for j in range(1,31)];prox=float(torch.exp(-(xy[:,:,1:]-c[:,None,None,:,:2]).norm(dim=-1).min()/3));
-            reentry=0.;overlap=[False]*30
+            xy=(a[:,:,None,:2]+a[:,:,None,4:6]*x['dt'][:,None,:,None])[:,None].clone();xy[:,:,0]=c[:,None,:,:2];ev=sampled_resource_events(xy,x,polys,[0,1],heading_policy='velocity_proxy');bits=[any(ev[f'resource:{rid}:0']['sampled_occupancy'][0][j] and ev[f'resource:{rid}:1']['sampled_occupancy'][0][j] for rid in polys) for j in range(1,forecast_knots+1)];prox=float(torch.exp(-(xy[:,:,1:]-c[:,None,None,:,:2]).norm(dim=-1).min()/3));
+            reentry=0.;overlap=[False]*forecast_knots
             if history is not None:
                 from rampd_core.learning.rolling_resource_history import sampled_reentry_overlap_bits
                 for row in history['rows']:
@@ -88,9 +89,9 @@ def forecast(task,bank,cycle,mode,delay,deadline,*,prefix_v2=False,return_histor
                     eb=ev[f'resource:{rid}:0']['sampled_occupancy'][0][1:];fb=ev[f'resource:{rid}:1']['sampled_occupancy'][0][1:]
                     bits2=sampled_reentry_overlap_bits(row['joint_states'],fb,eb);overlap=[a or b for a,b in zip(overlap,bits2)]
                 reentry=float(any(overlap))
-            scores[p]=dict(score=-sum(bits)/30-.25*any(bits)-.1*prox-.25*(sum(overlap)/30 if history_timing else reentry),cooccupancy_fraction=sum(bits)/30,any_cooccupancy=float(any(bits)),proximity=prox,reentry_overlap_upper=reentry,reentry_overlap_fraction_upper=sum(overlap)/30,history_timing=history_timing,history_used=history is not None,other_occupancy_by_resource={rid:[float(v) for v in ev[f'resource:{rid}:1']['sampled_occupancy'][0][1:]] for rid in polys},forecast_times_s=x['dt'][0].tolist())
+            scores[p]=dict(score=-sum(bits)/forecast_knots-.25*any(bits)-.1*prox-.25*(sum(overlap)/forecast_knots if history_timing else reentry),cooccupancy_fraction=sum(bits)/forecast_knots,any_cooccupancy=float(any(bits)),proximity=prox,reentry_overlap_upper=reentry,reentry_overlap_fraction_upper=sum(overlap)/forecast_knots,history_timing=history_timing,history_used=history is not None,other_occupancy_by_resource={rid:[float(v) for v in ev[f'resource:{rid}:1']['sampled_occupancy'][0][1:]] for rid in polys},forecast_times_s=x['dt'][0].tolist())
         work=dict(encoder_calls=0,candidates=len(scores))
-    else:scores,work=cycle.score(x,candidates,polys,improved=mode=='feedback',deadline=deadline,forecast={'cv':'cv','anchor':'anchor','adapter':'adapter','persistent_pre':'persistent_pre'}.get(mode),stale_extra=extra,resource_history=history,actor_ids=m['actor_ids'] if history is not None else None,history_timing=history_timing)
+    else:scores,work=cycle.score(x,candidates,polys,improved=mode=='feedback',deadline=deadline,forecast={'cv':'cv','anchor':'anchor','adapter':'adapter','persistent_pre':'persistent_pre','response_direct':'direct_response'}.get(mode),stale_extra=extra,resource_history=history,actor_ids=m['actor_ids'] if history is not None else None,history_timing=history_timing)
     if history is not None:work['resource_history']=history
     return scores,work,m
 

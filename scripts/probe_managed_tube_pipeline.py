@@ -47,7 +47,7 @@ def root_proposer(task, *, allow_declared_obstacles=False, proposal_forecast=Non
     return run
 
 
-def run(source,out,seconds=30.,max_checks=64,family=0,dynamic_family=None,ranking="fixed",cycle=None,weights=None,sc_work_run=None,memoize_slabs=False,skip_baseline=False,task_proposal=False):
+def run(source,out,seconds=30.,max_checks=64,family=0,dynamic_family=None,ranking="fixed",cycle=None,weights=None,sc_work_run=None,memoize_slabs=False,skip_baseline=False,task_proposal=False,forecast_knots=30):
     out.mkdir(parents=True,exist_ok=False)
     row=next(r for r in json.loads((source/'rows.json').read_text()) if r['family']==family);task=copy.deepcopy(row['task']);
     if dynamic_family is not None:
@@ -62,7 +62,7 @@ def run(source,out,seconds=30.,max_checks=64,family=0,dynamic_family=None,rankin
     if task_proposal and (dynamic_family is None or ranking not in ('cv','base','persistent_pre','feedback')):raise ValueError('task proposal requires explicit forecast mode and dynamic overlay')
     def proposal_forecast(paths,end):
         from probe_dynamic_task_value import forecast
-        scores,work,_=forecast(task,paths,cycle,ranking,0.,end,prefix_v2=True)
+        scores,work,_=forecast(task,paths,cycle,ranking,0.,end,prefix_v2=True,forecast_knots=forecast_knots)
         return scores,work
     opts=dict(reuse_fine=True,memoize_slabs=memoize_slabs,coarse_max_checks=8,proposal_min_seconds=2.,verification_reserve_seconds=2.,proposer=root_proposer(task,allow_declared_obstacles=dynamic_family is not None,proposal_forecast=proposal_forecast if task_proposal else None,proposal_receipts=proposal_receipts));ranker=None
     if ranking!='fixed':
@@ -83,12 +83,12 @@ def run(source,out,seconds=30.,max_checks=64,family=0,dynamic_family=None,rankin
         from rampd_core.learning.adaptive_bank_ranker import AdaptiveBankRanker
         from probe_dynamic_task_value import forecast
         def predict(paths,end):
-            scores,work,_=forecast(task,paths,cycle,ranking,0.,end,prefix_v2=True)
+            scores,work,_=forecast(task,paths,cycle,ranking,0.,end,prefix_v2=True,forecast_knots=forecast_knots)
             return {p:max(0.,-q['score']) for p,q in scores.items()},work
         ranker=AdaptiveBankRanker(task,ws,lambda w,p:nominal_penalty(task,w,p),predict,deadline=time.perf_counter()+seconds-.1)
         opts.update(fine_selector=ranker,expanded_selector=ranker.expanded)
     r=e.managed_cycle(bank,soft_seconds=seconds,max_checks=max_checks,staged_refinement=opts)
-    result=dict(scope='DECLARED_STRAIGHT_HARD_FAMILY_MANAGED_INTEGRATION_NOT_LEARNED_REA_OR_PHYSICAL_AUTHORIZATION',family=family,dynamic_overlay=dynamic_family,ranking=ranking,weights=weights,task_proposal=task_proposal,proposal_receipts=proposal_receipts,ranking_work=[] if ranker is None else ranker.work,task=task,baseline=base,managed={k:v for k,v in r.items() if k not in ('certificate','policy')},task_digest=digest(task),episodes=[],training_allowed=False,formal_sc=False,physical_authorization=False)
+    result=dict(scope='DECLARED_STRAIGHT_HARD_FAMILY_MANAGED_INTEGRATION_NOT_LEARNED_REA_OR_PHYSICAL_AUTHORIZATION',family=family,dynamic_overlay=dynamic_family,ranking=ranking,weights=weights,forecast_knots=forecast_knots,task_proposal=task_proposal,proposal_receipts=proposal_receipts,ranking_work=[] if ranker is None else ranker.work,task=task,baseline=base,managed={k:v for k,v in r.items() if k not in ('certificate','policy')},task_digest=digest(task),episodes=[],training_allowed=False,formal_sc=False,physical_authorization=False)
     def save():(out/'summary.json').write_text(json.dumps(result,indent=2,allow_nan=False))
     save()
     if r['commit'] is not None:
@@ -107,16 +107,20 @@ def run(source,out,seconds=30.,max_checks=64,family=0,dynamic_family=None,rankin
     print(json.dumps({**{k:v for k,v in result.items() if k!='episodes'},'completed':sum(x['completed'] for x in result['episodes'])},indent=2))
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--budget',type=float,default=30.);p.add_argument('--max-checks',type=int,default=64);p.add_argument('--family',type=int,choices=[0,1,2],default=0);p.add_argument('--dynamic-family',choices=['start','slow','direction_change','return']);p.add_argument('--ranking',choices=['fixed','cheap','cv','base','persistent_pre','feedback','sc_work'],default='fixed');p.add_argument('--persistent-run',type=Path);p.add_argument('--feedback-run',type=Path);p.add_argument('--factual-run',type=Path);p.add_argument('--sc-work-run',type=Path);p.add_argument('--memoize-slabs',action='store_true');p.add_argument('--task-proposal',action='store_true');p.add_argument('--skip-baseline',action='store_true',help='reuse separately audited same-task baseline, not a new baseline claim');a=p.parse_args();cycle=weights=None
+    p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--budget',type=float,default=30.);p.add_argument('--max-checks',type=int,default=64);p.add_argument('--family',type=int,choices=[0,1,2],default=0);p.add_argument('--dynamic-family',choices=['start','slow','direction_change','return']);p.add_argument('--ranking',choices=['fixed','cheap','cv','base','persistent_pre','feedback','sc_work','response_direct'],default='fixed');p.add_argument('--persistent-run',type=Path);p.add_argument('--feedback-run',type=Path);p.add_argument('--factual-run',type=Path);p.add_argument('--sc-work-run',type=Path);p.add_argument('--response-run',type=Path);p.add_argument('--response-variant',choices=['joint_only','joint_plus_pair']);p.add_argument('--forecast-knots',type=int,choices=[30,60],default=30);p.add_argument('--memoize-slabs',action='store_true');p.add_argument('--task-proposal',action='store_true');p.add_argument('--skip-baseline',action='store_true',help='reuse separately audited same-task baseline, not a new baseline claim');a=p.parse_args();cycle=weights=None
     if a.ranking not in ('fixed','cheap','cv','sc_work'):
         import torch
         from probe_prediction_resource_planner import load_models,load_factual_only
         from rampd_core.learning.planning_resource_score import ResourcePredictionCycle
         torch.set_num_threads(1)
-        if a.ranking=='base':
+        if a.ranking=='response_direct':
+            if not all((a.factual_run,a.response_run,a.response_variant)):raise ValueError('diagnostic response and base required')
+            from audit_sumo_response_consumer import load_diagnostic_response
+            b,f,weights=load_diagnostic_response(a.response_run,a.factual_run,a.response_variant);cycle=ResourcePredictionCycle(b,direct_response=f)
+        elif a.ranking=='base':
             if a.factual_run is None:raise ValueError('factual checkpoint required')
             b,weights=load_factual_only(a.factual_run);cycle=ResourcePredictionCycle(b)
         else:
             if not all((a.persistent_run,a.feedback_run,a.factual_run)):raise ValueError('bound model checkpoints required')
             b,pm,f,weights,groups=load_models(a.persistent_run,a.feedback_run,a.factual_run);cycle=ResourcePredictionCycle(b,pm,f,groups=groups)
-    run(a.source,a.output,a.budget,a.max_checks,a.family,a.dynamic_family,a.ranking,cycle,weights,a.sc_work_run,a.memoize_slabs,a.skip_baseline,a.task_proposal)
+    run(a.source,a.output,a.budget,a.max_checks,a.family,a.dynamic_family,a.ranking,cycle,weights,a.sc_work_run,a.memoize_slabs,a.skip_baseline,a.task_proposal,a.forecast_knots)

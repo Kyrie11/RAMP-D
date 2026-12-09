@@ -125,3 +125,21 @@ def test_survey_bound_foreign_tick_and_raw_corruption(survey,tmp_path):
     s['rows'][20]['semantic_teacher_measurement']['frame']+=1
     with (d/'summary.json').open('w') as f:json.dump(s,f)
     with pytest.raises(ValueError,match='global tick schedule'):replay(d)
+
+def test_existing_capture_replay_and_recover_without_new_carla(survey,tmp_path,monkeypatch):
+    import produce_dynamic_ray_coverage as g
+    from audit_existing_ray_coverage import run
+    import shutil
+    p,r,carla=survey;roster=freeze(p,[0],[7],50.);rp=tmp_path/'roster.json';rp.write_text(json.dumps(roster));calls=[];original_run=g.subprocess.run
+    def fake_run(cmd,**kwargs):
+        if '--output' not in cmd:return original_run(cmd,**kwargs)
+        calls.append(cmd);d=Path(cmd[cmd.index('--output')+1]);case=next(c for c in roster['cases'] if c['case_id']==d.name)
+        make_capture(d,r,dict(case,survey_sha256=roster['survey_sha256']));return NS(returncode=0)
+    monkeypatch.setattr(g.subprocess,'run',fake_run)
+    out=tmp_path/'out';rep=execute(p,rp,out,'localhost',2000,True,True);assert len(calls)==12
+    check=run(out,tmp_path/'review');assert check['captures']==12 and check['frames']==720 and not check['recovered_missing_export'] and len(calls)==12
+    # Simulate interrupted report generation, preserve raw capture and ledger.
+    (out/'coverage.json').unlink();(out/'family_split_manifest.json').unlink();shutil.rmtree(out/'dynamic_expanded_views')
+    check=run(out,tmp_path/'recovered');assert check['recovered_missing_export'] and check['frames']==720 and not (out/'coverage.json').exists() and len(calls)==12
+    lines=(out/'admission.jsonl').read_text().splitlines();(out/'admission.jsonl').write_text('\n'.join(lines[:-1])+'\n')
+    with pytest.raises(ValueError,match='incomplete/reordered'):run(out,tmp_path/'incomplete')
