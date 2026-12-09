@@ -1,0 +1,278 @@
+{
+  "scope": "PARTIAL_HASH_BOUND_BYTE_SCAN",
+  "metadata_hashes_verified": true,
+  "registered_data_bytes_verified": false,
+  "verified_source_kinds": [
+    "declared",
+    "factual",
+    "finite",
+    "mechanisms",
+    "native_components",
+    "raw_motion",
+    "ray",
+    "sumo"
+  ],
+  "unavailable_source_kinds": [
+    "dynamic_ray",
+    "geometry",
+    "crossing",
+    "projected"
+  ],
+  "source_count": 12,
+  "samples": {
+    "native_components": {
+      "banks.jsonl": {
+        "rows": 54,
+        "strata": {
+          "training|0": 20,
+          "training|-1": 8,
+          "validation|0": 10,
+          "validation|1": 6,
+          "training|1": 8,
+          "validation|-1": 2
+        },
+        "selected": 12,
+        "selected_by_stratum": {
+          "training|0": 2,
+          "training|-1": 2,
+          "training|1": 2,
+          "validation|0": 2,
+          "validation|1": 2,
+          "validation|-1": 2
+        },
+        "budget_skipped": 0,
+        "selected_bytes": 31670
+      }
+    },
+    "factual": {
+      "training.jsonl": {
+        "rows": 1141,
+        "strata": {
+          "training|accepted|unknown": 501,
+          "training|accepted|speed_definition_disagree": 155,
+          "training|accepted|negative": 112,
+          "training|accepted|positive": 314,
+          "training|accepted|no_start_target": 59
+        },
+        "selected": 10,
+        "selected_by_stratum": {
+          "training|accepted|unknown": 2,
+          "training|accepted|positive": 2,
+          "training|accepted|speed_definition_disagree": 2,
+          "training|accepted|negative": 2,
+          "training|accepted|no_start_target": 2
+        },
+        "budget_skipped": 0,
+        "selected_bytes": 85008
+      },
+      "validation.jsonl": {
+        "rows": 561,
+        "strata": {
+          "validation|accepted|unknown": 263,
+          "validation|accepted|speed_definition_disagree": 64,
+          "validation|accepted|negative": 56,
+          "validation|accepted|positive": 150,
+          "validation|accepted|no_start_target": 28
+        },
+        "selected": 10,
+        "selected_by_stratum": {
+          "validation|accepted|negative": 2,
+          "validation|accepted|positive": 2,
+          "validation|accepted|unknown": 2,
+          "validation|accepted|no_start_target": 2,
+          "validation|accepted|speed_definition_disagree": 2
+        },
+        "budget_skipped": 0,
+        "selected_bytes": 92001
+      }
+    },
+    "raw_motion": {
+      "rows.jsonl": {
+        "rows": 3000,
+        "strata": {
+          "training|False|negative": 71,
+          "training|True|unknown": 500,
+          "training|True|speed_definition_disagree": 155,
+          "training|False|positive": 267,
+          "training|False|unknown": 384,
+          "training|True|negative": 112,
+          "training|True|positive": 315,
+          "training|False|speed_definition_disagree": 109,
+          "training|True|no_start_target": 59,
+          "training|False|no_start_target": 28,
+          "validation|False|positive": 114,
+          "validation|True|unknown": 263,
+          "validation|False|unknown": 208,
+          "validation|True|speed_definition_disagree": 64,
+          "validation|True|negative": 56,
+          "validation|False|speed_definition_disagree": 58,
+          "validation|True|positive": 150,
+          "validation|True|no_start_target": 28,
+          "validation|False|negative": 35,
+          "validation|False|no_start_target": 24
+        },
+        "selected": 40,
+        "selected_by_stratum": {
+          "training|False|unknown": 2,
+          "training|False|positive": 2,
+          "training|True|positive": 2,
+          "validation|False|unknown": 2,
+          "training|True|negative": 2,
+          "validation|True|unknown": 2,
+          "training|True|unknown": 2,
+          "training|True|no_start_target": 2,
+          "validation|False|positive": 2,
+          "training|True|speed_definition_disagree": 2,
+          "validation|True|positive": 2,
+          "training|False|speed_definition_disagree": 2,
+          "validation|True|negative": 2,
+          "validation|False|speed_definition_disagree": 2,
+          "training|False|negative": 2,
+          "validation|False|no_start_target": 2,
+          "training|False|no_start_target": 2,
+          "validation|False|negative": 2,
+          "validation|True|speed_definition_disagree": 2,
+          "validation|True|no_start_target": 2
+        },
+        "budget_skipped": 0,
+        "selected_bytes": 1997294
+      }
+    },
+    "declared": {
+      "episodes.jsonl": {
+        "rows": 2694,
+        "strata": {
+          "training|MOVE_OBSERVED": 1800,
+          "validation|MOVE_OBSERVED": 894
+        },
+        "selected": 4,
+        "selected_by_stratum": {
+          "training|MOVE_OBSERVED": 2,
+          "validation|MOVE_OBSERVED": 2
+        },
+        "budget_skipped": 0,
+        "selected_bytes": 3023
+      },
+      "pairs.jsonl": {
+        "rows": 216,
+        "strata": {
+          "training||": 144,
+          "validation||": 72
+        },
+        "selected": 4,
+        "selected_by_stratum": {
+          "training||": 2,
+          "validation||": 2
+        },
+        "budget_skipped": 0,
+        "selected_bytes": 237648
+      }
+    },
+    "sumo": {
+      "pairs.jsonl": {
+        "rows": 7,
+        "strata": {
+          "training||": 6,
+          "validation||": 1
+        },
+        "selected": 3,
+        "selected_by_stratum": {
+          "training||": 2,
+          "validation||": 1
+        },
+        "budget_skipped": 0,
+        "selected_bytes": 336102
+      }
+    },
+    "ray": {
+      "rows.jsonl": {
+        "rows": 24,
+        "strata": {
+          "A": 8,
+          "AA": 8,
+          "B": 8
+        },
+        "selected": 6,
+        "selected_by_stratum": {
+          "AA": 2,
+          "A": 2,
+          "B": 2
+        },
+        "budget_skipped": 0,
+        "selected_bytes": 3476
+      }
+    },
+    "finite": {
+      "families.jsonl": {
+        "rows": 240,
+        "strata": {
+          "training||": 180,
+          "validation||": 60
+        },
+        "selected": 4,
+        "selected_by_stratum": {
+          "validation||": 2,
+          "training||": 2
+        },
+        "budget_skipped": 0,
+        "selected_bytes": 8374
+      },
+      "cells.jsonl": {
+        "rows": 4964,
+        "strata": {
+          "training|0": 1993,
+          "training|1": 1727,
+          "validation|0": 684,
+          "validation|1": 560
+        },
+        "selected": 8,
+        "selected_by_stratum": {
+          "training|1": 2,
+          "training|0": 2,
+          "validation|0": 2,
+          "validation|1": 2
+        },
+        "budget_skipped": 0,
+        "selected_bytes": 5705
+      }
+    },
+    "mechanisms": {
+      "pairs.jsonl": {
+        "rows": 54,
+        "strata": {
+          "training|reference|": 6,
+          "training|long_wait|": 6,
+          "training|no_move|": 6,
+          "training|pause_restart|": 6,
+          "training|blocked_after_release|": 6,
+          "training|entry_gate_wait|": 6,
+          "validation|reference|": 3,
+          "validation|long_wait|": 3,
+          "validation|no_move|": 3,
+          "validation|pause_restart|": 3,
+          "validation|blocked_after_release|": 3,
+          "validation|entry_gate_wait|": 3
+        },
+        "selected": 17,
+        "selected_by_stratum": {
+          "training|pause_restart|": 2,
+          "training|no_move|": 2,
+          "validation|no_move|": 2,
+          "validation|pause_restart|": 2,
+          "training|long_wait|": 2,
+          "training|entry_gate_wait|": 1,
+          "training|reference|": 2,
+          "validation|entry_gate_wait|": 1,
+          "validation|reference|": 1,
+          "training|blocked_after_release|": 1,
+          "validation|blocked_after_release|": 1
+        },
+        "budget_skipped": 7,
+        "selected_bytes": 1992493
+      }
+    }
+  },
+  "full_joint_training_allowed": false,
+  "physical_authorization": false,
+  "formal_sc": false
+}

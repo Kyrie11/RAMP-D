@@ -2,7 +2,7 @@
 """Bounded static CARLA A/AA/B ray-hit teacher, NOT detector or free-space labels.
 No planner controls or real-world calibration. Actor truth is offline only.
 """
-import argparse,fcntl,json,queue,sys,time
+import argparse,fcntl,json,queue,sys,time,math
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'python'))
 from rampd_core.carla_map_identity import require_map
@@ -17,14 +17,19 @@ def run(a):
     import carla
     client=carla.Client(a.host,a.port);client.set_timeout(20.);world=client.get_world();require_map(world.get_map().name,a.expected_map)
     if not client.get_server_version().startswith('0.9.16') or world.get_settings().synchronous_mode or any(x.type_id.startswith(('vehicle.','walker.','sensor.','controller.')) for x in world.get_actors()):raise RuntimeError('requires empty asynchronous CARLA 0.9.16')
-    pose,site=survey_sites(world,carla,exhaustive=False,require_start_identity=True)
+    spawn_index=getattr(a,'spawn_index',None);blocker_offset=getattr(a,'blocker_offset_m',0.);blocker_distance=getattr(a,'blocker_distance_m',9.)
+    if not math.isfinite(blocker_offset) or not math.isfinite(blocker_distance) or abs(blocker_offset)>2.5 or not 7<=blocker_distance<=11:raise ValueError('bounded scripted blocker geometry')
+    if not dynamic and (blocker_offset!=0 or blocker_distance!=9):raise ValueError('new blocker geometry requires dynamic capture')
+    pose,site=survey_sites(world,carla,exhaustive=False,require_start_identity=True,spawn_index=spawn_index)
     if pose is None:raise RuntimeError('no eligible lane')
     w=world.get_map().get_waypoint(pose.location);positions=[]
     distances=([22.-.3*j for j in range(a.steps)] if profile=='approach' else [22.-.3*j for j in reversed(range(a.steps))]) if dynamic else [18.]*a.steps
-    for d in [9.]+(distances if dynamic else [18.]):
+    for d in [blocker_distance]+(distances if dynamic else [18.]):
         nxt=w.next(d)
         if len(nxt)!=1 or nxt[0].is_junction or nxt[0].road_id!=w.road_id or nxt[0].lane_id!=w.lane_id:raise RuntimeError('no unique straight target pose')
         p=nxt[0].transform;p.location.z+=.3;positions.append(p)
+    if blocker_offset:
+        yaw=math.radians(positions[0].rotation.yaw);positions[0].location.x-=math.sin(yaw)*blocker_offset;positions[0].location.y+=math.cos(yaw)*blocker_offset
     a.output.mkdir(parents=True,exist_ok=False);original=world.get_settings();source=world_provenance(world);actors=[];sensor=None;raw_sensor=None;cleanup=[];rows=[];status='INCOMPLETE'
     def pose_json(t):return dict(x=t.location.x,y=t.location.y,z=t.location.z,pitch=t.rotation.pitch,yaw=t.rotation.yaw,roll=t.rotation.roll)
     def bbox_json(actor):
@@ -81,6 +86,9 @@ def run(a):
                 # Target identity/pose is stored as offline teacher metadata, not public measurement features.
                 record=dict(semantic_teacher_measurement=r,offline_teacher=dict(target_id=target.id,target_pose=target_pose if dynamic else pose_json(target.get_transform()),occluder_id=None if blocker is None else blocker.id,ego_pose=ego_pose if dynamic else pose_json(ego.get_transform())))
                 if dynamic:record['offline_teacher'].update(target_pose=target_pose,ego_pose=ego_pose,snapshot_frame=tick,commanded_target_pose=pose_json(desired),semantic_snapshot_pose=sem_pose,raw_snapshot_pose=raw_pose,target_bbox=bbox_json(target),ego_bbox=bbox_json(ego),occluder_bbox=bbox_json(blocker) if blocker else None,occluder_pose=snap_pose(blocker) if blocker else None,scripted_target_distance_m=distances[j])
+                if dynamic and (spawn_index is not None or blocker_offset!=0 or blocker_distance!=9):
+                    record['offline_teacher']['commanded_blocker_pose']=pose_json(positions[0]) if blocker else None
+                    if blocker and not pose_close(record['offline_teacher']['occluder_pose'],record['offline_teacher']['commanded_blocker_pose']):raise RuntimeError('blocker snapshot differs from requested pose')
                 if a.paired_raw:
                     from rampd_core.public_lidar_clusters import lidar_cluster_frame
                     rf,rt,rb,rpose=take(raw_q,raw_buf,tick);d=lidar_cluster_frame(rb,frame=rf,timestamp=rt,expected_frame=tick,expected_time=snap.timestamp.elapsed_seconds);d.update(measured_frame=rf,measured_timestamp_s=rt,sensor_transform=rpose)
@@ -105,9 +113,9 @@ def run(a):
         try:world.apply_settings(original)
         except Exception as e:cleanup.append(str(e))
         # Semantic IDs and hit targets themselves are offline teacher outputs.
-        (a.output/'summary.json').write_text(json.dumps(dict(**(dict(motion_profile=profile,target_distances_m=distances,fixed_delta_s=.05,sample_delta_s=.1,capture_contract=CAPTURE_CONTRACT) if dynamic else {}),scope='SCRIPTED_DYNAMIC_SEMANTIC_RAYS_NOT_DETECTION' if dynamic else 'STATIC_SEMANTIC_RAY_TEACHER_NOT_DETECTION',status=status,map=world.get_map().name,source=source,site=site,rows=rows,paired_raw=a.paired_raw,cleanup_errors=cleanup,formal_sc=False,training_allowed=False,online_allowed=False),indent=2,allow_nan=False))
+        (a.output/'summary.json').write_text(json.dumps(dict(**(dict(motion_profile=profile,target_distances_m=distances,fixed_delta_s=.05,sample_delta_s=.1,capture_contract=CAPTURE_CONTRACT,**(dict(blocker_distance_m=blocker_distance,blocker_offset_m=blocker_offset,capture_geometry_version='EXPLICIT_SITE_AND_BLOCKER_V1') if spawn_index is not None or blocker_distance!=9 or blocker_offset!=0 else {})) if dynamic else {}),scope='SCRIPTED_DYNAMIC_SEMANTIC_RAYS_NOT_DETECTION' if dynamic else 'STATIC_SEMANTIC_RAY_TEACHER_NOT_DETECTION',status=status,map=world.get_map().name,source=source,site=site,rows=rows,paired_raw=a.paired_raw,cleanup_errors=cleanup,formal_sc=False,training_allowed=False,online_allowed=False),indent=2,allow_nan=False))
     if cleanup or status!=('ALIGNED_SCRIPTED_DYNAMIC_RAYS' if dynamic else 'ALIGNED_STATIC_RAY_HIT_TEACHER'):raise SystemExit(4)
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--host',default='127.0.0.1');p.add_argument('--port',type=int,default=2000);p.add_argument('--expected-map',default='Town06_Opt');p.add_argument('--steps',type=int,default=8);p.add_argument('--paired-raw',action='store_true');p.add_argument('--motion-profile',choices=('static','approach','depart'),default='static');p.add_argument('--confirm-isolated-world',action='store_true');p.add_argument('--confirm-exclusive-tick',action='store_true');p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--host',default='127.0.0.1');p.add_argument('--port',type=int,default=2000);p.add_argument('--expected-map',default='Town06_Opt');p.add_argument('--steps',type=int,default=8);p.add_argument('--spawn-index',type=int);p.add_argument('--blocker-distance-m',type=float,default=9.);p.add_argument('--blocker-offset-m',type=float,default=0.);p.add_argument('--paired-raw',action='store_true');p.add_argument('--motion-profile',choices=('static','approach','depart'),default='static');p.add_argument('--confirm-isolated-world',action='store_true');p.add_argument('--confirm-exclusive-tick',action='store_true');p.add_argument('--output',type=Path,required=True);a=p.parse_args()
  with Path('/tmp/rampd_carla_a59_1_port_'+str(a.port)+'.lock').open('a+') as fd:
     fcntl.flock(fd.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB);run(a)

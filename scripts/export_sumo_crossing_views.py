@@ -54,18 +54,28 @@ def replay(source, *, retain_footprints=False):
         for arm in out.values():
             for k in ('footprint_inputs','actual_times_s','ego_command_previous_interval'):arm.pop(k)
     a,b=out['A'],out['B'];delta=np.array(b['center_xy_m'])[:,1:]-np.array(a['center_xy_m'])[:,1:];row=dict(schema='rampd.sumo_crossing_views.v2' if retain_footprints else 'rampd.sumo_crossing_views.v1',seed=s['seed'],source_hashes=s['hashes'],source_summary_sha256=file_sha(d/'summary.json'),actor_ids=list(IDS),resource_polygon_xy=coords,dt_s=DT,intervention_release_ticks=s['release_ticks'],arms={'A':a,'B':b},paired_non_ego_position_delta_m=delta.tolist(),scope='SAMPLED_2D_JUNCTION_RESOURCE_NOT_CONTINUOUS_OR_LEGAL_ELIGIBILITY',training_allowed=False,online_allowed=False,formal_sc=False)
+    if 'coverage_configuration' in s:
+        cfg=s['coverage_configuration'];angle=float(cfg['angle_deg']);distance=float(cfg['cross_distance_m']);spacing=float(cfg['follow_spacing_m']);speed=float(cfg['cross_max_speed_mps']);
+        if not (55<=angle<=125 and 12<=distance<=45 and 9<=spacing<=22 and 5<=speed<=8):raise ValueError('coverage configuration bounds')
+        nodes={x.attrib['id']:(float(x.attrib['x']),float(x.attrib['y'])) for x in ET.parse(d/'nodes.xml').getroot().findall('node')};dx=nodes['north'][0]-nodes['j'][0];dy=nodes['north'][1]-nodes['j'][1]
+        if abs(math.degrees(math.atan2(dy,dx))-angle)>1e-7:raise ValueError('declared junction angle not bound to network')
+        vehicles={x.attrib['id']:x.attrib for x in routes.findall('vehicle')};types={x.attrib['id']:x.attrib for x in routes.findall('vType')}
+        lanes={x.attrib['id']:float(x.find('lane').attrib['length']) for x in ET.parse(d/'net.xml').getroot().findall('edge') if x.attrib['id'] in ('west_in','south_in')}
+        if abs(lanes['south_in']-float(vehicles['cross']['departPos'])-distance)>1e-7 or abs(float(vehicles['cross']['departPos'])-float(vehicles['follow']['departPos'])-spacing)>1e-7 or any(float(types[vehicles[i]['type']]['maxSpeed'])!=speed for i in ('cross','follow')):raise ValueError('coverage configuration route mismatch')
+        row['coverage_configuration']=cfg;row['topology_family']=canonical_digest(dict(variant=variant,angle_deg=angle))
     if variant!='perpendicular':row['mechanism']=variant
     return row
 
 
 def run(train,dev,out,*,retain_footprints=False):
-    result=[];c=Counter();seeds={};seen=set();families={}
+    result=[];c=Counter();seeds={};seen=set();families={};topologies={}
     for split,src in [('training',train),('validation',dev)]:
         if not src:raise ValueError('both split rosters required')
         for d in src:
             r=replay(d,retain_footprints=retain_footprints);s=r['seed'];identity=canonical_digest(r['source_hashes'])
             family=(r['source_hashes']['net.xml'],r['source_hashes']['routes.xml'])
             if identity in seen or seeds.setdefault(s,split)!=split or families.setdefault(family,split)!=split:raise ValueError('duplicate or family split overlap')
+            if 'topology_family' in r and topologies.setdefault(r['topology_family'],split)!=split:raise ValueError('expanded junction topology split overlap')
             seen.add(identity);r['split']=split;r['digest']=canonical_digest(r);result.append(r);c[split+':pairs']+=1;c[split+':effect_pairs']+=bool(np.max(np.abs(r['paired_non_ego_position_delta_m']))>1e-6)
             for a in r['arms'].values():
                 o=np.array(a['occupancy']);c[split+':intervals']+=2*(len(o)-1);c[split+':entry']+=int((~o[:-1,1:]&o[1:,1:]).sum());c[split+':exit']+=int((o[:-1,1:]&~o[1:,1:]).sum())

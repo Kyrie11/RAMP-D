@@ -32,3 +32,13 @@ def common_message_input(delivered_ego_messages, *, cutoff_s):
     The caller must NOT pass planned/other-agent delivery schedules as receipts.
     """
     return active_rule_view(delivered_ego_messages,cutoff_s)
+
+
+def common_delivered_lidar_input(measurement, raw_bytes, *, packet_receipt_s, observed_by_s, episode_origin_s):
+    """Explicit public packet arrival guard; capture time alone is insufficient.
+    The receipt must be supplied by the public channel, not an oracle schedule.
+    """
+    capture=float(measurement['measured_timestamp_s']);arrival=float(packet_receipt_s);cut=float(observed_by_s)
+    if not all(math.isfinite(x) for x in (capture,arrival,cut)) or not capture<=arrival<=cut:
+        raise ValueError('packet not delivered within public prefix')
+    return common_lidar_input(measurement,raw_bytes,observed_by_s=cut,episode_origin_s=episode_origin_s)

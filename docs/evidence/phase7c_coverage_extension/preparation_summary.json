@@ -1,0 +1,42 @@
+{
+  "scope": "RESTRICTED_CONTINUOUS_TIME_TEMPORAL_DISPATCH_NOT_NATIVE_OR_GENERAL_DEFERRAL",
+  "families": 240,
+  "rows": 720,
+  "counts": {
+    "training:zero:rows": 180,
+    "training:zero:viable": 105,
+    "training:zero:became_infeasible": 0,
+    "training:zero:common_start_decision_different": 0,
+    "training:half:rows": 180,
+    "training:half:viable": 101,
+    "training:half:became_infeasible": 4,
+    "training:half:common_start_decision_different": 96,
+    "training:route_dependent:rows": 180,
+    "training:route_dependent:viable": 97,
+    "training:route_dependent:became_infeasible": 8,
+    "training:route_dependent:common_start_decision_different": 95,
+    "validation:zero:rows": 60,
+    "validation:zero:viable": 36,
+    "validation:zero:became_infeasible": 0,
+    "validation:zero:common_start_decision_different": 0,
+    "validation:half:rows": 60,
+    "validation:half:viable": 32,
+    "validation:half:became_infeasible": 4,
+    "validation:half:common_start_decision_different": 34,
+    "validation:route_dependent:rows": 60,
+    "validation:route_dependent:viable": 29,
+    "validation:route_dependent:became_infeasible": 7,
+    "validation:route_dependent:common_start_decision_different": 32
+  },
+  "decision_shift_max_s": 4.5,
+  "independent_partition_replay": true,
+  "zero_prep_original_game_parity": true,
+  "files": {
+    "rows.jsonl": "57dd2f145513418dafc47939622ccddcdb9d552ff6d0e95d1785dfac5ff9b4aa"
+  },
+  "general_deferral_labels": 0,
+  "physical_margin_labels": 0,
+  "training_allowed": false,
+  "online_allowed": false,
+  "formal_sc": false
+}

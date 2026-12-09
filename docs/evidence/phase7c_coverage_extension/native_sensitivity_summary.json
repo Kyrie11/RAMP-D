@@ -1,0 +1,58 @@
+{
+  "scope": "RECEIPT_BOUND_EXACT_LOWER_BOUND_SENSITIVITY_NOT_NEW_NATIVE_TRAJECTORY",
+  "base_candidates": 14,
+  "profiles": [
+    "original",
+    "road_narrow",
+    "road_boundary",
+    "dynamic_tight",
+    "dynamic_boundary",
+    "friction_low",
+    "terminal_tight",
+    "terminal_relaxed"
+  ],
+  "rows": 112,
+  "counts": {
+    "validation:original:CERTIFIED_BY_BOUND_TRANSFER": 6,
+    "validation:road_narrow:CERTIFIED_BY_BOUND_TRANSFER": 6,
+    "validation:road_boundary:UNKNOWN_BOUND_INSUFFICIENT": 6,
+    "validation:dynamic_tight:CERTIFIED_BY_BOUND_TRANSFER": 6,
+    "validation:dynamic_boundary:UNKNOWN_BOUND_INSUFFICIENT": 6,
+    "validation:friction_low:CERTIFIED_BY_BOUND_TRANSFER": 6,
+    "validation:terminal_tight:CERTIFIED_BY_BOUND_TRANSFER": 6,
+    "validation:terminal_relaxed:CERTIFIED_BY_BOUND_TRANSFER": 6,
+    "training:original:CERTIFIED_BY_BOUND_TRANSFER": 8,
+    "training:road_narrow:CERTIFIED_BY_BOUND_TRANSFER": 8,
+    "training:road_boundary:UNKNOWN_BOUND_INSUFFICIENT": 8,
+    "training:dynamic_tight:CERTIFIED_BY_BOUND_TRANSFER": 8,
+    "training:dynamic_boundary:UNKNOWN_BOUND_INSUFFICIENT": 8,
+    "training:friction_low:CERTIFIED_BY_BOUND_TRANSFER": 8,
+    "training:terminal_tight:CERTIFIED_BY_BOUND_TRANSFER": 8,
+    "training:terminal_relaxed:CERTIFIED_BY_BOUND_TRANSFER": 8
+  },
+  "distinct_lower_bounds": {
+    "road": 3,
+    "collision_axis": 7,
+    "friction_slack": 2,
+    "speed": 2,
+    "acceleration": 2,
+    "steering": 3,
+    "jerk": 2,
+    "steering_rate": 3,
+    "terminal_resource_clearance": 1,
+    "terminal_px": 3,
+    "terminal_py": 3,
+    "terminal_psi": 3,
+    "terminal_v": 3,
+    "terminal_a": 2,
+    "terminal_delta": 2
+  },
+  "native_certificate_replayed_here": false,
+  "source_summary_sha256": "87b9fbd42be28e23472a4e667c64986102f2a0e4dd5c9b14304f55ff1a8b089a",
+  "files": {
+    "rows.jsonl": "77689264c1df6b8391532610014d4c1f5fab6642c3f721f33f7ae23c6ed63b65"
+  },
+  "training_allowed": false,
+  "online_allowed": false,
+  "formal_sc": false
+}

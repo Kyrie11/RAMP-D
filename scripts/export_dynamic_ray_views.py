@@ -38,7 +38,14 @@ def replay(source, *, raw_only=False):
     # are not independent geometry families for a held-out split.
     site=s['site'].get('chosen_start_projection_audit',{}).get('source_pose_xyz_m')
     site_family=canonical_digest(dict(map=s['source']['opendrive_sha256'],site=site if site is not None else s['site']))
-    family=canonical_digest(dict(site=site_family,profile=p));arms={a:[] for a in ('A','AA','B')};last=-1;counts=Counter();out=[]
+    condition=dict(blocker_distance_m=s.get('blocker_distance_m',9.),blocker_offset_m=s.get('blocker_offset_m',0.))
+    check(all(math.isfinite(v) for v in condition.values()) and 7<=condition['blocker_distance_m']<=11 and abs(condition['blocker_offset_m'])<=2.5,'dynamic blocker configuration')
+    # Condition variants are repeated views of the same site, not new independent sites.
+    extra=condition if condition!=dict(blocker_distance_m=9.,blocker_offset_m=0.) else {}
+    extended=s.get('capture_geometry_version')=='EXPLICIT_SITE_AND_BLOCKER_V1'
+    if extended:
+        check(snapshot_bound and 'chosen_waypoint' in s['site'],'explicit capture site binding')
+    family=canonical_digest(dict(site=site_family,profile=p,**extra));arms={a:[] for a in ('A','AA','B')};last=-1;counts=Counter();out=[]
     for r in s['rows']:
         m=r['semantic_teacher_measurement'];t=r['offline_teacher'];raw=r['public_raw_measurement'];a=m['arm'];j=m['step'];f=m['frame'];check(a in arms and j==len(arms[a]) and 0<=j<H and f>last and (t['occluder_id'] is not None)==(a=='B'),'dynamic arm/frame identity');last=f
         check(all(pose(t[k]) for k in ('target_pose','ego_pose')) and pose(m['sensor_transform']) and pose(raw['sensor_transform']) and all(bbox(t[k]) for k in ('target_bbox','ego_bbox')) and t['scripted_target_distance_m']==dist[j] and ((bbox(t['occluder_bbox']) and pose(t['occluder_pose'])) if a=='B' else t['occluder_bbox'] is None and t['occluder_pose'] is None),'dynamic geometry metadata')
@@ -53,10 +60,12 @@ def replay(source, *, raw_only=False):
         if snapshot_bound:
             check(t.get('snapshot_frame')==f and pose(t.get('commanded_target_pose')) and pose_close(t['target_pose'],t['commanded_target_pose']),'dynamic snapshot/command mismatch')
             check(pose(t.get('semantic_snapshot_pose')) and pose(t.get('raw_snapshot_pose')) and pose_close(m['sensor_transform'],t['semantic_snapshot_pose']) and pose_close(raw['sensor_transform'],t['raw_snapshot_pose']),'dynamic sensor snapshot mismatch')
+        if extended:
+            check((pose(t.get('commanded_blocker_pose')) and pose_close(t['occluder_pose'],t['commanded_blocker_pose'])) if a=='B' else t.get('commanded_blocker_pose') is None,'explicit blocker snapshot')
         if j:
             check(abs(m['time_s']-arms[a][-1]['time_s']-sample_dt)<1e-5,'dynamic clock step')
             if snapshot_bound:check(f-arms[a][-1]['frame']==2,'dynamic sample frame step')
-        z=dict(family=family,site_family=site_family,profile=p,arm=a,step=j,frame=f,time_s=m['time_s'],semantic_sha256=sem['sha256'],raw_sha256=rr['measurement_sha256'],raw_point_count=rr['point_count'],target_hit_count=sem['hit_counts'][str(ids[0])],target_positive_hit=sem['ray_hit'][str(ids[0])],sensor_transform=m['sensor_transform'],raw_sensor_transform=raw['sensor_transform'],offline_geometry=t,detection=None,occlusion=None,free_space=None,awareness=None,scope='SCRIPTED_DYNAMIC_SAMPLE_RETURN_AND_OFFLINE_GEOMETRY_ONLY',training_allowed=False,online_allowed=False,formal_sc=False);arms[a].append(z);out.append(z);counts['frames']+=1;counts['raw_points']+=rr['point_count'];counts[a+':hit_positive']+=bool(z['target_hit_count']);counts[a+':zero_returns']+=not z['target_hit_count']
+        z=dict(family=family,site_family=site_family,profile=p,**extra,**(dict(road_group=canonical_digest(dict(map=s['source']['opendrive_sha256'],road=s['site']['chosen_waypoint']['road_id']))) if extended else {}),arm=a,step=j,frame=f,time_s=m['time_s'],semantic_sha256=sem['sha256'],raw_sha256=rr['measurement_sha256'],raw_point_count=rr['point_count'],target_hit_count=sem['hit_counts'][str(ids[0])],target_positive_hit=sem['ray_hit'][str(ids[0])],sensor_transform=m['sensor_transform'],raw_sensor_transform=raw['sensor_transform'],offline_geometry=t,detection=None,occlusion=None,free_space=None,awareness=None,scope='SCRIPTED_DYNAMIC_SAMPLE_RETURN_AND_OFFLINE_GEOMETRY_ONLY',training_allowed=False,online_allowed=False,formal_sc=False);arms[a].append(z);out.append(z);counts['frames']+=1;counts['raw_points']+=rr['point_count'];counts[a+':hit_positive']+=bool(z['target_hit_count']);counts[a+':zero_returns']+=not z['target_hit_count']
     check(all(len(v)==H for v in arms.values()),'dynamic roster incomplete')
     if snapshot_bound:
         anchor=arms['A'][0]['offline_geometry']['ego_pose'];blocker=arms['B'][0]['offline_geometry']
@@ -80,6 +89,7 @@ def replay(source, *, raw_only=False):
         for a in ('A','AA','B'):
             z=arms[a][j];z.update(reported_triplet_pose_match=matched,reported_pair_pose_matches=matches,reported_pose_mismatch_fields=bad_fields,max_reported_pose_delta_m=max_d,max_reported_angle_delta_deg=max_r,snapshot_bound=snapshot_bound,snapshot_verified_triplet=bool(snapshot_bound and matched and not raw_only),raw_only=bool(raw_only),paired_supervision_allowed=False)
             z['digest']=canonical_digest(z)
+    if not raw_only:check(snapshot_bound,'strict dynamic export requires same-frame snapshot contract; use --raw-only for legacy capture')
     check(not pose_close(arms['A'][0]['offline_geometry']['target_pose'],arms['A'][-1]['offline_geometry']['target_pose']),'dynamic target did not move')
     return out,dict(counts),family
 

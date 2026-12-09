@@ -143,7 +143,7 @@ def _site_label(source, index, wp):
 
 
 def survey_sites(world, carla, *, spacing_m=2.0, exhaustive=True,
-                 prefer_longest=False, top_k=10, require_start_identity=False):
+                 prefer_longest=False, top_k=10, require_start_identity=False, spawn_index=None):
     """Read-only map search; return an eligible actor pose and a site report.
 
     Exhaustive mode is intended for --mode site-audit. In normal trials the
@@ -202,7 +202,10 @@ def survey_sites(world, carla, *, spacing_m=2.0, exhaustive=True,
                          'first_rejection_reason': reason})
             candidates.append(data)
 
+    if spawn_index is not None and (type(spawn_index) is not int or not 0<=spawn_index<len(spawns)):
+        raise ValueError('invalid explicit spawn index')
     for index, pose in enumerate(spawns):
+        if spawn_index is not None and index!=spawn_index:continue
         wp = m.get_waypoint(pose.location, project_to_road=True,
                             lane_type=carla.LaneType.Driving)
         scan(wp, 'spawn', index, pose)
@@ -210,7 +213,7 @@ def survey_sites(world, carla, *, spacing_m=2.0, exhaustive=True,
             break
 
     waypoint_count = 0
-    if selected_pose is None or exhaustive:
+    if spawn_index is None and (selected_pose is None or exhaustive):
         waypoints = m.generate_waypoints(spacing_m)
         waypoint_count = len(waypoints)
         for index, wp in enumerate(waypoints):
