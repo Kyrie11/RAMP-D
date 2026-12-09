@@ -7,7 +7,8 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'python'))
 from rampd_core.carla_map_identity import require_map
 from rampd_core.public_frame_contract import semantic_ray_hits,lidar_public_frame
-from a60_carla_actor_trials import survey_sites,world_provenance
+from a60_carla_actor_trials import world_provenance
+from dynamic_ray_site_contract import preflight,plan_json,bind_survey,pose_json,eligible_entry
 from export_dynamic_ray_views import CAPTURE_CONTRACT,pose_close
 
 def run(a):
@@ -20,18 +21,17 @@ def run(a):
     spawn_index=getattr(a,'spawn_index',None);blocker_offset=getattr(a,'blocker_offset_m',0.);blocker_distance=getattr(a,'blocker_distance_m',9.)
     if not math.isfinite(blocker_offset) or not math.isfinite(blocker_distance) or abs(blocker_offset)>2.5 or not 7<=blocker_distance<=11:raise ValueError('bounded scripted blocker geometry')
     if not dynamic and (blocker_offset!=0 or blocker_distance!=9):raise ValueError('new blocker geometry requires dynamic capture')
-    pose,site=survey_sites(world,carla,exhaustive=False,require_start_identity=True,spawn_index=spawn_index)
-    if pose is None:raise RuntimeError('no eligible lane')
-    w=world.get_map().get_waypoint(pose.location);positions=[]
-    distances=([22.-.3*j for j in range(a.steps)] if profile=='approach' else [22.-.3*j for j in reversed(range(a.steps))]) if dynamic else [18.]*a.steps
-    for d in [blocker_distance]+(distances if dynamic else [18.]):
-        nxt=w.next(d)
-        if len(nxt)!=1 or nxt[0].is_junction or nxt[0].road_id!=w.road_id or nxt[0].lane_id!=w.lane_id:raise RuntimeError('no unique straight target pose')
-        p=nxt[0].transform;p.location.z+=.3;positions.append(p)
-    if blocker_offset:
-        yaw=math.radians(positions[0].rotation.yaw);positions[0].location.x-=math.sin(yaw)*blocker_offset;positions[0].location.y+=math.cos(yaw)*blocker_offset
-    a.output.mkdir(parents=True,exist_ok=False);original=world.get_settings();source=world_provenance(world);actors=[];sensor=None;raw_sensor=None;cleanup=[];rows=[];status='INCOMPLETE'
-    def pose_json(t):return dict(x=t.location.x,y=t.location.y,z=t.location.z,pitch=t.rotation.pitch,yaw=t.rotation.yaw,roll=t.rotation.roll)
+    survey_path=getattr(a,'site_survey',None)
+    if survey_path is not None:
+        if not dynamic or spawn_index is None:raise ValueError('--site-survey requires dynamic profile and explicit --spawn-index')
+        eligible_entry(json.loads(Path(survey_path).read_text()),spawn_index)
+    pose,site,distances,positions=preflight(world,carla,spawn_index,profile,a.steps,blocker_distance,blocker_offset)
+    source=world_provenance(world)
+    binding=bind_survey(survey_path,world,source,spawn_index,site,profile,a.steps,blocker_distance,blocker_offset,plan_json(pose,positions)) if survey_path else None
+    if binding:
+        binding['server_version']=client.get_server_version()
+        if binding['server_version']!=json.loads(Path(survey_path).read_text())['server_version']:raise ValueError('survey/capture server version mismatch')
+    a.output.mkdir(parents=True,exist_ok=False);original=world.get_settings();actors=[];sensor=None;raw_sensor=None;cleanup=[];rows=[];status='INCOMPLETE'
     def bbox_json(actor):
         b=actor.bounding_box;return dict(center_xyz=[b.location.x,b.location.y,b.location.z],extent_xyz=[b.extent.x,b.extent.y,b.extent.z],rotation_deg=[b.rotation.pitch,b.rotation.yaw,b.rotation.roll])
     def spawn(bp,p):
@@ -78,6 +78,7 @@ def run(a):
                     return pose_json(ss.get_transform())
                 if dynamic:
                     target_pose=snap_pose(target);ego_pose=snap_pose(ego)
+                    if binding and not pose_close(ego_pose,binding['plan']['ego_spawn_pose']):raise RuntimeError('ego snapshot differs from surveyed spawn pose')
                     if not pose_close(target_pose,pose_json(desired)):raise RuntimeError(f'dynamic target snapshot differs from command at {arm}:{j}; refuse capture')
                     sem_pose=snap_pose(sensor);raw_pose=snap_pose(raw_sensor)
                 f,t,raw,transform=take(q,buf,tick)
@@ -113,9 +114,9 @@ def run(a):
         try:world.apply_settings(original)
         except Exception as e:cleanup.append(str(e))
         # Semantic IDs and hit targets themselves are offline teacher outputs.
-        (a.output/'summary.json').write_text(json.dumps(dict(**(dict(motion_profile=profile,target_distances_m=distances,fixed_delta_s=.05,sample_delta_s=.1,capture_contract=CAPTURE_CONTRACT,**(dict(blocker_distance_m=blocker_distance,blocker_offset_m=blocker_offset,capture_geometry_version='EXPLICIT_SITE_AND_BLOCKER_V1') if spawn_index is not None or blocker_distance!=9 or blocker_offset!=0 else {})) if dynamic else {}),scope='SCRIPTED_DYNAMIC_SEMANTIC_RAYS_NOT_DETECTION' if dynamic else 'STATIC_SEMANTIC_RAY_TEACHER_NOT_DETECTION',status=status,map=world.get_map().name,source=source,site=site,rows=rows,paired_raw=a.paired_raw,cleanup_errors=cleanup,formal_sc=False,training_allowed=False,online_allowed=False),indent=2,allow_nan=False))
+        (a.output/'summary.json').write_text(json.dumps(dict(**(dict(motion_profile=profile,target_distances_m=distances,fixed_delta_s=.05,sample_delta_s=.1,capture_contract=CAPTURE_CONTRACT,**(dict(blocker_distance_m=blocker_distance,blocker_offset_m=blocker_offset,capture_geometry_version='EXPLICIT_SITE_AND_BLOCKER_V1') if spawn_index is not None or blocker_distance!=9 or blocker_offset!=0 else {})) if dynamic else {}),**(dict(site_survey_binding=binding) if binding else {}),scope='SCRIPTED_DYNAMIC_SEMANTIC_RAYS_NOT_DETECTION' if dynamic else 'STATIC_SEMANTIC_RAY_TEACHER_NOT_DETECTION',status=status,map=world.get_map().name,source=source,site=site,rows=rows,paired_raw=a.paired_raw,cleanup_errors=cleanup,formal_sc=False,training_allowed=False,online_allowed=False),indent=2,allow_nan=False))
     if cleanup or status!=('ALIGNED_SCRIPTED_DYNAMIC_RAYS' if dynamic else 'ALIGNED_STATIC_RAY_HIT_TEACHER'):raise SystemExit(4)
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--host',default='127.0.0.1');p.add_argument('--port',type=int,default=2000);p.add_argument('--expected-map',default='Town06_Opt');p.add_argument('--steps',type=int,default=8);p.add_argument('--spawn-index',type=int);p.add_argument('--blocker-distance-m',type=float,default=9.);p.add_argument('--blocker-offset-m',type=float,default=0.);p.add_argument('--paired-raw',action='store_true');p.add_argument('--motion-profile',choices=('static','approach','depart'),default='static');p.add_argument('--confirm-isolated-world',action='store_true');p.add_argument('--confirm-exclusive-tick',action='store_true');p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--host',default='127.0.0.1');p.add_argument('--port',type=int,default=2000);p.add_argument('--expected-map',default='Town06_Opt');p.add_argument('--steps',type=int,default=8);p.add_argument('--spawn-index',type=int);p.add_argument('--site-survey',type=Path);p.add_argument('--blocker-distance-m',type=float,default=9.);p.add_argument('--blocker-offset-m',type=float,default=0.);p.add_argument('--paired-raw',action='store_true');p.add_argument('--motion-profile',choices=('static','approach','depart'),default='static');p.add_argument('--confirm-isolated-world',action='store_true');p.add_argument('--confirm-exclusive-tick',action='store_true');p.add_argument('--output',type=Path,required=True);a=p.parse_args()
  with Path('/tmp/rampd_carla_a59_1_port_'+str(a.port)+'.lock').open('a+') as fd:
     fcntl.flock(fd.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB);run(a)

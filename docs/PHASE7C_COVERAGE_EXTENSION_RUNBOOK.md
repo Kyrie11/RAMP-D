@@ -61,41 +61,84 @@ PY
 
 If either split has no successful captures, export fails. Investigate all failures; do not choose only large-effect cases. Retain original seven pairs separately; new angle-holdout is for new roster, not retroactive geometry holdout on old 90-degree sources. The new configurations do not guarantee resource reentry or dynamic rule response.
 
-## 4. CARLA new sites and blocker offsets
+## 4. CARLA new sites and blocker offsets (V2 repair)
 
-Start the isolated Town06_Opt server as before; no other actors/sensors/controllers/ticker. Survey in idle asynchronous world:
+Use the new release in an isolated checkout; do not overwrite the existing production directory. Start the isolated CARLA 0.9.16 Town06_Opt server, idle asynchronous world, no other actors/sensors/controllers/ticker. Do not rerun completed SUMO/Teacher/report steps solely for this repair.
 
 ```bash
-python scripts/survey_dynamic_ray_sites.py --host 127.0.0.1 --port 2000 --expected-map Town06_Opt --output "$R/ray_sites.json"
+# New paths; old survey and captures remain untouched.
+STAMP=$(date +%Y%m%d_%H%M%S)
+RR="$R/ray_v2_$STAMP"
+DD="$D/ray_v2_$STAMP"
+mkdir -p "$RR"
+python scripts/survey_dynamic_ray_sites.py --host 127.0.0.1 --port 2000 --expected-map Town06_Opt --output "$RR/ray_sites.json"
 ```
 
-Inspect eligible road groups and select four training and two validation road groups, one site each, before reading return counts. Use spatially distinct sites (different road IDs alone are not proof of independence); if not enough sites, keep pilot smaller and report shortfall or add another map. Save split/site roster JSON in reports. `survey_dynamic_ray_sites.py` supplies actual spawn indices, not a fabricated roster. For each selected site (set `IDX` to actual integer from report):
+The terminal prints each road ID and actual eligible IDX. Six road groups does **not** mean IDX=6. The V2 survey runs the same original 110m/start projection gate and exact 20-step target/blocker query for all six configurations. The number of eligible groups may decrease. Eligibility is geometry preflight only, not actor spawn clearance or visibility proof.
+
+Select 4 training and 2 validation sites, one per distinct road group, after inspecting site coordinates and BEFORE reading sensor returns. If fewer separated sites are available, select a smaller pilot (at least one each) and report the shortfall. Default 50m planar start separation is a pilot leakage-screen heuristic, not an independence proof, and not a physical safety tolerance. Review corridor overlap/map context; do not lower the gate to force a full roster. A single-map pilot is not a map-holdout evaluation. The following interactive inputs accept actual whitespace-separated indices, not road IDs or counts:
 
 ```bash
-for mode in approach depart; do
-  for offset in 0 1.25 2.5; do
-    python scripts/probe_carla_semantic_visibility.py --host 127.0.0.1 --port 2000 --expected-map Town06_Opt --steps 20 --paired-raw --motion-profile "$mode" --spawn-index "$IDX" --blocker-distance-m 9 --blocker-offset-m "$offset" --confirm-isolated-world --confirm-exclusive-tick --output "$D/ray_${IDX}_${mode}_${offset}" || exit 1
-  done
-done
+read -r -a TRAIN_IDX -p 'Actual training spawn indices: '
+read -r -a VAL_IDX -p 'Actual validation spawn indices: '
+python scripts/produce_dynamic_ray_coverage.py plan --survey "$RR/ray_sites.json" --training "${TRAIN_IDX[@]}" --validation "${VAL_IDX[@]}" --min-site-separation-m 50 --output "$RR/ray_roster.json"
+cat "$RR/ray_roster.json"
 ```
 
-Keep failed attempt logs and explicit successful directory roster. After completion, select all successful captures (do not select only positive returns):
+Only after reviewing the frozen roster run the complete capture matrix (2 profiles x 3 offsets per site). The command is sequential; no other CARLA clients may mutate/tick this world. Capture preflight binds the map OpenDRIVE hash, server version, original survey SHA, exact spawn identity and planned poses. A failed configuration is not retried, substituted, or filtered by returns. If cleanup or a capture summary is missing after directory creation, the remaining configurations are recorded as not attempted and collection halts. Ordinary failures are retained and the driver continues. It exports only strict raw/snapshot-replayed successful captures and reports any shortfall with a nonzero exit. On interruption the attempts/admission ledgers identify unfinished cases; do not reuse that output directory.
 
 ```bash
-python scripts/export_dynamic_ray_views.py --source "$D"/ray_[0-9]* --output "$D/dynamic_expanded_views"
-python - "$D" "$R" <<'PY'
-import sys,json
+python scripts/produce_dynamic_ray_coverage.py execute --survey "$RR/ray_sites.json" --roster "$RR/ray_roster.json" --host 127.0.0.1 --port 2000 --confirm-isolated-world --confirm-exclusive-tick --output "$DD"
+# Inspect even if the preceding command returns 4; never hide the failure status.
+cat "$DD/coverage.json"
+```
+
+Optional one-site debug command (use a NEW output path; never insert a post-selection debug result into a frozen roster):
+
+```bash
+read -r -p 'Actual eligible spawn index: ' IDX
+python scripts/probe_carla_semantic_visibility.py --host 127.0.0.1 --port 2000 --expected-map Town06_Opt --steps 20 --paired-raw --motion-profile approach --spawn-index "$IDX" --site-survey "$RR/ray_sites.json" --blocker-distance-m 9 --blocker-offset-m 0 --confirm-isolated-world --confirm-exclusive-tick --output "$D/ray_debug_${IDX}_$STAMP"
+```
+
+No manual glob export is needed after the driver. When at least one capture passes strict replay, the driver writes `dynamic_expanded_views/rows.jsonl` and its summary, plus `dynamic_expanded_stats.json`. `family_split_manifest.json` binds source/family/site to the frozen review split; it is not an admission grant and the legacy row schema is unchanged. `coverage.json` contains by-condition A/AA/B counts, positive reduction versus baselines, B zero returns and B hit state transitions, A/AA byte/count agreement and C1/C2/C3/C4 status. A reduced positive return is a diagnostic, not a proven partial occlusion target. Zero returns stay numeric counts with `target_positive_hit=null`; no detector/occlusion/free-space/awareness negatives. C3/C4 not evaluated.
+
+Generate portable samples and a plot only if the strict export exists:
+
+```bash
+python - "$DD" "$RR" <<'PYCODE'
+import sys
 from pathlib import Path
-from audit_model_independent_round import dynamic_stats
 from report_model_independent_release import sample_file,plot_sample,dump
-D,R=map(Path,sys.argv[1:]);out=D/'dynamic_expanded_views';dump(R/'dynamic_expanded_stats.json',dynamic_stats(out));samples,info=sample_file(out/'rows.jsonl','dynamic_ray',2,7,2*1024*1024);dump(R/'dynamic_sample_counts.json',info)
-with (R/'dynamic_selected.jsonl').open('wb') as f:
+D,R=map(Path,sys.argv[1:]);out=D/'dynamic_expanded_views'
+if not (out/'rows.jsonl').is_file():
+    raise SystemExit('No admitted strict views; inspect admission and logs.')
+samples,info=sample_file(out/'rows.jsonl','dynamic_ray',2,7,2*1024*1024)
+dump(R/'dynamic_sample_counts.json',info)
+with (R/'dynamic_selected.jsonl').open('xb') as f:
     for _,_,line in samples:f.write(line)
 plot_sample(R,'dynamic_ray','rows.jsonl',samples)
-PY
+PYCODE
 ```
 
-The glob assumes ALL matching capture directories completed; if any failed, use an explicit successful directory array instead and record all failures. No automatic assignment of CARLA training rights. Upload the survey, predeclared split roster, per-capture summary JSONs, actual failures, expanded stats and selected rows. Keep raw data on server; selected raw bytes from new captures may be requested if necessary. Compare returns across geometry; no hard detection/occlusion/awareness targets from zero returns.
+Portable evidence bundle (no raw sensor bytes; keep original capture directories on server):
+
+```bash
+python - "$DD" "$RR" <<'PYCODE'
+from pathlib import Path
+import sys,tarfile
+D,R=map(Path,sys.argv[1:]); p=R/'ray_review.tar.gz'
+with tarfile.open(p,'x:gz') as t:
+    for n in ('survey.json','roster.json','attempts.jsonl','admission.jsonl','coverage.json','family_split_manifest.json','dynamic_expanded_stats.json','dynamic_expanded_views/summary.json'):
+        if (D/n).is_file():t.add(D/n,arcname=n)
+    for x in sorted(D.glob('ray_*/summary.json')):t.add(x,arcname=str(x.relative_to(D)))
+    for x in sorted(D.glob('ray_*.log')):t.add(x,arcname=x.name)
+    for x in sorted(R.glob('dynamic_*')):
+        if x.is_file():t.add(x,arcname='samples/'+x.name)
+print(p)
+PYCODE
+```
+
+Return `ray_review.tar.gz`, actual failed log(s), and requested original raw bytes only for specific suspicious frames. Do not overwrite `$FINAL`, change `training_allowed`, use `--raw-only` to bypass strict pairing, or infer physical safety from this pilot.
 
 ## 5. Reports to return
 

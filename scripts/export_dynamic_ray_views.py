@@ -45,9 +45,21 @@ def replay(source, *, raw_only=False):
     extended=s.get('capture_geometry_version')=='EXPLICIT_SITE_AND_BLOCKER_V1'
     if extended:
         check(snapshot_bound and 'chosen_waypoint' in s['site'],'explicit capture site binding')
-    family=canonical_digest(dict(site=site_family,profile=p,**extra));arms={a:[] for a in ('A','AA','B')};last=-1;counts=Counter();out=[]
+    binding=s.get('site_survey_binding')
+    if binding is not None:
+        check(isinstance(binding,dict) and binding.get('contract')=='RAY_SITE_PREFLIGHT_V2' and extended and snapshot_bound,'survey binding scope')
+        digest=binding.get('survey_sha256');map_digest=s['source'].get('opendrive_sha256')
+        check(all(isinstance(x,str) and len(x)==64 and all(k in '0123456789abcdef' for k in x) for x in (digest,map_digest)),'survey/map digest')
+        check(isinstance(binding.get('server_version'),str) and binding['server_version'].startswith('0.9.16'),'survey server version')
+        check(type(binding.get('spawn_index')) is int and binding['spawn_index']==s['site']['chosen_waypoint']['index'] and s['site']['chosen_waypoint']['source']=='spawn','survey spawn identity')
+        plan=binding['plan'];check(pose(plan['ego_spawn_pose']) and pose(plan['blocker_pose']) and len(plan['target_poses'])==H and all(pose(x) for x in plan['target_poses']),'survey geometry plan')
+        check(site is not None and len(site)==3 and math.dist(site,[plan['ego_spawn_pose'][k] for k in ('x','y','z')])<=POSE_TOL_M,'survey site anchor')
+    family=canonical_digest(dict(site=site_family,profile=p,**extra));arms={a:[] for a in ('A','AA','B')};last=-1;last_time=None;counts=Counter();out=[]
     for r in s['rows']:
-        m=r['semantic_teacher_measurement'];t=r['offline_teacher'];raw=r['public_raw_measurement'];a=m['arm'];j=m['step'];f=m['frame'];check(a in arms and j==len(arms[a]) and 0<=j<H and f>last and (t['occluder_id'] is not None)==(a=='B'),'dynamic arm/frame identity');last=f
+        m=r['semantic_teacher_measurement'];t=r['offline_teacher'];raw=r['public_raw_measurement'];a=m['arm'];j=m['step'];f=m['frame'];check(a in arms and j==len(arms[a]) and 0<=j<H and f>last and (t['occluder_id'] is not None)==(a=='B'),'dynamic arm/frame identity')
+        if binding is not None and last>=0:
+            check(f-last==(2 if j else 3) and abs(m['time_s']-last_time-(f-last)*.05)<1e-5,'survey-bound global tick schedule')
+        last=f;last_time=m['time_s']
         check(all(pose(t[k]) for k in ('target_pose','ego_pose')) and pose(m['sensor_transform']) and pose(raw['sensor_transform']) and all(bbox(t[k]) for k in ('target_bbox','ego_bbox')) and t['scripted_target_distance_m']==dist[j] and ((bbox(t['occluder_bbox']) and pose(t['occluder_pose'])) if a=='B' else t['occluder_bbox'] is None and t['occluder_pose'] is None),'dynamic geometry metadata')
         check(m.get('file')==f'semantic_{f}.bin' and raw.get('file')==f'raw_{f}.bin','dynamic filenames');ids=[t['target_id']]+([t['occluder_id']] if a=='B' else [])
         sem=semantic_ray_hits(expected_frame=f,expected_time=m['time_s'],frame=m['measured_frame'],timestamp=m['measured_timestamp_s'],raw=(d/m['file']).read_bytes(),actor_ids=ids);check(sem['status']=='ALIGNED_SEMANTIC_RAYS' and all(m.get(k)==v for k,v in sem.items()),'dynamic semantic replay')
@@ -62,11 +74,17 @@ def replay(source, *, raw_only=False):
             check(pose(t.get('semantic_snapshot_pose')) and pose(t.get('raw_snapshot_pose')) and pose_close(m['sensor_transform'],t['semantic_snapshot_pose']) and pose_close(raw['sensor_transform'],t['raw_snapshot_pose']),'dynamic sensor snapshot mismatch')
         if extended:
             check((pose(t.get('commanded_blocker_pose')) and pose_close(t['occluder_pose'],t['commanded_blocker_pose'])) if a=='B' else t.get('commanded_blocker_pose') is None,'explicit blocker snapshot')
+        if binding is not None:
+            check(pose_close(t['ego_pose'],plan['ego_spawn_pose']) and pose_close(t['commanded_target_pose'],plan['target_poses'][j]),'survey-bound ego/target pose mismatch')
+            if a=='B':check(pose_close(t['commanded_blocker_pose'],plan['blocker_pose']),'survey-bound blocker pose mismatch')
         if j:
             check(abs(m['time_s']-arms[a][-1]['time_s']-sample_dt)<1e-5,'dynamic clock step')
             if snapshot_bound:check(f-arms[a][-1]['frame']==2,'dynamic sample frame step')
         z=dict(family=family,site_family=site_family,profile=p,**extra,**(dict(road_group=canonical_digest(dict(map=s['source']['opendrive_sha256'],road=s['site']['chosen_waypoint']['road_id']))) if extended else {}),arm=a,step=j,frame=f,time_s=m['time_s'],semantic_sha256=sem['sha256'],raw_sha256=rr['measurement_sha256'],raw_point_count=rr['point_count'],target_hit_count=sem['hit_counts'][str(ids[0])],target_positive_hit=sem['ray_hit'][str(ids[0])],sensor_transform=m['sensor_transform'],raw_sensor_transform=raw['sensor_transform'],offline_geometry=t,detection=None,occlusion=None,free_space=None,awareness=None,scope='SCRIPTED_DYNAMIC_SAMPLE_RETURN_AND_OFFLINE_GEOMETRY_ONLY',training_allowed=False,online_allowed=False,formal_sc=False);arms[a].append(z);out.append(z);counts['frames']+=1;counts['raw_points']+=rr['point_count'];counts[a+':hit_positive']+=bool(z['target_hit_count']);counts[a+':zero_returns']+=not z['target_hit_count']
     check(all(len(v)==H for v in arms.values()),'dynamic roster incomplete')
+    if binding is not None:
+        ref=out[0]['offline_geometry']
+        check(all(x['offline_geometry']['target_id']==ref['target_id'] and x['offline_geometry']['target_bbox']==ref['target_bbox'] and x['offline_geometry']['ego_bbox']==ref['ego_bbox'] for x in out),'survey-bound actor identity drift')
     if snapshot_bound:
         anchor=arms['A'][0]['offline_geometry']['ego_pose'];blocker=arms['B'][0]['offline_geometry']
         check(all(pose_close(x['offline_geometry']['ego_pose'],anchor) for x in out),'dynamic ego moved during scripted capture')
