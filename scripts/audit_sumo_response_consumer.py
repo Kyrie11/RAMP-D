@@ -18,6 +18,7 @@ from rampd_core.learning.masked_losses import joint_nll
 from rampd_core.learning.supervision_objectives import causal_response_term
 from audit_sumo_joint_signal import frames,query,static_map,horizon_stats
 from export_sumo_crossing_views import replay
+from probe_sumo_crossing_intervention import VARIANTS
 
 # Original 3s factual windows and 6s matched roots; 6s is chosen from the
 # pre-existing coverage diagnostic, not a calibrated 24s forecasting claim.
@@ -46,6 +47,13 @@ def example(r,history,arm_frames,k,n,maps):
     h=rec['yaw'];rot=np.array([[math.cos(h),math.sin(h)],[-math.sin(h),math.cos(h)]]);future=np.array([[a['state'][:2] for a in f['actors']] for f in arm_frames[k+1:k+1+n]])[:,[ids.index(i) for i in rec['actor_ids']]].transpose(1,0,2);y=torch.tensor((future-np.array(rec['origin']))@rot.T,dtype=torch.float32)[None];m=torch.ones(y.shape[:-1],dtype=torch.bool);m[:,0]=False;cur=x['history'][:,:,-1];cv=cur[:,:,None,:2]+cur[:,:,None,4:6]*x['dt'][:,None,:,None]
     return dict(x=x,c=c,y=y,m=m,cv=cv,actor_ids=rec['actor_ids'])
 
+def mechanism_of(r):
+    # The published exporter deliberately omits this key for perpendicular.
+    # Do NOT normalize the source row itself: digest/replay cover its bytes.
+    v=r.get('mechanism','perpendicular')
+    if v not in VARIANTS:raise ValueError('unknown SUMO mechanism: '+repr(v))
+    return v
+
 def prepare(r,maps):
     f={a:frames(r,a) for a in ('A','B')};root=r['intervention_release_ticks'][0];n=min(ROOT,len(f['A'])-root-1,len(f['B'])-root-1);common=f['A'][max(0,root-10):root+1]
     if n<WINDOW:raise ValueError('short paired root')
@@ -56,7 +64,29 @@ def prepare(r,maps):
         for k in range(10,len(ff)-WINDOW,WINDOW):windows.append(example(r,ff[k-10:k+1],ff,k,WINDOW,maps))
     if not windows:raise ValueError('no factual windows')
     if pair[0]['actor_ids']!=pair[1]['actor_ids'] or any(not torch.equal(pair[0]['x'][k],pair[1]['x'][k]) for k in pair[0]['x']):raise ValueError('root input mismatch')
-    return dict(family=r['topology_family'],split=r['split'],mechanism=r['mechanism'],digest=r['digest'],pair=pair,windows=windows)
+    return dict(family=r['topology_family'],split=r['split'],mechanism=mechanism_of(r),digest=r['digest'],pair=pair,windows=windows)
+
+def audit_inputs(source,out):
+    """Replay existing captures and check the actual tensor consumer, no fit.
+    A 6s root diagnostic is a slice, not the full physical response horizon.
+    """
+    torch.set_num_threads(1);data,sha=load(source);counts=Counter();groups=defaultdict(list);rows=[]
+    for r,maps in data:
+        item=prepare(r,maps);root=r['intervention_release_ticks'][0];stats=horizon_stats(r)
+        a,b=item['pair'];mask=a['m']&b['m'];n=a['y'].shape[2]
+        for e in [a,b]+item['windows']:
+            if e['y'].shape[:-1]!=e['m'].shape or e['c'].shape[1]!=e['y'].shape[2] or not e['m'].any() or not torch.isfinite(e['y'][e['m']]).all():raise ValueError('consumer target shape/finite mask')
+            if not torch.allclose(e['c'][0,:,2],e['x']['dt'][0]):raise ValueError('consumer candidate clock')
+        times=[np.asarray(r['arms'][arm]['actual_times_s']) for arm in ('A','B')]
+        if any(not np.allclose(t-t[0],np.arange(len(t))*r['dt_s'],atol=1e-7,rtol=0) for t in times):raise ValueError('source clock')
+        # Verify the existing masked loss accepts exactly the actual active knots.
+        term=causal_response_term(a['y'],b['y'],a['y'],b['y'],mask,mask)
+        if term.denominator!=int(mask.sum()) or term.value is None or float(term.value)!=0.:raise ValueError('paired loss parity')
+        k=item['split']+':'+item['mechanism'];counts[k]+=1;groups[k].append(item['family'])
+        rows.append(dict(digest=item['digest'],family=item['family'],split=item['split'],mechanism=item['mechanism'],root_tick=root,root_source_time_s=float(times[0][root]),full_pair_horizon_s=float(times[0][-1]-times[0][root]),consumer_root_horizon_s=n*r['dt_s'],paired_actor_knots=int(mask.sum()),factual_windows=len(item['windows']),factual_actor_knots=sum(int(e['m'].sum()) for e in item['windows']),**stats))
+    if not rows or set(r['family'] for r in rows if r['split']=='training')&set(r['family'] for r in rows if r['split']=='validation'):raise ValueError('empty or overlapping roster')
+    result=dict(scope='EXISTING_SUMO_SOURCE_REPLAY_AND_TENSOR_CONSUMABILITY_NOT_MODEL_PERFORMANCE',source_sha256=sha,pairs=len(rows),by_split_mechanism=dict(counts),families={k:len(set(v)) for k,v in groups.items()},factual_windows=sum(r['factual_windows'] for r in rows),root_paired_actor_knots=sum(r['paired_actor_knots'] for r in rows),training_allowed=False,online_allowed=False,formal_sc=False)
+    out=Path(out);out.mkdir(parents=True,exist_ok=False);(out/'rows.jsonl').write_text(''.join(json.dumps(r,allow_nan=False)+'\n' for r in rows));(out/'summary.json').write_text(json.dumps(result,indent=2,allow_nan=False));return result
 
 def pred(model,e):return model(e['x'],e['c'])
 def mu(p):return (p['xy']*p['logits'].softmax(-1)[:,:,None,None,None]).sum(1)
@@ -130,4 +160,4 @@ def load_diagnostic_response(run,fit,variant):
     return base,model.eval(),dict(binding,response_variant=variant,response_sha256=h,response_receipt_sha256=file_sha(run/'summary.json'),response_scope='DECLARED_SEARCH_DIAGNOSTIC_ONLY')
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--fit',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--epochs',type=int,default=3);p.add_argument('--seed',type=int,default=7);a=p.parse_args();print(json.dumps(run(a.source,a.fit,a.output,a.epochs,a.seed),indent=2))
+    p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);g=p.add_mutually_exclusive_group(required=True);g.add_argument('--fit',type=Path);g.add_argument('--audit-only',action='store_true');p.add_argument('--output',type=Path,required=True);p.add_argument('--epochs',type=int,default=3);p.add_argument('--seed',type=int,default=7);a=p.parse_args();print(json.dumps(audit_inputs(a.source,a.output) if a.audit_only else run(a.source,a.fit,a.output,a.epochs,a.seed),indent=2))

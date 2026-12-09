@@ -10,6 +10,30 @@ from rampd_core.datasets.split_manifest import canonical_digest
 from report_model_independent_release import sample_file,plot_sample
 from audit_model_independent_round import dynamic_stats
 from export_dynamic_ray_views import run as export
+from collections import Counter,defaultdict
+
+
+def write_observation_references(source,out,verified):
+    """Bind an existing sampled count to strictly earlier raw LiDAR frames.
+    This is an index of existing evidence, NOT a detector target or permission.
+    Arm/family, file names, target identity/pose and current semantic hits
+    are bookkeeping/teacher metadata, never public history features.
+    """
+    counts=Counter();p=out/'observation_references.jsonl'
+    with p.open('x') as f:
+        for case,rows,_,family in verified:
+            d=source/case['case_id'];arms=defaultdict(list);summary_sha=sha(d/'summary.json')
+            for r in rows:arms[r['arm']].append(r)
+            for arm,rr in arms.items():
+                prior=[]
+                for j,r in enumerate(rr):
+                    t=r['time_s'];count=r['target_hit_count']
+                    if r['step']!=j or r['family']!=family or not r['snapshot_verified_triplet'] or type(count) is not int or count<0 or r['target_positive_hit']!=(True if count>0 else None) or any(r[k] is not None for k in ('detection','occlusion','free_space','awareness')):raise ValueError('observation evidence scope')
+                    if prior and not prior[-1]['time_s']<t:raise ValueError('observation history cutoff')
+                    record=dict(split=case['split'],site_family=r['site_family'],family=family,arm=arm,step=j,target_row_digest=r['digest'],source_summary_sha256=summary_sha,source_path=str(d.resolve()),history_cutoff_s=prior[-1]['time_s'] if prior else None,target_time_s=t,public_raw_history=list(prior),target_hit_count=count,target_positive_hit=r['target_positive_hit'],detection=None,occlusion=None,free_space=None,awareness=None,training_allowed=False,online_allowed=False,formal_sc=False)
+                    record['digest']=canonical_digest(record);f.write(json.dumps(record,allow_nan=False)+'\n');counts[case['split']+':measurements']+=1;counts[case['split']+':earlier_history']+=bool(prior);counts[case['split']+':zero_count']+=count==0
+                    prior.append(dict(frame=r['frame'],time_s=t,file=f"raw_{r['frame']}.bin",sha256=r['raw_sha256'],sensor_transform=r['raw_sensor_transform']))
+    result=dict(scope='EXISTING_RAW_RETURN_TARGET_REFERENCES_NOT_DETECTION_OR_TARGET_ASSOCIATION',files={p.name:sha(p)},counts=dict(counts),training_allowed=False,online_allowed=False,formal_sc=False);dump(out/'observation_references_summary.json',result);return result
 
 
 def run(source,out):
@@ -56,6 +80,7 @@ def run(source,out):
         expected=[canonical_digest(x) for _,rr,_,_ in verified for x in rr];actual=[canonical_digest(json.loads(l)) for l in rows.open()]
         if actual!=expected:raise ValueError('exported row/raw replay mismatch')
         stats=dynamic_stats(views);selected,info=sample_file(rows,'dynamic_ray',2,7,2*1024*1024);(out/'selected.jsonl').write_bytes(b''.join(x[2] for x in selected));dump(out/'sample_counts.json',info);plot_sample(out,'dynamic_ray','rows.jsonl',selected);dump(out/'dynamic_expanded_stats.json',stats)
-    res=dict(scope='EXISTING_CAPTURE_REPLAY_ONLY',captures=len(verified),planned=len(records),frames=sum(len(x[1]) for x in verified),recovered_missing_export=recovered,source=str(source.resolve()),C3='NOT_EVALUATED',C4='NOT_EVALUATED',training_allowed=False,online_allowed=False,formal_sc=False);dump(out/'replay_summary.json',res);return res
+    observations=write_observation_references(source,out,verified) if verified else None
+    res=dict(scope='EXISTING_CAPTURE_REPLAY_ONLY',observation_reference_counts=observations['counts'] if observations else {},captures=len(verified),planned=len(records),frames=sum(len(x[1]) for x in verified),recovered_missing_export=recovered,source=str(source.resolve()),C3='NOT_EVALUATED',C4='NOT_EVALUATED',training_allowed=False,online_allowed=False,formal_sc=False);dump(out/'replay_summary.json',res);return res
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();print(run(a.source,a.output))

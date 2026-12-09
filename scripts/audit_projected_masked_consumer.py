@@ -20,6 +20,7 @@ from rampd_core.learning.masked_losses import joint_nll
 from rampd_core.learning.projected_world_context import ProjectedWorldContext
 from rampd_core.learning.causal_world_bridge import CausalWorldBridge
 from rampd_core.learning.supervision_objectives import causal_response_term
+from rampd_core.learning.event_loss import event_clock_nll
 from train_projected_context import load_model
 from build_scoped_final_catalog import register
 
@@ -107,12 +108,14 @@ def metric(c):
 
 @torch.no_grad()
 def run(release,cache,fit,out,adapter=None):
-    release,cache,fit,out=map(Path,(release,cache,fit,out));d=release/'projected_views';source=release/'projected_source'/'pairs.jsonl';labelpath=d/'pairs.jsonl';summary=json.loads((d/'summary.json').read_text());entry=register(d,'projected');catalog=json.loads((release/'catalog.json').read_text())
+    release,cache,out=map(Path,(release,cache,out));fit=Path(fit) if fit is not None else None;d=release/'projected_views';source=release/'projected_source'/'pairs.jsonl';labelpath=d/'pairs.jsonl';summary=json.loads((d/'summary.json').read_text());entry=register(d,'projected');catalog=json.loads((release/'catalog.json').read_text())
     if catalog['digest']!=digest_body(catalog) or entry!=next(e for e in catalog['sources'] if e['kind']=='projected') or file_sha(source)!=summary['source_sha256']:raise ValueError('published source/catalog binding')
-    indexed,meta=load_indexed_cache(cache);model,binding=load_factual_only(fit);torch.set_num_threads(1)
-    if meta['manifest_sha256']!=summary['manifest_sha256'] or binding['cache_manifest_sha256']!=meta['manifest_sha256']:raise ValueError('cache/model/source ancestry')
-    lookup={r['scenario_id']:(sp,i) for sp,ds in indexed.items() for i,r in enumerate(ds.identities())};bridge=None;methods=['CV','base'];adapter_binding=None
+    indexed,meta=load_indexed_cache(cache);model,binding=load_factual_only(fit) if fit is not None else (None,None);torch.set_num_threads(1)
+    if meta['manifest_sha256']!=summary['manifest_sha256'] or (binding is not None and binding['cache_manifest_sha256']!=meta['manifest_sha256']):raise ValueError('cache/model/source ancestry')
+    rejected={r['scenario_id']:r for r in meta['rejected']};unbound={};consumer_counts=Counter();clock_counts=Counter();clock_patterns=Counter()
+    lookup={r['scenario_id']:(sp,i) for sp,ds in indexed.items() for i,r in enumerate(ds.identities())};bridge=None;methods=['CV','base'] if model is not None else [];adapter_binding=None
     if adapter is not None:
+        if fit is None:raise ValueError('adapter requires model fit')
         adapter=Path(adapter);receipt=json.loads((adapter.parent/'summary.json').read_text())
         if receipt['weights_sha256']!=binding['base_binding'] or adapter.stem not in receipt['models'] or not adapter.stem.startswith('start_time_integrated_average'):raise ValueError('existing start adapter lineage/variant')
         x=collate([indexed['training'][0]])['inputs'];model,new=load_model(fit,adapter,x);bridge=CausalWorldBridge(model,new).eval();methods+=['start_only','context'];adapter_binding=dict(file_sha256=file_sha(adapter),receipt_sha256=file_sha(adapter.parent/'summary.json'),scope='START_ADAPTER_RECEIPT_BASE_MATCH; CONTEXT_WEIGHTS_INITIAL_ZERO_NO_TRAINING')
@@ -122,6 +125,15 @@ def run(release,cache,fit,out,adapter=None):
             raw=json.loads(line);sp=raw['spec'];sid=sp['family_id'];key=raw['spec_sha256'];split=sp['split']
             if key in seen or key!=canonical_digest(sp) or parent_split.setdefault(sid,split)!=split or not audit_pair(raw)['ok']:raise ValueError('raw pair identity/split')
             seen.add(key);bind=lookup.get(sid);row=None;marks={x['run']:x for x in export_pair(raw)}
+            if bind is None:
+                if sid not in rejected:raise ValueError('unbound projected family lacks cache rejection receipt')
+                unbound[sid]=rejected[sid]
+            # Count source marks once per actual arm, not again for each comparison.
+            for mark in marks.values():
+                for name,target in [('onset',mark['declared_event']['onset']),('expiry',mark['declared_event']['expiry'])]+[('receipt',t) for t in mark['message_clock_evidence'].values()]:
+                    if len(target['allowed'])!=len(mark['clock_edges_s']) or bool(any(target['allowed']))!=target['known']:raise ValueError('clock support mask')
+                    clock_counts[split+':'+name+':'+target['kind']]+=1
+                    clock_patterns[(tuple(target['allowed']),target['known'])]+=1
             if bind:
                 if bind[0]!=split:raise ValueError('cache split')
                 row=indexed[split][bind[1]];bind_projected_widths_from_cache(raw,row)
@@ -134,19 +146,37 @@ def run(release,cache,fit,out,adapter=None):
                     es=[prepare_arm(row,raw,r,j,60) for j in (0,1)];counts['empty_query_arms']+=sum(e is None for e in es)
                     for horizon in (30,60):
                         ee=[prepare_arm(row,raw,r,j,horizon) for j in (0,1)] if horizon==30 else es
+                        ck=f'{split}:{horizon/10:g}s';available=[e for e in ee if e is not None]
+                        consumer_counts[ck+':arms']+=len(available)
+                        for e in available:
+                            m=e['valid'];consumer_counts[ck+':actor_knots']+=int(m.sum())
+                            if not torch.isfinite(e['target'][m]).all() or not torch.allclose(e['candidate'][...,2],e['x']['dt']):raise ValueError('consumer tensor clock or target')
+                        if len(available)==2:
+                            n=min(e['H'] for e in ee);m=ee[0]['valid'][...,:n]&ee[1]['valid'][...,:n]&torch.tensor(r['paired_motion_mask'][:n])[None,None]
+                            term=causal_response_term(ee[0]['target'][...,:n,:],ee[1]['target'][...,:n,:],ee[0]['target'][...,:n,:],ee[1]['target'][...,:n,:],m,m)
+                            if term.denominator!=int(m.sum()) or (term.value is not None and float(term.value)!=0.):raise ValueError('pair loss mask parity')
+                            consumer_counts[ck+':paired_actor_knots']+=int(m.sum())
                         for method in methods:
                             ps=[forecast(model,e,method,bridge) if e is not None else None for e in ee];c=score_pair(ee,ps,r,horizon);k=f'{horizon/10:g}s:{method}';result['results'][k]=c;group=(split,r['intervention'],r['arm_names'][0],k);total[group].update(c);fam[(group,sid)].update(c)
                 log.write(json.dumps(result,allow_nan=False)+'\n')
         if lf.readline():raise ValueError('extra labels')
     if len(seen)!=summary['source_pairs'] or any(counts[k]!=v for k,v in summary['counts'].items()):raise ValueError('published roster counts')
     if file_sha(source)!=summary['source_sha256'] or file_sha(labelpath)!=summary['labels_sha256']:raise ValueError('source changed')
+    # The 13-bin clock target is NOT the 3-marks-per-time categorical head.
+    # Use the existing discrete clock loss and check unknown bins have zero gradient.
+    patterns=list(clock_patterns);allowed=torch.tensor([p[0] for p in patterns],dtype=torch.bool);known=torch.tensor([p[1] for p in patterns],dtype=torch.bool)
+    with torch.enable_grad():
+        logits=torch.zeros(allowed.shape,requires_grad=True);loss=event_clock_nll(logits,allowed,known)
+        if loss is not None:
+            loss.backward()
+            if not torch.isfinite(logits.grad).all() or torch.count_nonzero(logits.grad[~known]):raise ValueError('clock loss mask gradient')
     strata={}
     for group,c in total.items():
         ff=[metric(v) for (g,_),v in fam.items() if g==group];m=metric(c);m['families']=len(ff);m['family_macro']={k:float(np.mean([v[k] for v in ff if v[k] is not None])) if any(v[k] is not None for v in ff) else None for k in ('ADE_m','arc_delta_MAE_m','zero_arc_delta_MAE_m','occupancy_error')};strata[':'.join(group)]=m
-    report=dict(scope='FROZEN_PROJECTED_DECLARED_CONSUMER_REVIEW_ONLY',source_sha256=summary['source_sha256'],labels_sha256=summary['labels_sha256'],model_binding=binding,adapter_binding=adapter_binding,counts=dict(counts),families=len(parent_split),strata=strata,notes=['6s direct horizon is extrapolation beyond original 3s fit','arc delta and reconstructed XY delta are distinct','cautious profile not encoded by original start adapter; separate stratum','no event/receipt prediction metric: marks are declared hypothesis inputs, not observed truth','no future non-ego teacher input'],training_allowed=False,online_allowed=False,formal_sc=False)
+    report=dict(scope='FROZEN_PROJECTED_DECLARED_CONSUMER_REVIEW_ONLY' if fit is not None else 'PROJECTED_SOURCE_AND_TENSOR_CONSUMABILITY_NOT_MODEL_PERFORMANCE',unbound_families=unbound,consumer_counts=dict(consumer_counts),unique_source_arm_clock_counts=dict(clock_counts),clock_loss_consumer="event_clock_nll",clock_support_patterns=len(patterns),source_sha256=summary['source_sha256'],labels_sha256=summary['labels_sha256'],model_binding=binding,adapter_binding=adapter_binding,counts=dict(counts),families=len(parent_split),strata=strata,notes=['6s direct horizon is extrapolation beyond original 3s fit','arc delta and reconstructed XY delta are distinct','cautious profile not encoded by original start adapter; separate stratum','no event/receipt prediction metric: marks are declared hypothesis inputs, not observed truth','no future non-ego teacher input'],training_allowed=False,online_allowed=False,formal_sc=False)
     (out/'summary.json').write_text(json.dumps(report,indent=2,allow_nan=False));return report
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();
-    for k in ('release','cache','fit','output'):p.add_argument('--'+k,type=Path,required=True)
-    p.add_argument('--adapter',type=Path);a=p.parse_args();print(json.dumps(run(a.release,a.cache,a.fit,a.output,a.adapter),indent=2))
+    for k in ('release','cache','output'):p.add_argument('--'+k,type=Path,required=True)
+    g=p.add_mutually_exclusive_group(required=True);g.add_argument('--fit',type=Path);g.add_argument('--audit-only',action='store_true');p.add_argument('--adapter',type=Path);a=p.parse_args();print(json.dumps(run(a.release,a.cache,a.fit,a.output,a.adapter),indent=2))

@@ -4,8 +4,12 @@ import argparse,hashlib,json,sys
 from collections import Counter
 from pathlib import Path
 
-def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
-def run(index,geometry,recovery):
+def sha(p):
+    h=hashlib.sha256()
+    with Path(p).open('rb') as f:
+        for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
+    return h.hexdigest()
+def run(index,geometry,recovery,*,fit_diagnostic=True):
     summary=json.loads((index/'summary.json').read_text());p=index/'references.jsonl'
     if sha(p)!=summary['index_sha256']:raise ValueError('index digest')
     paths=[geometry/'geometry_signal.jsonl',geometry/'raw_queue_context.jsonl',geometry/'raw_speed_drop.jsonl',recovery/'mapfree_motion.jsonl'];counts=Counter();scenes={};seen=set();ends=[0]*4;source_counts=Counter();data=[]
@@ -28,7 +32,7 @@ def run(index,geometry,recovery):
                 state='ambiguous' if a[0] and any(a[1:]) else 'negative' if a[0] else 'positive'
             elif k=='speed_drop_proxy':
                 state='unknown' if not d['known'] else 'positive' if d['speed_drop_proxy'] else 'negative'
-                if state!='unknown':data.append((split,float(d['initial_speed_mps']),int(state=='positive'),i==3))
+                if state!='unknown' and fit_diagnostic:data.append((split,float(d['initial_speed_mps']),int(state=='positive'),i==3))
             else:state='structured_mask_required'
             if state!=r['target_state']:raise ValueError('target state mismatch')
             counts[f'{split}:{k}:{scope}:{state}']+=1
@@ -36,12 +40,16 @@ def run(index,geometry,recovery):
     finally:
         for f in handles:f.close()
     if dict(counts)!=summary['counts'] or len(seen)!=summary['rows'] or len(scenes)!=summary['scenes_with_rows']:raise ValueError('summary mismatch')
-    import numpy as np
-    from sklearn.linear_model import LogisticRegression
-    from sklearn.metrics import average_precision_score,brier_score_loss,log_loss
-    tr=[z for z in data if z[0]=='training'];va=[z for z in data if z[0]=='validation'];x=lambda rows:np.asarray([[z[1]] for z in rows]);y=lambda rows:np.asarray([z[2] for z in rows]);model=LogisticRegression(max_iter=1000).fit(x(tr),y(tr));prior=float(y(tr).mean());pred=model.predict_proba(x(va))[:,1]
-    def metrics(y,p):return dict(n=len(y),positives=int(sum(y)),ap=float(average_precision_score(y,p)),brier=float(brier_score_loss(y,p)),nll=float(log_loss(y,p,labels=[0,1])))
-    result=dict(status='PASS_REFERENCE_REPLAY',rows=len(seen),scenes=len(scenes),source_counts=dict(source_counts),counts=dict(counts),speed_drop_diagnostic=dict(train=len(tr),constant=metrics(y(va),np.full(len(va),prior)),speed_only=metrics(y(va),pred)),training_allowed=False,formal_sc=False)
+    result=dict(status='PASS_REFERENCE_REPLAY',rows=len(seen),scenes=len(scenes),source_counts=dict(source_counts),counts=dict(counts),speed_drop_diagnostic=None,training_allowed=False,formal_sc=False)
+    if fit_diagnostic:
+        import numpy as np
+        from sklearn.linear_model import LogisticRegression
+        from sklearn.metrics import average_precision_score,brier_score_loss,log_loss
+        tr=[z for z in data if z[0]=='training'];va=[z for z in data if z[0]=='validation'];x=lambda rows:np.asarray([[z[1]] for z in rows]);y=lambda rows:np.asarray([z[2] for z in rows])
+        if tr and va and len(set(y(tr)))==2:
+            model=LogisticRegression(max_iter=1000).fit(x(tr),y(tr));prior=float(y(tr).mean());pred=model.predict_proba(x(va))[:,1]
+            def metrics(y,p):return dict(n=len(y),positives=int(sum(y)),ap=float(average_precision_score(y,p)),brier=float(brier_score_loss(y,p)),nll=float(log_loss(y,p,labels=[0,1])))
+            result['speed_drop_diagnostic']=dict(train=len(tr),constant=metrics(y(va),np.full(len(va),prior)),speed_only=metrics(y(va),pred))
     return result
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--index',type=Path,required=True);p.add_argument('--geometry',type=Path,required=True);p.add_argument('--recovery',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();r=run(a.index,a.geometry,a.recovery);a.output.write_text(json.dumps(r,indent=2));print(r)

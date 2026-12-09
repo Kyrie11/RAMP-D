@@ -7,7 +7,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'python'))
 from rampd_core.datasets.factual_dataset import file_sha
 from rampd_core.datasets.split_manifest import canonical_digest
 
-def run(geometry, recovery):
+def run(geometry, recovery, *, fit_diagnostic=True):
     g=json.loads((geometry/'summary.json').read_text());s=json.loads((recovery/'summary.json').read_text());p=recovery/'mapfree_motion.jsonl'
     if s['status']!='MAPFREE_REVIEW_COMPLETE' or s['source_summary_sha256']!=file_sha(geometry/'summary.json') or s['manifest_sha256']!=g['raw_source_sha256'] or s['output_sha256']!=file_sha(p):raise ValueError('recovery receipt')
     a=g['geometry_admission'];bad={r['scenario_id']:r['record'] for r in a['rejected']};good=set(a['accepted_ids']);roster=set(s['recovered_ids'])
@@ -28,12 +28,12 @@ def run(geometry, recovery):
             v=r['initial_speed_mps'];w=r['terminal_speed_mps'];known=w is not None
             if not math.isfinite(v) or v<1 or not math.isfinite(r['target_time']) or r['target_time']<=r['cutoff'] or r['known'] is not known or (known and (not math.isfinite(w) or w<0)) or r['speed_drop_proxy']!=(w<=v-1 if known else None):raise ValueError('speed target')
             outcome='unknown' if not known else 'positive' if r['speed_drop_proxy'] else 'negative'
-            if known:data[split].append((v,int(outcome=='positive')))
+            if known and fit_diagnostic:data[split].append((v,int(outcome=='positive')))
         else:raise ValueError('unknown label type')
         outcomes[split+':'+kind+':'+outcome]+=1
     if dict(counts)!=s['counts']:raise ValueError('count mismatch')
     models={}
-    if all(data[x] and len({y for _,y in data[x]})==2 for x in ('training','validation')):
+    if fit_diagnostic and all(data[x] and len({y for _,y in data[x]})==2 for x in ('training','validation')):
         from sklearn.linear_model import LogisticRegression
         from sklearn.metrics import average_precision_score,brier_score_loss,log_loss
         import numpy as np

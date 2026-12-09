@@ -7,8 +7,8 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'python'))
 from audit_mapfree_recovery import run as audit_recovery
 from rampd_core.datasets.factual_dataset import file_sha
 
-def run(g,r,out):
-    receipt=audit_recovery(g,r); s=json.loads((g/'summary.json').read_text()); z=json.loads((r/'summary.json').read_text()); a=s['geometry_admission']; good=set(a['accepted_ids']); bad=set(z['recovered_ids']); sources=[]; seen=set(); split_by_scene={}; counts=Counter()
+def run(g,r,out,*,fit_diagnostic=True):
+    receipt=audit_recovery(g,r,fit_diagnostic=fit_diagnostic); s=json.loads((g/'summary.json').read_text()); z=json.loads((r/'summary.json').read_text()); a=s['geometry_admission']; good=set(a['accepted_ids']); bad=set(z['recovered_ids']); sources=[]; seen=set(); split_by_scene={}; counts=Counter()
     specs=[(g/'geometry_signal.jsonl','sampled_geometry','geometry',s['output_sha256']['geometry_signal.jsonl']), (g/'raw_queue_context.jsonl','start_proxy','geometry_context',s['output_sha256']['raw_queue_context.jsonl']), (g/'raw_speed_drop.jsonl','speed_drop_proxy','geometry_admitted',s['output_sha256']['raw_speed_drop.jsonl']), (r/'mapfree_motion.jsonl',None,'mapfree',z['output_sha256'])]
     for p,_,scope,h in specs:
         if file_sha(p)!=h:raise ValueError('source hash mismatch: '+str(p))
