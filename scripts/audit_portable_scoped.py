@@ -111,6 +111,12 @@ def run(root,out,manifest=None):
             with tempfile.TemporaryDirectory() as t:
                 p=Path(t)/'regenerated';regenerate(p);demand(all(file_sha(p/n)==h for n,h in s['files'].items()),'finite independent regeneration mismatch')
             stats=dict(counts=s['counts'],independent_regeneration=True)
+        elif k=='native_components':
+            from audit_model_independent_round import native_stats
+            stats=native_stats(d)
+        elif k=='dynamic_ray':
+            from audit_model_independent_round import dynamic_stats
+            stats=dynamic_stats(d)
         else:stats={'scope':'file integrity only'}
         result[k]=dict(registered=e is not None,permission=e['permission'] if e else 'NOT_REGISTERED',source_replay='EXACT_FINITE_REGENERATION' if k=='finite' else 'EXACT_DECLARED_REGENERATION' if k=='mechanisms' else 'MATERIALIZED_SEMANTIC_CHECK_ONLY_EXTERNAL_RAW_NOT_REPLAYED',statistics=stats)
     z=dict(scope='PORTABLE_ARTIFACT_AUDIT_NOT_RAW_SOURCE_OR_TRAINING_AUTHORIZATION',sources=result,external_unavailable=external,unregistered_present=[k for k in result if k not in entries],missing_sources=[k for k in DIRS if k not in result],full_joint_training_allowed=False,physical_authorization=False,formal_sc=False);out.parent.mkdir(parents=True,exist_ok=True)

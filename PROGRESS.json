@@ -1480,5 +1480,21 @@
     "python": "3.10",
     "simulator_mode": "headless",
     "sumo": "1.20"
+  },
+  "phase7c_production_repairs": {
+    "status": "LOCAL_SOFTWARE_AND_TRANSPORTED_DATA_REPLAY_PASS_FULL_SERVER_RERUN_PENDING",
+    "tests_passed": 74,
+    "raw_dynamic_frames": 120,
+    "legacy_snapshot_verified_triplets": 0,
+    "legacy_mismatched_triplets": 16,
+    "projected_pilot_exact_rows": 234,
+    "projected_right_censored_receipts": 84,
+    "new_junction_pairs": 4,
+    "native_component_positive_candidates": 14,
+    "native_component_types": 15,
+    "general_deferral_labels": 0,
+    "full_joint_training_allowed": false,
+    "physical_authorization": false,
+    "formal_sc": false
   }
 }

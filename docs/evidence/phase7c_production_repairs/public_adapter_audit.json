@@ -1,0 +1,10 @@
+{
+  "actual_frames": 120,
+  "private_field_perturbations_pass": 120,
+  "features": [
+    "relative_time_s",
+    "points_xyzi"
+  ],
+  "online_planner_integration": false,
+  "semantic_ids_excluded": true
+}

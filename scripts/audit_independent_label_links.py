@@ -24,7 +24,11 @@ def projected_stats(d,roster=None):
         demand(len(r['arms'])==len(r['marks'])==2 and all(len(a)==H for a in r['arms']) and len(r['paired_position_delta_m'])==H,'projected horizon')
         for name,a,m in zip(names,r['arms'],r['marks']):
             demand(m['run']==name and all(m[k]==r[k] for k in ('family_id','split','source_digest','spec_sha256')) and m['domain']=='DECLARED_PROJECTED_MODEL_EVALUATION_ONLY' and m['physical_execution'] is None and m['continuous_occupancy'] is None and m['training_allowed'] is False and m['formal_sc'] is False and all(x is False for x in m['heads'].values()),'projected mark identity/scope')
-            n=sum(x is not None for x in a);end=Q(m['observed_end_s']);demand(0<=n<=H and end==n*dt and m['complete']==(n==H) and all(x is not None for x in a[:n]) and all(x is None for x in a[n:]),'projected censor suffix')
+            n=sum(x is not None for x in a);end=Q(m['observed_end_s'])
+            # A terminal violation at tick H retains the last observation but is not a normal HORIZON stop.
+            # The portable v1 mark lacks stop_reason: exact source replay checks that distinction.
+            ctx=f'family={f} spec={sha} arm={name} H={H} n={n} end={end} complete={m["complete"]}'
+            demand(0<=n<=H and end==n*dt and type(m['complete']) is bool and (not m['complete'] or n==H) and all(x is not None for x in a[:n]) and all(x is None for x in a[n:]),'projected censor suffix: '+ctx)
             occ=m['sampled_occupancy'];demand(len(occ)==n+1 and all(Q(x['t'])==k*dt and len(set(x['ids']))==len(x['ids']) and set(x['ids'])<=set(ids) for k,x in enumerate(occ)),'projected sampled occupancy marks')
             edges=m['clock_edges_s'];demand(Q(edges[0])==0 and all(Q(b)>Q(a) for a,b in zip(edges,edges[1:])),'projected clock bins')
             def clock(x):
@@ -33,6 +37,7 @@ def projected_stats(d,roster=None):
             for k,x in enumerate(a[:n],1):
                 demand(Q(x['t'])==k*dt and len(x['state'])==len(ids) and all(len(z)==3 and all(math.isfinite(v) for v in z) and z[1]>=0 and z[2]>0 for z in x['state']) and all(len(x[z])==len(ids) and all(type(v) is bool or (z=='local_blocked' and v is None) for v in x[z]) for z in ('occupancy','received','local_blocked')),'projected state/mask')
                 demand(x['occupancy']==[i in occ[k]['ids'] for i in ids],'projected occupancy join')
+            demand(all(set(m[k])==set(ids) for k in ('message_clock_evidence','declared_delivery_status','declared_delivery_target','local_detection_evidence')),'projected receiver roster')
             for i,mc in m['message_clock_evidence'].items():
                 demand(i in ids,'projected receiver identity');clock(mc);status=m['declared_delivery_status'][i];target=m['declared_delivery_target'][i];demand(status in ('NO_EVENT','DECLARED_DELIVERY','DECLARED_NO_DELIVERY') and target==({'NO_EVENT':None,'DECLARED_DELIVERY':True,'DECLARED_NO_DELIVERY':False}[status]) and (status=='NO_EVENT')==(not event['exists']),'projected delivery semantics')
                 if status!='DECLARED_DELIVERY':demand(mc['kind']=='UNKNOWN','projected absent receipt cannot be exact')
@@ -48,7 +53,7 @@ def projected_stats(d,roster=None):
                 else:demand(not hits,'projected missing local cue')
             key=(sha,name);signature=canonical_digest(dict(arm=a,mark=m));fresh=key not in unique_marks;demand(unique_marks.setdefault(key,signature)==signature,'projected repeated arm differs')
             if fresh:
-                stats[split+':unique_arms']+=1;stats['complete_arms']+=m['complete'];stats['censored_arms']+=not m['complete'];stats['event_present']+=m['declared_event']['exists'];stats['event_absent']+=not m['declared_event']['exists'];stats['sampled_ticks']+=n
+                stats[split+':unique_arms']+=1;stats['complete_arms']+=m['complete'];stats['censored_arms']+=not m['complete'];stats['full_sample_grid_arms']+=n==H;stats['truncated_sample_grid_arms']+=n<H;stats['terminal_noncompletion_at_horizon']+=n==H and not m['complete'];stats['event_present']+=m['declared_event']['exists'];stats['event_absent']+=not m['declared_event']['exists'];stats['sampled_ticks']+=n
                 for v in m['declared_delivery_status'].values():stats['delivery:'+v]+=1
                 for v in m['message_clock_evidence'].values():stats['receipt_clock:'+v['kind']]+=1
                 for v in m['local_detection_evidence'].values():stats['local_cue_observed']+=v is not None
@@ -56,7 +61,7 @@ def projected_stats(d,roster=None):
         for k,(x,y,known,delta) in enumerate(zip(a,b,m,r['paired_position_delta_m']),1):
             demand(known==(x is not None and y is not None),'projected pair mask')
             if known:
-                want=[y['state'][ids.index(i)][0]-x['state'][ids.index(i)][0] for i in resp];demand(np.allclose(delta,want,rtol=0,atol=1e-10),'projected paired longitudinal effect')
+                want=[y['state'][ids.index(i)][0]-x['state'][ids.index(i)][0] for i in resp];demand(isinstance(delta,list) and len(delta)==len(want) and np.allclose(delta,want,rtol=0,atol=1e-10),'projected paired longitudinal effect')
                 if external and k*dt<=Q('.4'):demand(x==y,'projected common prefix')
             else:demand(delta is None,'projected unknown delta must be null')
         if external:demand(r['marks'][0]['declared_event']==r['marks'][1]['declared_event'] and r['marks'][0]['declared_delivery_status']==r['marks'][1]['declared_delivery_status'],'projected external schedule differs')

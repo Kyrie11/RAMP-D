@@ -117,14 +117,18 @@ def audit(kind,path,entry,args,tmp):
     elif kind=='mechanisms':
         from export_declared_mechanism_views import run
         coverage=run(p)['counts'];same_files(entry,p);status='FULL_DECLARED_MECHANISM_AND_AFFINE_GEOMETRY_REPLAY'
-    elif kind=='native_components' and args.certificates:
-        from export_native_task_components import run
-        coverage=run(args.certificates,p,s['certificate_sha256'])['counts'];same_files(entry,p);status='NATIVE_CERTIFICATE_COMPONENT_REPLAY_NOT_GENERAL_DEFERRAL'
+    elif kind=='native_components':
+        from audit_model_independent_round import native_stats
+        coverage=native_stats(d)
+        if args.certificates:
+            from export_native_task_components import run
+            run(args.certificates,p,s['certificate_sha256']);same_files(entry,p);coverage['native_certificate_replayed_here']=True;status='NATIVE_CERTIFICATE_COMPONENT_REPLAY_NOT_GENERAL_DEFERRAL'
     elif kind=='dynamic_ray':
         from export_dynamic_ray_views import run
         sources=[Path(x['path']) for x in s['source_roster']]
         demand(all(file_sha(Path(x['path'])/'summary.json')==x['summary_sha256'] for x in s['source_roster']),'dynamic capture receipt changed')
-        coverage=run(sources,p)['counts'];same_files(entry,p);status='FULL_DYNAMIC_RAW_SENSOR_REPLAY_NOT_DETECTION'
+        from audit_model_independent_round import dynamic_stats
+        coverage=dynamic_stats(d);run(sources,p,raw_only=s.get('raw_only',False));same_files(entry,p);coverage['source_replay']=True;status='FULL_DYNAMIC_RAW_SENSOR_REPLAY_NOT_DETECTION'
     elif kind=='task':
         coverage=task_stats(d)
         if args.task_source:

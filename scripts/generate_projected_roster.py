@@ -38,11 +38,24 @@ def run(manifest,out,limit_per_split=None,**stream_kwargs):
                         spec=from_record(rec,extend_route=True,prepend_route=True,clock_profile=profile,recipient_policy='route_approach_equipped',recipient_probability=.5,recipient_seed=7)
                         geom=route_integrity(spec['lane']);source=verify_route_source(rec,spec['lane'])
                         if not geom['ok'] or geom['approximate_joins'] or not source['ok']:raise ValueError('strict route/source geometry')
+                        # Longitudinal projection may collapse two distinct vehicles onto
+                        # overlapping intervals. Such a subscene is not admissible.
+                        from itertools import combinations
+                        if any(abs(a['s']-b['s'])<=(a['length']+b['length'])/2 for a,b in combinations(spec['vehicles'],2)):
+                            raise ValueError('overlapping initial projected footprints')
                         spec['source_route_audit']=source;spec['observation_model']=dict(physical_on=spec['closure']['effective_on'],physical_off=spec['closure']['effective_off'],range_m=25.);spec['production_horizon_ticks']=h
-                        pair=paired(spec,steps=h)
-                        if not audit_pair(pair)['ok']:raise ValueError('trace audit failed')
-                        paired_labels(pair) # includes exact replay and common-prefix check
                     except ValueError as e:receipt(r,profile,h,'REJECTED_PROJECTED_CONTRACT',str(e));continue
+                    # Source geometry/projection rejection is an admission outcome; a
+                    # broken simulator trace or exact replay is a producer error, not
+                    # an extra negative datum to be silently discarded.
+                    pair=paired(spec,steps=h)
+                    audited=audit_pair(pair)
+                    if not audited['ok']:raise ValueError(f'projected trace replay failed: {r["scenario_id"]} {profile} {h}: {audited["errors"]}')
+                    from fractions import Fraction as Q
+                    runs=pair['runs']
+                    if any(min(Q(runs[a]['frames'][-1]['t']),Q(runs[b]['frames'][-1]['t']))<Q('.4') for a,b in (('A','B'),('CAUTIOUS_A','CAUTIOUS_B'))):
+                        receipt(r,profile,h,'REJECTED_PROJECTED_CONTRACT','observed pair ends before shared intervention prefix');continue
+                    paired_labels(pair) # exact replay and prefix checks; failures abort publication
                     f.write(json.dumps(pair,allow_nan=False)+'\n');receipt(r,profile,h,'ACCEPTED',spec=pair['spec_sha256'])
         if seen!={(i,p,h) for i in selected for p,h in PROFILE_ROSTER}:raise ValueError('incomplete projected admission ledger')
         if accepted==0:raise ValueError('no accepted projected pair')
@@ -51,7 +64,7 @@ def run(manifest,out,limit_per_split=None,**stream_kwargs):
 def audit_roster(manifest,out,limit_per_split=None):
     m=json.loads(Path(manifest).read_text());validate_manifest(m);out=Path(out);s=json.loads((out/'summary.json').read_text())
     selected={r['scenario_id']:r for split in ('training','validation') for r in [x for x in m['records'] if x['split']==split][:limit_per_split]};want={(i,p,h) for i in selected for p,h in PROFILE_ROSTER}
-    if s['manifest_sha256']!=canonical_digest(m) or s['profiles']!=[list(x) for x in PROFILE_ROSTER] or any(file_sha(out/n)!=s['files'][n] for n in ('pairs.jsonl','admission.jsonl')):raise ValueError('projected roster receipt binding')
+    if s['scope']!=('FULL_DECLARED_PROJECTED_REQUESTED_ROSTER' if limit_per_split is None else 'BOUNDED_DECLARED_PROJECTED_PILOT') or any(s[k] is not False for k in ('training_allowed','online_allowed','formal_sc')) or s['manifest_sha256']!=canonical_digest(m) or s['profiles']!=[list(x) for x in PROFILE_ROSTER] or set(s['files'])!={'pairs.jsonl','admission.jsonl'} or any(file_sha(out/n)!=s['files'][n] for n in ('pairs.jsonl','admission.jsonl')):raise ValueError('projected roster receipt binding')
     seen=set();accepted={};counts=Counter()
     with (out/'admission.jsonl').open() as f:
         for line in f:
@@ -66,7 +79,7 @@ def audit_roster(manifest,out,limit_per_split=None):
     with (out/'pairs.jsonl').open() as f:
         for line in f:
             r=json.loads(line);sp=r['spec'];k=(sp['family_id'],sp['clock_profile'],sp['production_horizon_ticks']);q=selected.get(k[0]);
-            if k in found or k not in accepted or r['spec_sha256']!=accepted[k] or (sp['split'],sp['source_digest'])!=(q['split'],q['record_sha256']):raise ValueError('projected pair/ledger mismatch')
+            if k in found or k not in accepted or r['spec_sha256']!=accepted[k] or r['spec_sha256']!=canonical_digest(sp) or any(v['requested_steps']!=k[2] for v in r['runs'].values()) or (sp['split'],sp['source_digest'])!=(q['split'],q['record_sha256']):raise ValueError('projected pair/ledger mismatch')
             found.add(k)
     if seen!=want or found!=set(accepted) or dict(counts)!=s['counts'] or s['attempts']!=len(want) or s['accepted']!=len(accepted) or s['requested_scenes']!=len(selected):raise ValueError('projected ledger coverage mismatch')
     return dict(attempts=len(want),accepted=len(accepted),counts=dict(counts),training_allowed=False)
