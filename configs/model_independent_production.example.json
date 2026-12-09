@@ -1,0 +1,22 @@
+{
+  "cache": "/data0/senzeyu2/dataset/RAMP-D/phase7c_first_training/factual_2000_1000",
+  "geometry": "/data0/senzeyu2/dataset/RAMP-D/phase7c_consolidation/label_index",
+  "geometry_raw": "/data0/senzeyu2/dataset/RAMP-D/phase7c_closed_loop/derived_2000_1000",
+  "recovery_raw": "/data0/senzeyu2/dataset/RAMP-D/phase7c_task_readiness/mapfree_rejected",
+  "protocol_source": "/data0/senzeyu2/dataset/RAMP-D/phase7c_first_training/protocol_h8",
+  "protocol_audit": "/data0/senzeyu2/dataset/RAMP-D/phase7c_first_training/protocol_h8_audit/summary.json",
+  "sumo_train": "/home/senzeyu2/code/RAMP-D/reports/phase7c_scoped_production/sumo_train_replay",
+  "sumo_dev": "/home/senzeyu2/code/RAMP-D/reports/phase7c_scoped_production/sumo_dev_replay",
+  "ray_source": "/home/senzeyu2/code/RAMP-D/reports/phase7c_four_layer/carla_visibility",
+  "crossing_train": [
+    "/data0/senzeyu2/dataset/RAMP-D/phase7c_production_acceptance/crossing/train_211",
+    "/data0/senzeyu2/dataset/RAMP-D/phase7c_production_acceptance/crossing/train_223"
+  ],
+  "crossing_dev": [
+    "/data0/senzeyu2/dataset/RAMP-D/phase7c_production_acceptance/crossing/dev_307"
+  ],
+  "projected_manifest": "/data0/senzeyu2/dataset/RAMP-D/phase7c_closed_loop/manifest_2000_1000.json",
+  "projected_mode": "roster",
+  "certificates": "/data0/senzeyu2/dataset/RAMP-D/phase7c_first_training/curved_teacher/certificates.json",
+  "certificate_sha256": "a0368a4d361c1b91bef5780d0c73c64a453e8401b3e9e6b948a7235887d9c783"
+}

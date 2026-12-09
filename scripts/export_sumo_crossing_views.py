@@ -11,7 +11,7 @@ from shapely.geometry import Polygon
 sys.path[:0]=[str(Path(__file__).resolve().parents[1]/'python'),str(Path(__file__).resolve().parent)]
 from rampd_core.datasets.factual_dataset import file_sha
 from rampd_core.datasets.split_manifest import canonical_digest
-from probe_sumo_crossing_intervention import IDS,DT
+from probe_sumo_crossing_intervention import IDS,DT,VARIANTS
 
 
 def footprint(s):
@@ -23,7 +23,11 @@ def footprint(s):
 
 def replay(source, *, retain_footprints=False):
     d=Path(source);s=json.loads((d/'summary.json').read_text());files={'nodes.xml','edges.xml','connections.xml','net.xml','routes.xml','A.json','AA.json','B.json'}
-    if s['scope']!='SUMO_PERPENDICULAR_CROSSING_RAW_REVIEW' or set(s['hashes'])!=files or any(file_sha(d/n)!=h for n,h in s['hashes'].items()) or s['dt_s']!=DT or s['training_allowed'] is not False or s['online_allowed'] is not False or s['formal_sc'] is not False:raise ValueError('crossing source binding')
+    if s['scope'] not in ('SUMO_PERPENDICULAR_CROSSING_RAW_REVIEW','SUMO_JUNCTION_VARIANT_RAW_REVIEW') or set(s['hashes'])!=files or any(file_sha(d/n)!=h for n,h in s['hashes'].items()) or s['dt_s']!=DT or s['training_allowed'] is not False or s['online_allowed'] is not False or s['formal_sc'] is not False:raise ValueError('crossing source binding')
+    variant=s.get('mechanism','perpendicular')
+    if variant not in VARIANTS or (variant=='perpendicular')!=(s['scope']=='SUMO_PERPENDICULAR_CROSSING_RAW_REVIEW'):raise ValueError('junction variant scope')
+    routes=ET.parse(d/'routes.xml').getroot();rr={x.attrib['id']:x.attrib['edges'] for x in routes.findall('route')};ego_out,cross_out=VARIANTS[variant]
+    if rr!={'ew':'west_in '+ego_out,'sn':'south_in '+cross_out}:raise ValueError('junction variant route identity')
     node=next(x for x in ET.parse(d/'net.xml').getroot().findall('junction') if x.attrib['id']=='j');coords=[[float(y) for y in x.split(',')] for x in node.attrib['shape'].split()];resource=Polygon(coords)
     if not resource.is_valid or resource.area<=0:raise ValueError('invalid sampled junction polygon')
     raw={k:json.loads((d/(k+'.json')).read_text()) for k in ('A','AA','B')};a0,b0=s['release_ticks'];H=s['steps'];out={}
@@ -49,16 +53,19 @@ def replay(source, *, retain_footprints=False):
     if not retain_footprints:
         for arm in out.values():
             for k in ('footprint_inputs','actual_times_s','ego_command_previous_interval'):arm.pop(k)
-    a,b=out['A'],out['B'];delta=np.array(b['center_xy_m'])[:,1:]-np.array(a['center_xy_m'])[:,1:];return dict(schema='rampd.sumo_crossing_views.v2' if retain_footprints else 'rampd.sumo_crossing_views.v1',seed=s['seed'],source_hashes=s['hashes'],source_summary_sha256=file_sha(d/'summary.json'),actor_ids=list(IDS),resource_polygon_xy=coords,dt_s=DT,intervention_release_ticks=s['release_ticks'],arms={'A':a,'B':b},paired_non_ego_position_delta_m=delta.tolist(),scope='SAMPLED_2D_JUNCTION_RESOURCE_NOT_CONTINUOUS_OR_LEGAL_ELIGIBILITY',training_allowed=False,online_allowed=False,formal_sc=False)
+    a,b=out['A'],out['B'];delta=np.array(b['center_xy_m'])[:,1:]-np.array(a['center_xy_m'])[:,1:];row=dict(schema='rampd.sumo_crossing_views.v2' if retain_footprints else 'rampd.sumo_crossing_views.v1',seed=s['seed'],source_hashes=s['hashes'],source_summary_sha256=file_sha(d/'summary.json'),actor_ids=list(IDS),resource_polygon_xy=coords,dt_s=DT,intervention_release_ticks=s['release_ticks'],arms={'A':a,'B':b},paired_non_ego_position_delta_m=delta.tolist(),scope='SAMPLED_2D_JUNCTION_RESOURCE_NOT_CONTINUOUS_OR_LEGAL_ELIGIBILITY',training_allowed=False,online_allowed=False,formal_sc=False)
+    if variant!='perpendicular':row['mechanism']=variant
+    return row
 
 
 def run(train,dev,out,*,retain_footprints=False):
-    result=[];c=Counter();seeds={};seen=set()
+    result=[];c=Counter();seeds={};seen=set();families={}
     for split,src in [('training',train),('validation',dev)]:
         if not src:raise ValueError('both split rosters required')
         for d in src:
             r=replay(d,retain_footprints=retain_footprints);s=r['seed'];identity=canonical_digest(r['source_hashes'])
-            if identity in seen or seeds.setdefault(s,split)!=split:raise ValueError('duplicate or family split overlap')
+            family=(r['source_hashes']['net.xml'],r['source_hashes']['routes.xml'])
+            if identity in seen or seeds.setdefault(s,split)!=split or families.setdefault(family,split)!=split:raise ValueError('duplicate or family split overlap')
             seen.add(identity);r['split']=split;r['digest']=canonical_digest(r);result.append(r);c[split+':pairs']+=1;c[split+':effect_pairs']+=bool(np.max(np.abs(r['paired_non_ego_position_delta_m']))>1e-6)
             for a in r['arms'].values():
                 o=np.array(a['occupancy']);c[split+':intervals']+=2*(len(o)-1);c[split+':entry']+=int((~o[:-1,1:]&o[1:,1:]).sum());c[split+':exit']+=int((o[:-1,1:]&~o[1:,1:]).sum())

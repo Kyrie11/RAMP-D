@@ -1160,6 +1160,20 @@
     "status": "LOCAL_DIAGNOSTIC_PASS_REAL_SOURCE_AND_PLANNING_GATES_PENDING",
     "support_pruning": false
   },
+  "phase7c_model_independent_production": {
+    "affine_pair_slabs": 77760,
+    "all_model_independent_labels_complete": false,
+    "declared_mechanism_pairs": 54,
+    "formal_sc": false,
+    "full_joint_training_allowed": false,
+    "local_related_tests_passed": 94,
+    "native_dependent_deselected": 6,
+    "native_dependent_skipped": 1,
+    "projected_existing_comparisons": 33,
+    "raw_cached_actor_join": 45875,
+    "raw_motion_scenes": 3000,
+    "status": "SCOPED_ROSTER_CONSOLIDATION_PURE_REPLAY_PASS_NATIVE_AND_SIMULATOR_PENDING"
+  },
   "phase7c_persistent_worlds": {
     "formal_sc": false,
     "fresh_native_build": false,

@@ -1,0 +1,45 @@
+{
+  "raw_factual": {
+    "counts": {
+      "raw_scenes": 3000,
+      "joined_actors": 45875,
+      "terminal_recorded_speed_change:compared": 11234,
+      "last_window_path_speed:compared": 11013,
+      "first_sampled_displacement:compared": 34641
+    },
+    "max_clock_difference_s": 0.0,
+    "max_numeric_speed_field_difference": 2.6709587269746482e-05,
+    "disagreements": [],
+    "scope": "JOINED_OBSERVED_RAW_AND_CACHE_VIEWS_NO_NEW_TRAINING_RIGHTS"
+  },
+  "projected": {
+    "counts": {
+      "training:EGO_CONTROL_ONLY": 22,
+      "common_ticks": 1683,
+      "unknown_ticks": 297,
+      "external_invariant_pairs": 22,
+      "training:EXTERNAL_RULE_ONLY": 11
+    },
+    "coverage": {
+      "training:unique_arms": 55,
+      "complete_arms": 40,
+      "censored_arms": 15,
+      "event_present": 44,
+      "event_absent": 11,
+      "sampled_ticks": 2805,
+      "delivery:DECLARED_DELIVERY": 80,
+      "receipt_clock:EXACT": 80,
+      "local_cue_observed": 100,
+      "delivery:NO_EVENT": 35,
+      "receipt_clock:UNKNOWN": 95,
+      "delivery:DECLARED_NO_DELIVERY": 60
+    },
+    "families_by_split": {
+      "training": 11
+    },
+    "source_replay": false,
+    "scope": "PORTABLE_PROJECTED_SEMANTICS_NOT_RAW_REPLAY"
+  },
+  "full_joint_training_allowed": false,
+  "formal_sc": false
+}

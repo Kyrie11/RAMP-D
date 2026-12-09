@@ -68,8 +68,28 @@ def run(cache,out,**kwargs):
         (tmp/'summary.json').write_text(json.dumps(res,indent=2));tmp.rename(out);return res
     except BaseException:shutil.rmtree(tmp);raise
 
+def compare_targets(x,y):
+    """Discrete contract exact; only continuous scalar fields tolerate binary64
+    accumulation differences across Python versions. Never relax a label threshold."""
+    if not isinstance(x,dict) or set(x)!=set(y):raise ValueError('raw target mismatch')
+    n=0;maximum=0.
+    for k,v in y.items():
+        a=x[k]
+        if v is None or k=='first_sampled_displacement':
+            if a!=v:raise ValueError('raw target mismatch')
+            continue
+        if not isinstance(a,dict) or set(a)!=set(v):raise ValueError('raw target mismatch')
+        for j,w in v.items():
+            z=a[j]
+            if type(w) is bool:
+                if type(z) is not bool or z!=w:raise ValueError('raw target mismatch')
+            else:
+                if type(z) not in (int,float) or not math.isfinite(z) or abs(z-w)>1e-10:raise ValueError('raw target mismatch')
+                if z!=w:n+=1;maximum=max(maximum,abs(z-w))
+    return n,maximum
+
 def audit(d,*,cache=None):
-    d=Path(d);s=json.loads((d/'summary.json').read_text());p=d/'rows.jsonl';seen=set();c=Counter()
+    d=Path(d);s=json.loads((d/'summary.json').read_text());p=d/'rows.jsonl';seen=set();c=Counter();rounding=0;max_rounding=0.
     if s['scope']!='ALL_FROZEN_REQUESTED_RAW_VEHICLE_MOTION_REVIEW_NOT_MAP_ADMISSION' or any(s[k] is not False for k in ('training_allowed','geometry_known','online_allowed','formal_sc')) or file_sha(p)!=s['rows_sha256']:raise ValueError('raw motion receipt')
     expected=None
     if cache is not None:
@@ -83,11 +103,12 @@ def audit(d,*,cache=None):
         seen.add(r['scenario_id']);t=r['actual_times_s'];ids=set();prefix=r['split']+(':'+'cache_admitted' if r['cache_admitted'] else ':not_cache_admitted');c[prefix+':scenes']+=1
         if len(t)!=r['horizon_knots']+1 or not all(math.isfinite(v) for v in t) or not all(b>a for a,b in zip(t,t[1:])):raise ValueError('raw row time')
         for a in r['actors']:
-            if a['actor_id'] in ids or len(a['state_xy_vxy'])!=len(t) or any(z is not None and (len(z)!=4 or not all(math.isfinite(v) for v in z)) for z in a['state_xy_vxy']) or a['targets']!=actor_targets(a['state_xy_vxy'],t):raise ValueError('raw target mismatch')
+            if a['actor_id'] in ids or len(a['state_xy_vxy'])!=len(t) or any(z is not None and (len(z)!=4 or not all(math.isfinite(v) for v in z)) for z in a['state_xy_vxy']):raise ValueError('raw target mismatch')
+            n,err=compare_targets(a['targets'],actor_targets(a['state_xy_vxy'],t));rounding+=n;max_rounding=max(max_rounding,err)
             ids.add(a['actor_id']);c[prefix+':actors']+=1
             for k,v in a['targets'].items():c[prefix+':'+k]+=v is not None
     if (expected is not None and seen!=set(expected)) or len(seen)!=s['rows'] or s['requested']!=len(seen) or dict(c)!=s['counts']:raise ValueError('raw motion coverage mismatch')
-    return dict(status='MATERIALIZED_RAW_STATE_TARGET_REPLAY_PASS',counts=dict(c),scenes=len(seen),training_allowed=False)
+    return dict(status='MATERIALIZED_RAW_STATE_TARGET_REPLAY_PASS',counts=dict(c),scenes=len(seen),numeric_rounding_fields=rounding,max_numeric_rounding_difference=max_rounding,continuous_recompute_atol=1e-10,training_allowed=False)
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--cache',type=Path);p.add_argument('--output',type=Path);p.add_argument('--audit',type=Path);a=p.parse_args()
     if a.audit and not a.output:print(audit(a.audit,cache=a.cache))

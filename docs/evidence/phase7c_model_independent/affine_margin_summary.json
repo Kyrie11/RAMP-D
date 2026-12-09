@@ -1,0 +1,7 @@
+{
+  "slabs": 77760,
+  "minimum": "1",
+  "maximum": "74",
+  "nonpositive": 0,
+  "scope": "DECLARED_AFFINE_SIGNED_AXIS_MARGIN_ONLY"
+}

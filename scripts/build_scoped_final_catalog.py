@@ -57,6 +57,15 @@ def register(path,kind):
     elif kind=='finite':
         if s['scope']!='FULL_EXISTING_DECLARED_SAFE_WAIT_ROSTER_NOT_CONTINUOUS_SC' or s['general_deferral_labels']!=0 or s['physical_margin_labels']!=0 or s['training_allowed'] is not False or s['independent_refined_grid_all_cells'] is not True:raise ValueError('finite task scope')
         p=s['files'];targets={'viability':'complete declared safe-staging route class at a public information cell','deadline':'restricted forced wait deadline and common option start intervals only'};replay='INDEPENDENT_REFINED_GRID_FINITE_CLASS'
+    elif kind=='mechanisms':
+        if s['scope']!='FULL_DECLARED_MECHANISM_ROSTER_NOT_REAL_OR_NATIVE' or s['training_allowed'] is not False:raise ValueError('mechanism scope')
+        p=s['files'];targets={'joint':'declared response motion transitions','event':'actuated command versions','occupancy':'exact affine contact fractions','observation':'declared per-agent received permit','causal':'shared initial condition paired response, actuated event differences','margin':'exact declared affine axis separation only, not native margin'};replay='EXACT_DECLARED_MECHANISM_REGENERATION'
+    elif kind=='native_components':
+        if s['scope']!='NATIVE_REPLAYED_FIXED_CANDIDATE_COMPONENTS_NOT_GENERAL_SC' or s['training_allowed'] is not False or s['general_deferral_labels']!=0:raise ValueError('native component scope')
+        p=s['files'];targets={'viability':'complete fixed curved candidate bank only','margin':'native certificate per-constraint lower bounds, separate units','deadline':'fixed candidate start, exact declared receipt and completion slack, not general deferral'};replay='NATIVE_CERTIFICATE_COMPONENT_REPLAY'
+    elif kind=='dynamic_ray':
+        if s['scope']!='DYNAMIC_SCRIPTED_SENSOR_EVIDENCE_REVIEW_ONLY' or s['training_allowed'] is not False or any(s[k]!=0 for k in ('detection_labels','occlusion_labels','free_space_labels','awareness_labels')):raise ValueError('dynamic ray scope')
+        p=s['files'];targets={'observation':'actual sampled returns and offline scripted geometry; not detection/occlusion/awareness'};replay='DYNAMIC_RAW_SENSOR_REPLAY'
     else:raise ValueError('unknown kind')
     if s.get('formal_sc') is not False or not p or any(Path(n).name!=n or file_sha(d/n)!=h for n,h in p.items()):raise ValueError('source integrity/scope')
     return dict(kind=kind,path=str(d),summary_sha256=file_sha(d/'summary.json'),files=p,targets=targets,permission=permissions,consumer=consumer,replay=replay,online_allowed=False)
@@ -72,5 +81,5 @@ def run(out,**sources):
     return result
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--factual',type=Path,required=True)
-    for k in ('geometry','declared','sumo','projected','ray','task','finite','crossing','raw_motion'):p.add_argument('--'+k.replace('_','-'),type=Path)
+    for k in ('geometry','declared','sumo','projected','ray','task','finite','crossing','raw_motion','mechanisms','native_components','dynamic_ray'):p.add_argument('--'+k.replace('_','-'),type=Path)
     a=p.parse_args();print(run(a.output,**{k:v for k,v in vars(a).items() if k!='output'}))

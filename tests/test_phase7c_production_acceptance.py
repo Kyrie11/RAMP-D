@@ -60,7 +60,8 @@ def test_sumo_crossing_footprint_and_replay(tmp_path):
     c,p=footprint(state(10,20,90));assert np.allclose(c,[8,20]) and np.allclose(p.bounds,[6,19,10,21]);c,p=footprint(state(10,20,0));assert np.allclose(c,[10,18]) and np.allclose(p.bounds,[9,16,11,20])
     def fixture(d,seed):
         d.mkdir();(d/'net.xml').write_text('<net><junction id="j" shape="-2,-2 2,-2 2,2 -2,2"/></net>');
-        for n in ('nodes.xml','edges.xml','connections.xml','routes.xml'):(d/n).write_text('<fixture/>')
+        for n in ('nodes.xml','edges.xml','connections.xml'):(d/n).write_text('<fixture/>')
+        (d/'routes.xml').write_text(f'<routes><route id="ew" edges="west_in east_out"/><route id="sn" edges="south_in north_out"/><vehicle id="follow" departPos="{seed}"/></routes>')
         for arm,release in [('A',1),('AA',1),('B',2)]:
             frames=[]
             for k in range(4):

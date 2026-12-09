@@ -1,0 +1,5 @@
+........................................................................ [ 75%]
+.......s...............                                                  [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_phase7c_consolidation.py:58: Native required
+94 passed, 1 skipped, 6 deselected in 11.69s

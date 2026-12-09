@@ -12,7 +12,7 @@ from rampd_core.datasets.factual_dataset import file_sha
 from rampd_core.datasets.split_manifest import canonical_digest
 from build_scoped_final_catalog import register
 
-KINDS=('factual','geometry','declared','sumo','ray','projected','task','finite','crossing','raw_motion')
+KINDS=('factual','geometry','declared','sumo','ray','projected','task','finite','crossing','raw_motion','mechanisms','native_components','dynamic_ray')
 
 def rows(p):
     with Path(p).open() as f:
@@ -108,9 +108,23 @@ def audit(kind,path,entry,args,tmp):
     elif kind=='ray' and args.ray_source:
         from audit_semantic_visibility import audit as replay
         coverage=replay(args.ray_source,p);same_files(entry,p);status='FULL_RAW_SENSOR_REPLAY_NOT_DETECTION'
-    elif kind=='projected' and args.projected_source and args.projected_manifest:
-        from export_four_layer_projected import run
-        coverage=run(args.projected_source,args.projected_manifest,p);same_files(entry,p);status='FULL_DECLARED_PROJECTED_REPLAY'
+    elif kind=='projected':
+        from audit_independent_label_links import projected_stats
+        coverage=projected_stats(d)
+        if args.projected_source and args.projected_manifest:
+            from export_four_layer_projected import run
+            run(args.projected_source,args.projected_manifest,p);same_files(entry,p);status='FULL_DECLARED_PROJECTED_REPLAY'
+    elif kind=='mechanisms':
+        from export_declared_mechanism_views import run
+        coverage=run(p)['counts'];same_files(entry,p);status='FULL_DECLARED_MECHANISM_AND_AFFINE_GEOMETRY_REPLAY'
+    elif kind=='native_components' and args.certificates:
+        from export_native_task_components import run
+        coverage=run(args.certificates,p,s['certificate_sha256'])['counts'];same_files(entry,p);status='NATIVE_CERTIFICATE_COMPONENT_REPLAY_NOT_GENERAL_DEFERRAL'
+    elif kind=='dynamic_ray':
+        from export_dynamic_ray_views import run
+        sources=[Path(x['path']) for x in s['source_roster']]
+        demand(all(file_sha(Path(x['path'])/'summary.json')==x['summary_sha256'] for x in s['source_roster']),'dynamic capture receipt changed')
+        coverage=run(sources,p)['counts'];same_files(entry,p);status='FULL_DYNAMIC_RAW_SENSOR_REPLAY_NOT_DETECTION'
     elif kind=='task':
         coverage=task_stats(d)
         if args.task_source:

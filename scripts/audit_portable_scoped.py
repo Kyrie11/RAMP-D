@@ -14,7 +14,7 @@ from audit_scoped_release import rows,demand,factual_stats,declared_stats,sumo_s
 from build_scoped_final_catalog import register
 from shapely.geometry import Polygon
 from export_sumo_crossing_views import footprint
-DIRS=dict(factual='factual_views',declared='declared_response',sumo='sumo_views',ray='ray_views',task='task_banks',finite='finite_task_views',crossing='crossing',projected='projected_views',raw_motion='raw_motion_evidence')
+DIRS=dict(factual='factual_views',declared='declared_response',sumo='sumo_views',ray='ray_views',task='task_banks',finite='finite_task_views',crossing='crossing',projected='projected_views',raw_motion='raw_motion_evidence',mechanisms='declared_mechanisms',native_components='native_task_components',dynamic_ray='dynamic_ray_views')
 
 def crossing_stats(d):
     counts=Counter();seeds={};seen=set();details=[]
@@ -44,11 +44,12 @@ def crossing_stats(d):
             if bound:demand(wrong==overlap==0,'crossing raw footprint geometry')
             demand(bound==(r['schema']=='rampd.sumo_crossing_views.v2'),'crossing schema/evidence scope')
             counts[s+':pairs_arms']+=1;counts[s+':intervals']+=2*(n-1);counts[s+':entry']+=int((~o[:-1,1:]&o[1:,1:]).sum());counts[s+':exit']+=int((o[:-1,1:]&~o[1:,1:]).sum());counts[s+':occupancy_positive']+=int(o[:,1:].sum());counts[s+':occupancy_knots']+=o[:,1:].size;counts[s+':speed_up']+=int(((v[:-1,1:]<.3)&(v[1:,1:]>=.3)).sum());counts[s+':speed_down']+=int(((v[:-1,1:]>=.3)&(v[1:,1:]<.3)).sum());counts[s+':nominal_or_bound_geometry_mismatches']+=wrong;counts[s+':nominal_or_bound_overlap_knots']+=overlap;counts[s+':bound_geometry_arms']+=int(bound)
-            counts[s+':reentry']+=int(np.maximum((~o[:-1,1:]&o[1:,1:]).sum(axis=0)-1,0).sum())
+            counts[s+':reentry']+=int(sum(sum(not o[k,i] and o[k+1,i] and bool((o[:k,i]&~o[1:k+1,i]).any()) for k in range(n-1)) for i in (1,2)))
+            counts[s+':turning_actor_arms']+=sum(float(np.ptp(np.unwrap(np.deg2rad(h[:,i]))))>=math.radians(15.) for i in range(3))
             arm_detail[arm]=dict(entry_ticks=[(np.flatnonzero(~o[:-1,i]&o[1:,i])+1).astype(int).tolist() for i in range(3)],exit_ticks=[(np.flatnonzero(o[:-1,i]&~o[1:,i])+1).astype(int).tolist() for i in range(3)],occupancy_knots=o.sum(0).tolist(),geometry_inputs_bound=bound)
             ps.append(p);vs.append(v);hs.append(h);os.append(o)
         a,b=ps;demand(a.shape==b.shape and all(np.allclose(z[0][:a0+1],z[1][:a0+1],atol=1e-7,rtol=0) for z in (ps,vs,hs)) and np.array_equal(os[0][:a0+1],os[1][:a0+1]),'crossing common prefix');delta=b[:,1:]-a[:,1:];demand(np.allclose(r['paired_non_ego_position_delta_m'],delta,atol=1e-10,rtol=0),'crossing paired effects');counts[s+':pairs']+=1;counts[s+':effect_pairs']+=int(np.max(np.abs(delta))>1e-6)
-        details.append(dict(seed=seed,split=s,horizon_s=(len(a)-1)*r['dt_s'],max_delta_m=np.linalg.norm(delta,axis=-1).max(0).tolist(),mean_delta_m=np.linalg.norm(delta,axis=-1).mean(0).tolist(),arms=arm_detail))
+        details.append(dict(seed=seed,split=s,mechanism=r.get('mechanism','perpendicular'),horizon_s=(len(a)-1)*r['dt_s'],max_delta_m=np.linalg.norm(delta,axis=-1).max(0).tolist(),mean_delta_m=np.linalg.norm(delta,axis=-1).mean(0).tolist(),arms=arm_detail))
     return dict(counts=counts,details=details,geometry_scope='v1 nominal dimensions 4.5m x 1.8m only; v2 row inputs if present; not independent raw simulator replay')
 
 def ray_stats(d):
@@ -97,13 +98,21 @@ def run(root,out,manifest=None):
         elif k=='task':stats=task_stats(d)
         elif k=='ray':stats=ray_stats(d)
         elif k=='crossing':stats=crossing_stats(d)
+        elif k=='projected':
+            from audit_independent_label_links import projected_stats
+            stats=projected_stats(d)
+        elif k=='mechanisms':
+            from export_declared_mechanism_views import run as regenerate
+            with tempfile.TemporaryDirectory() as t:
+                p=Path(t)/'regenerated';regenerate(p);demand(file_sha(p/'pairs.jsonl')==s['files']['pairs.jsonl'],'mechanism replay mismatch')
+            stats=dict(counts=s['counts'],independent_regeneration=True)
         elif k=='finite':
             from export_finite_task_views import run as regenerate
             with tempfile.TemporaryDirectory() as t:
                 p=Path(t)/'regenerated';regenerate(p);demand(all(file_sha(p/n)==h for n,h in s['files'].items()),'finite independent regeneration mismatch')
             stats=dict(counts=s['counts'],independent_regeneration=True)
         else:stats={'scope':'file integrity only'}
-        result[k]=dict(registered=e is not None,permission=e['permission'] if e else 'NOT_REGISTERED',source_replay='EXACT_FINITE_REGENERATION' if k=='finite' else 'MATERIALIZED_SEMANTIC_CHECK_ONLY_EXTERNAL_RAW_NOT_REPLAYED',statistics=stats)
+        result[k]=dict(registered=e is not None,permission=e['permission'] if e else 'NOT_REGISTERED',source_replay='EXACT_FINITE_REGENERATION' if k=='finite' else 'EXACT_DECLARED_REGENERATION' if k=='mechanisms' else 'MATERIALIZED_SEMANTIC_CHECK_ONLY_EXTERNAL_RAW_NOT_REPLAYED',statistics=stats)
     z=dict(scope='PORTABLE_ARTIFACT_AUDIT_NOT_RAW_SOURCE_OR_TRAINING_AUTHORIZATION',sources=result,external_unavailable=external,unregistered_present=[k for k in result if k not in entries],missing_sources=[k for k in DIRS if k not in result],full_joint_training_allowed=False,physical_authorization=False,formal_sc=False);out.parent.mkdir(parents=True,exist_ok=True)
     with out.open('x') as f:json.dump(z,f,indent=2,allow_nan=False)
     return z
