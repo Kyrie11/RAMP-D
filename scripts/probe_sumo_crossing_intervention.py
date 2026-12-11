@@ -11,7 +11,7 @@ from rampd_core.datasets.factual_dataset import file_sha
 IDS=('ego','cross','follow')
 DT=.1
 
-VARIANTS={"perpendicular":("east_out","north_out"),"turn":("north_out","east_out"),"merge":("east_out","east_out")}
+VARIANTS={"perpendicular":("east_out","north_out"),"turn":("north_out","east_out"),"merge":("east_out","east_out"),"turn_conflict":("east_out","west_out")}
 
 def network(out,netconvert,distance,variant="perpendicular", *, angle_deg=90., cross_distance=None, follow_spacing=12., cross_max_speed=8.):
     if variant not in VARIANTS:raise ValueError("junction variant")
@@ -25,6 +25,7 @@ def network(out,netconvert,distance,variant="perpendicular", *, angle_deg=90., c
     for i,x,y in [('west',-200,0),('east',200,0),('south',*south),('north',nx,ny),('j',0,0)]:ET.SubElement(ns,'node',id=i,x=str(x),y=str(y),type='priority')
     es=ET.Element('edges')
     for i,a,b,prio in [('west_in','west','j',3),('east_out','j','east',3),('south_in','south','j',1),('north_out','j','north',1)]:ET.SubElement(es,'edge',id=i,**{'from':a,'to':b,'numLanes':'1','speed':'8','priority':str(prio)})
+    if variant=='turn_conflict':ET.SubElement(es,'edge',id='west_out',**{'from':'j','to':'west','numLanes':'1','speed':'8','priority':'1'})
     cs=ET.Element('connections')
     for a,b in [('west_in',ego_out),('south_in',cross_out)]:ET.SubElement(cs,'connection',**{'from':a,'to':b,'fromLane':'0','toLane':'0'})
     for name,z in [('nodes',ns),('edges',es),('connections',cs)]:ET.ElementTree(z).write(out/(name+'.xml'))
