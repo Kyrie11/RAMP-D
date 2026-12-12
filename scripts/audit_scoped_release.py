@@ -88,7 +88,7 @@ def audit(kind,path,entry,args,tmp):
     if kind=='factual':
         coverage=factual_stats(d)
         from export_frozen_factual_views import run
-        run(Path(s['cache_path']),p);same_files(entry,p);status='FULL_RAW_FEATURE_AND_TARGET_REPLAY'
+        run(Path(s['cache_path']),p,legacy='numeric_target_source' not in s);same_files(entry,p);status='FULL_RAW_FEATURE_AND_TARGET_REPLAY'
     elif kind=='raw_motion':
         from export_raw_motion_evidence import run, audit as raw_audit
         coverage=raw_audit(d,cache=Path(s['cache_path']));run(Path(s['cache_path']),p);same_files(entry,p);status='FULL_MAPFREE_RAW_MOTION_REPLAY_NOT_MAP_ADMISSION'

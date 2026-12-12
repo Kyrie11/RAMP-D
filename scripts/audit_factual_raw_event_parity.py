@@ -18,12 +18,12 @@ from rampd_core.learning.factual_event_views import start_support,speed_views
 from rampd_core.scoped_factual_labels import state
 
 
-def compare(row,record):
+def compare(row,record,*,legacy=False):
     m=record['scene']['manifest'];k=m['current_time_index'];t=m['timestamps'];h=len(row['targets']['xy'][0]);
     if (m['scenario_id'],m['source_digest'],m['split'])!=(row['scenario_id'],row['source_digest'],row['split']) or abs(t[k]-row['context']['decision_time_s'])>1e-8 or len(t)<k+h+1:raise ValueError('scene/cutoff/horizon mismatch')
     actual=np.array(t[k+1:k+h+1])-t[k]
     if 'actual_dt' not in row['targets'] or not np.allclose(actual,row['targets']['actual_dt'],atol=1e-8,rtol=0):raise ValueError('actual sample clock mismatch')
-    tracks={str(a['track_id']):a for a in record['scene']['tracks']};b=collate([row]);a,c=start_support(b['inputs'],b['target'],b['valid']);s=speed_views(b['inputs'],b['target'],b['valid'],torch.tensor(actual[None],dtype=b['target'].dtype));counts=Counter();issues=[];samples=[]
+    tracks={str(a['track_id']):a for a in record['scene']['tracks']};b=collate([row]);a,c=start_support(b['inputs'],b['target'],b['valid']);s=speed_views(b['inputs'],b['target'],b['valid'],torch.tensor(actual[None],dtype=b['target'].dtype));counts=Counter();issues=[];samples=[];representation=[]
     for j,actor in enumerate(row['actor_ids'][1:],1):
         z=tracks[str(actor)];cur=state(z['states'][k]);future=[state(v) for v in z['states'][k+1:k+h+1]];v=[x is not None for x in future];
         if cur is None or v!=row['targets']['valid'][j]:raise ValueError('raw/cached validity mismatch')
@@ -43,15 +43,46 @@ def compare(row,record):
         if max(error,verr,future_error)>2e-4:issues.append(dict(actor_id=actor,kind='coordinate_or_speed_mismatch',current_error_m=error,future_error_m=future_error,speed_error_mps=float(verr)));continue
         if z['category']!='vehicle':continue
         counts['vehicles']+=1;v0=math.hypot(*cur[3:5]);low=v0<.3
-        if low!=bool(c[0,j]):issues.append(dict(actor_id=actor,kind='initial_speed_cohort_threshold',raw_speed=v0));continue
+        # The cache stores binary64 local coordinates, but collate narrows them
+        # to float32. A hard threshold is not invariant to this narrowing.
+        # Only classify a flip as representational after reconstructing every
+        # observed coordinate and velocity from the raw record (no 0.5m slack).
+        hv=np.array([cs*cur[3]+sn*cur[4],-sn*cur[3]+cs*cur[4]])
+        def exact_local():return (np.array_equal(xy(cur),hrow[:2]) and np.array_equal(hv,hrow[4:6]) and
+                     all(np.array_equal(xy(p),q) for p,q in zip(future,row['targets']['xy'][j]) if p is not None))
+        cached_low=bool(c[0,j]);cached_speed=float(b['inputs']['history'][0,j,-1,4:6].norm())
+        def note(kind, **kw):
+            if legacy or not exact_local():
+                issues.append(dict(actor_id=actor,kind=kind,**kw));return
+            counts['representation:'+kind]+=1
+            representation.append(dict(actor_id=actor,kind=kind,**kw))
+        if low!=cached_low:
+            note('initial_speed_cohort_threshold',raw_speed=v0,cached_speed=cached_speed)
+            if legacy:continue
+        if not legacy and (v0>=1)!=(cached_speed>=1):
+            note('path_speed_cohort_threshold',raw_speed=v0,cached_speed=cached_speed)
         if low:
             counts['start_cohort']+=1;d=[None if x is None else math.dist(cur[:2],x[:2]) for x in future];q=first_sample_support([None if x is None else x>=.5 for x in d])['allowed']
-            if q!=a[0,j].tolist():issues.append(dict(actor_id=actor,kind='start_support_mismatch',raw=q,cached=a[0,j].tolist(),min_distance_to_threshold_m=min([abs(x-.5) for x in d if x is not None]+[1e9])))
+            if q!=a[0,j].tolist():
+                dist=(b['target'][0,j]-b['inputs']['history'][0,j,-1,:2]).norm(dim=-1).tolist()
+                flips=[dict(knot=i+1,raw_m=x,cached_m=dist[i]) for i,x in enumerate(d) if x is not None and (x>=.5)!=(dist[i]>=.5)]
+                # Require the support to be exactly explained by these observed
+                # per-knot classifications, including every missing knot.
+                replay=first_sample_support([None if x is None else dist[i]>=.5 for i,x in enumerate(d)])['allowed']
+                info=dict(raw=q,cached=a[0,j].tolist(),flips=flips,min_distance_to_threshold_m=min([abs(x-.5) for x in d if x is not None]+[1e9]))
+                if flips and replay==a[0,j].tolist():note('start_support_mismatch',**info)
+                else:issues.append(dict(actor_id=actor,kind='start_support_mismatch',**info))
             else:counts['start_support_exact_match']+=1
+        if not legacy and v0>=1 and len(future)>=6 and all(p is not None for p in future[-6:]) and bool(s['mask'][0,j]):
+            dt=t[k+h]-t[k+h-5];poly=sum(math.dist(x[:2],y[:2]) for x,y in zip(future[-6:],future[-5:]))/dt
+            chord=math.dist(future[-6][:2],future[-1][:2])/dt
+            for key,value in (('polyline',poly),('chord',chord)):
+                if (value<=v0-1)!=bool(s[key+'_drop'][0,j]):
+                    note('path_'+key+'_threshold',raw_mps=value,cached_mps=float(s[key][0,j]),raw_initial_mps=v0,cached_initial_mps=cached_speed)
         if v0>=1 and future[-1] is not None and bool(s['mask'][0,j]):
             counts['speed_comparable']+=1;end=math.hypot(*future[-1][3:5]);direct=end<=v0-1;chord=bool(s['chord_drop'][0,j]);poly=bool(s['polyline_drop'][0,j]);counts['raw_velocity_vs_chord_disagree']+=direct!=chord;counts['raw_velocity_vs_polyline_disagree']+=direct!=poly
             if direct!=chord or direct!=poly:samples.append(dict(actor_id=actor,raw_terminal_speed_mps=end,initial_speed_mps=v0,chord_speed_mps=float(s['chord'][0,j]),polyline_speed_mps=float(s['polyline'][0,j]),direct_drop=direct,chord_drop=chord,polyline_drop=poly))
-    return dict(scenario_id=row['scenario_id'],split=row['split'],counts=dict(counts),issues=issues,speed_definition_disagreements=samples)
+    return dict(scenario_id=row['scenario_id'],split=row['split'],counts=dict(counts),issues=issues,representation_differences=representation,speed_definition_disagreements=samples)
 
 
 def run(cache,out,per_split=15,seed=811,**stream_kwargs):

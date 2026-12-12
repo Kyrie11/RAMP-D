@@ -69,14 +69,35 @@ def plan(base_path,out,parts):
     result=dict(scope='ALL_LOCAL_OFFICIAL_TRAIN_VALIDATION_SHARDS_NEW_RECORDS_ONLY_NOT_DOWNLOAD_COMPLETENESS_OR_GLOBAL_LOG_SPLIT',base_manifest_sha256=canonical_digest(base),scanned_records=counts,shards=shards,prior_records_excluded=len(base['records'])+len(base.get('excluded_validation_records',[])),new_records=len(rr),partitions=files,full_joint_training_allowed=False,formal_sc=False);dump(out/'summary.json',result);return result
 
 
-def derive(base_cache,plan_dir,index,out):
+def validate_resume_cache(out,manifest,settings):
+    """Only reuse a completed immutable cache from a failed partition."""
+    out=Path(out)
+    if not out.is_dir() or not (out/'FAILED.json').is_file() or (out/'summary.json').exists():
+        raise ValueError('resume requires failed partition without final summary')
+    if {p.name for p in out.iterdir()}!={'cache','FAILED.json'}:
+        raise ValueError('resume requires cache + FAILED.json only; archive downstream files separately')
+    old,cm,accepted=cache_metadata(out/'cache')
+    if canonical_digest(old)!=canonical_digest(manifest) or cm['settings']!=settings or cm.get('strict_geometry_admission') is not True:
+        raise ValueError('resume cache manifest/settings mismatch')
+    expected={r['scenario_id']:r['split'] for r in manifest['records']}
+    rejected={r['scenario_id']:r['split'] for r in cm['rejected']}
+    if len(rejected)!=len(cm['rejected']) or set(accepted)&set(rejected) or {**{k:v['split'] for k,v in accepted.items()},**rejected}!=expected:
+        raise ValueError('resume cache roster accounting')
+    return cm
+
+
+def derive(base_cache,plan_dir,index,out,*,resume_cache=False):
     base,meta,_=cache_metadata(Path(base_cache));plan_dir=Path(plan_dir);plan=json.loads((plan_dir/'summary.json').read_text());n=f'part_{index:03d}.json';mp=plan_dir/n
     if plan['base_manifest_sha256']!=canonical_digest(base) or file_sha(mp)!=plan['partitions'][n]['sha256']:raise ValueError('partition plan binding')
     m=json.loads(mp.read_text());validate_extension(base,m)
     if m['partition']['index']!=index or validate_manifest(m)!=plan['partitions'][n]['counts']:raise ValueError('partition roster')
     settings=meta['settings']
     if settings['horizon']!=30 or not meta.get('strict_geometry_admission'):raise ValueError('requires original strict 30-knot factual cache contract')
-    out=Path(out).resolve();out.mkdir(parents=True,exist_ok=False)
+    out=Path(out).resolve()
+    if resume_cache:
+        cm=validate_resume_cache(out,m,settings)
+        (out/'FAILED.json').rename(out/'FAILED.before_v8.json')
+    else:out.mkdir(parents=True,exist_ok=False)
     from export_frozen_factual_views import run as factual
     from export_raw_motion_evidence import run as raw
     from recover_mapfree_factual import run as recover
@@ -85,7 +106,9 @@ def derive(base_cache,plan_dir,index,out):
     from audit_independent_label_links import cross_factual_raw
     from audit_scoped_release import factual_stats
     try:
-        print('Factual cache',flush=True);cm=prepare(m,out/'cache',strict_geometry=True,**settings)
+        if not resume_cache:
+            print('Factual cache',flush=True);cm=prepare(m,out/'cache',strict_geometry=True,**settings)
+        else:print('Reuse verified factual cache',flush=True)
         print('Raw and accepted factual views',flush=True);factual(out/'cache',out/'factual_views');raw(out/'cache',out/'raw_motion_evidence')
         print('Geometry and queue context',flush=True);subprocess.run([sys.executable,str(Path(__file__).with_name('export_derived_supervision.py')),'--manifest',str(mp.resolve()),'--all-raw','--queue-context','--output',str(out/'geometry')],check=True)
         print('Map-free recovery and reference index',flush=True);recover(out/'geometry',mp,out/'mapfree');make_index(out/'geometry',out/'mapfree',out/'label_index',fit_diagnostic=False)
@@ -124,4 +147,4 @@ def seal(plan_dir,root,out):
     result=dict(scope='ALL_FROZEN_LOCAL_EXTENSION_PARTITIONS_ACCOUNTED_NOT_ALL_PAPER_LABELS',plan_sha256=file_sha(plan_dir/'summary.json'),counts=dict(total),partitions=entries,new_projected_interventions=0,full_joint_training_allowed=False,formal_sc=False);dump(out,result);return result
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();sub=p.add_subparsers(dest='action',required=True);q=sub.add_parser('plan');q.add_argument('--base-manifest',type=Path,required=True);q.add_argument('--partitions',type=int,required=True);q.add_argument('--output',type=Path,required=True);d=sub.add_parser('derive');d.add_argument('--base-cache',type=Path,required=True);d.add_argument('--plan',type=Path,required=True);d.add_argument('--index',type=int,required=True);d.add_argument('--output',type=Path,required=True);z=sub.add_parser('seal');z.add_argument('--plan',type=Path,required=True);z.add_argument('--root',type=Path,required=True);z.add_argument('--output',type=Path,required=True);a=p.parse_args();r=plan(a.base_manifest,a.output,a.partitions) if a.action=='plan' else derive(a.base_cache,a.plan,a.index,a.output) if a.action=='derive' else seal(a.plan,a.root,a.output);print(json.dumps(r,indent=2,allow_nan=False))
+    p=argparse.ArgumentParser();sub=p.add_subparsers(dest='action',required=True);q=sub.add_parser('plan');q.add_argument('--base-manifest',type=Path,required=True);q.add_argument('--partitions',type=int,required=True);q.add_argument('--output',type=Path,required=True);d=sub.add_parser('derive');d.add_argument('--base-cache',type=Path,required=True);d.add_argument('--plan',type=Path,required=True);d.add_argument('--index',type=int,required=True);d.add_argument('--output',type=Path,required=True);d.add_argument('--resume-cache',action='store_true');z=sub.add_parser('seal');z.add_argument('--plan',type=Path,required=True);z.add_argument('--root',type=Path,required=True);z.add_argument('--output',type=Path,required=True);a=p.parse_args();r=plan(a.base_manifest,a.output,a.partitions) if a.action=='plan' else derive(a.base_cache,a.plan,a.index,a.output,resume_cache=a.resume_cache) if a.action=='derive' else seal(a.plan,a.root,a.output);print(json.dumps(r,indent=2,allow_nan=False))

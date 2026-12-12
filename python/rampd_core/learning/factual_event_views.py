@@ -44,6 +44,48 @@ def partial_start_aux(pred,inputs,target,valid,*,temperature_m=.15):
     return -q[active].clamp_min(1e-8).log().mean(),int(active.sum())
 
 
+def raw_start_targets(cache_row, raw_row):
+    """Bind an existing raw-motion target row to a cache row, BEFORE float32
+    collate. Offline target-only; does not grant auxiliary training rights.
+    Never insert these tensors into public inputs or derive from predictions.
+    """
+    import math
+    from ..datasets.split_manifest import canonical_digest
+    from ..datasets.sampled_label_contract import first_sample_support
+    if (raw_row.get('schema')!='rampd.raw_motion_evidence.v1' or raw_row.get('digest')!=canonical_digest({k:v for k,v in raw_row.items() if k!='digest'}) or raw_row.get('cache_admitted') is not True or any(raw_row.get(k) is not False for k in ('training_allowed','online_allowed','formal_sc'))):
+        raise ValueError('raw target receipt')
+    if any(raw_row[k]!=cache_row[k] for k in ('scenario_id','split','source_digest')):
+        raise ValueError('raw target identity')
+    times=raw_row['actual_times_s'];dt=cache_row['targets']['actual_dt'];H=len(dt);ids=cache_row['actor_ids']
+    if len(times)!=H+1 or raw_row['horizon_knots']!=H or abs(times[0]-cache_row['context']['decision_time_s'])>1e-8 or any(abs((t-times[0])-d)>1e-8 for t,d in zip(times[1:],dt)):
+        raise ValueError('raw target clock')
+    by={str(a['actor_id']):a for a in raw_row['actors']}
+    if len(by)!=len(raw_row['actors']):raise ValueError('duplicate raw actor')
+    allowed=torch.ones(len(ids),H+1,dtype=torch.bool);cohort=torch.zeros(len(ids),dtype=torch.bool)
+    for j,aid in enumerate(ids[1:],1):
+        if cache_row['inputs']['category'][j][0]!=1:continue
+        a=by.get(str(aid))
+        if a is None:raise ValueError('raw cached vehicle missing')
+        states=a['state_xy_vxy'];cur=states[0];future=states[1:]
+        if cur is None or len(future)!=H or [x is not None for x in future]!=cache_row['targets']['valid'][j]:raise ValueError('raw target validity')
+        q=first_sample_support([None if x is None else math.dist(x[:2],cur[:2])>=.5 for x in future]) if math.hypot(*cur[2:])<.3 else None
+        if q!=a['targets']['first_sampled_displacement']:raise ValueError('raw start target replay')
+        if q is not None:allowed[j]=torch.tensor(q['allowed']);cohort[j]=True
+    return allowed,cohort
+
+
+def partial_start_from_targets(pred,inputs,allowed,cohort,authorized,*,temperature_m=.15):
+    """Existing partial-start likelihood, consuming prebound raw evidence.
+    Explicit authorization supplied by the caller; no grant from data presence.
+    """
+    p=start_mode_mass(pred,inputs,soft=True,temperature_m=temperature_m)
+    if allowed.shape!=p.shape or cohort.shape!=p.shape[:-1] or authorized.shape!=cohort.shape or any(x.dtype!=torch.bool for x in (allowed,cohort,authorized)) or (cohort & ~allowed.any(-1)).any():raise ValueError('prebound start target shape/mask')
+    active=cohort & authorized & ~allowed.all(-1)
+    if not active.any():return None,0
+    q=(p*allowed).sum(-1)
+    return -q[active].clamp_min(1e-8).log().mean(),int(active.sum())
+
+
 def speed_views(inputs,target,valid,actual_dt):
     """Last-window endpoint secant vs polyline mean speed on fully valid knots.
     No inference of instantaneous velocity or braking; actual time is target-only.
